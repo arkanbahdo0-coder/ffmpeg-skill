@@ -1,0 +1,530 @@
+{
+"tempo": 1.06,
+"words": [
+{
+"text": "In",
+"start": 0.0,
+"end": 0.164
+},
+{
+"text": "nineteen",
+"start": 0.252,
+"end": 0.69
+},
+{
+"text": "oh",
+"start": 0.744,
+"end": 0.832
+},
+{
+"text": "six,",
+"start": 0.909,
+"end": 1.405
+},
+{
+"text": "a",
+"start": 1.426,
+"end": 1.492
+},
+{
+"text": "shoemaker",
+"start": 1.579,
+"end": 2.116
+},
+{
+"text": "put",
+"start": 2.176,
+"end": 2.336
+},
+{
+"text": "on",
+"start": 2.369,
+"end": 2.434
+},
+{
+"text": "a",
+"start": 2.467,
+"end": 2.5
+},
+{
+"text": "used",
+"start": 2.587,
+"end": 2.861
+},
+{
+"text": "captain's",
+"start": 2.916,
+"end": 3.301
+},
+{
+"text": "uniform",
+"start": 3.355,
+"end": 3.816
+},
+{
+"text": "and",
+"start": 3.881,
+"end": 3.98
+},
+{
+"text": "arrested",
+"start": 4.046,
+"end": 4.505
+},
+{
+"text": "a",
+"start": 4.538,
+"end": 4.571
+},
+{
+"text": "mayor.",
+"start": 4.637,
+"end": 5.082
+},
+{
+"text": "Not",
+"start": 5.205,
+"end": 5.457
+},
+{
+"text": "a",
+"start": 5.49,
+"end": 5.512
+},
+{
+"text": "fake",
+"start": 5.578,
+"end": 5.852
+},
+{
+"text": "mayor.",
+"start": 5.885,
+"end": 6.322
+},
+{
+"text": "Not",
+"start": 6.474,
+"end": 6.693
+},
+{
+"text": "in",
+"start": 6.748,
+"end": 6.802
+},
+{
+"text": "a",
+"start": 6.835,
+"end": 6.868
+},
+{
+"text": "play.",
+"start": 6.901,
+"end": 7.413
+},
+{
+"text": "A",
+"start": 7.481,
+"end": 7.613
+},
+{
+"text": "real",
+"start": 7.777,
+"end": 8.051
+},
+{
+"text": "mayor,",
+"start": 8.127,
+"end": 8.5
+},
+{
+"text": "in",
+"start": 8.521,
+"end": 8.66
+},
+{
+"text": "a",
+"start": 8.714,
+"end": 8.736
+},
+{
+"text": "real",
+"start": 8.802,
+"end": 9.011
+},
+{
+"text": "town",
+"start": 9.076,
+"end": 9.306
+},
+{
+"text": "hall,",
+"start": 9.361,
+"end": 9.774
+},
+{
+"text": "guarded",
+"start": 9.883,
+"end": 10.234
+},
+{
+"text": "by",
+"start": 10.266,
+"end": 10.387
+},
+{
+"text": "real",
+"start": 10.518,
+"end": 10.771
+},
+{
+"text": "soldiers,",
+"start": 10.857,
+"end": 11.474
+},
+{
+"text": "who",
+"start": 11.474,
+"end": 11.627
+},
+{
+"text": "had",
+"start": 11.681,
+"end": 11.802
+},
+{
+"text": "no",
+"start": 11.9,
+"end": 12.076
+},
+{
+"text": "idea",
+"start": 12.164,
+"end": 12.459
+},
+{
+"text": "their",
+"start": 12.492,
+"end": 12.613
+},
+{
+"text": "captain",
+"start": 12.667,
+"end": 13.014
+},
+{
+"text": "had",
+"start": 13.069,
+"end": 13.156
+},
+{
+"text": "bought",
+"start": 13.211,
+"end": 13.441
+},
+{
+"text": "his",
+"start": 13.474,
+"end": 13.572
+},
+{
+"text": "rank",
+"start": 13.67,
+"end": 13.922
+},
+{
+"text": "at",
+"start": 13.977,
+"end": 14.032
+},
+{
+"text": "a",
+"start": 14.065,
+"end": 14.086
+},
+{
+"text": "junk",
+"start": 14.153,
+"end": 14.383
+},
+{
+"text": "shop.",
+"start": 14.437,
+"end": 14.801
+},
+{
+"text": "And",
+"start": 14.88,
+"end": 15.122
+},
+{
+"text": "the",
+"start": 15.177,
+"end": 15.242
+},
+{
+"text": "strangest",
+"start": 15.296,
+"end": 15.724
+},
+{
+"text": "part",
+"start": 15.779,
+"end": 16.042
+},
+{
+"text": "isn't",
+"start": 16.096,
+"end": 16.327
+},
+{
+"text": "how",
+"start": 16.36,
+"end": 16.501
+},
+{
+"text": "he",
+"start": 16.579,
+"end": 16.644
+},
+{
+"text": "did",
+"start": 16.721,
+"end": 16.896
+},
+{
+"text": "it.",
+"start": 16.95,
+"end": 17.137
+},
+{
+"text": "It's",
+"start": 17.192,
+"end": 17.399
+},
+{
+"text": "why.",
+"start": 17.465,
+"end": 18.027
+},
+{
+"text": "Because",
+"start": 18.103,
+"end": 18.398
+},
+{
+"text": "the",
+"start": 18.421,
+"end": 18.486
+},
+{
+"text": "money",
+"start": 18.562,
+"end": 18.804
+},
+{
+"text": "he",
+"start": 18.87,
+"end": 18.924
+},
+{
+"text": "walked",
+"start": 19.001,
+"end": 19.296
+},
+{
+"text": "out",
+"start": 19.351,
+"end": 19.493
+},
+{
+"text": "with",
+"start": 19.526,
+"end": 19.657
+},
+{
+"text": "that",
+"start": 19.713,
+"end": 19.877
+},
+{
+"text": "day",
+"start": 19.942,
+"end": 20.227
+},
+{
+"text": "was",
+"start": 20.414,
+"end": 20.622
+},
+{
+"text": "not",
+"start": 20.753,
+"end": 20.994
+},
+{
+"text": "what",
+"start": 21.027,
+"end": 21.125
+},
+{
+"text": "he",
+"start": 21.158,
+"end": 21.202
+},
+{
+"text": "came",
+"start": 21.257,
+"end": 21.498
+},
+{
+"text": "for.",
+"start": 21.553,
+"end": 21.948
+},
+{
+"text": "You",
+"start": 22.031,
+"end": 22.151
+},
+{
+"text": "see,",
+"start": 22.205,
+"end": 22.381
+},
+{
+"text": "to",
+"start": 22.403,
+"end": 22.447
+},
+{
+"text": "understand",
+"start": 22.535,
+"end": 22.984
+},
+{
+"text": "what",
+"start": 23.049,
+"end": 23.181
+},
+{
+"text": "Wilhelm",
+"start": 23.246,
+"end": 23.685
+},
+{
+"text": "Voigt",
+"start": 23.783,
+"end": 24.21
+},
+{
+"text": "was",
+"start": 24.265,
+"end": 24.374
+},
+{
+"text": "really",
+"start": 24.505,
+"end": 24.78
+},
+{
+"text": "after,",
+"start": 24.845,
+"end": 25.468
+},
+{
+"text": "you",
+"start": 25.643,
+"end": 25.72
+},
+{
+"text": "have",
+"start": 25.797,
+"end": 25.906
+},
+{
+"text": "to",
+"start": 25.928,
+"end": 25.972
+},
+{
+"text": "understand",
+"start": 26.027,
+"end": 26.378
+},
+{
+"text": "the",
+"start": 26.432,
+"end": 26.498
+},
+{
+"text": "one",
+"start": 26.585,
+"end": 26.87
+},
+{
+"text": "thing",
+"start": 26.903,
+"end": 27.133
+},
+{
+"text": "in",
+"start": 27.21,
+"end": 27.276
+},
+{
+"text": "the",
+"start": 27.309,
+"end": 27.374
+},
+{
+"text": "German",
+"start": 27.429,
+"end": 27.747
+},
+{
+"text": "Empire",
+"start": 27.813,
+"end": 28.163
+},
+{
+"text": "that",
+"start": 28.196,
+"end": 28.283
+},
+{
+"text": "was",
+"start": 28.316,
+"end": 28.393
+},
+{
+"text": "more",
+"start": 28.469,
+"end": 28.699
+},
+{
+"text": "powerful",
+"start": 28.754,
+"end": 29.181
+},
+{
+"text": "than",
+"start": 29.236,
+"end": 29.346
+},
+{
+"text": "a",
+"start": 29.379,
+"end": 29.4
+},
+{
+"text": "gun.",
+"start": 29.466,
+"end": 29.959
+},
+{
+"text": "Paper.",
+"start": 30.17,
+"end": 30.654
+}
+]
+}

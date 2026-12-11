@@ -1,0 +1,865 @@
+{
+"tempo": 1.0,
+"words": [
+{
+"text": "Germany",
+"start": 0.0,
+"end": 0.557
+},
+{
+"text": "should",
+"start": 0.615,
+"end": 0.813
+},
+{
+"text": "have",
+"start": 0.836,
+"end": 0.952
+},
+{
+"text": "been",
+"start": 0.975,
+"end": 1.138
+},
+{
+"text": "furious.",
+"start": 1.312,
+"end": 2.263
+},
+{
+"text": "Instead,",
+"start": 2.324,
+"end": 2.846
+},
+{
+"text": "it",
+"start": 2.869,
+"end": 2.939
+},
+{
+"text": "laughed.",
+"start": 3.043,
+"end": 3.705
+},
+{
+"text": "Newspapers",
+"start": 4.382,
+"end": 5.079
+},
+{
+"text": "around",
+"start": 5.113,
+"end": 5.322
+},
+{
+"text": "the",
+"start": 5.357,
+"end": 5.427
+},
+{
+"text": "world",
+"start": 5.462,
+"end": 5.74
+},
+{
+"text": "told",
+"start": 5.798,
+"end": 6.007
+},
+{
+"text": "the",
+"start": 6.031,
+"end": 6.1
+},
+{
+"text": "story",
+"start": 6.135,
+"end": 6.553
+},
+{
+"text": "of",
+"start": 6.588,
+"end": 6.646
+},
+{
+"text": "the",
+"start": 6.669,
+"end": 6.739
+},
+{
+"text": "shoemaker",
+"start": 6.797,
+"end": 7.401
+},
+{
+"text": "who",
+"start": 7.435,
+"end": 7.528
+},
+{
+"text": "had",
+"start": 7.563,
+"end": 7.644
+},
+{
+"text": "conquered",
+"start": 7.714,
+"end": 8.144
+},
+{
+"text": "a",
+"start": 8.167,
+"end": 8.202
+},
+{
+"text": "town",
+"start": 8.26,
+"end": 8.573
+},
+{
+"text": "with",
+"start": 8.608,
+"end": 8.713
+},
+{
+"text": "a",
+"start": 8.747,
+"end": 8.782
+},
+{
+"text": "used",
+"start": 8.864,
+"end": 9.165
+},
+{
+"text": "coat.",
+"start": 9.235,
+"end": 9.767
+},
+{
+"text": "The",
+"start": 9.853,
+"end": 10.004
+},
+{
+"text": "army",
+"start": 10.073,
+"end": 10.364
+},
+{
+"text": "was",
+"start": 10.433,
+"end": 10.561
+},
+{
+"text": "humiliated.",
+"start": 10.631,
+"end": 11.374
+},
+{
+"text": "The",
+"start": 11.467,
+"end": 11.606
+},
+{
+"text": "police",
+"start": 11.664,
+"end": 12.059
+},
+{
+"text": "were",
+"start": 12.082,
+"end": 12.21
+},
+{
+"text": "desperate.",
+"start": 12.268,
+"end": 12.927
+},
+{
+"text": "And",
+"start": 12.986,
+"end": 13.16
+},
+{
+"text": "for",
+"start": 13.218,
+"end": 13.322
+},
+{
+"text": "ten",
+"start": 13.381,
+"end": 13.624
+},
+{
+"text": "days,",
+"start": 13.706,
+"end": 14.077
+},
+{
+"text": "the",
+"start": 14.112,
+"end": 14.193
+},
+{
+"text": "captain",
+"start": 14.263,
+"end": 14.628
+},
+{
+"text": "was",
+"start": 14.686,
+"end": 14.813
+},
+{
+"text": "nowhere.",
+"start": 14.895,
+"end": 15.614
+},
+{
+"text": "Then",
+"start": 15.809,
+"end": 16.03
+},
+{
+"text": "a",
+"start": 16.088,
+"end": 16.111
+},
+{
+"text": "former",
+"start": 16.25,
+"end": 16.68
+},
+{
+"text": "cellmate",
+"start": 16.773,
+"end": 17.33
+},
+{
+"text": "turned",
+"start": 17.353,
+"end": 17.644
+},
+{
+"text": "him",
+"start": 17.678,
+"end": 17.771
+},
+{
+"text": "in,",
+"start": 17.852,
+"end": 18.107
+},
+{
+"text": "hoping",
+"start": 18.179,
+"end": 18.539
+},
+{
+"text": "for",
+"start": 18.609,
+"end": 18.76
+},
+{
+"text": "a",
+"start": 18.818,
+"end": 18.853
+},
+{
+"text": "reward.",
+"start": 18.922,
+"end": 19.633
+},
+{
+"text": "Voigt",
+"start": 19.781,
+"end": 20.176
+},
+{
+"text": "was",
+"start": 20.234,
+"end": 20.35
+},
+{
+"text": "arrested",
+"start": 20.408,
+"end": 20.884
+},
+{
+"text": "on",
+"start": 20.919,
+"end": 20.988
+},
+{
+"text": "October",
+"start": 21.058,
+"end": 21.504
+},
+{
+"text": "twenty-sixth.",
+"start": 21.574,
+"end": 22.589
+},
+{
+"text": "In",
+"start": 22.672,
+"end": 22.834
+},
+{
+"text": "December,",
+"start": 22.892,
+"end": 23.461
+},
+{
+"text": "he",
+"start": 23.484,
+"end": 23.542
+},
+{
+"text": "stood",
+"start": 23.601,
+"end": 23.868
+},
+{
+"text": "trial",
+"start": 23.902,
+"end": 24.355
+},
+{
+"text": "and",
+"start": 24.413,
+"end": 24.506
+},
+{
+"text": "got",
+"start": 24.576,
+"end": 24.762
+},
+{
+"text": "four",
+"start": 24.831,
+"end": 25.087
+},
+{
+"text": "years.",
+"start": 25.156,
+"end": 25.723
+},
+{
+"text": "One",
+"start": 25.865,
+"end": 26.12
+},
+{
+"text": "charge",
+"start": 26.155,
+"end": 26.48
+},
+{
+"text": "weighed",
+"start": 26.538,
+"end": 26.828
+},
+{
+"text": "especially",
+"start": 26.863,
+"end": 27.374
+},
+{
+"text": "heavy:",
+"start": 27.432,
+"end": 27.826
+},
+{
+"text": "the",
+"start": 27.91,
+"end": 28.026
+},
+{
+"text": "false",
+"start": 28.119,
+"end": 28.479
+},
+{
+"text": "signature",
+"start": 28.514,
+"end": 29.048
+},
+{
+"text": "on",
+"start": 29.082,
+"end": 29.152
+},
+{
+"text": "that",
+"start": 29.21,
+"end": 29.326
+},
+{
+"text": "receipt.",
+"start": 29.396,
+"end": 29.989
+},
+{
+"text": "But",
+"start": 30.116,
+"end": 30.337
+},
+{
+"text": "the",
+"start": 30.36,
+"end": 30.43
+},
+{
+"text": "public",
+"start": 30.458,
+"end": 30.818
+},
+{
+"text": "was",
+"start": 30.876,
+"end": 31.003
+},
+{
+"text": "on",
+"start": 31.073,
+"end": 31.189
+},
+{
+"text": "his",
+"start": 31.259,
+"end": 31.386
+},
+{
+"text": "side.",
+"start": 31.444,
+"end": 32.038
+},
+{
+"text": "Even",
+"start": 32.398,
+"end": 32.7
+},
+{
+"text": "the",
+"start": 32.735,
+"end": 32.805
+},
+{
+"text": "Kaiser",
+"start": 32.863,
+"end": 33.304
+},
+{
+"text": "was",
+"start": 33.374,
+"end": 33.478
+},
+{
+"text": "said",
+"start": 33.536,
+"end": 33.745
+},
+{
+"text": "to",
+"start": 33.78,
+"end": 33.826
+},
+{
+"text": "be",
+"start": 33.896,
+"end": 33.989
+},
+{
+"text": "amused.",
+"start": 34.024,
+"end": 34.708
+},
+{
+"text": "In",
+"start": 34.777,
+"end": 34.951
+},
+{
+"text": "August",
+"start": 35.032,
+"end": 35.474
+},
+{
+"text": "nineteen",
+"start": 35.567,
+"end": 36.019
+},
+{
+"text": "oh",
+"start": 36.089,
+"end": 36.182
+},
+{
+"text": "eight,",
+"start": 36.263,
+"end": 36.547
+},
+{
+"text": "Wilhelm",
+"start": 36.605,
+"end": 37.046
+},
+{
+"text": "the",
+"start": 37.116,
+"end": 37.186
+},
+{
+"text": "Second",
+"start": 37.255,
+"end": 37.673
+},
+{
+"text": "pardoned",
+"start": 37.745,
+"end": 38.21
+},
+{
+"text": "him.",
+"start": 38.268,
+"end": 38.556
+},
+{
+"text": "Voigt",
+"start": 38.707,
+"end": 39.113
+},
+{
+"text": "walked",
+"start": 39.206,
+"end": 39.52
+},
+{
+"text": "out",
+"start": 39.554,
+"end": 39.694
+},
+{
+"text": "a",
+"start": 39.729,
+"end": 39.752
+},
+{
+"text": "celebrity.",
+"start": 39.81,
+"end": 40.552
+},
+{
+"text": "He",
+"start": 40.815,
+"end": 40.92
+},
+{
+"text": "wrote",
+"start": 40.955,
+"end": 41.175
+},
+{
+"text": "a",
+"start": 41.198,
+"end": 41.222
+},
+{
+"text": "book",
+"start": 41.256,
+"end": 41.396
+},
+{
+"text": "called",
+"start": 41.431,
+"end": 41.698
+},
+{
+"text": "How",
+"start": 41.774,
+"end": 42.029
+},
+{
+"text": "I",
+"start": 42.134,
+"end": 42.157
+},
+{
+"text": "Became",
+"start": 42.261,
+"end": 42.656
+},
+{
+"text": "the",
+"start": 42.691,
+"end": 42.761
+},
+{
+"text": "Captain",
+"start": 42.819,
+"end": 43.182
+},
+{
+"text": "of",
+"start": 43.217,
+"end": 43.263
+},
+{
+"text": "K\u00f6penick.",
+"start": 43.345,
+"end": 44.029
+},
+{
+"text": "He",
+"start": 44.099,
+"end": 44.238
+},
+{
+"text": "toured",
+"start": 44.308,
+"end": 44.564
+},
+{
+"text": "with",
+"start": 44.587,
+"end": 44.691
+},
+{
+"text": "his",
+"start": 44.726,
+"end": 44.807
+},
+{
+"text": "story,",
+"start": 44.842,
+"end": 45.434
+},
+{
+"text": "and",
+"start": 45.457,
+"end": 45.585
+},
+{
+"text": "later",
+"start": 45.666,
+"end": 45.968
+},
+{
+"text": "with",
+"start": 46.026,
+"end": 46.154
+},
+{
+"text": "the",
+"start": 46.177,
+"end": 46.247
+},
+{
+"text": "Barnum",
+"start": 46.282,
+"end": 46.653
+},
+{
+"text": "and",
+"start": 46.688,
+"end": 46.758
+},
+{
+"text": "Bailey",
+"start": 46.816,
+"end": 47.164
+},
+{
+"text": "circus.",
+"start": 47.222,
+"end": 47.893
+},
+{
+"text": "German",
+"start": 48.065,
+"end": 48.495
+},
+{
+"text": "even",
+"start": 48.566,
+"end": 48.868
+},
+{
+"text": "got",
+"start": 48.926,
+"end": 49.123
+},
+{
+"text": "a",
+"start": 49.158,
+"end": 49.181
+},
+{
+"text": "new",
+"start": 49.251,
+"end": 49.414
+},
+{
+"text": "word:",
+"start": 49.483,
+"end": 49.967
+},
+{
+"text": "a",
+"start": 49.992,
+"end": 50.061
+},
+{
+"text": "K\u00f6penickiade.",
+"start": 50.124,
+"end": 51.335
+},
+{
+"text": "A",
+"start": 51.405,
+"end": 51.51
+},
+{
+"text": "trick",
+"start": 51.591,
+"end": 51.858
+},
+{
+"text": "that",
+"start": 51.916,
+"end": 52.032
+},
+{
+"text": "works",
+"start": 52.102,
+"end": 52.427
+},
+{
+"text": "only",
+"start": 52.477,
+"end": 52.83
+},
+{
+"text": "because",
+"start": 52.888,
+"end": 53.317
+},
+{
+"text": "everyone",
+"start": 53.354,
+"end": 54.033
+},
+{
+"text": "obeys.",
+"start": 54.102,
+"end": 54.927
+},
+{
+"text": "And",
+"start": 55.493,
+"end": 55.714
+},
+{
+"text": "today,",
+"start": 55.772,
+"end": 56.097
+},
+{
+"text": "a",
+"start": 56.12,
+"end": 56.144
+},
+{
+"text": "bronze",
+"start": 56.225,
+"end": 56.782
+},
+{
+"text": "statue",
+"start": 56.852,
+"end": 57.397
+},
+{
+"text": "of",
+"start": 57.421,
+"end": 57.479
+},
+{
+"text": "him",
+"start": 57.548,
+"end": 57.676
+},
+{
+"text": "in",
+"start": 57.734,
+"end": 57.792
+},
+{
+"text": "that",
+"start": 57.827,
+"end": 57.943
+},
+{
+"text": "uniform",
+"start": 58.013,
+"end": 58.489
+},
+{
+"text": "stands",
+"start": 58.547,
+"end": 58.86
+},
+{
+"text": "in",
+"start": 58.895,
+"end": 58.953
+},
+{
+"text": "front",
+"start": 59.023,
+"end": 59.185
+},
+{
+"text": "of",
+"start": 59.209,
+"end": 59.255
+},
+{
+"text": "the",
+"start": 59.29,
+"end": 59.36
+},
+{
+"text": "very",
+"start": 59.441,
+"end": 59.754
+},
+{
+"text": "town",
+"start": 59.824,
+"end": 60.103
+},
+{
+"text": "hall",
+"start": 60.184,
+"end": 60.497
+},
+{
+"text": "he",
+"start": 60.579,
+"end": 60.637
+},
+{
+"text": "once",
+"start": 60.73,
+"end": 60.962
+},
+{
+"text": "occupied.",
+"start": 61.02,
+"end": 61.857
+}
+]
+}

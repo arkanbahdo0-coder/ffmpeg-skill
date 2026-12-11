@@ -1,0 +1,1010 @@
+{
+"tempo": 1.06,
+"words": [
+{
+"text": "When",
+"start": 0.0,
+"end": 0.127
+},
+{
+"text": "they",
+"start": 0.149,
+"end": 0.236
+},
+{
+"text": "arrived,",
+"start": 0.269,
+"end": 0.856
+},
+{
+"text": "Voigt",
+"start": 0.939,
+"end": 1.312
+},
+{
+"text": "posted",
+"start": 1.37,
+"end": 1.765
+},
+{
+"text": "soldiers",
+"start": 1.841,
+"end": 2.312
+},
+{
+"text": "at",
+"start": 2.345,
+"end": 2.414
+},
+{
+"text": "every",
+"start": 2.429,
+"end": 2.813
+},
+{
+"text": "door.",
+"start": 2.878,
+"end": 3.352
+},
+{
+"text": "Nobody",
+"start": 3.548,
+"end": 4.041
+},
+{
+"text": "in,",
+"start": 4.128,
+"end": 4.478
+},
+{
+"text": "nobody",
+"start": 4.571,
+"end": 4.943
+},
+{
+"text": "out.",
+"start": 5.031,
+"end": 5.492
+},
+{
+"text": "He",
+"start": 5.577,
+"end": 5.708
+},
+{
+"text": "ordered",
+"start": 5.806,
+"end": 6.069
+},
+{
+"text": "the",
+"start": 6.091,
+"end": 6.157
+},
+{
+"text": "local",
+"start": 6.223,
+"end": 6.54
+},
+{
+"text": "police",
+"start": 6.606,
+"end": 6.924
+},
+{
+"text": "to",
+"start": 6.946,
+"end": 6.989
+},
+{
+"text": "keep",
+"start": 7.055,
+"end": 7.252
+},
+{
+"text": "the",
+"start": 7.285,
+"end": 7.351
+},
+{
+"text": "peace,",
+"start": 7.386,
+"end": 7.874
+},
+{
+"text": "and",
+"start": 8.041,
+"end": 8.193
+},
+{
+"text": "told",
+"start": 8.248,
+"end": 8.445
+},
+{
+"text": "the",
+"start": 8.478,
+"end": 8.543
+},
+{
+"text": "post",
+"start": 8.599,
+"end": 8.905
+},
+{
+"text": "office",
+"start": 8.97,
+"end": 9.234
+},
+{
+"text": "to",
+"start": 9.255,
+"end": 9.31
+},
+{
+"text": "block",
+"start": 9.376,
+"end": 9.683
+},
+{
+"text": "all",
+"start": 9.729,
+"end": 10.016
+},
+{
+"text": "calls",
+"start": 10.104,
+"end": 10.421
+},
+{
+"text": "to",
+"start": 10.454,
+"end": 10.509
+},
+{
+"text": "Berlin",
+"start": 10.586,
+"end": 10.903
+},
+{
+"text": "for",
+"start": 10.969,
+"end": 11.1
+},
+{
+"text": "one",
+"start": 11.2,
+"end": 11.516
+},
+{
+"text": "hour.",
+"start": 11.594,
+"end": 12.127
+},
+{
+"text": "Then",
+"start": 12.245,
+"end": 12.442
+},
+{
+"text": "he",
+"start": 12.508,
+"end": 12.563
+},
+{
+"text": "marched",
+"start": 12.662,
+"end": 13.012
+},
+{
+"text": "up",
+"start": 13.045,
+"end": 13.133
+},
+{
+"text": "the",
+"start": 13.187,
+"end": 13.253
+},
+{
+"text": "grand",
+"start": 13.308,
+"end": 13.582
+},
+{
+"text": "staircase",
+"start": 13.647,
+"end": 14.238
+},
+{
+"text": "and",
+"start": 14.271,
+"end": 14.337
+},
+{
+"text": "arrested",
+"start": 14.392,
+"end": 14.786
+},
+{
+"text": "the",
+"start": 14.819,
+"end": 14.884
+},
+{
+"text": "mayor.",
+"start": 14.917,
+"end": 15.369
+},
+{
+"text": "Georg",
+"start": 15.597,
+"end": 16.079
+},
+{
+"text": "Langerhans",
+"start": 16.155,
+"end": 16.823
+},
+{
+"text": "asked",
+"start": 16.874,
+"end": 17.164
+},
+{
+"text": "to",
+"start": 17.197,
+"end": 17.24
+},
+{
+"text": "see",
+"start": 17.295,
+"end": 17.449
+},
+{
+"text": "a",
+"start": 17.47,
+"end": 17.503
+},
+{
+"text": "warrant.",
+"start": 17.536,
+"end": 18.061
+},
+{
+"text": "Voigt",
+"start": 18.166,
+"end": 18.461
+},
+{
+"text": "pointed",
+"start": 18.484,
+"end": 18.801
+},
+{
+"text": "at",
+"start": 18.834,
+"end": 18.889
+},
+{
+"text": "his",
+"start": 18.943,
+"end": 19.021
+},
+{
+"text": "soldiers.",
+"start": 19.053,
+"end": 19.71
+},
+{
+"text": "That",
+"start": 19.984,
+"end": 20.159
+},
+{
+"text": "settled",
+"start": 20.214,
+"end": 20.532
+},
+{
+"text": "it.",
+"start": 20.565,
+"end": 20.816
+},
+{
+"text": "Next,",
+"start": 21.098,
+"end": 21.569
+},
+{
+"text": "the",
+"start": 21.602,
+"end": 21.712
+},
+{
+"text": "town",
+"start": 21.777,
+"end": 22.062
+},
+{
+"text": "treasury.",
+"start": 22.116,
+"end": 22.759
+},
+{
+"text": "The",
+"start": 22.865,
+"end": 22.996
+},
+{
+"text": "treasurer,",
+"start": 23.051,
+"end": 23.653
+},
+{
+"text": "von",
+"start": 23.708,
+"end": 23.949
+},
+{
+"text": "Wiltberg,",
+"start": 24.015,
+"end": 24.54
+},
+{
+"text": "opened",
+"start": 24.573,
+"end": 24.907
+},
+{
+"text": "the",
+"start": 24.94,
+"end": 25.005
+},
+{
+"text": "safe",
+"start": 25.071,
+"end": 25.432
+},
+{
+"text": "and",
+"start": 25.465,
+"end": 25.553
+},
+{
+"text": "counted",
+"start": 25.651,
+"end": 25.98
+},
+{
+"text": "out",
+"start": 26.013,
+"end": 26.1
+},
+{
+"text": "the",
+"start": 26.133,
+"end": 26.199
+},
+{
+"text": "cash,",
+"start": 26.232,
+"end": 26.846
+},
+{
+"text": "banknote",
+"start": 27.143,
+"end": 27.801
+},
+{
+"text": "by",
+"start": 27.826,
+"end": 27.963
+},
+{
+"text": "banknote.",
+"start": 28.05,
+"end": 28.727
+},
+{
+"text": "Four",
+"start": 28.925,
+"end": 29.22
+},
+{
+"text": "thousand",
+"start": 29.297,
+"end": 29.735
+},
+{
+"text": "and",
+"start": 29.801,
+"end": 29.878
+},
+{
+"text": "two",
+"start": 29.944,
+"end": 30.184
+},
+{
+"text": "marks.",
+"start": 30.272,
+"end": 30.885
+},
+{
+"text": "Then",
+"start": 31.038,
+"end": 31.246
+},
+{
+"text": "he",
+"start": 31.279,
+"end": 31.323
+},
+{
+"text": "did",
+"start": 31.378,
+"end": 31.498
+},
+{
+"text": "what",
+"start": 31.531,
+"end": 31.64
+},
+{
+"text": "any",
+"start": 31.718,
+"end": 31.915
+},
+{
+"text": "good",
+"start": 31.97,
+"end": 32.144
+},
+{
+"text": "Prussian",
+"start": 32.199,
+"end": 32.583
+},
+{
+"text": "official",
+"start": 32.616,
+"end": 32.999
+},
+{
+"text": "would",
+"start": 33.054,
+"end": 33.196
+},
+{
+"text": "do.",
+"start": 33.229,
+"end": 33.598
+},
+{
+"text": "He",
+"start": 33.683,
+"end": 33.815
+},
+{
+"text": "asked",
+"start": 33.88,
+"end": 34.077
+},
+{
+"text": "for",
+"start": 34.099,
+"end": 34.187
+},
+{
+"text": "a",
+"start": 34.209,
+"end": 34.231
+},
+{
+"text": "receipt.",
+"start": 34.264,
+"end": 34.898
+},
+{
+"text": "And",
+"start": 34.96,
+"end": 35.224
+},
+{
+"text": "Voigt",
+"start": 35.311,
+"end": 35.585
+},
+{
+"text": "gave",
+"start": 35.651,
+"end": 35.881
+},
+{
+"text": "him",
+"start": 35.913,
+"end": 36.024
+},
+{
+"text": "one.",
+"start": 36.1,
+"end": 36.46
+},
+{
+"text": "He",
+"start": 36.537,
+"end": 36.669
+},
+{
+"text": "signed",
+"start": 36.745,
+"end": 37.063
+},
+{
+"text": "it",
+"start": 37.095,
+"end": 37.14
+},
+{
+"text": "with",
+"start": 37.173,
+"end": 37.282
+},
+{
+"text": "the",
+"start": 37.304,
+"end": 37.37
+},
+{
+"text": "name",
+"start": 37.446,
+"end": 37.742
+},
+{
+"text": "of",
+"start": 37.796,
+"end": 37.862
+},
+{
+"text": "his",
+"start": 37.928,
+"end": 38.038
+},
+{
+"text": "old",
+"start": 38.083,
+"end": 38.371
+},
+{
+"text": "prison",
+"start": 38.438,
+"end": 38.801
+},
+{
+"text": "director.",
+"start": 38.855,
+"end": 39.557
+},
+{
+"text": "Von",
+"start": 39.689,
+"end": 40.072
+},
+{
+"text": "Malzahn.",
+"start": 40.149,
+"end": 41.255
+},
+{
+"text": "Then",
+"start": 41.485,
+"end": 41.715
+},
+{
+"text": "he",
+"start": 41.77,
+"end": 41.813
+},
+{
+"text": "put",
+"start": 41.868,
+"end": 42.011
+},
+{
+"text": "the",
+"start": 42.044,
+"end": 42.109
+},
+{
+"text": "mayor",
+"start": 42.175,
+"end": 42.493
+},
+{
+"text": "and",
+"start": 42.569,
+"end": 42.7
+},
+{
+"text": "the",
+"start": 42.755,
+"end": 42.821
+},
+{
+"text": "treasurer",
+"start": 42.854,
+"end": 43.391
+},
+{
+"text": "into",
+"start": 43.478,
+"end": 43.676
+},
+{
+"text": "carriages",
+"start": 43.752,
+"end": 44.311
+},
+{
+"text": "and",
+"start": 44.377,
+"end": 44.519
+},
+{
+"text": "sent",
+"start": 44.607,
+"end": 44.88
+},
+{
+"text": "them,",
+"start": 44.935,
+"end": 45.229
+},
+{
+"text": "under",
+"start": 45.285,
+"end": 45.58
+},
+{
+"text": "guard,",
+"start": 45.656,
+"end": 46.128
+},
+{
+"text": "to",
+"start": 46.153,
+"end": 46.283
+},
+{
+"text": "the",
+"start": 46.349,
+"end": 46.415
+},
+{
+"text": "Neue",
+"start": 46.491,
+"end": 46.831
+},
+{
+"text": "Wache",
+"start": 46.919,
+"end": 47.499
+},
+{
+"text": "in",
+"start": 47.575,
+"end": 47.72
+},
+{
+"text": "Berlin.",
+"start": 47.797,
+"end": 48.466
+},
+{
+"text": "They",
+"start": 48.626,
+"end": 48.845
+},
+{
+"text": "went",
+"start": 48.91,
+"end": 49.075
+},
+{
+"text": "peacefully.",
+"start": 49.104,
+"end": 49.903
+},
+{
+"text": "They",
+"start": 50.206,
+"end": 50.437
+},
+{
+"text": "had",
+"start": 50.491,
+"end": 50.59
+},
+{
+"text": "given",
+"start": 50.644,
+"end": 50.886
+},
+{
+"text": "their",
+"start": 50.94,
+"end": 51.105
+},
+{
+"text": "word",
+"start": 51.171,
+"end": 51.423
+},
+{
+"text": "of",
+"start": 51.455,
+"end": 51.51
+},
+{
+"text": "honor.",
+"start": 51.575,
+"end": 52.156
+},
+{
+"text": "At",
+"start": 52.327,
+"end": 52.458
+},
+{
+"text": "the",
+"start": 52.48,
+"end": 52.546
+},
+{
+"text": "Neue",
+"start": 52.612,
+"end": 52.852
+},
+{
+"text": "Wache,",
+"start": 52.918,
+"end": 53.301
+},
+{
+"text": "the",
+"start": 53.334,
+"end": 53.422
+},
+{
+"text": "officer",
+"start": 53.487,
+"end": 53.915
+},
+{
+"text": "on",
+"start": 53.981,
+"end": 54.068
+},
+{
+"text": "duty",
+"start": 54.123,
+"end": 54.385
+},
+{
+"text": "stared",
+"start": 54.463,
+"end": 54.769
+},
+{
+"text": "at",
+"start": 54.791,
+"end": 54.835
+},
+{
+"text": "the",
+"start": 54.867,
+"end": 54.933
+},
+{
+"text": "mayor",
+"start": 54.988,
+"end": 55.24
+},
+{
+"text": "of",
+"start": 55.295,
+"end": 55.339
+},
+{
+"text": "K\u00f6penick,",
+"start": 55.384,
+"end": 55.994
+},
+{
+"text": "and",
+"start": 56.109,
+"end": 56.306
+},
+{
+"text": "the",
+"start": 56.361,
+"end": 56.427
+},
+{
+"text": "mayor",
+"start": 56.482,
+"end": 56.767
+},
+{
+"text": "of",
+"start": 56.833,
+"end": 56.887
+},
+{
+"text": "K\u00f6penick",
+"start": 56.943,
+"end": 57.403
+},
+{
+"text": "stared",
+"start": 57.458,
+"end": 57.765
+},
+{
+"text": "back.",
+"start": 57.819,
+"end": 58.389
+},
+{
+"text": "Nobody",
+"start": 58.702,
+"end": 59.129
+},
+{
+"text": "knew",
+"start": 59.184,
+"end": 59.348
+},
+{
+"text": "anything",
+"start": 59.372,
+"end": 59.828
+},
+{
+"text": "about",
+"start": 59.882,
+"end": 60.068
+},
+{
+"text": "an",
+"start": 60.09,
+"end": 60.145
+},
+{
+"text": "arrest.",
+"start": 60.167,
+"end": 60.759
+},
+{
+"text": "Nobody",
+"start": 60.923,
+"end": 61.284
+},
+{
+"text": "had",
+"start": 61.317,
+"end": 61.394
+},
+{
+"text": "ordered",
+"start": 61.46,
+"end": 61.712
+},
+{
+"text": "one.",
+"start": 61.777,
+"end": 62.122
+},
+{
+"text": "And",
+"start": 62.175,
+"end": 62.34
+},
+{
+"text": "by",
+"start": 62.373,
+"end": 62.439
+},
+{
+"text": "the",
+"start": 62.493,
+"end": 62.559
+},
+{
+"text": "time",
+"start": 62.592,
+"end": 62.811
+},
+{
+"text": "anyone",
+"start": 62.833,
+"end": 63.129
+},
+{
+"text": "realized",
+"start": 63.184,
+"end": 63.61
+},
+{
+"text": "that,",
+"start": 63.643,
+"end": 63.83
+},
+{
+"text": "the",
+"start": 63.852,
+"end": 63.917
+},
+{
+"text": "captain",
+"start": 63.983,
+"end": 64.323
+},
+{
+"text": "had",
+"start": 64.356,
+"end": 64.433
+},
+{
+"text": "walked",
+"start": 64.499,
+"end": 64.783
+},
+{
+"text": "to",
+"start": 64.805,
+"end": 64.849
+},
+{
+"text": "the",
+"start": 64.882,
+"end": 64.948
+},
+{
+"text": "station,",
+"start": 64.969,
+"end": 65.592
+},
+{
+"text": "taken",
+"start": 65.748,
+"end": 66.099
+},
+{
+"text": "off",
+"start": 66.132,
+"end": 66.274
+},
+{
+"text": "his",
+"start": 66.306,
+"end": 66.384
+},
+{
+"text": "uniform,",
+"start": 66.449,
+"end": 67.089
+},
+{
+"text": "and",
+"start": 67.1,
+"end": 67.297
+},
+{
+"text": "vanished.",
+"start": 67.396,
+"end": 67.895
+}
+]
+}

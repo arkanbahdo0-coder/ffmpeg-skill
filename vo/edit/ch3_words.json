@@ -1,0 +1,710 @@
+{
+"tempo": 1.06,
+"words": [
+{
+"text": "A",
+"start": 0.0,
+"end": 0.109
+},
+{
+"text": "uniform.",
+"start": 0.241,
+"end": 0.938
+},
+{
+"text": "In",
+"start": 0.996,
+"end": 1.138
+},
+{
+"text": "Prussia,",
+"start": 1.203,
+"end": 1.718
+},
+{
+"text": "an",
+"start": 1.751,
+"end": 1.894
+},
+{
+"text": "officer's",
+"start": 1.963,
+"end": 2.51
+},
+{
+"text": "uniform",
+"start": 2.587,
+"end": 3.069
+},
+{
+"text": "was",
+"start": 3.134,
+"end": 3.244
+},
+{
+"text": "not",
+"start": 3.321,
+"end": 3.529
+},
+{
+"text": "clothing.",
+"start": 3.584,
+"end": 4.166
+},
+{
+"text": "It",
+"start": 4.223,
+"end": 4.344
+},
+{
+"text": "was",
+"start": 4.366,
+"end": 4.453
+},
+{
+"text": "authority",
+"start": 4.486,
+"end": 5.023
+},
+{
+"text": "you",
+"start": 5.078,
+"end": 5.144
+},
+{
+"text": "could",
+"start": 5.176,
+"end": 5.297
+},
+{
+"text": "wear.",
+"start": 5.318,
+"end": 5.735
+},
+{
+"text": "Soldiers",
+"start": 5.882,
+"end": 6.319
+},
+{
+"text": "saluted",
+"start": 6.352,
+"end": 6.747
+},
+{
+"text": "it.",
+"start": 6.78,
+"end": 7.032
+},
+{
+"text": "Clerks",
+"start": 7.231,
+"end": 7.592
+},
+{
+"text": "stood",
+"start": 7.614,
+"end": 7.811
+},
+{
+"text": "up",
+"start": 7.844,
+"end": 7.91
+},
+{
+"text": "for",
+"start": 7.975,
+"end": 8.118
+},
+{
+"text": "it.",
+"start": 8.195,
+"end": 8.402
+},
+{
+"text": "Civilians",
+"start": 8.677,
+"end": 9.214
+},
+{
+"text": "stepped",
+"start": 9.247,
+"end": 9.52
+},
+{
+"text": "off",
+"start": 9.542,
+"end": 9.632
+},
+{
+"text": "the",
+"start": 9.664,
+"end": 9.73
+},
+{
+"text": "pavement",
+"start": 9.763,
+"end": 10.146
+},
+{
+"text": "for",
+"start": 10.201,
+"end": 10.355
+},
+{
+"text": "it.",
+"start": 10.431,
+"end": 10.65
+},
+{
+"text": "And",
+"start": 10.845,
+"end": 11.009
+},
+{
+"text": "Voigt",
+"start": 11.086,
+"end": 11.36
+},
+{
+"text": "knew",
+"start": 11.415,
+"end": 11.557
+},
+{
+"text": "exactly",
+"start": 11.612,
+"end": 12.203
+},
+{
+"text": "how",
+"start": 12.268,
+"end": 12.444
+},
+{
+"text": "that",
+"start": 12.52,
+"end": 12.641
+},
+{
+"text": "authority",
+"start": 12.696,
+"end": 13.156
+},
+{
+"text": "sounded.",
+"start": 13.244,
+"end": 13.802
+},
+{
+"text": "He",
+"start": 14.122,
+"end": 14.22
+},
+{
+"text": "had",
+"start": 14.275,
+"end": 14.363
+},
+{
+"text": "spent",
+"start": 14.396,
+"end": 14.669
+},
+{
+"text": "decades",
+"start": 14.757,
+"end": 15.302
+},
+{
+"text": "in",
+"start": 15.335,
+"end": 15.4
+},
+{
+"text": "Prussian",
+"start": 15.466,
+"end": 15.849
+},
+{
+"text": "prisons,",
+"start": 15.915,
+"end": 16.558
+},
+{
+"text": "listening",
+"start": 16.755,
+"end": 17.15
+},
+{
+"text": "to",
+"start": 17.204,
+"end": 17.269
+},
+{
+"text": "men",
+"start": 17.357,
+"end": 17.544
+},
+{
+"text": "in",
+"start": 17.599,
+"end": 17.653
+},
+{
+"text": "uniform",
+"start": 17.718,
+"end": 18.19
+},
+{
+"text": "give",
+"start": 18.245,
+"end": 18.419
+},
+{
+"text": "orders.",
+"start": 18.452,
+"end": 19.012
+},
+{
+"text": "So",
+"start": 19.163,
+"end": 19.558
+},
+{
+"text": "in",
+"start": 19.69,
+"end": 19.799
+},
+{
+"text": "the",
+"start": 19.832,
+"end": 19.908
+},
+{
+"text": "autumn",
+"start": 19.975,
+"end": 20.291
+},
+{
+"text": "of",
+"start": 20.346,
+"end": 20.401
+},
+{
+"text": "nineteen",
+"start": 20.5,
+"end": 21.004
+},
+{
+"text": "oh",
+"start": 21.08,
+"end": 21.223
+},
+{
+"text": "six,",
+"start": 21.322,
+"end": 21.803
+},
+{
+"text": "Voigt",
+"start": 21.891,
+"end": 22.165
+},
+{
+"text": "went",
+"start": 22.23,
+"end": 22.384
+},
+{
+"text": "shopping.",
+"start": 22.417,
+"end": 23.095
+},
+{
+"text": "At",
+"start": 23.281,
+"end": 23.445
+},
+{
+"text": "a",
+"start": 23.478,
+"end": 23.5
+},
+{
+"text": "junk",
+"start": 23.587,
+"end": 23.839
+},
+{
+"text": "dealer",
+"start": 23.905,
+"end": 24.212
+},
+{
+"text": "in",
+"start": 24.267,
+"end": 24.321
+},
+{
+"text": "Potsdam,",
+"start": 24.398,
+"end": 25.011
+},
+{
+"text": "in",
+"start": 25.034,
+"end": 25.077
+},
+{
+"text": "the",
+"start": 25.11,
+"end": 25.176
+},
+{
+"text": "old",
+"start": 25.241,
+"end": 25.45
+},
+{
+"text": "Dutch",
+"start": 25.516,
+"end": 25.789
+},
+{
+"text": "Quarter,",
+"start": 25.822,
+"end": 26.297
+},
+{
+"text": "he",
+"start": 26.351,
+"end": 26.449
+},
+{
+"text": "bought",
+"start": 26.537,
+"end": 26.767
+},
+{
+"text": "the",
+"start": 26.8,
+"end": 26.865
+},
+{
+"text": "pieces",
+"start": 26.896,
+"end": 27.367
+},
+{
+"text": "of",
+"start": 27.433,
+"end": 27.499
+},
+{
+"text": "a",
+"start": 27.564,
+"end": 27.586
+},
+{
+"text": "used",
+"start": 27.718,
+"end": 28.046
+},
+{
+"text": "captain's",
+"start": 28.123,
+"end": 28.623
+},
+{
+"text": "uniform.",
+"start": 28.689,
+"end": 29.444
+},
+{
+"text": "The",
+"start": 29.509,
+"end": 29.64
+},
+{
+"text": "cap.",
+"start": 29.695,
+"end": 30.144
+},
+{
+"text": "The",
+"start": 30.227,
+"end": 30.38
+},
+{
+"text": "coat.",
+"start": 30.446,
+"end": 30.929
+},
+{
+"text": "Nobody",
+"start": 31.105,
+"end": 31.521
+},
+{
+"text": "asked",
+"start": 31.587,
+"end": 31.817
+},
+{
+"text": "who",
+"start": 31.838,
+"end": 31.916
+},
+{
+"text": "it",
+"start": 31.981,
+"end": 32.036
+},
+{
+"text": "was",
+"start": 32.069,
+"end": 32.156
+},
+{
+"text": "for.",
+"start": 32.222,
+"end": 32.74
+},
+{
+"text": "On",
+"start": 32.826,
+"end": 32.968
+},
+{
+"text": "October",
+"start": 33.023,
+"end": 33.363
+},
+{
+"text": "sixth,",
+"start": 33.418,
+"end": 33.714
+},
+{
+"text": "he",
+"start": 33.735,
+"end": 33.79
+},
+{
+"text": "quit",
+"start": 33.867,
+"end": 34.064
+},
+{
+"text": "his",
+"start": 34.097,
+"end": 34.173
+},
+{
+"text": "job",
+"start": 34.228,
+"end": 34.469
+},
+{
+"text": "at",
+"start": 34.502,
+"end": 34.557
+},
+{
+"text": "the",
+"start": 34.579,
+"end": 34.645
+},
+{
+"text": "shoe",
+"start": 34.667,
+"end": 34.864
+},
+{
+"text": "factory.",
+"start": 34.897,
+"end": 35.523
+},
+{
+"text": "Ten",
+"start": 35.58,
+"end": 35.875
+},
+{
+"text": "days",
+"start": 35.941,
+"end": 36.182
+},
+{
+"text": "later,",
+"start": 36.259,
+"end": 36.587
+},
+{
+"text": "on",
+"start": 36.609,
+"end": 36.697
+},
+{
+"text": "the",
+"start": 36.73,
+"end": 36.795
+},
+{
+"text": "morning",
+"start": 36.85,
+"end": 37.124
+},
+{
+"text": "of",
+"start": 37.179,
+"end": 37.222
+},
+{
+"text": "October",
+"start": 37.288,
+"end": 37.693
+},
+{
+"text": "sixteenth,",
+"start": 37.759,
+"end": 38.565
+},
+{
+"text": "a",
+"start": 38.576,
+"end": 38.642
+},
+{
+"text": "fifty-seven-year-old",
+"start": 38.718,
+"end": 39.737
+},
+{
+"text": "shoemaker",
+"start": 39.792,
+"end": 40.328
+},
+{
+"text": "with",
+"start": 40.382,
+"end": 40.493
+},
+{
+"text": "a",
+"start": 40.525,
+"end": 40.548
+},
+{
+"text": "grey",
+"start": 40.613,
+"end": 40.898
+},
+{
+"text": "moustache",
+"start": 40.964,
+"end": 41.577
+},
+{
+"text": "put",
+"start": 41.623,
+"end": 41.769
+},
+{
+"text": "on",
+"start": 41.824,
+"end": 41.89
+},
+{
+"text": "a",
+"start": 41.923,
+"end": 41.945
+},
+{
+"text": "captain's",
+"start": 42.011,
+"end": 42.492
+},
+{
+"text": "coat,",
+"start": 42.547,
+"end": 42.818
+},
+{
+"text": "looked",
+"start": 42.9,
+"end": 43.107
+},
+{
+"text": "into",
+"start": 43.128,
+"end": 43.239
+},
+{
+"text": "the",
+"start": 43.293,
+"end": 43.359
+},
+{
+"text": "mirror,",
+"start": 43.392,
+"end": 43.743
+},
+{
+"text": "straightened",
+"start": 43.764,
+"end": 44.114
+},
+{
+"text": "his",
+"start": 44.147,
+"end": 44.224
+},
+{
+"text": "back,",
+"start": 44.278,
+"end": 44.728
+},
+{
+"text": "and",
+"start": 44.822,
+"end": 44.984
+},
+{
+"text": "became",
+"start": 45.05,
+"end": 45.488
+},
+{
+"text": "the",
+"start": 45.543,
+"end": 45.62
+},
+{
+"text": "most",
+"start": 45.707,
+"end": 46.003
+},
+{
+"text": "dangerous",
+"start": 46.153,
+"end": 46.789
+},
+{
+"text": "man",
+"start": 46.865,
+"end": 47.117
+},
+{
+"text": "in",
+"start": 47.183,
+"end": 47.238
+},
+{
+"text": "Berlin.",
+"start": 47.292,
+"end": 47.796
+}
+]
+}
