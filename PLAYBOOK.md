@@ -7,6 +7,8 @@ Es fasst alles zusammen, was bei Cheval (Short), Stace (Short) und Köpenick (Lo
 
 ## 0. Rollen, Sprache, feste Regeln
 
+- **Short-Länge: jeder Short mindestens 61 s (YouTube zeigt 1:01).** Vorgabe des Nutzers wegen Monetarisierung, gilt ab Dezember 2026 und hat Vorrang vor allen älteren Längenangaben (auch SPEC).
+
 - **Rolle:** Claude ist Regisseur, Animator und Ingenieur.
 - **Sprache:** Mit dem Nutzer Deutsch. Skript, Stimme, Untertitel, Titel, Beschreibung und Hashtags auf **Englisch**.
 - **Feste Regeln:**
@@ -106,7 +108,7 @@ Danach die storyspezifischen Teile ersetzen (siehe Abschnitt 4).
 
 | | Wert |
 |---|---|
-| Format | 1080×1920, 30 fps, 50–62 s |
+| Format | 1080×1920, 30 fps, **mindestens 61 s (Anzeige 1:01), Ziel 61–63 s** – Nutzerregel ab 12/2026 wegen Monetarisierung, gilt für jeden Short |
 | Wörter | 145–170, ca. 2,7 Wörter/s, ein trockener Erzähler in der dritten Person, Präsens |
 | Shots | Ø 1,6–2,2 s, max. 3,5 s, ein Teilsatz = ein Shot; Kamera steht nie still |
 | Shot-Mix | 35 % Halbnah, 20 % Totale, 20 % Insert/Makro/Grafik-im-Raum, 10 % POV, 15 % große Reveal-Fahrten |
@@ -255,7 +257,7 @@ SHP(beat, 'LOC', {k:'name', L:'LICHT', fov, a:[x,y,z], l0:[...], b:[...], l:[...
   - Satzpausen ~0,2 s, Kunstpausen ~0,42 s.
   - Nach Satz 1 0,3 s; das hat der Nutzer so gewünscht, 0,5 s war ihm zu lang.
   - **Falle:** Scribe lässt Wortenden in die Stille reichen. Pausen deshalb im Audio nachmessen.
-- **Tempo und Reinigung:** atempo ~1,06, Hochpass 70 Hz, De-Esser, Kompressor, Limiter.
+- **Tempo und Reinigung:** atempo so wählen, dass der Film ≥ 61 s wird (Great Seal: 1,0 bei 170 Wörtern → 61,6 s), Hochpass 70 Hz, De-Esser, Kompressor, Limiter. Für 61 s braucht das Skript ~170–180 Wörter bei Tempo 1,0.
 - **Wortzeiten:** per Scribe (`eleven_scribe_v1`). Danach das Transkript Wort für Wort mit dem Skript abgleichen.
 
 **Musik und Geräusche:**
@@ -288,7 +290,7 @@ SHP(beat, 'LOC', {k:'name', L:'LICHT', fov, a:[x,y,z], l0:[...], b:[...], l:[...
 - **Falle Tag-Innenraum grau:** Hemisphären-Himmel warm (#ffe9cc) statt blau, Godrays-Opazität 0,1. Sonst liegt ein grauer Schleier quer über der Rückwand.
 - **Falle Makro auf zerlegtem Objekt:** Explosionsteile verdecken die Kamera. Für das Makro lieber eine eigene, ruhig liegende Kopie (`capsule`-Zustand) neben dem Vergleichsgegenstand.
 - **Falle JSON:** `.98` ohne führende Null ist ungültig.
-- **Stimme zu lang** (74 s Rohtake für 170 Wörter): `tools/tighten_short.py` kürzt Pausen (Satz 0,20 s, Komma 0,08 s, Beat 0,36 s) plus atempo 1,06 → 57 s.
+- **Stimme zu lang** (74 s Rohtake für 170 Wörter): `tools/tighten_short.py` kürzt Pausen (Satz 0,20 s, Komma 0,08 s, Beat 0,36 s) plus atempo 1,06 → 57 s. **Überholt:** Shorts müssen ≥ 61 s lang sein, daher Tempo 1,0 → 61,6 s. Weil der Film aus den Wortzeiten erzeugt wird, reicht: Stimme neu kürzen → `build_film.py` → `mix.py` → Vollrender.
 - **freesound:** `tools/fs_fetch.py spec.json` (SFX_OUT=Zielordner). Lange Suchbegriffe finden oft nichts; 2-Wort-Begriffe nehmen und Titel prüfen (z. B. kam „Kitchen Ambience“ für Straße).
 - **Render-Zeit:** 4 Worker ≈ 2 Bilder/s → 58 s Film ≈ 15 min.
 
