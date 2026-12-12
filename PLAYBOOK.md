@@ -93,6 +93,42 @@ Danach die storyspezifischen Teile ersetzen (siehe Abschnitt 4).
   - Tusche-Umrisse (#1B1F3B).
   - Mindestens 4 Großaufnahmen von Gegenständen mit lesbarer Schrift (Short), bei Longform viele mehr.
 
+### 2b. Short-Standard ab Dezember 2026: „Ink-Stickmen Story-Short“
+
+**Das ist ab jetzt das Standard-Format für alle Shorts** (vom Nutzer so entschieden). Die vollständige Spezifikation liegt in `styles/ink-stickmen/SPEC.md`. Sie ist verbindlich, jede Zahl darin ist eine Vorgabe. Die PDF `styles/ink-stickmen/Style-Bible.pdf` enthält dieselbe Spezifikation, alle 21 Referenzbilder mit Zeitstempeln und die Transkripte der beiden Referenz-Shorts. 14 der Bilder liegen auch einzeln in `styles/ink-stickmen/refs/`.
+
+**Look:** flache, gezeichnete 2D-Strichfiguren in gemalten, beleuchteten 3D-Sets.
+- Figuren: weißer runder Kopf, Bohnenkörper, Gummischlauch-Glieder, Punkthände.
+- Die Figuren werfen echte Schatten und nehmen das Licht der Szene an.
+- Gesichter wechseln bei fast jedem Schlüsselwort.
+
+**Zielwerte (überschreiben für diesen Typ die Short-Spalte aus Abschnitt 2):**
+
+| | Wert |
+|---|---|
+| Format | 1080×1920, 30 fps, 50–62 s |
+| Wörter | 145–170, ca. 2,7 Wörter/s, ein trockener Erzähler in der dritten Person, Präsens |
+| Shots | Ø 1,6–2,2 s, max. 3,5 s, ein Teilsatz = ein Shot; Kamera steht nie still |
+| Shot-Mix | 35 % Halbnah, 20 % Totale, 20 % Insert/Makro/Grafik-im-Raum, 10 % POV, 15 % große Reveal-Fahrten |
+| Untertitel | **Ein Wort**, Poppins ExtraBold 800, 74 px, weiß mit 9 px schwarzer Kontur, Mitte bei 70 % Bildhöhe (y ≈ 1344), Pop-in über 4 Frames, höchstens 3 gelbe Betonungswörter. Ersetzt die 1–2-Wort-Regel aus Abschnitt 2 für diesen Typ |
+| Ton | Erzähler-Spitzen −3 dBFS, gesamt −14 LUFS; Musik leise (≈ −28 LUFS) und 4 dB abgesenkt während der Sprache; ein Geräusch auf **jedem** sichtbaren Ereignis |
+| Story-Formel | Hook als Paradox (0–4 s) → Regel/Setup → Skeptiker mit Zitat → Aktion → seltsame Folge + Eskalation → „You see…“ → Mechanismus, ein Bild pro Teilsatz → Schlusssatz, der den Hook beantwortet. Letztes Bild: weite Fahrt, dann schließt sich ein Tinten-Kreis |
+
+**Unsere Abweichungen von der SPEC (verbindlich, mit Begründung):**
+1. **Nur wahre Geschichten mit Quellen.** Die SPEC erlaubt Fiktion. Der Kanal macht aber wahre Geschichten, und das Toiletten-Beispiel der Referenz ist ausgeschmückt. Jeder Fakt im Skript braucht eine Quelle.
+2. **Eigene Figuren, Farben, Markenzeichen.** Die Referenzen stammen von einem bestimmten Kanal mit eigenem Figurendesign. Wir kopieren nur das Handwerk, keine Figuren, Sets, Logos oder Geschichten (SPEC Abschnitt 12). Keine echten Marken, keine echten Flaggen auf Uniformen.
+3. **Puppeteer → Playwright.** Hier ist Playwright mit Chromium vorinstalliert, keine Neuinstallation. Für three.js r160+ gilt: kein CDN, also `npm install three` und lokal einbinden. Die Schrift Poppins kommt per `npm install @fontsource/poppins`; fonts.gstatic.com geht notfalls auch.
+4. **Kein Call to Action**, keine KI-Offenlegung im Video, auch keine „Teil 2“-Aufforderung.
+5. **Einen Look-Test machen, bevor die ganze Engine gebaut wird** (SPEC Abschnitt 14, Schritte 1–4). Eine Einstellung, z. B. eine Zelle mit Lichtstrahl, einer eigenen Figur, einem Gesichtswechsel und einem Untertitel. Dabei die Renderzeit pro Frame mit voller Nachbearbeitung messen: hier gibt es keine GPU, nur SwiftShader. Liegt sie über ~4 s pro Frame, zuerst die teuren Pässe abschwächen (SSAO-Auflösung halbieren, Unschärfe nur in Makro-Shots, Bewegungsunschärfe nur bei Whip/Snap).
+
+**Was aus unserer alten Engine übernommen wird:**
+- QS-Werkzeuge: `detect2.js` (Rückseiten/Leere), Kamera-im-Raum-Prüfung, `scan_frames.py`.
+- Paralleles Rendern mit 4 Workern.
+- Ton: Mix mit `mix/mix.py` bzw. ffmpeg-skill `audio.py`, Stimme über ElevenLabs, Wortzeiten über Scribe.
+- Alle Erkenntnisse aus Abschnitt 5, besonders: Kamera nie durch Wände, keine leere Außenwelt, Füße auf dem Boden, nur Fehlerhaftes neu rendern.
+
+**Gewünschtes Engine-Ziel:** wie in der SPEC, also datengetrieben. Ein neuer Film braucht nur ein neues `film.json` und ggf. neue Set-Bauer. Die Engine gehört in einen eigenen Ordner `engine-ink/` in diesem Branch, damit sie für jeden weiteren Short wiederverwendet wird.
+
 ---
 
 ## 3. Ablauf (jeder Schritt hat einen Check)
@@ -302,3 +338,4 @@ SHP(beat, 'LOC', {k:'name', L:'LICHT', fov, a:[x,y,z], l0:[...], b:[...], l:[...
 |---|---|---|
 | Cheval | Short | fertig (kit/) |
 | Köpenick „The Shoemaker Who Arrested a Mayor“ | Longform 6:23 | v3 fertig und vom Nutzer hochgeladen. Quellen in `film/`, Frames nicht gesichert |
+| Ink-Stickmen-Engine (`engine-ink/`) | Short-Standard | noch nicht gebaut. Nächster Schritt: Look-Test, dann Engine, dann erster Film (siehe 2b) |
