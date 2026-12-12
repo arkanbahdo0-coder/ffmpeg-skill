@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../node_modules/@fontsource/poppins/latin-800.css"><link rel="stylesheet" href="../node_modules/@fontsource/poppins/latin-700.css">
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+// Blob-Figuren-Bogen: node tests/page.mjs "tests/blobs.html?film=jack" out.jpg
+import {drawChar,POSES,CW,CH} from '../src/character.js';
+await document.fonts.load('800 74px Poppins');await document.fonts.load('700 30px Poppins');
+const q=new URLSearchParams(location.search);const cast=await (await fetch(`../films/${q.get('film')||'jack'}/cast.json`)).json();
+const tiles=[];const names=Object.keys(cast);
+const faces=[{eyes:'dot',mouth:'line'},{eyes:'dot',brows:'angry',mouth:'frown'},{eyes:'wide',brows:'raised',mouth:'o'},{eyes:'happy',brows:'raised',mouth:'grin'},{eyes:'side',brows:'oneup',mouth:'smirk'},{eyes:'smug',mouth:'smirk'},{eyes:'dot',brows:'worried',mouth:'grimace'},{eyes:'wide',brows:'worried',mouth:'shout'}];
+names.forEach((n,i)=>tiles.push({cast:cast[n],face:faces[i%8],pose:POSES[['stand','point','hip','shock','give','think','shrug','wave'][i%8]],prop:[null,'key','handbag','clipboard','bottle'][i%5],label:n}));
+faces.forEach((f,i)=>tiles.push({cast:cast.wide,face:f,pose:POSES.stand,label:'face '+i}));
+for(let k=0;k<4;k++)tiles.push({cast:cast.wide,face:{eyes:'dot',mouth:'closed'},pose:POSES.walk,walk:{phase:k*Math.PI/2,dir:1},label:'walk '+k});
+tiles.push({cast:cast.wide,face:{eyes:'dot'},pose:POSES.walk,walk:{phase:.6,dir:0},label:'walk front'});
+tiles.push({cast:cast.widePeg,face:{eyes:'happy',mouth:'smile'},pose:POSES.hold,trolley:{dir:1,wheel:.4},label:'trolley'});
+tiles.push({cast:cast.jack,face:{eyes:'dot',brows:'raised',mouth:'grin'},pose:POSES.walk,walk:{phase:1,dir:-1},label:'jack walk'});
+tiles.push({cast:cast.widePeg,face:{eyes:'dot'},pose:POSES.walk,walk:{phase:1,dir:1},label:'peg walk'});
+const C=6,TW=320,TH=480,out=document.createElement('canvas');out.width=C*TW;out.height=Math.ceil(tiles.length/C)*TH;const o=out.getContext('2d');o.fillStyle='#8a8f99';o.fillRect(0,0,out.width,out.height);
+const c=document.createElement('canvas');c.width=CW;c.height=CH;const x=c.getContext('2d');
+tiles.forEach((t,i)=>{drawChar(x,{...t,light:.6,sq:1,rim:'rgba(255,214,150,0.95)'});o.drawImage(c,(i%C)*TW,Math.floor(i/C)*TH,TW,TH);o.fillStyle='#fff';o.font='700 20px Poppins';o.fillText(t.label,(i%C)*TW+8,Math.floor(i/C)*TH+24)});
+window.SHOT=()=>out.toDataURL('image/jpeg',.9);window.READY=true;
+</script></body></html>

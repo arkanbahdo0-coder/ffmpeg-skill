@@ -11,6 +11,7 @@ const BUILDERS={study:buildStudy};
 try{const m=await import('./sets/hall.js');BUILDERS.hall=m.buildHall}catch(e){}
 try{const m=await import('./sets/street.js');BUILDERS.street=m.buildStreet}catch(e){}
 try{const m=await import('./sets/listen.js');BUILDERS.listen=m.buildListen}catch(e){}
+for(const [k,f,fn] of [['rail','rail','buildRail'],['cabin','cabin','buildCabin'],['market','market','buildMarket'],['office','office','buildOffice']]){try{const m=await import(`./sets/${f}.js`);BUILDERS[k]=m[fn]}catch(e){if(!String(e).includes('Failed to fetch'))console.error('set '+k+': '+e)}}
 
 const q=new URLSearchParams(location.search);const slug=q.get('film')||'great-seal';
 const FILM=await (await fetch(`films/${slug}/film.json`)).json();
@@ -67,10 +68,10 @@ function camFor(s,t){const c=s.camera,lt=t-s.t0,D=s.t1-s.t0;const u=lt/D;const e
 function lightSide(toL){const right=new THREE.Vector3(1,0,0).applyQuaternion(camera.quaternion);return clamp(right.dot(toL)*1.4,-.9,.9)||.6}
 function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=false});
   const lt=t-s.t0;(s.actors||[]).forEach((a,i)=>{const ch=POOL[i];const cast=FILM.cast[a.id];const sc=(a.scale||cast.scale||1)*1.15;
-    let pos=V3(a.pos);let walk=null;
+    let pos=V3(a.pos);let walk=null;let wdist=0;
     if(a.walk){const [w0,w1]=a.walk.t;const k=clamp((lt-w0)/(w1-w0));const ek=a.walk.ease?E[a.walk.ease](k):k;pos=V3(a.walk.from).lerp(V3(a.walk.to),ek);
-      const dist=V3(a.walk.from).distanceTo(V3(a.walk.to))*ek;const moving=lt>w0&&lt<w1;
-      if(moving||a.walk.always){const sp=V3(a.walk.to).sub(V3(a.walk.from));const pr=sp.clone().project(camera).x-new THREE.Vector3().project(camera).x;
+      const dist=V3(a.walk.from).distanceTo(V3(a.walk.to))*ek;wdist=dist;const moving=lt>w0&&lt<w1;
+      if((moving||a.walk.always)&&!a.walk.ride){const sp=V3(a.walk.to).sub(V3(a.walk.from));const pr=sp.clone().project(camera).x-new THREE.Vector3().project(camera).x;
         const cr=new THREE.Vector3(1,0,0).applyQuaternion(camera.quaternion);const sdir=clamp(cr.dot(sp.clone().normalize())*1.6,-1,1);
         walk={phase:dist/(.55*sc)*Math.PI,dir:Math.abs(sdir)>.35?sdir:0,amp:1}}}
     const wp=pos.clone().add(set.origin);
@@ -90,9 +91,10 @@ function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=
     for(const h of a.pops||[]){const f=(lt-h)*FPS;if(f>=0&&f<3)sq=lerp(1,1.14,f/3);else if(f>=3&&f<8)sq=lerp(1.14,sq,E.oback((f-3)/5))}
     const prk=keyAt(a.props,lt);
     ch.show(true);ch.place(wp,camera,lig.preset==='stage-spot'?lig.key.position.clone().sub(wp).normalize():lig.toLight,sc);
-    const P=lig.P;ch.mat.color.setRGB(...P.tint);
-    ch.draw({cast,sq,tilt:a.tilt||0,pose,face,walk,sit:a.sit,light:lightSide(lig.toLight),rim:a.rim===false?null:P.rim,
-      prop:prk?prk.prop:a.prop,propRot:prk?prk.rot||0:a.propRot||0,propBehind:a.propBehind,
+    const P=lig.P;const isB=cast.body==='blob';if(ch.mat.toneMapped===isB){ch.mat.toneMapped=!isB;ch.mat.needsUpdate=true}
+    ch.mat.color.setRGB(...P.tint.map(v=>v*(isB?(P.blobTint??.62):1)));
+    ch.draw({cast,sq,trolley:a.trolley?{dir:a.trolley.dir||1,handle:a.trolley.handle??-1,wheel:wdist/.07}:null,tilt:a.tilt||0,pose,face,walk,sit:a.sit,light:lightSide(lig.toLight),rim:a.rim===false?null:P.rim,
+      prop:prk?prk.prop:a.prop,propDir:a.propDir,sitDir:a.sitDir,propRot:prk?prk.rot||0:a.propRot||0,propBehind:a.propBehind,
       sweat:a.sweat!=null&&lt>=a.sweat?(lt-a.sweat)*FPS:null,sig:a.sig?clamp((lt-a.sig)*3):0,t,thumb:a.thumb&&lt>=a.thumb});
     ch.blob.visible=a.blob!==false;ch.blob.position.set(wp.x,set.origin.y+(a.floorY||0)+.006,wp.z);ch.blob.scale.setScalar(sc)})}
 
@@ -111,10 +113,11 @@ function renderShot(s,t,extra={}){const set=SETS[s.set];const lig=LIGHTS[s.set+'
   if(extra.yaw)camera.rotateY(extra.yaw);
   const lt=t-s.t0;set.apply(stateAt(s,lt),t,s.lighting,camera,lt);
   setupActors(s,t,lig,set);setPOV(s,t,lig);
-  const P=lig.P;renderer.toneMappingExposure=(s.exposure||P.exposure);scene.background=new THREE.Color(P.bg);
+  if(set.fog){const f=s.lighting==='golden-hour'?set.fog.gold:set.fog.day;if(!scene.fog)scene.fog=new THREE.Fog(f[0],f[1],f[2]);scene.fog.color.set(f[0]);scene.fog.near=f[1];scene.fog.far=f[2]}else scene.fog=null;
+  const P=lig.P;const FG=FILM.grade||{};renderer.toneMappingExposure=(s.exposure||P.exposure)*(FG.exposure||1);scene.background=new THREE.Color(P.bg);
   post.bloom.strength=s.bloom??P.bloom;const gu=post.grade.uniforms;const g=P.grade;
-  gu.lift.value.set(...g.lift);gu.gain.value.set(...g.gain);gu.sat.value=g.sat;gu.warm.value.set(...g.warm);gu.cool.value.set(...g.cool);gu.vig.value=g.vig;
-  post.comp.render();}
+  gu.lift.value.set(...g.lift);gu.gain.value.set(...g.gain);gu.sat.value=g.sat*(FG.sat||1);gu.contrast.value=FG.contrast||1;gu.warm.value.set(...g.warm);gu.cool.value.set(...g.cool);gu.vig.value=g.vig;
+  post.render();}
 
 // Shot + Übergänge + Bewegungsunschärfe in die 2D-Akkumulation
 function blurPass(fn,n){for(let k=0;k<n;k++){fn(k/n);ac.globalAlpha=1/(k+1);ac.drawImage(renderer.domElement,0,0)}ac.globalAlpha=1}
@@ -166,9 +169,9 @@ window.qa=function(i){const t=i/FPS;const s=shotAt(t);renderShot(s,t);const set=
   const outdoor=!!set.outdoor;const lig=LIGHTS[s.set+'|'+s.lighting];
   const vis=o=>{for(let q=o;q;q=q.parent)if(!q.visible)return false;return true};
   const solid=h=>{const o=h.object,m=o.material;if(!o.isMesh||o.userData.noAO||!vis(o))return false;const ms=Array.isArray(m)?m:[m];return ms.some(x=>x&&!(x.transparent&&x.opacity<.6)&&x.blending!==THREE.AdditiveBlending&&!x.isShaderMaterial)};
-  const rc=new THREE.Raycaster();
+  const rc=new THREE.Raycaster();rc.camera=camera;
   const actors=(s.actors||[]).map((a,k)=>{const ch=POOL[k];const y=ch.mesh.position.y-set.origin.y;
-    const hd=ch.mesh.position.clone().add(new THREE.Vector3(0,1.145*ch.mesh.scale.y,0));const dir=hd.clone().sub(camera.position);const dist=dir.length();rc.set(camera.position,dir.normalize());rc.near=camera.near;rc.far=dist-.25;
+    const hd=ch.mesh.position.clone().add(new THREE.Vector3(0,(FILM.cast[a.id].body==='blob'?.86*(FILM.cast[a.id].blobH||1)**.5:1.145)*ch.mesh.scale.y,0));const dir=hd.clone().sub(camera.position);const dist=dir.length();rc.set(camera.position,dir.normalize());rc.near=camera.near;rc.far=dist-.25;
     const hit=rc.intersectObject(set.G,true).find(solid);
     return {id:a.id,y:+y.toFixed(3),floor:a.floorY||0,vis:ch.mesh.visible,occluder:hit?(hit.object.name||hit.object.geometry.type)+'@'+hit.distance.toFixed(2):null}});
   // leere Welt: Mittelstrahl muss etwas treffen (außen: Himmel zählt)
