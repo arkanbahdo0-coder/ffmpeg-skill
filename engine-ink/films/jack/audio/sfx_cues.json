@@ -1,0 +1,488 @@
+[
+ {
+  "t": 0.0,
+  "file": "chug",
+  "db": -19,
+  "event": "Zug f\u00e4hrt vorbei"
+ },
+ {
+  "t": 0.0,
+  "file": "wind",
+  "db": -30,
+  "event": "Wind Karoo"
+ },
+ {
+  "t": 1.35,
+  "file": "lever",
+  "db": -16,
+  "event": "Weiche stellt um"
+ },
+ {
+  "t": 1.97,
+  "file": "lever",
+  "db": -11,
+  "event": "Jack zieht Hebel 2"
+ },
+ {
+  "t": 2.45,
+  "file": "pop",
+  "db": -16,
+  "event": "Grinsen"
+ },
+ {
+  "t": 4.74,
+  "file": "whoosh",
+  "db": -15,
+  "event": "Snap \"job\""
+ },
+ {
+  "t": 4.74,
+  "file": "pop",
+  "db": -14,
+  "event": "Jack jubelt"
+ },
+ {
+  "t": 5.38,
+  "file": "wind",
+  "db": -26,
+  "event": "Totale Karoo"
+ },
+ {
+  "t": 5.38,
+  "file": "chug",
+  "db": -24,
+  "event": "Zug fern"
+ },
+ {
+  "t": 6.63,
+  "file": "chug",
+  "db": -17,
+  "event": "Wide f\u00e4hrt auf dem Dach"
+ },
+ {
+  "t": 6.63,
+  "file": "wind",
+  "db": -24,
+  "event": "Fahrtwind"
+ },
+ {
+  "t": 9.46,
+  "file": "whoosh",
+  "db": -14,
+  "event": "Ausrutschen"
+ },
+ {
+  "t": 9.46,
+  "file": "hit",
+  "db": -15,
+  "event": "Schock"
+ },
+ {
+  "t": 10.94,
+  "file": "chug",
+  "db": -13,
+  "event": "R\u00e4der rollen vorbei"
+ },
+ {
+  "t": 11.15,
+  "file": "thud",
+  "db": -16,
+  "event": "Aufprall"
+ },
+ {
+  "t": 12.46,
+  "file": "knife",
+  "db": -18,
+  "event": "Schnitzen"
+ },
+ {
+  "t": 14.5,
+  "file": "pop",
+  "db": -15,
+  "event": "Stolz"
+ },
+ {
+  "t": 14.5,
+  "file": "ding",
+  "db": -21,
+  "event": "Stellwerk"
+ },
+ {
+  "t": 15.33,
+  "file": "crowd",
+  "db": -21,
+  "event": "Markt"
+ },
+ {
+  "t": 15.93,
+  "file": "moo",
+  "db": -21,
+  "event": "Ochse"
+ },
+ {
+  "t": 16.68,
+  "file": "pop",
+  "db": -16,
+  "event": "Wide entdeckt Jack"
+ },
+ {
+  "t": 17.13,
+  "file": "cart",
+  "db": -16,
+  "event": "Ochsenwagen rollt"
+ },
+ {
+  "t": 17.13,
+  "file": "crowd",
+  "db": -24,
+  "event": "Markt"
+ },
+ {
+  "t": 17.61,
+  "file": "moo",
+  "db": -17,
+  "event": "Ochse muht"
+ },
+ {
+  "t": 19.41,
+  "file": "whoosh",
+  "db": -15,
+  "event": "Snap \"Jack\""
+ },
+ {
+  "t": 19.41,
+  "file": "monkey",
+  "db": -22,
+  "event": "Pavian-Ruf"
+ },
+ {
+  "t": 20.55,
+  "file": "coins",
+  "db": -15,
+  "event": "M\u00fcnze"
+ },
+ {
+  "t": 20.91,
+  "file": "pop",
+  "db": -15,
+  "event": "Freude"
+ },
+ {
+  "t": 21.03,
+  "file": "wind",
+  "db": -25,
+  "event": "Morgen"
+ },
+ {
+  "t": 21.95,
+  "file": "cart",
+  "db": -18,
+  "event": "Rollbrett"
+ },
+ {
+  "t": 22.15,
+  "file": "steps",
+  "db": -21,
+  "event": "Jack schiebt"
+ },
+ {
+  "t": 25.17,
+  "file": "lever",
+  "db": -11,
+  "event": "Hebel 3"
+ },
+ {
+  "t": 25.44,
+  "file": "pop",
+  "db": -16,
+  "event": "Grinsen"
+ },
+ {
+  "t": 25.89,
+  "file": "lever",
+  "db": -13,
+  "event": "Signalfl\u00fcgel f\u00e4llt"
+ },
+ {
+  "t": 26.93,
+  "file": "chug",
+  "db": -20,
+  "event": "Zug rollt"
+ },
+ {
+  "t": 29.09,
+  "file": "lever",
+  "db": -17,
+  "event": "Jack am Hebel"
+ },
+ {
+  "t": 30.07,
+  "file": "whoosh",
+  "db": -14,
+  "event": "Snap Schock"
+ },
+ {
+  "t": 30.07,
+  "file": "hit",
+  "db": -15,
+  "event": "Schock"
+ },
+ {
+  "t": 30.85,
+  "file": "paper",
+  "db": -13,
+  "event": "Brief f\u00e4llt"
+ },
+ {
+  "t": 32.4,
+  "file": "stamp",
+  "db": -9,
+  "event": "Faust auf Tisch"
+ },
+ {
+  "t": 32.4,
+  "file": "whoosh",
+  "db": -17,
+  "event": "Snap"
+ },
+ {
+  "t": 32.4,
+  "file": "hit",
+  "db": -18,
+  "event": "Explosion"
+ },
+ {
+  "t": 34.16,
+  "file": "whoosh",
+  "db": -16,
+  "event": "Snap \"railway\""
+ },
+ {
+  "t": 36.09,
+  "file": "thud",
+  "db": -14,
+  "event": "Gefeuert"
+ },
+ {
+  "t": 36.79,
+  "file": "whoosh",
+  "db": -12,
+  "event": "Whip"
+ },
+ {
+  "t": 38.38,
+  "file": "ding",
+  "db": -22,
+  "event": "Fragezeichen"
+ },
+ {
+  "t": 39.41,
+  "file": "chug",
+  "db": -18,
+  "event": "Zug n\u00e4hert sich"
+ },
+ {
+  "t": 40.43,
+  "file": "whistle",
+  "db": -14,
+  "event": "Pfiff"
+ },
+ {
+  "t": 43.29,
+  "file": "lever",
+  "db": -16,
+  "event": "Weiche"
+ },
+ {
+  "t": 46.41,
+  "file": "pop",
+  "db": -15,
+  "event": "Daumen hoch"
+ },
+ {
+  "t": 46.97,
+  "file": "whistle",
+  "db": -12,
+  "event": "Pfiff 1"
+ },
+ {
+  "t": 47.27,
+  "file": "whistle",
+  "db": -12,
+  "event": "Pfiff 2"
+ },
+ {
+  "t": 48.09,
+  "file": "lever",
+  "db": -10,
+  "event": "Hebel 2"
+ },
+ {
+  "t": 49.08,
+  "file": "whistle",
+  "db": -12,
+  "event": "Pfiff 1"
+ },
+ {
+  "t": 49.44,
+  "file": "whistle",
+  "db": -12,
+  "event": "Pfiff 2"
+ },
+ {
+  "t": 50.06,
+  "file": "whistle",
+  "db": -12,
+  "event": "Pfiff 3"
+ },
+ {
+  "t": 50.27,
+  "file": "whistle",
+  "db": -12,
+  "event": "Pfiff 4"
+ },
+ {
+  "t": 50.01,
+  "file": "steps",
+  "db": -17,
+  "event": "Jack rennt"
+ },
+ {
+  "t": 50.21,
+  "file": "clink",
+  "db": -19,
+  "event": "Schl\u00fcssel"
+ },
+ {
+  "t": 51.92,
+  "file": "steps",
+  "db": -20,
+  "event": "Inspektor kommt"
+ },
+ {
+  "t": 52.92,
+  "file": "paper",
+  "db": -21,
+  "event": "Klemmbrett"
+ },
+ {
+  "t": 54.18,
+  "file": "whistle",
+  "db": -13,
+  "event": "Pfiff"
+ },
+ {
+  "t": 55.17,
+  "file": "whistle",
+  "db": -13,
+  "event": "Pfiff"
+ },
+ {
+  "t": 56.12,
+  "file": "whistle",
+  "db": -14,
+  "event": "Pfiff"
+ },
+ {
+  "t": 55.89,
+  "file": "lever",
+  "db": -11,
+  "event": "Hebel 4"
+ },
+ {
+  "t": 56.44,
+  "file": "lever",
+  "db": -11,
+  "event": "Hebel 1"
+ },
+ {
+  "t": 56.83,
+  "file": "pop",
+  "db": -14,
+  "event": "Daumen"
+ },
+ {
+  "t": 56.83,
+  "file": "ding",
+  "db": -19,
+  "event": "Richtig"
+ },
+ {
+  "t": 58.41,
+  "file": "pop",
+  "db": -15,
+  "event": "Eingestellt"
+ },
+ {
+  "t": 58.41,
+  "file": "ding",
+  "db": -21,
+  "event": "Eingestellt"
+ },
+ {
+  "t": 59.43,
+  "file": "coins",
+  "db": -16,
+  "event": "M\u00fcnze 1"
+ },
+ {
+  "t": 59.59,
+  "file": "coins",
+  "db": -16,
+  "event": "M\u00fcnze 2"
+ },
+ {
+  "t": 59.75,
+  "file": "coins",
+  "db": -16,
+  "event": "M\u00fcnze 3"
+ },
+ {
+  "t": 59.91,
+  "file": "coins",
+  "db": -16,
+  "event": "M\u00fcnze 4"
+ },
+ {
+  "t": 60.06,
+  "file": "coins",
+  "db": -16,
+  "event": "M\u00fcnze 5"
+ },
+ {
+  "t": 60.43,
+  "file": "bottle",
+  "db": -14,
+  "event": "Flasche"
+ },
+ {
+  "t": 62.08,
+  "file": "chug",
+  "db": -21,
+  "event": "Zug im Abendlicht"
+ },
+ {
+  "t": 62.08,
+  "file": "wind",
+  "db": -27,
+  "event": "Abendwind"
+ },
+ {
+  "t": 62.89,
+  "file": "whistle",
+  "db": -22,
+  "event": "Pfiff fern"
+ },
+ {
+  "t": 65.21,
+  "file": "lever",
+  "db": -15,
+  "event": "Letzter Hebel"
+ },
+ {
+  "t": 66.44,
+  "file": "hit",
+  "db": -15,
+  "event": "Tinten-Kreis"
+ }
+]

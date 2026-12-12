@@ -1,0 +1,16 @@
+[
+ {"name":"chug","q":"steam train chugging","dmin":3,"dmax":20},
+ {"name":"whistle","q":"steam train whistle","dmin":0.5,"dmax":4},
+ {"name":"lever","q":"metal lever clunk","dmin":0.2,"dmax":2},
+ {"name":"crowd","q":"market crowd ambience","dmin":3,"dmax":30},
+ {"name":"moo","q":"cow moo","dmin":0.5,"dmax":3},
+ {"name":"cart","q":"wooden cart wheels","dmin":2,"dmax":15},
+ {"name":"wind","q":"desert wind ambience","dmin":3,"dmax":30},
+ {"name":"bottle","q":"bottle cork pop","dmin":0.2,"dmax":2},
+ {"name":"bell","q":"small bell ding","dmin":0.3,"dmax":3},
+ {"name":"coins","q":"coins drop tin","dmin":0.3,"dmax":3},
+ {"name":"monkey","q":"monkey chatter","dmin":0.5,"dmax":4},
+ {"name":"knife","q":"wood whittling","dmin":1,"dmax":8},
+ {"name":"stamp","q":"desk slam fist","dmin":0.2,"dmax":2},
+ {"name":"music","q":"playful western banjo","dmin":60,"dmax":240,"n":2}
+]

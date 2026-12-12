@@ -294,6 +294,19 @@ SHP(beat, 'LOC', {k:'name', L:'LICHT', fov, a:[x,y,z], l0:[...], b:[...], l:[...
 - **freesound:** `tools/fs_fetch.py spec.json` (SFX_OUT=Zielordner). Lange Suchbegriffe finden oft nichts; 2-Wort-Begriffe nehmen und Titel prüfen (z. B. kam „Kitchen Ambience“ für Straße).
 - **Render-Zeit:** 4 Worker ≈ 2 Bilder/s → 58 s Film ≈ 15 min.
 
+#### Blob-Welt (erster Film „Jack the Signalman“, Dezember 2026)
+- **Figur:** `body:"blob"` in cast.json schaltet `src/blob.js` ein. Die Strichmännchen bleiben unverändert. Gesichtshöhe über dem Fuß = ((legs·300 − 22) + 0,665·blobH·640)/820 · scale · 1,15 (Wide ≈ 0,86 m). `build_film.py` rechnet das mit `face(id)` für den Kadrier-Check.
+- **Falle blasse Blob-Farben:** OutputPass wendet Tonemapping immer an, auch bei `toneMapped=false`. Ausgleich über `blobTint` pro Licht-Preset (0,6–0,66). Damit landet #2fb5a6 im Bild wieder bei Sättigung 86–95.
+- **Falle AO scheint durch Figuren:** GTAO blendet Hintergrundkanten über die Billboards. Abhilfe in `post.js`: SavePass direkt nach RenderPass, Figuren-Maske auf Layer 2, MaskMix nach GTAO. Kostet keine Renderzeit. Gilt auch für Strichmännchen.
+- **Felsen** als verformte Zylinder (Radialrauschen, Risse, Simse, Geröllkegel), nicht als gestapelte Boxen (die sehen nach Minecraft aus). Schichtstreifen grob halten (UV ~h/10), sonst wirkt es wie Cord. Außen-Sets bekommen `fog` (Tag/Gold), dann bekommt die Ferne Tiefe.
+- **Mitfahrer** (Zug, Ochsenwagen, Rollbrett): Actor-`walk` mit `ride:true` und genau derselben Strecke und Zeit wie die Set-Animation (`ease:'lin'` auf beiden Seiten). `shift()` in build_film.py lässt die Kamera mitfahren.
+- **Zwei Figuren im Hochformat:** Bei 2,6 m Abstand und FOV 44 ist das Bild nur ±0,6 m breit. Figuren höchstens ~0,7 m auseinander stellen und lieber in der Tiefe staffeln. Erster Kadrier-Check des Films: 30 Warnungen, nach dem Zusammenrücken nur noch gewollte (Snap, Auftritt, Insert).
+- **Falle Fenster in Fahrzeugen:** Fenster-x aus der Wandloch-Liste ausrechnen (Wagen: −2,19 / −1,07 / 0,05 / 1,17 / 2,29 relativ zur Wagenmitte). Sonst steht die Figur hinter der Wand.
+- **Falle Requisit außerhalb des Bilds:** `holdUp` hält die Requisite seitlich neben dem Körper. Mit `med(..., dx=.2)` verschieben, sonst ist z. B. die Flasche abgeschnitten.
+- **Untertitel mit Ziffern:** build_film.py schreibt `vo/cap_words.json` (twenty→20 usw.) und setzt sie als `wordsFile`. Die Wortzeiten bleiben gleich.
+- **Ton:** Ambiente-Geräusche (Zug, Wind, Markt) nach RMS pegeln, Einzelgeräusche nach Spitze. Die Geräuschspur vor der Summe weich begrenzen (`tanh`, 0,45), sonst kippt loudnorm aus dem linearen Modus. Danach `ffmpeg-skill/scripts/loudness.py mix_raw.wav -I -14 --tp -1`.
+- **Push:** Das Repo muss zuerst mit `add_repo` (Zugriff: push) in die Sitzung, sonst gibt es 403.
+
 ---
 
 ## 6. Werkzeuge (Kurzreferenz)
@@ -372,3 +385,4 @@ SHP(beat, 'LOC', {k:'name', L:'LICHT', fov, a:[x,y,z], l0:[...], b:[...], l:[...
 | Köpenick „The Shoemaker Who Arrested a Mayor“ | Longform 6:23 | v3 fertig und vom Nutzer hochgeladen. Quellen in `film/`, Frames nicht gesichert |
 | Ink-Stickmen-Engine (`engine-ink/`) | Short-Standard | Look-Test v1 fertig. Datengetriebener Player (`src/main.js`, film.json) mit 4 Sets, Licht-Presets, Übergängen, POV, Prüfern |
 | „The Great Seal Bug“ (`engine-ink/films/great-seal`, Branch `projekt-great-seal`) | Short 58 s | erster Ink-Film, siehe Abgabe-Nachricht |
+| „Jack the Signalman“ (`engine-ink/films/jack`, Branch `projekt-jack`) | Short 67,5 s, Blob-Welt | erster Blob-Film. Sets rail, cabin, market, office |

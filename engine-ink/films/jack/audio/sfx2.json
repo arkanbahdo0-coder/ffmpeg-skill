@@ -1,0 +1,12 @@
+[
+ {"name":"chug","q":"steam train","dmin":4,"dmax":40,"avoid":["whistle","horn"]},
+ {"name":"lever","q":"lever","dmin":0.2,"dmax":3},
+ {"name":"crowd","q":"crowd market","dmin":3,"dmax":60},
+ {"name":"wind","q":"wind","dmin":4,"dmax":60},
+ {"name":"bottle","q":"cork pop","dmin":0.1,"dmax":2},
+ {"name":"monkey","q":"monkey","dmin":0.5,"dmax":5,"avoid":["clarinet"]},
+ {"name":"cart","q":"wagon wheels","dmin":2,"dmax":20},
+ {"name":"knife","q":"carving wood","dmin":1,"dmax":10},
+ {"name":"music","q":"banjo","dmin":60,"dmax":300,"n":2},
+ {"name":"musicb","q":"happy ukulele","dmin":60,"dmax":300,"n":2}
+]
