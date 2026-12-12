@@ -1,0 +1,31 @@
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {FXAAShader} from 'three/addons/shaders/FXAAShader.js';
+const Grade={uniforms:{tDiffuse:{value:null},lift:{value:new THREE.Vector3(.012,.008,.03)},gamma:{value:new THREE.Vector3(1,1,1)},gain:{value:new THREE.Vector3(1.04,1.03,1.02)},
+  sat:{value:.98},warm:{value:new THREE.Vector3(1.04,1.0,.94)},cool:{value:new THREE.Vector3(.93,.96,1.08)},vig:{value:.3},grain:{value:.022},seed:{value:0}},
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform sampler2D tDiffuse;uniform vec3 lift,gamma,gain,warm,cool;uniform float sat,vig,grain,seed;varying vec2 vUv;
+  float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+seed)*43758.5453);}
+  void main(){vec3 c=texture2D(tDiffuse,vUv).rgb;c=c*gain+lift*(1.-c);c=pow(max(c,0.),1./gamma);
+    float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,sat);c*=mix(cool,warm,smoothstep(.15,.75,l));
+    vec2 d=vUv-.5;d.x*=.5625;c*=1.-vig*smoothstep(.25,.75,length(d)*1.25);
+    c+=(h(vUv*1000.)-.5)*grain;gl_FragColor=vec4(c,1.);}`};
+export function makePost(renderer,scene,camera,W,H,{ao=true,bloom=.45}={}){
+  const comp=new EffectComposer(renderer);comp.setSize(W,H);comp.addPass(new RenderPass(scene,camera));
+  let gtao=null;
+  if(ao){gtao=new GTAOPass(scene,camera,W,H);gtao.blendIntensity=.7;gtao.updateGtaoMaterial({radius:.35,distanceExponent:1.5,thickness:1,scale:1,samples:12});
+    gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:4,rings:2,samples:8});
+    const ov=gtao._overrideVisibility.bind(gtao);
+    gtao._overrideVisibility=function(){ov();scene.traverse(o=>{if(o.userData.noAO&&o.visible){o.visible=false;this._visibilityCache.push(o)}})};
+    comp.addPass(gtao)}
+  const bl=new UnrealBloomPass(new THREE.Vector2(W/2,H/2),bloom,.5,1.6);comp.addPass(bl);
+  comp.addPass(new OutputPass());
+  const grade=new ShaderPass(Grade);comp.addPass(grade);
+  const fx=new ShaderPass(FXAAShader);fx.material.uniforms.resolution.value.set(1/W,1/H);comp.addPass(fx);
+  return {comp,grade,bloom:bl,gtao};
+}

@@ -127,6 +127,20 @@ Danach die storyspezifischen Teile ersetzen (siehe Abschnitt 4).
 - Ton: Mix mit `mix/mix.py` bzw. ffmpeg-skill `audio.py`, Stimme über ElevenLabs, Wortzeiten über Scribe.
 - Alle Erkenntnisse aus Abschnitt 5, besonders: Kamera nie durch Wände, keine leere Außenwelt, Füße auf dem Boden, nur Fehlerhaftes neu rendern.
 
+**Look-Test v1 (12.12.2026) – gemessen, gilt als Ausgangsbasis:**
+- **Code:** `engine-ink/` (three.js r187 lokal per npm, `index.html` mit Importmap, `src/{painted,character,set_records,post,main}.js`, `render.mjs`). Start: `cd engine-ink && npm install`, dann `node render.mjs <von> <bis> out/frames` (4 Prozesse parallel mit Teilbereichen).
+- **Renderzeit:** 96 Frames in 54 s mit 4 Workern, also ≈ 0,56 s pro Frame effektiv (≈ 2,1 s pro Frame und Worker), mit GTAO, Bloom, Grade, Vignette, Grain und FXAA bei 1080×1920. **Ein 60-s-Short (1.800 Frames) braucht ≈ 17 min Rendern.** Die Nachbearbeitung muss nicht abgeschwächt werden.
+- **Frame-Ausgabe:** im Browser per `toDataURL` als JPEG statt `page.screenshot` (2,7 s → 0 s pro Frame). Untertitel werden in einer 2D-Canvas über das fertige Bild gezeichnet, also nach der Nachbearbeitung.
+- **Bildwerte (Mittel über das Video, 180×320):** Helligkeit 98, Sättigung 88, Kontrast 59,7, Kanten 13,9 %. Referenzen: 101 / 86 / 68,1 / 15,3 %. Kontrast und Kantendichte liegen noch etwas darunter.
+- **Fallen, die gelöst sind:**
+  - three r187 kennt `PCFSoftShadowMap` nicht mehr; stattdessen `PCFShadowMap` mit `shadow.radius` verwenden.
+  - Die Schatten-Silhouette braucht `shadowSide: DoubleSide`. Sonst wird sie im Schattenpass weggeschnitten, und die Figur wirft keinen Schatten.
+  - Ist das Fenster schmaler als die Figur, schluckt ihr Schatten den ganzen Lichtfleck und ist nicht mehr als Form zu erkennen. Das Fenster muss deutlich größer sein als die Figur, und die Sonne sollte so stehen, dass der Schatten zur Kamera hin fällt.
+  - GTAO darf flache Figuren, Lichtstrahl und Glühbirnen nicht sehen (`userData.noAO`). Sonst entstehen dunkle Rechtecke.
+  - Pose-Interpolation über Objekte, nicht über Arrays (`lerpP`).
+- **Abweichung von der SPEC:** Die Figur wird per Frame in eine 1280×1920-Canvas-Textur gezeichnet statt als Vektor-Mesh. Bei Halbnah und Snap-Zoom ist sie scharf genug. Die Umrissstärke ist daher nicht in Bildschirmpixeln konstant; bei extremen Großaufnahmen nachprüfen.
+- **Noch offen:** Ink-Boil, Iris-Ende, Lippenbewegung, Lauf-Zyklus, weitere Licht-Presets und Sets, `film.json`-Steuerung, Bewegungsunschärfe bei Whip/Snap, Ton.
+
 **Gewünschtes Engine-Ziel:** wie in der SPEC, also datengetrieben. Ein neuer Film braucht nur ein neues `film.json` und ggf. neue Set-Bauer. Die Engine gehört in einen eigenen Ordner `engine-ink/` in diesem Branch, damit sie für jeden weiteren Short wiederverwendet wird.
 
 ---
@@ -338,4 +352,4 @@ SHP(beat, 'LOC', {k:'name', L:'LICHT', fov, a:[x,y,z], l0:[...], b:[...], l:[...
 |---|---|---|
 | Cheval | Short | fertig (kit/) |
 | Köpenick „The Shoemaker Who Arrested a Mayor“ | Longform 6:23 | v3 fertig und vom Nutzer hochgeladen. Quellen in `film/`, Frames nicht gesichert |
-| Ink-Stickmen-Engine (`engine-ink/`) | Short-Standard | noch nicht gebaut. Nächster Schritt: Look-Test, dann Engine, dann erster Film (siehe 2b) |
+| Ink-Stickmen-Engine (`engine-ink/`) | Short-Standard | Look-Test v1 fertig (`engine-ink/looktest/`). Nächster Schritt: Engine datengetrieben ausbauen (film.json), dann erster Film |
