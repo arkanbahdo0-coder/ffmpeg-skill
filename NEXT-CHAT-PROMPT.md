@@ -4,7 +4,7 @@ AUFTRAG: Produziere einen fertigen, upload-reifen YouTube Short im Format „Ink
 
 START
 1. Hole das Repo `arkanbahdo0-coder/ffmpeg-skill`, Branch `koepenick-film`, nach /home/user/koepenick-film und führe `bash /home/user/koepenick-film/tools/setup_workspace.sh` aus. Danach `cd /home/user/koepenick-film/engine-ink && npm install`.
-2. Lies vollständig und in dieser Reihenfolge:
+2. Lies vollständig und in dieser Reihenfolge (zuerst /home/user/koepenick-film/CHAT-SUMMARY.md als Überblick über den bisherigen Chat):
    - /home/user/koepenick-film/PLAYBOOK.md, besonders Abschnitt 0 (Regeln), 2b (dieses Format inklusive „Look-Test v1“ mit Messwerten und gelösten Fallen), 5 (Erkenntnisse), 7 (QS) und 8 (Upload-Paket);
    - /home/user/koepenick-film/styles/ink-stickmen/SPEC.md: die verbindliche Spezifikation, jede Zahl ist eine Vorgabe;
    - die Referenzbilder in styles/ink-stickmen/refs/ und den Anhang der Style-Bible.pdf (alle 21 Bilder und beide Transkripte);

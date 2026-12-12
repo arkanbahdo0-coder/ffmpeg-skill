@@ -1,0 +1,55 @@
+# Zusammenfassung des bisherigen Chats (Stand 12.12.2026)
+
+**Projekt:** faceless Cartoon-Videos mit wahren Geschichten für YouTube und TikTok. Claude ist Regisseur, Animator und Ingenieur. Mit dem Nutzer wird Deutsch gesprochen; alle Inhalte (Skript, Stimme, Untertitel, Titel) sind Englisch.
+
+**Feste Regeln des Nutzers:**
+- keine KI-Offenlegung, die setzt der Nutzer selbst;
+- kein Call to Action;
+- nie selbst hochladen; die E-Mail des Nutzers bleibt privat;
+- „getestet“ und „nur Theorie“ klar trennen;
+- bei Fehlern nur das Fehlerhafte neu rendern;
+- wenn der Nutzer weg ist, selbst die logischere Variante wählen und begründen;
+- TikTok-Outros in Zielvideos ignorieren;
+- main bleibt unberührt, alles liegt auf Branches.
+
+## 1. Köpenick-Longform (fertig und vom Nutzer hochgeladen)
+- „The Shoemaker Who Arrested a Mayor (The Captain of Köpenick)“, 16:9, 6:23, 7 Kapitel.
+- Ablauf: Analyse der Zielvideos → Skript → Stimme (ElevenLabs `UgBBYS2sOqTuMpoF3BR0`, Wortzeiten mit Scribe) → Beat Sheet mit 168 Shots → Look-Test → Render.
+- Version 2 brachte eine belebte Außenwelt.
+- Version 3 behob die Kritik des Nutzers:
+  - Laufen mit Knien;
+  - Kamera nie durch Wände (Prüfer für Raumgrenzen und Geometrie);
+  - keine schwebende Frau, keine weiße Leere;
+  - ruhigere, natürliche Kamera.
+- Upload-Paket geliefert: Titel, Beschreibung, Tags und Hashtags, SRT, Thumbnail-Prompt für ChatGPT (mit „RATHAUS“-Korrektur), Upload-Zeit 17–19 Uhr deutscher Zeit, Freitag bis Sonntag.
+- Quellen in `film/`; Render-Frames und der 1080p-Master sind nicht im Repo.
+
+## 2. Infrastruktur auf GitHub (`arkanbahdo0-coder/ffmpeg-skill`, Branch `koepenick-film`)
+- `PLAYBOOK.md`: Regeln, Zielwerte, Ablauf, Engine, alle Erkenntnisse, QS, Upload-Paket.
+- `NEXT-CHAT-PROMPT.md`: Startprompt für den nächsten Chat.
+- `tools/`: Einrichtungsskript für neue Sitzungen (`setup_workspace.sh`), Umschalten zwischen 9:16 und 16:9 (`set_format.py`), Frame-Scanner (`scan_frames.py`).
+- Verbundene Repos:
+  - ffmpeg-skill: Mix und YouTube-Check, im Einsatz;
+  - claude-video (`/watch`): für die Analyse von Zielvideos, im Playbook;
+  - librosa, pixelfx, react-three-rapier, basic-memory, t3code: verbunden, nicht eingesetzt.
+- Verworfen: das Fotorealismus-Paket (vom Nutzer abgelehnt) und die Block-Reels (passen nicht zum Kanal).
+
+## 3. Neuer Short-Standard: „Ink-Stickmen Story-Short“
+- Flache 2D-Strichfiguren in gemalten, beleuchteten 3D-Sets, 9:16, 50–62 s, 145–170 Wörter, ein Wort pro Untertitel.
+- Story-Formel in 8 Beats: Paradox als Hook → … → Mechanismus → Schlusssatz greift den Hook auf.
+- Im Repo: `styles/ink-stickmen/` (SPEC, Style-Bible-PDF, Referenzbilder) und Playbook-Abschnitt 2b. Abweichungen von der Vorlage: nur wahre Geschichten, eigene Figuren, Playwright, three.js per npm.
+- **Look-Test v1 ist vom Nutzer freigegeben** und liegt in `engine-ink/` (three.js r187):
+  - Inhalt: Archivbeamter mit Stempel, Lichtstrahl, Staub, echter Schatten, Gesichtswechsel, Snap-Zoom, Untertitel im Stil der Vorlage.
+  - Renderzeit: ca. 0,56 s pro Frame mit 4 Workern, also ca. 17 min für einen 60-s-Short.
+  - Bildwerte nah an den Referenzen, Kontrast etwas darunter.
+
+## Offen (Aufgabe des nächsten Chats laut `NEXT-CHAT-PROMPT.md`)
+1. Story suchen und Skript schreiben.
+2. Stimme erzeugen.
+3. Engine ausbauen:
+   - Steuerung über `film.json`, mehr Sets und Licht-Presets, Übergänge;
+   - Laufen, Lippenbewegung, Tuschewackeln, Tinten-Kreis am Ende.
+4. Render, Ton, QS.
+5. Upload-Paket.
+
+**Vorher nötig:** genug ElevenLabs-Credits, grob 1.000 für einen 60-s-Short (geschätzt, nicht nachgemessen). Im neuen Chat genügt der Prompt aus `NEXT-CHAT-PROMPT.md`, alles andere liegt im Repo.
