@@ -35,7 +35,7 @@
 - Verworfen: das Fotorealismus-Paket (vom Nutzer abgelehnt) und die Block-Reels (passen nicht zum Kanal).
 
 ## 3. Neuer Short-Standard: „Ink-Stickmen Story-Short“
-- Flache 2D-Strichfiguren in gemalten, beleuchteten 3D-Sets, 9:16, 50–62 s, 145–170 Wörter, ein Wort pro Untertitel.
+- Flache 2D-Strichfiguren in gemalten, beleuchteten 3D-Sets, 9:16, **mindestens 61 s (Regel des Nutzers wegen Monetarisierung)**, ca. 170–180 Wörter, ein Wort pro Untertitel.
 - Story-Formel in 8 Beats: Paradox als Hook → … → Mechanismus → Schlusssatz greift den Hook auf.
 - Im Repo: `styles/ink-stickmen/` (SPEC, Style-Bible-PDF, Referenzbilder) und Playbook-Abschnitt 2b. Abweichungen von der Vorlage: nur wahre Geschichten, eigene Figuren, Playwright, three.js per npm.
 - **Look-Test v1 ist vom Nutzer freigegeben** und liegt in `engine-ink/` (three.js r187):
@@ -43,13 +43,16 @@
   - Renderzeit: ca. 0,56 s pro Frame mit 4 Workern, also ca. 17 min für einen 60-s-Short.
   - Bildwerte nah an den Referenzen, Kontrast etwas darunter.
 
-## Offen (Aufgabe des nächsten Chats laut `NEXT-CHAT-PROMPT.md`)
-1. Story suchen und Skript schreiben.
-2. Stimme erzeugen.
-3. Engine ausbauen:
-   - Steuerung über `film.json`, mehr Sets und Licht-Presets, Übergänge;
-   - Laufen, Lippenbewegung, Tuschewackeln, Tinten-Kreis am Ende.
-4. Render, Ton, QS.
-5. Upload-Paket.
+## 4. Erster Ink-Short „The Great Seal Bug“ (fertig, Branch `projekt-great-seal`)
+- Story: Holzadler von Sowjetkindern (1945) mit passiver Wanze, 7 Jahre unentdeckt.
+- 61,6 s, 30 Shots, 4 Sets (Arbeitszimmer Tag/Nacht, Festsaal, Straße, Abhörraum).
+- Stimme ElevenLabs, 1 Take (943 Credits), Tempo 1,0.
+- QS: `check.py` 0 Fehler, −14,1 LUFS, TP −1,1 dBTP. Upload-Paket in `engine-ink/films/great-seal/UPLOAD.md`.
+- Engine jetzt datengetrieben: `films/<slug>/build_film.py` → `film.json` → `render.mjs` (4 Worker, ~16 min) → `audio/mix.py` → Encode mit Farbkorrektur → `loudness.py --tp -1` → `check.py`.
+- Prüfer: Kadrier-Check im Builder, `tests/geo.mjs` (Wand, Füße, Schatten, Verdeckung), `tests/stills.mjs` (Kontaktbogen).
+- Bekannte Schwächen: Sättigung zu hoch (im Encode auf 114 gesenkt, Referenz 86), Kontrast/Kanten unter Referenz, Hammer in s17 kaum sichtbar, Kapsel wirkt wie Dose, steife Laufbeine.
 
-**Vorher nötig:** genug ElevenLabs-Credits, grob 1.000 für einen 60-s-Short (geschätzt, nicht nachgemessen). Im neuen Chat genügt der Prompt aus `NEXT-CHAT-PROMPT.md`, alles andere liegt im Repo.
+## Offen (nächster Chat laut `NEXT-CHAT-PROMPT.md`)
+- Nächster Short nach demselben Ablauf, mindestens 61 s.
+- Bereits verwendet: Onoda, Arthur Stace, Ferdinand Cheval, Wilhelm Voigt, Great Seal Bug.
+- Vorher ElevenLabs-Credits prüfen (~1.000 pro Short, gemessen: 943).
