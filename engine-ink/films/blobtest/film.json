@@ -1,0 +1,264 @@
+{
+ "slug": "blobtest",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration": 3,
+ "wordsFile": "../jack/vo/vo_words.json",
+ "cast": {
+  "wide": {
+   "name": "James Wide (hero)",
+   "body": "blob",
+   "color": "#2fb5a6",
+   "tuft": true,
+   "extras": {
+    "scarf": "#f2c230"
+   },
+   "hat": {
+    "type": "cap",
+    "color": "#2f4f7a",
+    "band": "#231a17"
+   }
+  },
+  "widePeg": {
+   "name": "James Wide, peg legs",
+   "body": "blob",
+   "color": "#2fb5a6",
+   "tuft": true,
+   "extras": {
+    "scarf": "#f2c230",
+    "pegs": true
+   },
+   "hat": {
+    "type": "cap",
+    "color": "#2f4f7a",
+    "band": "#231a17"
+   }
+  },
+  "jack": {
+   "name": "Jack the baboon",
+   "body": "blob",
+   "color": "#9a7650",
+   "blobH": 0.82,
+   "blobW": 0.9,
+   "muzzle": "#e9c9a0",
+   "ears": "#9a7650",
+   "tail": {
+    "side": -1,
+    "color": "#7d5d3c"
+   },
+   "armScale": 1.25,
+   "legs": 0.85,
+   "hat": {
+    "type": "cap",
+    "color": "#c9342b",
+    "band": "#231a17"
+   },
+   "scale": 0.82
+  },
+  "boss": {
+   "name": "Railway boss / inspector",
+   "body": "blob",
+   "color": "#7d4fc9",
+   "blobH": 1.05,
+   "extras": {
+    "glasses": true,
+    "mustache": "#3a2a22"
+   },
+   "hat": {
+    "type": "bowler",
+    "color": "#2b2b33",
+    "band": "#5a1f1f"
+   }
+  },
+  "lady": {
+   "name": "Passenger",
+   "body": "blob",
+   "color": "#f48fb1",
+   "blobH": 0.95,
+   "extras": {
+    "blush": true
+   },
+   "hat": {
+    "type": "flower",
+    "color": "#f6e7c8",
+    "band": "#7d4fc9",
+    "flower": "#ff6f91"
+   }
+  }
+ },
+ "sets": [
+  {
+   "id": "study",
+   "type": "study",
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hall",
+   "type": "hall",
+   "origin": [
+    60,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "street",
+   "type": "street",
+   "origin": [
+    120,
+    0,
+    0
+   ]
+  }
+ ],
+ "captions": {
+  "y": 1344,
+  "emph": []
+ },
+ "shots": [
+  {
+   "id": "t1",
+   "t0": 0,
+   "t1": 1,
+   "set": "study",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     -0.1993908086339397,
+     0.8689999999999999,
+     2.565057831928078
+    ],
+    "to": [
+     -0.1794212682022427,
+     0.8689999999999999,
+     2.451804940331674
+    ],
+    "look": [
+     0.2,
+     0.7771070526604504,
+     0.3
+    ],
+    "fov": 42
+   },
+   "actors": [
+    {
+     "id": "wide",
+     "pos": [
+      0.2,
+      0,
+      0.3
+     ],
+     "pose": "hip",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "t0": 1,
+   "t1": 2,
+   "set": "hall",
+   "lighting": "stage-spot",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     -0.33401544230415703,
+     1.3689999999999998,
+     0.6766433649797687
+    ],
+    "to": [
+     -0.31731467018894915,
+     1.3689999999999998,
+     0.5578111967307804
+    ],
+    "look": [
+     0,
+     1.2678943158196003,
+     -1.7
+    ],
+    "fov": 42
+   },
+   "actors": [
+    {
+     "id": "wide",
+     "pos": [
+      0,
+      0.5,
+      -1.7
+     ],
+     "floorY": 0.5,
+     "pose": "point",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "brows": "angry",
+       "mouth": "frown"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "t0": 2,
+   "t1": 3,
+   "set": "street",
+   "lighting": "night-street",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     2.7821106431308547,
+     0.8689999999999999,
+     4.090486745229364
+    ],
+    "to": [
+     2.793005110974312,
+     0.8689999999999999,
+     3.9659624079678957
+    ],
+    "look": [
+     3.0,
+     0.7586815789787504,
+     1.6
+    ],
+    "fov": 42
+   },
+   "actors": [
+    {
+     "id": "wide",
+     "pos": [
+      3.0,
+      0,
+      1.6
+     ],
+     "pose": "shock",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "o"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

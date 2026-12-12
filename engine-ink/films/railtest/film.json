@@ -1,0 +1,391 @@
+{
+ "slug": "railtest",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration": 4,
+ "wordsFile": "../jack/vo/vo_words.json",
+ "cast": {
+  "wide": {
+   "name": "James Wide (hero)",
+   "body": "blob",
+   "color": "#2fb5a6",
+   "tuft": true,
+   "extras": {
+    "scarf": "#f2c230"
+   },
+   "hat": {
+    "type": "cap",
+    "color": "#2f4f7a",
+    "band": "#231a17"
+   }
+  },
+  "widePeg": {
+   "name": "James Wide, peg legs",
+   "body": "blob",
+   "color": "#2fb5a6",
+   "tuft": true,
+   "extras": {
+    "scarf": "#f2c230",
+    "pegs": true
+   },
+   "hat": {
+    "type": "cap",
+    "color": "#2f4f7a",
+    "band": "#231a17"
+   }
+  },
+  "jack": {
+   "name": "Jack the baboon",
+   "body": "blob",
+   "color": "#9a7650",
+   "blobH": 0.82,
+   "blobW": 0.9,
+   "muzzle": "#e9c9a0",
+   "ears": "#9a7650",
+   "tail": {
+    "side": -1,
+    "color": "#7d5d3c"
+   },
+   "armScale": 1.25,
+   "legs": 0.85,
+   "hat": {
+    "type": "cap",
+    "color": "#c9342b",
+    "band": "#231a17"
+   },
+   "scale": 0.82
+  },
+  "boss": {
+   "name": "Railway boss / inspector",
+   "body": "blob",
+   "color": "#7d4fc9",
+   "blobH": 1.05,
+   "extras": {
+    "glasses": true,
+    "mustache": "#3a2a22"
+   },
+   "hat": {
+    "type": "bowler",
+    "color": "#2b2b33",
+    "band": "#5a1f1f"
+   }
+  },
+  "lady": {
+   "name": "Passenger",
+   "body": "blob",
+   "color": "#f48fb1",
+   "blobH": 0.95,
+   "extras": {
+    "blush": true
+   },
+   "hat": {
+    "type": "flower",
+    "color": "#f6e7c8",
+    "band": "#7d4fc9",
+    "flower": "#ff6f91"
+   }
+  }
+ },
+ "sets": [
+  {
+   "id": "rail",
+   "type": "rail",
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "captions": {
+  "y": 1344,
+  "emph": []
+ },
+ "shots": [
+  {
+   "id": "r0",
+   "t0": 0,
+   "t1": 1,
+   "set": "rail",
+   "lighting": "exterior-sunny",
+   "size": "wide",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     6,
+     2.2,
+     9
+    ],
+    "to": [
+     6,
+     2.2,
+     9
+    ],
+    "look": [
+     -2,
+     2,
+     -4
+    ],
+    "fov": 50
+   },
+   "state": {
+    "trainX": 8,
+    "chug": 1,
+    "whistles": [
+     0.2
+    ],
+    "sig1": 0,
+    "pts": 1
+   },
+   "actors": [
+    {
+     "id": "wide",
+     "pos": [
+      0,
+      0,
+      2.5
+     ],
+     "pose": "hip",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "smile"
+      }
+     ]
+    },
+    {
+     "id": "jack",
+     "pos": [
+      -3,
+      2.45,
+      -6.0
+     ],
+     "floorY": 2.45,
+     "pose": "point",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "grin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r1",
+   "t0": 1,
+   "t1": 2,
+   "set": "rail",
+   "lighting": "exterior-sunny",
+   "size": "wide",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     -8,
+     6,
+     14
+    ],
+    "to": [
+     -8,
+     6,
+     14
+    ],
+    "look": [
+     2,
+     1,
+     -6
+    ],
+    "fov": 55
+   },
+   "state": {
+    "trainX": 8,
+    "chug": 1,
+    "whistles": [
+     0.2
+    ],
+    "sig1": 0,
+    "pts": 1
+   },
+   "actors": [
+    {
+     "id": "wide",
+     "pos": [
+      0,
+      0,
+      2.5
+     ],
+     "pose": "hip",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "smile"
+      }
+     ]
+    },
+    {
+     "id": "jack",
+     "pos": [
+      -3,
+      2.45,
+      -6.0
+     ],
+     "floorY": 2.45,
+     "pose": "point",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "grin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "t0": 2,
+   "t1": 3,
+   "set": "rail",
+   "lighting": "exterior-sunny",
+   "size": "wide",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     1.5,
+     1.6,
+     -1.8
+    ],
+    "to": [
+     1.5,
+     1.6,
+     -1.8
+    ],
+    "look": [
+     -3,
+     2.8,
+     -6.5
+    ],
+    "fov": 48
+   },
+   "state": {
+    "trainX": 8,
+    "chug": 1,
+    "whistles": [
+     0.2
+    ],
+    "sig1": 1,
+    "pts": 1
+   },
+   "actors": [
+    {
+     "id": "wide",
+     "pos": [
+      0,
+      0,
+      2.5
+     ],
+     "pose": "hip",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "smile"
+      }
+     ]
+    },
+    {
+     "id": "jack",
+     "pos": [
+      -3,
+      2.45,
+      -6.0
+     ],
+     "floorY": 2.45,
+     "pose": "point",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "grin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "t0": 3,
+   "t1": 4,
+   "set": "rail",
+   "lighting": "golden-hour",
+   "size": "wide",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     14,
+     1.4,
+     4
+    ],
+    "to": [
+     14,
+     1.4,
+     4
+    ],
+    "look": [
+     -4,
+     1.6,
+     0
+    ],
+    "fov": 45
+   },
+   "state": {
+    "trainX": 8,
+    "chug": 1,
+    "whistles": [
+     0.2
+    ],
+    "sig1": 0,
+    "pts": 1
+   },
+   "actors": [
+    {
+     "id": "wide",
+     "pos": [
+      0,
+      0,
+      2.5
+     ],
+     "pose": "hip",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "smile"
+      }
+     ]
+    },
+    {
+     "id": "jack",
+     "pos": [
+      -3,
+      2.45,
+      -6.0
+     ],
+     "floorY": 2.45,
+     "pose": "point",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "grin"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
