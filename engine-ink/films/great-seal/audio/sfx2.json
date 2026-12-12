@@ -1,0 +1,12 @@
+[
+ {"name":"kids","q":"kids cheer","dmin":0.8,"dmax":6},
+ {"name":"thud","q":"wood knock","dmin":0.1,"dmax":1.5},
+ {"name":"hammer","q":"hammer wall","dmin":0.2,"dmax":3},
+ {"name":"crumble","q":"rubble falling","dmin":0.6,"dmax":5},
+ {"name":"crack","q":"wood break","dmin":0.3,"dmax":2.5},
+ {"name":"night","q":"street night ambience","dmin":8,"dmax":90,"avoid":["kitchen","rain"]},
+ {"name":"beam","q":"electric hum","dmin":2,"dmax":15,"avoid":["failure","down"]},
+ {"name":"music","q":"suspense music","dmin":25,"dmax":240,"n":3},
+ {"name":"music2","q":"spy music","dmin":25,"dmax":240,"n":3},
+ {"name":"ding","q":"bell ding","dmin":0.3,"dmax":3}
+]

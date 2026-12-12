@@ -1,0 +1,10 @@
+{
+ "amb45":  {"name":"Ambassador (1945)","color":"#2f5fd0","outfit":"suit","bodyH":1.1,"bodyW":0.98,"hair":{"style":"side","color":"#9aa0a8"},"extras":{"tie":"#d9342b","mustache":"#9aa0a8"}},
+ "amb52":  {"name":"New ambassador (1952)","color":"#6b4a2e","outfit":"suit","bodyH":1.15,"bodyW":0.9,"hair":{"style":"receding","color":"#4a3426"},"extras":{"tie":"#2fb5a6","glasses":true}},
+ "tech":   {"name":"Technician","color":"#f5c518","outfit":"overalls","bodyH":1.0,"bodyW":1.0,"hair":{"style":"tuft","color":"#3a2a22"},"hat":{"type":"cap","color":"#2f5fd0"},"extras":{"headphones":true,"tag":"TECH"}},
+ "guard":  {"name":"Security man","color":"#7d4fc9","outfit":"coat","bodyH":1.2,"bodyW":1.0,"hair":{"style":"buzz","color":"#2b2b2b"},"extras":{"badge":true}},
+ "kid1":   {"name":"Kid 1","color":"#f28a2e","outfit":"shirt","pocket":false,"bodyH":0.85,"bodyW":0.9,"hair":{"style":"tuft","color":"#a8692e"},"extras":{"neckerchief":"#d9342b","blush":true},"scale":0.78},
+ "kid2":   {"name":"Kid 2","color":"#ef8fb3","outfit":"shirt","pocket":false,"bodyH":0.85,"bodyW":0.9,"hair":{"style":"pigtails","color":"#5a3a26","ribbon":"#f5c518"},"extras":{"neckerchief":"#d9342b","blush":true},"scale":0.74},
+ "guest":  {"name":"Visitor","color":"#2fb5a6","outfit":"suit","bodyH":1.0,"bodyW":1.0,"hair":{"style":"none"},"hat":{"type":"fedora","color":"#3b3f47"},"extras":{"tie":"#f5c518"}},
+ "spy":    {"name":"Listener","color":"#9aa0a8","outfit":"coat","bodyH":1.05,"bodyW":1.0,"hair":{"style":"side","color":"#231a17"},"hat":{"type":"fedora","color":"#4a4f58"},"extras":{"headphones":true,"mustache":"#231a17"}}
+}

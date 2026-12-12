@@ -1,0 +1,2129 @@
+{
+ "slug": "great-seal",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration": 58.19,
+ "wordsFile": "vo/vo_words.json",
+ "vo": "vo/vo.flac",
+ "cast": {
+  "amb45": {
+   "name": "Ambassador (1945)",
+   "color": "#2f5fd0",
+   "outfit": "suit",
+   "bodyH": 1.1,
+   "bodyW": 0.98,
+   "hair": {
+    "style": "side",
+    "color": "#9aa0a8"
+   },
+   "extras": {
+    "tie": "#d9342b",
+    "mustache": "#9aa0a8"
+   }
+  },
+  "amb52": {
+   "name": "New ambassador (1952)",
+   "color": "#6b4a2e",
+   "outfit": "suit",
+   "bodyH": 1.15,
+   "bodyW": 0.9,
+   "hair": {
+    "style": "receding",
+    "color": "#4a3426"
+   },
+   "extras": {
+    "tie": "#2fb5a6",
+    "glasses": true
+   }
+  },
+  "tech": {
+   "name": "Technician",
+   "color": "#f5c518",
+   "outfit": "overalls",
+   "bodyH": 1.0,
+   "bodyW": 1.0,
+   "hair": {
+    "style": "tuft",
+    "color": "#3a2a22"
+   },
+   "hat": {
+    "type": "cap",
+    "color": "#2f5fd0"
+   },
+   "extras": {
+    "headphones": true,
+    "tag": "TECH"
+   }
+  },
+  "guard": {
+   "name": "Security man",
+   "color": "#7d4fc9",
+   "outfit": "coat",
+   "bodyH": 1.2,
+   "bodyW": 1.0,
+   "hair": {
+    "style": "buzz",
+    "color": "#2b2b2b"
+   },
+   "extras": {
+    "badge": true
+   }
+  },
+  "kid1": {
+   "name": "Kid 1",
+   "color": "#f28a2e",
+   "outfit": "shirt",
+   "pocket": false,
+   "bodyH": 0.85,
+   "bodyW": 0.9,
+   "hair": {
+    "style": "tuft",
+    "color": "#a8692e"
+   },
+   "extras": {
+    "neckerchief": "#d9342b",
+    "blush": true
+   },
+   "scale": 0.78
+  },
+  "kid2": {
+   "name": "Kid 2",
+   "color": "#ef8fb3",
+   "outfit": "shirt",
+   "pocket": false,
+   "bodyH": 0.85,
+   "bodyW": 0.9,
+   "hair": {
+    "style": "pigtails",
+    "color": "#5a3a26",
+    "ribbon": "#f5c518"
+   },
+   "extras": {
+    "neckerchief": "#d9342b",
+    "blush": true
+   },
+   "scale": 0.74
+  },
+  "guest": {
+   "name": "Visitor",
+   "color": "#2fb5a6",
+   "outfit": "suit",
+   "bodyH": 1.0,
+   "bodyW": 1.0,
+   "hair": {
+    "style": "none"
+   },
+   "hat": {
+    "type": "fedora",
+    "color": "#3b3f47"
+   },
+   "extras": {
+    "tie": "#f5c518"
+   }
+  },
+  "spy": {
+   "name": "Listener",
+   "color": "#9aa0a8",
+   "outfit": "coat",
+   "bodyH": 1.05,
+   "bodyW": 1.0,
+   "hair": {
+    "style": "side",
+    "color": "#231a17"
+   },
+   "hat": {
+    "type": "fedora",
+    "color": "#4a4f58"
+   },
+   "extras": {
+    "headphones": true,
+    "mustache": "#231a17"
+   }
+  }
+ },
+ "sets": [
+  {
+   "id": "study",
+   "type": "study",
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hall",
+   "type": "hall",
+   "origin": [
+    60,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "street",
+   "type": "street",
+   "origin": [
+    120,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "listen",
+   "type": "listen",
+   "origin": [
+    180,
+    0,
+    0
+   ]
+  }
+ ],
+ "captions": {
+  "y": 1344,
+  "emph": [
+   15,
+   102,
+   169
+  ]
+ },
+ "iris": {
+  "t0": 57.14,
+  "dur": 0.75,
+  "target": [
+   2.4,
+   4.55,
+   -5.6
+  ]
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "set": "study",
+   "lighting": "day-interior-window",
+   "size": "insert",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     0.35,
+     1.8,
+     -0.45
+    ],
+    "to": [
+     0.15,
+     1.95,
+     -1.15
+    ],
+    "look": [
+     0,
+     2.04,
+     -2.34
+    ],
+    "fov": 38,
+    "fovTo": 34
+   },
+   "state": {
+    "eagle": "wall",
+    "year": "1945"
+   },
+   "t0": 0.0,
+   "t1": 1.302
+  },
+  {
+   "id": "s02",
+   "set": "study",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     -0.437,
+     1.11,
+     0.334
+    ],
+    "to": [
+     -0.395,
+     1.123,
+     0.138
+    ],
+    "look": [
+     0.0,
+     1.246,
+     -1.72
+    ],
+    "fov": 48,
+    "arc": 4
+   },
+   "state": {
+    "eagle": "wall",
+    "year": "1945"
+   },
+   "actors": [
+    {
+     "id": "amb45",
+     "pos": [
+      0,
+      0,
+      -1.72
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "phone"
+      }
+     ],
+     "prop": "phone",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "smirk"
+      },
+      {
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "smile",
+       "at": 1.031
+      }
+     ],
+     "talk": [
+      [
+       0.25,
+       2.6
+      ]
+     ]
+    }
+   ],
+   "t0": 1.302,
+   "t1": 4.171
+  },
+  {
+   "id": "s03",
+   "set": "study",
+   "lighting": "day-interior-window",
+   "size": "insert",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     0.2,
+     1.9,
+     -1.0
+    ],
+    "to": [
+     0.12,
+     1.95,
+     -1.25
+    ],
+    "look": [
+     0,
+     2.05,
+     -2.34
+    ],
+    "fov": 36,
+    "snap": {
+     "fov": 24,
+     "look": [
+      0.02,
+      2.1,
+      -2.34
+     ],
+     "at": 0.834
+    }
+   },
+   "state": {
+    "eagle": "wall",
+    "year": "1945"
+   },
+   "t0": 4.171,
+   "t1": 5.75
+  },
+  {
+   "id": "s04",
+   "set": "hall",
+   "lighting": "stage-spot",
+   "size": "wide",
+   "transitionIn": "dissolve",
+   "camera": {
+    "from": [
+     0.5,
+     3.3,
+     3.6
+    ],
+    "to": [
+     0.35,
+     2.4,
+     3.0
+    ],
+    "look": [
+     0,
+     2.15,
+     -2.6
+    ],
+    "lookTo": [
+     0,
+     1.25,
+     -1.8
+    ],
+    "fov": 52
+   },
+   "actors": [
+    {
+     "id": "amb45",
+     "pos": [
+      0.6,
+      0.5,
+      -1.75
+     ],
+     "floorY": 0.5,
+     "pose": "hip",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "smile"
+      }
+     ]
+    },
+    {
+     "id": "kid1",
+     "pos": [
+      -0.3,
+      0.5,
+      -1.6
+     ],
+     "floorY": 0.5,
+     "pose": "hold",
+     "prop": "eagle",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile"
+      }
+     ]
+    },
+    {
+     "id": "kid2",
+     "pos": [
+      -0.85,
+      0.5,
+      -1.85
+     ],
+     "floorY": 0.5,
+     "pose": "wave",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "smile"
+      }
+     ]
+    }
+   ],
+   "t0": 5.75,
+   "t1": 7.042
+  },
+  {
+   "id": "s05",
+   "set": "hall",
+   "lighting": "stage-spot",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     -0.275,
+     1.584,
+     1.157
+    ],
+    "to": [
+     -0.237,
+     1.576,
+     0.89
+    ],
+    "look": [
+     0.12,
+     1.493,
+     -1.65
+    ],
+    "fov": 42,
+    "arc": -5
+   },
+   "actors": [
+    {
+     "id": "amb45",
+     "pos": [
+      0.42,
+      0.5,
+      -1.75
+     ],
+     "floorY": 0.5,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hip"
+      },
+      {
+       "pose": "give",
+       "at": 1.83
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "o"
+      },
+      {
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grin",
+       "at": 2.17
+      }
+     ],
+     "pops": [
+      2.17
+     ]
+    },
+    {
+     "id": "kid1",
+     "pos": [
+      -0.18,
+      0.5,
+      -1.55
+     ],
+     "floorY": 0.5,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hold"
+      },
+      {
+       "pose": "give",
+       "at": 0.758
+      }
+     ],
+     "prop": "eagle",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "smile"
+      },
+      {
+       "eyes": "happy",
+       "mouth": "grin",
+       "at": 1.184
+      }
+     ]
+    },
+    {
+     "id": "kid2",
+     "pos": [
+      -0.02,
+      0.5,
+      -2.2
+     ],
+     "floorY": 0.5,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "stand"
+      },
+      {
+       "pose": "wave",
+       "at": 0.506
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile"
+      },
+      {
+       "eyes": "dot",
+       "mouth": "talk-o",
+       "at": 1.83
+      }
+     ]
+    }
+   ],
+   "t0": 7.042,
+   "t1": 10.064
+  },
+  {
+   "id": "s06",
+   "set": "study",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     0.31,
+     1.504,
+     0.395
+    ],
+    "to": [
+     0.252,
+     1.496,
+     0.162
+    ],
+    "look": [
+     -0.3,
+     1.426,
+     -2.05
+    ],
+    "fov": 44
+   },
+   "state": {
+    "eagle": "wall",
+    "year": "1945"
+   },
+   "anim": [
+    {
+     "key": "eagleDrop",
+     "from": 0.22,
+     "to": 0,
+     "ease": "ios",
+     "t0": 0.067,
+     "t1": 0.921
+    },
+    {
+     "key": "eagleTilt",
+     "from": 0.3,
+     "to": 0,
+     "ease": "oback",
+     "t0": 0.286,
+     "t1": 1.37
+    }
+   ],
+   "actors": [
+    {
+     "id": "amb45",
+     "pos": [
+      -0.68,
+      0,
+      -2.0
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hang"
+      },
+      {
+       "pose": "hip",
+       "at": 0.921
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "grimace",
+       "look": 1
+      },
+      {
+       "eyes": "happy",
+       "mouth": "smile",
+       "at": 0.921
+      }
+     ],
+     "pops": [
+      0.921
+     ]
+    }
+   ],
+   "t0": 10.064,
+   "t1": 11.367
+  },
+  {
+   "id": "s07",
+   "set": "study",
+   "lighting": "day-interior-window",
+   "size": "wide",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     0.55,
+     1.45,
+     -0.2
+    ],
+    "to": [
+     0.7,
+     1.55,
+     1.5
+    ],
+    "look": [
+     -0.2,
+     1.45,
+     -2.0
+    ],
+    "lookTo": [
+     -0.2,
+     1.3,
+     -1.8
+    ],
+    "fov": 50
+   },
+   "state": {
+    "eagle": "wall",
+    "year": "1945"
+   },
+   "actors": [
+    {
+     "id": "amb45",
+     "pos": [
+      -0.15,
+      0,
+      -1.72
+     ],
+     "walk": {
+      "from": [
+       -0.9,
+       0,
+       -1.72
+      ],
+      "to": [
+       -0.1,
+       0,
+       -1.72
+      ],
+      "t": [
+       0,
+       0.9
+      ]
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "walk"
+      },
+      {
+       "at": 0.95,
+       "pose": "hip"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "smile"
+      },
+      {
+       "at": 0.95,
+       "eyes": "smug",
+       "mouth": "smirk"
+      }
+     ]
+    }
+   ],
+   "t0": 11.367,
+   "t1": 12.655
+  },
+  {
+   "id": "s08",
+   "set": "study",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "dissolve",
+   "camera": {
+    "from": [
+     -0.841,
+     1.185,
+     1.561
+    ],
+    "to": [
+     -0.742,
+     1.175,
+     1.289
+    ],
+    "look": [
+     0.2,
+     1.077,
+     -1.3
+    ],
+    "fov": 42,
+    "lookTo": [
+     0.05,
+     1.85,
+     -2.3
+    ],
+    "ease": "ios"
+   },
+   "state": {
+    "eagle": "wall",
+    "year": "1945"
+   },
+   "actors": [
+    {
+     "id": "amb45",
+     "pos": [
+      0.05,
+      0,
+      -1.72
+     ],
+     "pose": "talk",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "smirk"
+      },
+      {
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "smile",
+       "at": 1.242
+      }
+     ],
+     "talk": [
+      [
+       0.2,
+       1.1
+      ],
+      [
+       1.9,
+       2.8
+      ]
+     ]
+    },
+    {
+     "id": "guest",
+     "pos": [
+      0.5,
+      0,
+      -0.95
+     ],
+     "pose": "hip",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "side",
+       "mouth": "line"
+      },
+      {
+       "eyes": "dot",
+       "brows": "oneup",
+       "mouth": "smirk",
+       "at": 1.242
+      }
+     ],
+     "talk": [
+      [
+       1.1,
+       1.9
+      ]
+     ]
+    }
+   ],
+   "t0": 12.655,
+   "t1": 15.576
+  },
+  {
+   "id": "s09",
+   "set": "study",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     2.0,
+     1.3,
+     1.0
+    ],
+    "to": [
+     1.85,
+     1.3,
+     0.75
+    ],
+    "look": [
+     -0.9,
+     1.05,
+     -0.6
+    ],
+    "lookTo": [
+     -0.2,
+     1.05,
+     -0.6
+    ],
+    "fov": 44
+   },
+   "state": {
+    "eagle": "wall",
+    "year": "1945"
+   },
+   "actors": [
+    {
+     "id": "guard",
+     "pos": [
+      0,
+      0,
+      -0.55
+     ],
+     "walk": {
+      "from": [
+       -1.3,
+       0,
+       -0.55
+      ],
+      "to": [
+       0.0,
+       0,
+       -0.6
+      ],
+      "t": [
+       0,
+       1.5
+      ]
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "sweep"
+      }
+     ],
+     "prop": "detector",
+     "propRot": -0.35,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "squint",
+       "brows": "angry",
+       "mouth": "line"
+      },
+      {
+       "eyes": "side",
+       "brows": "oneup",
+       "mouth": "frown",
+       "at": 0.976
+      }
+     ]
+    }
+   ],
+   "t0": 15.576,
+   "t1": 17.232
+  },
+  {
+   "id": "s10",
+   "set": "study",
+   "lighting": "day-interior-window",
+   "size": "pov",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     0.05,
+     1.8,
+     -1.3
+    ],
+    "to": [
+     0.02,
+     1.88,
+     -1.65
+    ],
+    "look": [
+     0,
+     2.05,
+     -2.34
+    ],
+    "fov": 50
+   },
+   "state": {
+    "eagle": "wall",
+    "year": "1945"
+   },
+   "pov": {
+    "prop": "detector",
+    "rot": -0.1
+   },
+   "t0": 17.232,
+   "t1": 18.83
+  },
+  {
+   "id": "s11",
+   "set": "study",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     -0.072,
+     1.2,
+     1.076
+    ],
+    "to": [
+     -0.099,
+     1.194,
+     0.887
+    ],
+    "look": [
+     -0.35,
+     1.142,
+     -0.9
+    ],
+    "fov": 42
+   },
+   "state": {
+    "eagle": "wall",
+    "year": "1945"
+   },
+   "actors": [
+    {
+     "id": "guard",
+     "pos": [
+      -0.35,
+      0,
+      -0.9
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "thumb",
+       "frames": 3
+      }
+     ],
+     "prop": "detector",
+     "propRot": 0.2,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "brows": "flat",
+       "mouth": "smirk"
+      }
+     ],
+     "pops": [
+      0
+     ]
+    }
+   ],
+   "t0": 18.83,
+   "t1": 19.684
+  },
+  {
+   "id": "s12",
+   "set": "study",
+   "lighting": "night-lamp",
+   "size": "wide",
+   "transitionIn": "dissolve",
+   "camera": {
+    "from": [
+     1.9,
+     1.6,
+     -1.6
+    ],
+    "to": [
+     1.75,
+     1.55,
+     -1.3
+    ],
+    "look": [
+     -1.2,
+     1.15,
+     1.2
+    ],
+    "fov": 50
+   },
+   "state": {
+    "eagle": "wall",
+    "year": "1952"
+   },
+   "actors": [
+    {
+     "id": "amb52",
+     "pos": [
+      -0.9,
+      0,
+      0.9
+     ],
+     "walk": {
+      "from": [
+       -2.1,
+       0,
+       1.7
+      ],
+      "to": [
+       -0.9,
+       0,
+       0.9
+      ],
+      "t": [
+       0,
+       1.15
+      ]
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "walk"
+      },
+      {
+       "at": 1.15,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "line"
+      }
+     ]
+    }
+   ],
+   "t0": 19.684,
+   "t1": 20.945
+  },
+  {
+   "id": "s13",
+   "set": "study",
+   "lighting": "night-lamp",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     -0.3,
+     1.186,
+     2.292
+    ],
+    "to": [
+     -0.279,
+     1.174,
+     1.993
+    ],
+    "look": [
+     -0.08,
+     1.07,
+     -0.85
+    ],
+    "fov": 42,
+    "arc": 5
+   },
+   "state": {
+    "eagle": "wall",
+    "year": "1952"
+   },
+   "actors": [
+    {
+     "id": "tech",
+     "pos": [
+      0.28,
+      0,
+      -0.7
+     ],
+     "pose": "point",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "smile"
+      }
+     ],
+     "talk": [
+      [
+       0.1,
+       1.6
+      ]
+     ]
+    },
+    {
+     "id": "amb52",
+     "pos": [
+      -0.42,
+      0,
+      -1.05
+     ],
+     "pose": "read",
+     "prop": "secret",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "side",
+       "brows": "oneup",
+       "mouth": "line"
+      },
+      {
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "o",
+       "at": 1.106
+      }
+     ]
+    }
+   ],
+   "t0": 20.945,
+   "t1": 22.675
+  },
+  {
+   "id": "s14",
+   "set": "study",
+   "lighting": "night-lamp",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     -0.933,
+     1.202,
+     1.09
+    ],
+    "to": [
+     -0.883,
+     1.191,
+     0.886
+    ],
+    "look": [
+     -0.4,
+     1.091,
+     -1.05
+    ],
+    "fov": 42
+   },
+   "state": {
+    "eagle": "wall",
+    "year": "1952"
+   },
+   "actors": [
+    {
+     "id": "amb52",
+     "pos": [
+      -0.4,
+      0,
+      -1.05
+     ],
+     "pose": "read",
+     "prop": "secret",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "closed"
+      },
+      {
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "closed",
+       "at": 0.801
+      }
+     ],
+     "talk": [
+      [
+       0.1,
+       2.2
+      ]
+     ]
+    }
+   ],
+   "t0": 22.675,
+   "t1": 24.873
+  },
+  {
+   "id": "s15",
+   "set": "study",
+   "lighting": "night-lamp",
+   "size": "pov",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     1.2,
+     1.3,
+     0.5
+    ],
+    "to": [
+     1.15,
+     1.28,
+     0.4
+    ],
+    "look": [
+     -0.3,
+     1.2,
+     -1.2
+    ],
+    "fov": 50
+   },
+   "state": {
+    "eagle": "wall",
+    "year": "1952"
+   },
+   "pov": {
+    "prop": "receiver",
+    "sig": 0.1
+   },
+   "actors": [
+    {
+     "id": "amb52",
+     "pos": [
+      -0.45,
+      0,
+      -1.1
+     ],
+     "pose": "read",
+     "prop": "secret",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "talk-a"
+      }
+     ],
+     "talk": [
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "t0": 24.873,
+   "t1": 25.716
+  },
+  {
+   "id": "s16",
+   "set": "study",
+   "lighting": "night-lamp",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     1.268,
+     1.2,
+     1.373
+    ],
+    "to": [
+     1.2,
+     1.194,
+     1.185
+    ],
+    "look": [
+     0.55,
+     1.132,
+     -0.6
+    ],
+    "fov": 42,
+    "snap": {
+     "fov": 30,
+     "look": [
+      0.55,
+      1.2367499999999998,
+      -0.6
+     ],
+     "at": 1.222
+    }
+   },
+   "state": {
+    "eagle": "wall",
+    "year": "1952"
+   },
+   "actors": [
+    {
+     "id": "tech",
+     "pos": [
+      0.55,
+      0,
+      -0.6
+     ],
+     "pose": "listen",
+     "prop": "receiver",
+     "sig": 0,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "shout",
+       "at": 1.222
+      }
+     ],
+     "pops": [
+      1.222
+     ],
+     "sweat": 1.539
+    }
+   ],
+   "t0": 25.716,
+   "t1": 27.838
+  },
+  {
+   "id": "s17",
+   "set": "study",
+   "lighting": "night-lamp",
+   "size": "medium",
+   "transitionIn": "whip",
+   "whipDir": 1,
+   "camera": {
+    "from": [
+     -0.661,
+     1.335,
+     0.547
+    ],
+    "to": [
+     -0.584,
+     1.325,
+     0.309
+    ],
+    "look": [
+     0.15,
+     1.238,
+     -1.95
+    ],
+    "fov": 46
+   },
+   "state": {
+    "eagle": "floor",
+    "year": "1952"
+   },
+   "anim": [
+    {
+     "key": "hole",
+     "from": 0.15,
+     "to": 1,
+     "ease": "lin",
+     "t0": 0.308,
+     "t1": 1.666
+    },
+    {
+     "key": "debrisT",
+     "from": 0,
+     "to": 2.2,
+     "ease": "lin",
+     "t0": 0.308,
+     "t1": 2.351
+    }
+   ],
+   "actors": [
+    {
+     "id": "tech",
+     "pos": [
+      0.5,
+      0,
+      -1.85
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "swingUp",
+       "frames": 3
+      },
+      {
+       "pose": "swingDn",
+       "frames": 3,
+       "at": 0.308
+      },
+      {
+       "pose": "swingUp",
+       "frames": 3,
+       "at": 0.823
+      },
+      {
+       "pose": "swingDn",
+       "frames": 3,
+       "at": 1.097
+      },
+      {
+       "pose": "swingUp",
+       "frames": 3,
+       "at": 1.568
+      },
+      {
+       "pose": "swingDn",
+       "frames": 3,
+       "at": 1.666
+      }
+     ],
+     "prop": "hammer",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "squint",
+       "brows": "angry",
+       "mouth": "grimace"
+      }
+     ],
+     "hits": [
+      0.308,
+      1.097,
+      1.666
+     ]
+    }
+   ],
+   "t0": 27.838,
+   "t1": 30.122
+  },
+  {
+   "id": "s18",
+   "set": "study",
+   "lighting": "night-lamp",
+   "size": "wide",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     0.9,
+     1.65,
+     1.6
+    ],
+    "to": [
+     0.8,
+     1.65,
+     1.35
+    ],
+    "look": [
+     0,
+     1.35,
+     -1.9
+    ],
+    "fov": 48
+   },
+   "state": {
+    "eagle": "floor",
+    "year": "1952",
+    "hole": 1
+   },
+   "actors": [
+    {
+     "id": "tech",
+     "pos": [
+      0.45,
+      0,
+      -1.5
+     ],
+     "pose": "stand",
+     "prop": "hammer",
+     "propRot": 2.6,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "brows": "worried",
+       "mouth": "frown"
+      }
+     ],
+     "sweat": 0.05
+    },
+    {
+     "id": "amb52",
+     "pos": [
+      -0.35,
+      0,
+      -1.15
+     ],
+     "pose": "shrug",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "side",
+       "brows": "oneup",
+       "mouth": "frown"
+      }
+     ]
+    }
+   ],
+   "t0": 30.122,
+   "t1": 31.013
+  },
+  {
+   "id": "s19",
+   "set": "study",
+   "lighting": "night-lamp",
+   "size": "pov",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     0.55,
+     1.75,
+     -0.3
+    ],
+    "to": [
+     0.4,
+     1.62,
+     -0.5
+    ],
+    "look": [
+     0,
+     0.85,
+     -1.15
+    ],
+    "fov": 46
+   },
+   "state": {
+    "eagle": "desk",
+    "year": "1952",
+    "hole": 1
+   },
+   "anim": [
+    {
+     "key": "explode",
+     "from": 0,
+     "to": 0.55,
+     "ease": "oback",
+     "t0": 1.09,
+     "t1": 1.636
+    }
+   ],
+   "pov": {
+    "prop": "hammer",
+    "rot": -0.5,
+    "lift": true
+   },
+   "t0": 31.013,
+   "t1": 32.582
+  },
+  {
+   "id": "s20",
+   "set": "study",
+   "lighting": "night-lamp",
+   "size": "insert",
+   "transitionIn": "cut",
+   "near": 0.01,
+   "camera": {
+    "from": [
+     0.42,
+     1.02,
+     -0.62
+    ],
+    "to": [
+     0.36,
+     0.98,
+     -0.7
+    ],
+    "look": [
+     0.22,
+     0.83,
+     -1.0
+    ],
+    "fov": 36,
+    "snap": {
+     "fov": 26,
+     "look": [
+      0.22,
+      0.83,
+      -1.0
+     ],
+     "at": 2.334
+    }
+   },
+   "state": {
+    "eagle": "none",
+    "year": "1952",
+    "hole": 1,
+    "pencil": true,
+    "capsule": true
+   },
+   "t0": 32.582,
+   "t1": 35.717
+  },
+  {
+   "id": "s21",
+   "set": "study",
+   "lighting": "night-lamp",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     -0.296,
+     1.184,
+     1.869
+    ],
+    "to": [
+     -0.268,
+     1.176,
+     1.601
+    ],
+    "look": [
+     0.0,
+     1.093,
+     -0.95
+    ],
+    "fov": 42,
+    "arc": -4
+   },
+   "state": {
+    "eagle": "desk",
+    "year": "1952",
+    "hole": 1,
+    "explode": 0.55
+   },
+   "actors": [
+    {
+     "id": "tech",
+     "pos": [
+      0.32,
+      0,
+      -0.8
+     ],
+     "pose": "holdUp",
+     "prop": "capsule",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "side",
+       "brows": "oneup",
+       "mouth": "frown"
+      },
+      {
+       "eyes": "dot",
+       "brows": "worried",
+       "mouth": "o",
+       "at": 1.304
+      }
+     ]
+    },
+    {
+     "id": "amb52",
+     "pos": [
+      -0.38,
+      0,
+      -1.2
+     ],
+     "pose": "shrug",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "brows": "worried",
+       "mouth": "frown"
+      }
+     ]
+    }
+   ],
+   "t0": 35.717,
+   "t1": 37.993
+  },
+  {
+   "id": "s22",
+   "set": "street",
+   "lighting": "night-street",
+   "size": "wide",
+   "transitionIn": "dissolve",
+   "camera": {
+    "from": [
+     -7.5,
+     7.5,
+     9.5
+    ],
+    "to": [
+     -7.0,
+     6.2,
+     8.6
+    ],
+    "look": [
+     -0.5,
+     2.0,
+     -2.5
+    ],
+    "fov": 50
+   },
+   "state": {
+    "beam": 0,
+    "echo": 0
+   },
+   "t0": 37.993,
+   "t1": 39.077
+  },
+  {
+   "id": "s23",
+   "set": "street",
+   "lighting": "night-street",
+   "size": "reveal",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     -7.0,
+     4.6,
+     7.0
+    ],
+    "to": [
+     -3.2,
+     5.4,
+     4.6
+    ],
+    "look": [
+     -2.6,
+     2.9,
+     1.6
+    ],
+    "lookTo": [
+     2.4,
+     4.3,
+     -4.9
+    ],
+    "fov": 46,
+    "ease": "ios"
+   },
+   "state": {
+    "echo": 0
+   },
+   "anim": [
+    {
+     "key": "beam",
+     "from": 0,
+     "to": 1,
+     "ease": "ios",
+     "t0": 0.604,
+     "t1": 1.963
+    }
+   ],
+   "t0": 39.077,
+   "t1": 41.976
+  },
+  {
+   "id": "s24",
+   "set": "study",
+   "lighting": "night-lamp",
+   "size": "insert",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     0.35,
+     1.9,
+     -1.15
+    ],
+    "to": [
+     0.25,
+     1.98,
+     -1.4
+    ],
+    "look": [
+     0,
+     2.1,
+     -2.34
+    ],
+    "fov": 40
+   },
+   "state": {
+    "eagle": "wall",
+    "year": "1952"
+   },
+   "anim": [
+    {
+     "key": "xray",
+     "from": 0,
+     "to": 0.85,
+     "ease": "ios",
+     "t0": 0.067,
+     "t1": 0.559
+    },
+    {
+     "key": "antGlow",
+     "from": 0,
+     "to": 1,
+     "ease": "oback",
+     "t0": 0.559,
+     "t1": 1.523
+    }
+   ],
+   "t0": 41.976,
+   "t1": 44.575
+  },
+  {
+   "id": "s25",
+   "set": "study",
+   "lighting": "night-lamp",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     0.545,
+     1.199,
+     1.272
+    ],
+    "to": [
+     0.478,
+     1.195,
+     1.042
+    ],
+    "look": [
+     -0.15,
+     1.162,
+     -1.15
+    ],
+    "fov": 44,
+    "lookTo": [
+     -0.05,
+     1.75,
+     -1.8
+    ]
+   },
+   "state": {
+    "eagle": "wall",
+    "year": "1952",
+    "xray": 0.85,
+    "rings": [
+     -0.1,
+     1.35,
+     -1.05
+    ]
+   },
+   "actors": [
+    {
+     "id": "amb52",
+     "pos": [
+      -0.15,
+      0,
+      -1.15
+     ],
+     "pose": "talk",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "talk-a"
+      }
+     ],
+     "talk": [
+      [
+       0,
+       1.5
+      ]
+     ]
+    }
+   ],
+   "t0": 44.575,
+   "t1": 45.962
+  },
+  {
+   "id": "s26",
+   "set": "study",
+   "lighting": "night-lamp",
+   "size": "insert",
+   "transitionIn": "cut",
+   "near": 0.01,
+   "camera": {
+    "from": [
+     0.14,
+     2.22,
+     -1.78
+    ],
+    "to": [
+     0.1,
+     2.21,
+     -1.9
+    ],
+    "look": [
+     0,
+     2.2,
+     -2.34
+    ],
+    "fov": 28
+   },
+   "state": {
+    "eagle": "wall",
+    "year": "1952",
+    "xray": 1.0,
+    "wobble": 1.0,
+    "antGlow": 0.5
+   },
+   "t0": 45.962,
+   "t1": 47.504
+  },
+  {
+   "id": "s27",
+   "set": "street",
+   "lighting": "night-street",
+   "size": "reveal",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     3.6,
+     3.9,
+     -2.4
+    ],
+    "to": [
+     1.2,
+     3.1,
+     5.2
+    ],
+    "look": [
+     2.4,
+     4.25,
+     -4.9
+    ],
+    "lookTo": [
+     -2.4,
+     2.8,
+     1.4
+    ],
+    "fov": 44,
+    "ease": "ios"
+   },
+   "state": {
+    "beam": 1,
+    "antGlow": 1
+   },
+   "anim": [
+    {
+     "key": "echo",
+     "from": 0,
+     "to": 1,
+     "ease": "ios",
+     "t0": 0.483,
+     "t1": 2.984
+    }
+   ],
+   "t0": 47.504,
+   "t1": 50.421
+  },
+  {
+   "id": "s28",
+   "set": "listen",
+   "lighting": "control-room-blue",
+   "size": "medium",
+   "transitionIn": "whip",
+   "whipDir": -1,
+   "camera": {
+    "from": [
+     -0.337,
+     1.2,
+     1.613
+    ],
+    "to": [
+     -0.305,
+     1.193,
+     1.431
+    ],
+    "look": [
+     0.0,
+     1.128,
+     -0.3
+    ],
+    "fov": 46,
+    "arc": -5
+   },
+   "state": {
+    "sig": 1
+   },
+   "actors": [
+    {
+     "id": "spy",
+     "pos": [
+      0,
+      0,
+      -0.3
+     ],
+     "pose": "listen2",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk",
+       "at": 1.184
+      },
+      {
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grin",
+       "at": 2.039
+      }
+     ],
+     "pops": [
+      2.039
+     ]
+    }
+   ],
+   "t0": 50.421,
+   "t1": 53.313
+  },
+  {
+   "id": "s29",
+   "set": "study",
+   "lighting": "night-lamp",
+   "size": "insert",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     0.55,
+     1.6,
+     -0.4
+    ],
+    "to": [
+     0.25,
+     1.9,
+     -1.2
+    ],
+    "look": [
+     0,
+     2.07,
+     -2.34
+    ],
+    "fov": 42,
+    "fovTo": 36
+   },
+   "state": {
+    "eagle": "wall",
+    "year": "1952"
+   },
+   "anim": [
+    {
+     "key": "xray",
+     "from": 0,
+     "to": 0.9,
+     "ease": "ios",
+     "t0": 0.067,
+     "t1": 0.975
+    },
+    {
+     "key": "antGlow",
+     "from": 0,
+     "to": 1,
+     "ease": "oback",
+     "t0": 0.975,
+     "t1": 1.326
+    }
+   ],
+   "t0": 53.313,
+   "t1": 55.193
+  },
+  {
+   "id": "s30",
+   "set": "street",
+   "lighting": "night-street",
+   "size": "wide",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     1.0,
+     2.4,
+     1.5
+    ],
+    "to": [
+     -5.5,
+     6.0,
+     10.0
+    ],
+    "look": [
+     2.4,
+     4.0,
+     -4.6
+    ],
+    "lookTo": [
+     0.6,
+     3.0,
+     -3.0
+    ],
+    "fov": 48,
+    "ease": "ios"
+   },
+   "state": {
+    "beam": 1,
+    "echo": 1,
+    "antGlow": 1
+   },
+   "t0": 55.193,
+   "t1": 58.19
+  }
+ ]
+}
