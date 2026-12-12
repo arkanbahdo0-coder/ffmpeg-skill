@@ -5,3 +5,6 @@ film/out/chk/
 film/out/wt/
 film/out/*.mp4
 film/audio/
+engine-ink/films/*/vo/*.wav
+engine-ink/out/
+engine-ink/films/*/out/

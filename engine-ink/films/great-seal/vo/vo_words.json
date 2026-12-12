@@ -1,0 +1,855 @@
+{
+"tempo": 1.06,
+"words": [
+{
+"text": "A",
+"start": 0.0,
+"end": 0.109
+},
+{
+"text": "gift",
+"start": 0.197,
+"end": 0.449
+},
+{
+"text": "from",
+"start": 0.471,
+"end": 0.592
+},
+{
+"text": "schoolchildren",
+"start": 0.658,
+"end": 1.314
+},
+{
+"text": "spied",
+"start": 1.369,
+"end": 1.698
+},
+{
+"text": "on",
+"start": 1.72,
+"end": 1.775
+},
+{
+"text": "America's",
+"start": 1.808,
+"end": 2.278
+},
+{
+"text": "ambassador",
+"start": 2.333,
+"end": 2.903
+},
+{
+"text": "for",
+"start": 2.979,
+"end": 3.1
+},
+{
+"text": "seven",
+"start": 3.188,
+"end": 3.559
+},
+{
+"text": "years.",
+"start": 3.625,
+"end": 4.203
+},
+{
+"text": "And",
+"start": 4.238,
+"end": 4.402
+},
+{
+"text": "it",
+"start": 4.457,
+"end": 4.512
+},
+{
+"text": "had",
+"start": 4.545,
+"end": 4.665
+},
+{
+"text": "no",
+"start": 4.763,
+"end": 4.928
+},
+{
+"text": "battery.",
+"start": 5.005,
+"end": 5.673
+},
+{
+"text": "In",
+"start": 5.817,
+"end": 5.959
+},
+{
+"text": "1945,",
+"start": 6.025,
+"end": 7.076
+},
+{
+"text": "Soviet",
+"start": 7.109,
+"end": 7.515
+},
+{
+"text": "kids",
+"start": 7.548,
+"end": 7.767
+},
+{
+"text": "give",
+"start": 7.8,
+"end": 7.953
+},
+{
+"text": "him",
+"start": 7.974,
+"end": 8.062
+},
+{
+"text": "a",
+"start": 8.117,
+"end": 8.139
+},
+{
+"text": "hand-carved",
+"start": 8.226,
+"end": 8.839
+},
+{
+"text": "wooden",
+"start": 8.872,
+"end": 9.136
+},
+{
+"text": "eagle.",
+"start": 9.212,
+"end": 9.709
+},
+{
+"text": "He",
+"start": 10.131,
+"end": 10.274
+},
+{
+"text": "hangs",
+"start": 10.35,
+"end": 10.624
+},
+{
+"text": "it",
+"start": 10.679,
+"end": 10.733
+},
+{
+"text": "in",
+"start": 10.766,
+"end": 10.821
+},
+{
+"text": "his",
+"start": 10.876,
+"end": 10.952
+},
+{
+"text": "study,",
+"start": 10.985,
+"end": 11.38
+},
+{
+"text": "right",
+"start": 11.434,
+"end": 11.61
+},
+{
+"text": "behind",
+"start": 11.664,
+"end": 11.905
+},
+{
+"text": "his",
+"start": 11.96,
+"end": 12.037
+},
+{
+"text": "desk.",
+"start": 12.092,
+"end": 12.608
+},
+{
+"text": "For",
+"start": 12.722,
+"end": 12.898
+},
+{
+"text": "years,",
+"start": 12.974,
+"end": 13.292
+},
+{
+"text": "his",
+"start": 13.325,
+"end": 13.423
+},
+{
+"text": "private",
+"start": 13.458,
+"end": 13.864
+},
+{
+"text": "talks",
+"start": 13.897,
+"end": 14.225
+},
+{
+"text": "happen",
+"start": 14.28,
+"end": 14.581
+},
+{
+"text": "under",
+"start": 14.647,
+"end": 14.822
+},
+{
+"text": "that",
+"start": 14.877,
+"end": 15.019
+},
+{
+"text": "eagle.",
+"start": 15.096,
+"end": 15.534
+},
+{
+"text": "Security",
+"start": 15.643,
+"end": 16.168
+},
+{
+"text": "sweeps",
+"start": 16.223,
+"end": 16.519
+},
+{
+"text": "for",
+"start": 16.552,
+"end": 16.64
+},
+{
+"text": "bugs.",
+"start": 16.695,
+"end": 17.201
+},
+{
+"text": "No",
+"start": 17.299,
+"end": 17.463
+},
+{
+"text": "wires.",
+"start": 17.529,
+"end": 18.0
+},
+{
+"text": "No",
+"start": 18.077,
+"end": 18.219
+},
+{
+"text": "battery.",
+"start": 18.296,
+"end": 18.817
+},
+{
+"text": "Clean.",
+"start": 18.897,
+"end": 19.598
+},
+{
+"text": "In",
+"start": 19.751,
+"end": 19.894
+},
+{
+"text": "1952,",
+"start": 19.948,
+"end": 20.989
+},
+{
+"text": "a",
+"start": 21.012,
+"end": 21.044
+},
+{
+"text": "technician",
+"start": 21.11,
+"end": 21.602
+},
+{
+"text": "asks",
+"start": 21.679,
+"end": 21.91
+},
+{
+"text": "the",
+"start": 21.931,
+"end": 21.996
+},
+{
+"text": "new",
+"start": 22.051,
+"end": 22.15
+},
+{
+"text": "ambassador",
+"start": 22.183,
+"end": 22.709
+},
+{
+"text": "to",
+"start": 22.742,
+"end": 22.785
+},
+{
+"text": "read",
+"start": 22.84,
+"end": 22.961
+},
+{
+"text": "a",
+"start": 22.982,
+"end": 23.005
+},
+{
+"text": "fake",
+"start": 23.092,
+"end": 23.41
+},
+{
+"text": "secret",
+"start": 23.476,
+"end": 23.88
+},
+{
+"text": "report",
+"start": 23.935,
+"end": 24.297
+},
+{
+"text": "aloud.",
+"start": 24.352,
+"end": 24.879
+},
+{
+"text": "On",
+"start": 24.94,
+"end": 25.127
+},
+{
+"text": "his",
+"start": 25.159,
+"end": 25.247
+},
+{
+"text": "receiver,",
+"start": 25.301,
+"end": 25.75
+},
+{
+"text": "he",
+"start": 25.783,
+"end": 25.838
+},
+{
+"text": "hears",
+"start": 25.893,
+"end": 26.09
+},
+{
+"text": "the",
+"start": 26.123,
+"end": 26.188
+},
+{
+"text": "ambassador's",
+"start": 26.244,
+"end": 26.89
+},
+{
+"text": "own",
+"start": 26.938,
+"end": 27.168
+},
+{
+"text": "voice.",
+"start": 27.255,
+"end": 27.849
+},
+{
+"text": "He",
+"start": 27.905,
+"end": 28.059
+},
+{
+"text": "hacks",
+"start": 28.146,
+"end": 28.486
+},
+{
+"text": "the",
+"start": 28.519,
+"end": 28.595
+},
+{
+"text": "wall",
+"start": 28.661,
+"end": 28.88
+},
+{
+"text": "apart",
+"start": 28.935,
+"end": 29.253
+},
+{
+"text": "with",
+"start": 29.274,
+"end": 29.373
+},
+{
+"text": "a",
+"start": 29.406,
+"end": 29.428
+},
+{
+"text": "hammer.",
+"start": 29.504,
+"end": 30.005
+},
+{
+"text": "Nothing.",
+"start": 30.189,
+"end": 30.912
+},
+{
+"text": "So",
+"start": 31.08,
+"end": 31.212
+},
+{
+"text": "he",
+"start": 31.277,
+"end": 31.321
+},
+{
+"text": "splits",
+"start": 31.354,
+"end": 31.643
+},
+{
+"text": "open",
+"start": 31.709,
+"end": 31.928
+},
+{
+"text": "the",
+"start": 31.983,
+"end": 32.049
+},
+{
+"text": "eagle.",
+"start": 32.103,
+"end": 32.58
+},
+{
+"text": "Inside",
+"start": 32.649,
+"end": 33.153
+},
+{
+"text": "sits",
+"start": 33.175,
+"end": 33.382
+},
+{
+"text": "a",
+"start": 33.415,
+"end": 33.437
+},
+{
+"text": "capsule",
+"start": 33.492,
+"end": 33.952
+},
+{
+"text": "not",
+"start": 33.985,
+"end": 34.128
+},
+{
+"text": "much",
+"start": 34.161,
+"end": 34.335
+},
+{
+"text": "bigger",
+"start": 34.401,
+"end": 34.632
+},
+{
+"text": "than",
+"start": 34.686,
+"end": 34.784
+},
+{
+"text": "a",
+"start": 34.839,
+"end": 34.862
+},
+{
+"text": "pencil.",
+"start": 34.916,
+"end": 35.579
+},
+{
+"text": "But",
+"start": 35.784,
+"end": 35.959
+},
+{
+"text": "how",
+"start": 36.014,
+"end": 36.168
+},
+{
+"text": "does",
+"start": 36.233,
+"end": 36.375
+},
+{
+"text": "a",
+"start": 36.43,
+"end": 36.463
+},
+{
+"text": "bug",
+"start": 36.594,
+"end": 36.956
+},
+{
+"text": "talk",
+"start": 37.021,
+"end": 37.273
+},
+{
+"text": "without",
+"start": 37.328,
+"end": 37.613
+},
+{
+"text": "power?",
+"start": 37.633,
+"end": 38.038
+},
+{
+"text": "You",
+"start": 38.06,
+"end": 38.137
+},
+{
+"text": "see,",
+"start": 38.191,
+"end": 38.367
+},
+{
+"text": "the",
+"start": 38.389,
+"end": 38.455
+},
+{
+"text": "Soviets",
+"start": 38.542,
+"end": 39.09
+},
+{
+"text": "aim",
+"start": 39.144,
+"end": 39.418
+},
+{
+"text": "a",
+"start": 39.506,
+"end": 39.539
+},
+{
+"text": "radio",
+"start": 39.681,
+"end": 40.119
+},
+{
+"text": "beam",
+"start": 40.196,
+"end": 40.425
+},
+{
+"text": "at",
+"start": 40.491,
+"end": 40.601
+},
+{
+"text": "the",
+"start": 40.634,
+"end": 40.7
+},
+{
+"text": "house",
+"start": 40.755,
+"end": 41.017
+},
+{
+"text": "from",
+"start": 41.04,
+"end": 41.149
+},
+{
+"text": "outside.",
+"start": 41.214,
+"end": 41.974
+},
+{
+"text": "It",
+"start": 42.043,
+"end": 42.196
+},
+{
+"text": "hits",
+"start": 42.229,
+"end": 42.427
+},
+{
+"text": "a",
+"start": 42.459,
+"end": 42.481
+},
+{
+"text": "tiny",
+"start": 42.535,
+"end": 42.907
+},
+{
+"text": "antenna",
+"start": 42.972,
+"end": 43.422
+},
+{
+"text": "hidden",
+"start": 43.499,
+"end": 43.772
+},
+{
+"text": "in",
+"start": 43.805,
+"end": 43.86
+},
+{
+"text": "the",
+"start": 43.915,
+"end": 43.98
+},
+{
+"text": "eagle.",
+"start": 44.046,
+"end": 44.553
+},
+{
+"text": "Every",
+"start": 44.642,
+"end": 44.894
+},
+{
+"text": "word",
+"start": 44.948,
+"end": 45.134
+},
+{
+"text": "in",
+"start": 45.167,
+"end": 45.222
+},
+{
+"text": "the",
+"start": 45.255,
+"end": 45.321
+},
+{
+"text": "room",
+"start": 45.353,
+"end": 45.54
+},
+{
+"text": "shakes",
+"start": 45.616,
+"end": 45.923
+},
+{
+"text": "a",
+"start": 45.956,
+"end": 45.989
+},
+{
+"text": "paper-thin",
+"start": 46.029,
+"end": 46.599
+},
+{
+"text": "metal",
+"start": 46.698,
+"end": 46.982
+},
+{
+"text": "skin,",
+"start": 47.048,
+"end": 47.571
+},
+{
+"text": "and",
+"start": 47.571,
+"end": 47.746
+},
+{
+"text": "that",
+"start": 47.801,
+"end": 47.91
+},
+{
+"text": "wobble",
+"start": 47.987,
+"end": 48.36
+},
+{
+"text": "changes",
+"start": 48.393,
+"end": 48.842
+},
+{
+"text": "the",
+"start": 48.896,
+"end": 48.962
+},
+{
+"text": "signal",
+"start": 49.027,
+"end": 49.378
+},
+{
+"text": "bouncing",
+"start": 49.455,
+"end": 49.849
+},
+{
+"text": "back.",
+"start": 49.915,
+"end": 50.387
+},
+{
+"text": "Outside,",
+"start": 50.488,
+"end": 51.047
+},
+{
+"text": "a",
+"start": 51.069,
+"end": 51.09
+},
+{
+"text": "receiver",
+"start": 51.156,
+"end": 51.551
+},
+{
+"text": "turns",
+"start": 51.605,
+"end": 51.835
+},
+{
+"text": "it",
+"start": 51.89,
+"end": 51.945
+},
+{
+"text": "back",
+"start": 52.0,
+"end": 52.185
+},
+{
+"text": "into",
+"start": 52.24,
+"end": 52.394
+},
+{
+"text": "voices.",
+"start": 52.46,
+"end": 53.15
+},
+{
+"text": "The",
+"start": 53.38,
+"end": 53.511
+},
+{
+"text": "bug",
+"start": 53.566,
+"end": 53.807
+},
+{
+"text": "never",
+"start": 53.95,
+"end": 54.223
+},
+{
+"text": "needed",
+"start": 54.288,
+"end": 54.53
+},
+{
+"text": "a",
+"start": 54.563,
+"end": 54.585
+},
+{
+"text": "battery.",
+"start": 54.639,
+"end": 55.204
+},
+{
+"text": "The",
+"start": 55.26,
+"end": 55.391
+},
+{
+"text": "spies",
+"start": 55.424,
+"end": 55.801
+},
+{
+"text": "powered",
+"start": 55.867,
+"end": 56.196
+},
+{
+"text": "it",
+"start": 56.217,
+"end": 56.262
+},
+{
+"text": "themselves.",
+"start": 56.295,
+"end": 56.94
+}
+]
+}
