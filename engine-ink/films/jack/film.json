@@ -126,6 +126,11 @@
    ]
   }
  ],
+ "grade": {
+  "exposure": 0.78,
+  "sat": 0.47,
+  "contrast": 1.12
+ },
  "captions": {
   "y": 1344,
   "emph": [

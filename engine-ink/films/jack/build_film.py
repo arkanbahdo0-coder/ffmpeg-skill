@@ -215,6 +215,7 @@ for x in cw['words']:x['text']=CAPW.get(x['text'],x['text'])
 json.dump(cw,open(f'{D}/vo/cap_words.json','w'),indent=0)
 film=dict(slug='jack',fps=30,width=1080,height=1920,duration=END,wordsFile='vo/cap_words.json',vo='vo/vo.flac',cast=CAST,
   sets=[dict(id='rail',type='rail',origin=[0,0,0]),dict(id='cabin',type='cabin',origin=[60,0,0]),dict(id='market',type='market',origin=[120,0,0]),dict(id='office',type='office',origin=[180,0,0])],
+  grade=dict(exposure=.78,sat=.47,contrast=1.12),
   captions=dict(y=1344,emph=[5,111,184]),
   iris=dict(t0=round(WORDS[-1]['end']+0.2,3),dur=0.75,target=[-3,3.4,-6.3]),
   shots=S)
