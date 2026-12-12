@@ -12,5 +12,7 @@ mkdir -p "$W/kit"
 [ -f "$R/vo/vo_full.wav" ] || ffmpeg -v error -i "$R/vo/vo_full.flac" "$R/vo/vo_full.wav"
 # Haupt-Werkzeuge des ffmpeg-skill (check.py, look.py, audio.py, caption.py, join.py) vom main-Branch
 [ -d /home/user/ffmpeg-skill/scripts ] || git clone -q --depth 1 https://github.com/arkanbahdo0-coder/ffmpeg-skill /home/user/ffmpeg-skill
+# Video-Analyse-Skill /watch
+[ -d /home/user/claude-video ] || git clone -q --depth 1 https://github.com/arkanbahdo0-coder/claude-video /home/user/claude-video
 node -e "require('playwright')" && echo "Playwright ok"
 echo "Fertig. Referenzprojekt: $W/koepenick/film"

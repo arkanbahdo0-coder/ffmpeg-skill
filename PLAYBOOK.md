@@ -98,6 +98,7 @@ Danach die storyspezifischen Teile ersetzen (siehe Abschnitt 4).
 ## 3. Ablauf (jeder Schritt hat einen Check)
 
 0. **Zielvideos analysieren, falls der Nutzer welche hochlädt.**
+   - Zuerst einen schnellen Überblick mit dem `/watch`-Skill: `python3 /home/user/claude-video/skills/watch/scripts/watch.py <datei.mp4> --engine local --detail balanced --no-whisper --out-dir <scratchpad>`. Er liefert Schlüsselbilder mit Zeitstempeln. Getestet mit lokalen Dateien; YouTube- und TikTok-Links gehen hier vermutlich nicht (Netzwerk), deshalb Videos hochladen lassen.
    - Kontaktbogen anlegen.
    - Messen: `motion.py`, `imgstats.py`, `tools/analyze2.py` (Bewegung, stehende Frames, Helligkeit, Sättigung, Kontrast, Kanten, Schnitte).
    - Ein TikTok-Outro am Ende **ignorieren**.
@@ -249,6 +250,7 @@ SHP(beat, 'LOC', {k:'name', L:'LICHT', fov, a:[x,y,z], l0:[...], b:[...], l:[...
 | `tools/tighten_lf.py` | Pausen der Stimme kürzen (Longform) |
 | `ffmpeg-skill/scripts/check.py <mp4> --platform youtube` | YouTube-Endkontrolle (Ziel: 0 Fehler) |
 | `ffmpeg-skill/scripts/look.py <mp4> -o sheet.png --tiles 6x5` | Kontaktbogen des fertigen Videos |
+| `claude-video/skills/watch/scripts/watch.py <mp4>` | Schlüsselbilder mit Zeitstempeln aus einem Video (Zielvideo-Analyse, auch zum Durchsehen eigener Fassungen) |
 | `kit/tools/*` | Cheval-Werkzeuge: `motion.py`, `imgstats.py`, `footslip*.js`, `tune.js`, `fs_fetch*.py` (freesound) |
 
 ---
