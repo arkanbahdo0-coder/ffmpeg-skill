@@ -25,20 +25,20 @@ L=lambda i:se[i]-sh[i]
 coin=[w(163)+(w(166)-w(163))*(i+1)/5 for i in range(5)]
 SFX=[(0.0,'chug',-19,L('s01'),'Zug fährt vorbei'),(0.0,'wind',-30,L('s01'),'Wind Karoo'),(w(5),'lever',-16,.6,'Weiche stellt um'),
  (w(6),'lever',-11,.6,'Jack zieht Hebel 2'),(w(7),'pop',-16,.3,'Grinsen'),(w(14),'whoosh',-15,.4,'Snap "job"'),(w(14),'pop',-14,.3,'Jack jubelt'),
- (sh['s04'],'wind',-26,L('s04'),'Totale Karoo'),(sh['s04'],'chug',-24,L('s04'),'Zug fern'),
- (sh['s05'],'chug',-17,L('s05'),'Wide fährt auf dem Dach'),(sh['s05'],'wind',-24,L('s05'),'Fahrtwind'),
- (w(24),'whoosh',-14,.5,'Ausrutschen'),(w(24),'hit',-15,1.2,'Schock'),(sh['s07'],'chug',-13,L('s07'),'Räder rollen vorbei'),(w(29),'thud',-16,.6,'Aufprall'),
+ (sh['s04'],'wind',-26,L('s04'),'Totale Karoo'),(sh['s04'],'rumble',-33,L('s04'),'Zug fern'),
+ (sh['s05'],'rumble',-26,L('s05'),'Wide fährt auf dem Dach'),(sh['s05'],'wind',-24,L('s05'),'Fahrtwind'),
+ (w(24),'whoosh',-14,.5,'Ausrutschen'),(w(24),'hit',-15,1.2,'Schock'),(sh['s07'],'rumble',-25,L('s07'),'Räder rollen vorbei'),(w(29),'thud',-16,.6,'Aufprall'),
  (sh['s08'],'knife',-18,L('s08'),'Schnitzen'),(w(38),'pop',-15,.3,'Stolz'),(w(38),'ding',-21,.8,'Stellwerk'),
  (sh['s10'],'crowd',-21,L('s10')+L('s11'),'Markt'),(sh['s10']+.6,'moo',-21,1.4,'Ochse'),(w(46),'pop',-16,.3,'Wide entdeckt Jack'),
  (sh['s12'],'cart',-16,L('s12'),'Ochsenwagen rollt'),(sh['s12'],'crowd',-24,L('s12')+L('s13')+L('s14'),'Markt'),(w(48),'moo',-17,1.6,'Ochse muht'),
  (w(54),'whoosh',-15,.4,'Snap "Jack"'),(w(54),'monkey',-22,.6,'Pavian-Ruf'),(w(56),'coins',-15,.8,'Münze'),(w(57),'pop',-15,.3,'Freude'),
  (sh['s15'],'wind',-25,L('s15'),'Morgen'),(sh['s16'],'cart',-18,L('s16'),'Rollbrett'),(sh['s16']+.2,'steps',-21,min(1.5,L('s16')),'Jack schiebt'),
  (w(70),'lever',-11,.6,'Hebel 3'),(w(71),'pop',-16,.3,'Grinsen'),(w(73),'lever',-13,.6,'Signalflügel fällt'),
- (sh['s19'],'chug',-20,L('s19')+L('s20'),'Zug rollt'),(sh['s20']+.5,'lever',-17,.5,'Jack am Hebel'),(w(89),'whoosh',-14,.4,'Snap Schock'),(w(89),'hit',-15,1.2,'Schock'),
+ (sh['s19'],'rumble',-29,L('s19')+L('s20'),'Zug rollt'),(sh['s20']+.5,'lever',-17,.5,'Jack am Hebel'),(w(89),'whoosh',-14,.4,'Snap Schock'),(w(89),'hit',-15,1.2,'Schock'),
  (sh['s22']+.05,'paper',-13,.8,'Brief fällt'),(w(94),'stamp',-9,.6,'Faust auf Tisch'),(w(94),'whoosh',-17,.4,'Snap'),(w(94),'hit',-18,1.0,'Explosion'),
  (w(97),'whoosh',-16,.4,'Snap "railway"'),(w(102),'thud',-14,.7,'Gefeuert'),
  (sh['s26'],'whoosh',-12,.4,'Whip'),(sh['s27']+.2,'ding',-22,.6,'Fragezeichen'),
- (sh['s28'],'chug',-18,L('s28'),'Zug nähert sich'),(w(117),'whistle',-14,.9,'Pfiff'),(w(125),'lever',-16,.6,'Weiche'),(w(133),'pop',-15,.3,'Daumen hoch'),
+ (sh['s28'],'rumble',-27,L('s28'),'Zug nähert sich'),(w(117),'whistle',-14,.9,'Pfiff'),(w(125),'lever',-16,.6,'Weiche'),(w(133),'pop',-15,.3,'Daumen hoch'),
  (w(134),'whistle',-12,.4,'Pfiff 1'),(w(135),'whistle',-12,.4,'Pfiff 2'),(w(136),'lever',-10,.6,'Hebel 2'),
  (w(138),'whistle',-12,.3,'Pfiff 1'),(w(139),'whistle',-12,.3,'Pfiff 2'),(sh['s33']+1.05,'whistle',-12,.2,'Pfiff 3'),(sh['s33']+1.25,'whistle',-12,.2,'Pfiff 4'),
  (sh['s34'],'steps',-17,1.5,'Jack rennt'),(sh['s34']+.2,'clink',-19,.6,'Schlüssel'),
@@ -48,10 +48,10 @@ SFX=[(0.0,'chug',-19,L('s01'),'Zug fährt vorbei'),(0.0,'wind',-30,L('s01'),'Win
  (w(161),'pop',-15,.3,'Eingestellt'),(w(161),'ding',-21,.8,'Eingestellt'),
  *[(c,'coins',-16,.6,f'Münze {i+1}') for i,c in enumerate(coin)],
  (sh['s40']+.1,'bottle',-14,.5,'Flasche'),
- (sh['s41'],'chug',-21,L('s41'),'Zug im Abendlicht'),(sh['s41'],'wind',-27,L('s41')+L('s42'),'Abendwind'),(w(177),'whistle',-22,.8,'Pfiff fern'),
+ (sh['s41'],'rumble',-30,L('s41'),'Zug im Abendlicht'),(sh['s41'],'wind',-27,L('s41')+L('s42'),'Abendwind'),(w(177),'whistle',-22,.8,'Pfiff fern'),
  (w(184),'lever',-15,.6,'Letzter Hebel'),(FILM['iris']['t0'],'hit',-15,1.4,'Tinten-Kreis')]
 S=np.zeros((N,2));cache={}
-AMB={'chug','wind','crowd','cart','knife'}
+AMB={'chug','rumble','wind','crowd','cart','knife'}
 for t,f,db,ln,_ in SFX:
     x=cache.get(f)
     if x is None:x=cache[f]=load(f'{D}/{f}.mp3')

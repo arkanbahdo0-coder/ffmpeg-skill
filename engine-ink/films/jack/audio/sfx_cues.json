@@ -49,14 +49,14 @@
  },
  {
   "t": 5.38,
-  "file": "chug",
-  "db": -24,
+  "file": "rumble",
+  "db": -33,
   "event": "Zug fern"
  },
  {
   "t": 6.63,
-  "file": "chug",
-  "db": -17,
+  "file": "rumble",
+  "db": -26,
   "event": "Wide f\u00e4hrt auf dem Dach"
  },
  {
@@ -79,8 +79,8 @@
  },
  {
   "t": 10.94,
-  "file": "chug",
-  "db": -13,
+  "file": "rumble",
+  "db": -25,
   "event": "R\u00e4der rollen vorbei"
  },
  {
@@ -205,8 +205,8 @@
  },
  {
   "t": 26.93,
-  "file": "chug",
-  "db": -20,
+  "file": "rumble",
+  "db": -29,
   "event": "Zug rollt"
  },
  {
@@ -277,8 +277,8 @@
  },
  {
   "t": 39.41,
-  "file": "chug",
-  "db": -18,
+  "file": "rumble",
+  "db": -27,
   "event": "Zug n\u00e4hert sich"
  },
  {
@@ -457,8 +457,8 @@
  },
  {
   "t": 62.08,
-  "file": "chug",
-  "db": -21,
+  "file": "rumble",
+  "db": -30,
   "event": "Zug im Abendlicht"
  },
  {
