@@ -73,7 +73,7 @@ export function buildCabin(scene,origin){
   const desk=box(1.1,.08,.6,planksMat(),{bevel:.02});at(desk,1.6,.95,.8);G.add(desk);for(const [dx,dz] of [[-.5,-.25],[.5,-.25],[-.5,.25],[.5,.25]]){const l=box(.05,.92,.05,planksMat(),{bevel:.01});at(l,1.6+dx,.47,.8+dz);G.add(l)}
   const book=box(.42,.05,.3,paint('#7a2f2f',{seed:92}),{bevel:.01});at(book,1.45,1.01,.8,.2);G.add(book);const pg=planeWith(tex(256,190,(x,w,h)=>{x.fillStyle='#f6efdc';x.fillRect(0,0,w,h);x.fillStyle='#4a3a30';for(let i=0;i<9;i++)x.fillRect(16,14+i*19,w-40-(i*31%60),3)}),.38,.27);pg.rotation.x=-Math.PI/2;pg.rotation.z=.2;pg.position.set(1.45,1.04,.8);G.add(pg);
   const lampB=cyl(.07,.09,.12,paint('#e0b04a',{seed:93,metal:.6}),12);at(lampB,1.95,1.05,.62);G.add(lampB);const lampG=sph(.08,glow('#ffd59a',2));lampG.userData.noAO=true;at(lampG,1.95,1.2,.62);G.add(lampG);
-  const tin=cyl(.1,.1,.14,paint('#9aa0a8',{seed:94,metal:.5,rough:.35}),18,{open:true});tin.material.side=THREE.DoubleSide;at(tin,1.25,1.06,.62);G.add(outline(tin,1.05,.9,{boil:false}));
+  const tin=cyl(.1,.1,.14,paint('#b8c0c8',{seed:94,metal:0,rough:.45}),18,{open:true});tin.material.side=THREE.DoubleSide;at(tin,1.25,1.06,.62);G.add(outline(tin,1.05,.9,{boil:false}));
   const coins=[];const coinM=paint('#e6c04a',{seed:95,metal:.6,rough:.25});for(let i=0;i<5;i++){const c=cyl(.06,.06,.012,coinM,20);G.add(c);coins.push(c)}
   const coinT=signTex([['20',150,.55,800,'#231a17']],{bg:'#e6c04a',fg:'#231a17',w:256,h:256,accent:null,seed:96});const coinFace=new THREE.Mesh(new THREE.CircleGeometry(.06,24),new THREE.MeshStandardMaterial({map:coinT,roughness:.3,metalness:.4}));G.add(coinFace);
   // Ofen mit Kessel, Uhr, Kalender, Ersatz-Holzbein, Späne, Hocker, Rollbrett

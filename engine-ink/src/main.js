@@ -68,9 +68,9 @@ function camFor(s,t){const c=s.camera,lt=t-s.t0,D=s.t1-s.t0;const u=lt/D;const e
 function lightSide(toL){const right=new THREE.Vector3(1,0,0).applyQuaternion(camera.quaternion);return clamp(right.dot(toL)*1.4,-.9,.9)||.6}
 function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=false});
   const lt=t-s.t0;(s.actors||[]).forEach((a,i)=>{const ch=POOL[i];const cast=FILM.cast[a.id];const sc=(a.scale||cast.scale||1)*1.15;
-    let pos=V3(a.pos);let walk=null;
+    let pos=V3(a.pos);let walk=null;let wdist=0;
     if(a.walk){const [w0,w1]=a.walk.t;const k=clamp((lt-w0)/(w1-w0));const ek=a.walk.ease?E[a.walk.ease](k):k;pos=V3(a.walk.from).lerp(V3(a.walk.to),ek);
-      const dist=V3(a.walk.from).distanceTo(V3(a.walk.to))*ek;const moving=lt>w0&&lt<w1;
+      const dist=V3(a.walk.from).distanceTo(V3(a.walk.to))*ek;wdist=dist;const moving=lt>w0&&lt<w1;
       if((moving||a.walk.always)&&!a.walk.ride){const sp=V3(a.walk.to).sub(V3(a.walk.from));const pr=sp.clone().project(camera).x-new THREE.Vector3().project(camera).x;
         const cr=new THREE.Vector3(1,0,0).applyQuaternion(camera.quaternion);const sdir=clamp(cr.dot(sp.clone().normalize())*1.6,-1,1);
         walk={phase:dist/(.55*sc)*Math.PI,dir:Math.abs(sdir)>.35?sdir:0,amp:1}}}
@@ -93,7 +93,7 @@ function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=
     ch.show(true);ch.place(wp,camera,lig.preset==='stage-spot'?lig.key.position.clone().sub(wp).normalize():lig.toLight,sc);
     const P=lig.P;const isB=cast.body==='blob';if(ch.mat.toneMapped===isB){ch.mat.toneMapped=!isB;ch.mat.needsUpdate=true}
     ch.mat.color.setRGB(...P.tint.map(v=>v*(isB?(P.blobTint??.62):1)));
-    ch.draw({cast,sq,tilt:a.tilt||0,pose,face,walk,sit:a.sit,light:lightSide(lig.toLight),rim:a.rim===false?null:P.rim,
+    ch.draw({cast,sq,trolley:a.trolley?{dir:a.trolley.dir||1,handle:a.trolley.handle??-1,wheel:wdist/.07}:null,tilt:a.tilt||0,pose,face,walk,sit:a.sit,light:lightSide(lig.toLight),rim:a.rim===false?null:P.rim,
       prop:prk?prk.prop:a.prop,propDir:a.propDir,sitDir:a.sitDir,propRot:prk?prk.rot||0:a.propRot||0,propBehind:a.propBehind,
       sweat:a.sweat!=null&&lt>=a.sweat?(lt-a.sweat)*FPS:null,sig:a.sig?clamp((lt-a.sig)*3):0,t,thumb:a.thumb&&lt>=a.thumb});
     ch.blob.visible=a.blob!==false;ch.blob.position.set(wp.x,set.origin.y+(a.floorY||0)+.006,wp.z);ch.blob.scale.setScalar(sc)})}

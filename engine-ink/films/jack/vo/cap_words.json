@@ -1,0 +1,945 @@
+{
+"tempo": 1.0,
+"words": [
+{
+"text": "A",
+"start": 0.0,
+"end": 0.116
+},
+{
+"text": "railway",
+"start": 0.221,
+"end": 0.685
+},
+{
+"text": "once",
+"start": 0.778,
+"end": 1.01
+},
+{
+"text": "caught",
+"start": 1.033,
+"end": 1.242
+},
+{
+"text": "a",
+"start": 1.265,
+"end": 1.289
+},
+{
+"text": "baboon",
+"start": 1.347,
+"end": 1.834
+},
+{
+"text": "switching",
+"start": 1.974,
+"end": 2.38
+},
+{
+"text": "its",
+"start": 2.45,
+"end": 2.577
+},
+{
+"text": "trains.",
+"start": 2.612,
+"end": 3.275
+},
+{
+"text": "So",
+"start": 3.458,
+"end": 3.876
+},
+{
+"text": "it",
+"start": 4.081,
+"end": 4.216
+},
+{
+"text": "gave",
+"start": 4.285,
+"end": 4.494
+},
+{
+"text": "him",
+"start": 4.517,
+"end": 4.61
+},
+{
+"text": "a",
+"start": 4.645,
+"end": 4.668
+},
+{
+"text": "job.",
+"start": 4.738,
+"end": 5.307
+},
+{
+"text": "In",
+"start": 5.449,
+"end": 5.6
+},
+{
+"text": "the",
+"start": 5.634,
+"end": 5.704
+},
+{
+"text": "1880s,",
+"start": 5.762,
+"end": 6.598
+},
+{
+"text": "South",
+"start": 6.702,
+"end": 7.028
+},
+{
+"text": "African",
+"start": 7.109,
+"end": 7.515
+},
+{
+"text": "railwayman",
+"start": 7.596,
+"end": 8.142
+},
+{
+"text": "James",
+"start": 8.235,
+"end": 8.63
+},
+{
+"text": "Wide",
+"start": 8.699,
+"end": 9.071
+},
+{
+"text": "slips",
+"start": 9.094,
+"end": 9.419
+},
+{
+"text": "between",
+"start": 9.455,
+"end": 9.838
+},
+{
+"text": "two",
+"start": 9.896,
+"end": 10.129
+},
+{
+"text": "moving",
+"start": 10.21,
+"end": 10.523
+},
+{
+"text": "cars",
+"start": 10.593,
+"end": 10.953
+},
+{
+"text": "and",
+"start": 11.011,
+"end": 11.081
+},
+{
+"text": "loses",
+"start": 11.15,
+"end": 11.522
+},
+{
+"text": "both",
+"start": 11.564,
+"end": 11.824
+},
+{
+"text": "legs.",
+"start": 11.917,
+"end": 12.471
+},
+{
+"text": "He",
+"start": 12.522,
+"end": 12.638
+},
+{
+"text": "carves",
+"start": 12.708,
+"end": 13.068
+},
+{
+"text": "peg",
+"start": 13.107,
+"end": 13.374
+},
+{
+"text": "legs",
+"start": 13.467,
+"end": 13.874
+},
+{
+"text": "and",
+"start": 13.908,
+"end": 13.99
+},
+{
+"text": "becomes",
+"start": 14.048,
+"end": 14.443
+},
+{
+"text": "a",
+"start": 14.501,
+"end": 14.524
+},
+{
+"text": "signalman.",
+"start": 14.594,
+"end": 15.325
+},
+{
+"text": "At",
+"start": 15.398,
+"end": 15.537
+},
+{
+"text": "a",
+"start": 15.572,
+"end": 15.595
+},
+{
+"text": "market,",
+"start": 15.665,
+"end": 16.118
+},
+{
+"text": "he",
+"start": 16.141,
+"end": 16.199
+},
+{
+"text": "spots",
+"start": 16.234,
+"end": 16.547
+},
+{
+"text": "a",
+"start": 16.582,
+"end": 16.605
+},
+{
+"text": "baboon",
+"start": 16.675,
+"end": 17.139
+},
+{
+"text": "driving",
+"start": 17.198,
+"end": 17.557
+},
+{
+"text": "an",
+"start": 17.615,
+"end": 17.674
+},
+{
+"text": "ox",
+"start": 17.743,
+"end": 17.987
+},
+{
+"text": "wagon.",
+"start": 18.057,
+"end": 18.589
+},
+{
+"text": "His",
+"start": 18.835,
+"end": 18.997
+},
+{
+"text": "name",
+"start": 19.055,
+"end": 19.241
+},
+{
+"text": "is",
+"start": 19.264,
+"end": 19.334
+},
+{
+"text": "Jack.",
+"start": 19.415,
+"end": 19.988
+},
+{
+"text": "Wide",
+"start": 20.114,
+"end": 20.497
+},
+{
+"text": "buys",
+"start": 20.555,
+"end": 20.857
+},
+{
+"text": "him,",
+"start": 20.915,
+"end": 21.078
+},
+{
+"text": "and",
+"start": 21.101,
+"end": 21.194
+},
+{
+"text": "every",
+"start": 21.265,
+"end": 21.59
+},
+{
+"text": "morning,",
+"start": 21.648,
+"end": 21.985
+},
+{
+"text": "Jack",
+"start": 22.02,
+"end": 22.298
+},
+{
+"text": "pushes",
+"start": 22.348,
+"end": 22.696
+},
+{
+"text": "his",
+"start": 22.754,
+"end": 22.859
+},
+{
+"text": "trolley",
+"start": 22.894,
+"end": 23.242
+},
+{
+"text": "to",
+"start": 23.277,
+"end": 23.323
+},
+{
+"text": "work.",
+"start": 23.381,
+"end": 23.827
+},
+{
+"text": "Soon,",
+"start": 24.206,
+"end": 24.693
+},
+{
+"text": "Jack",
+"start": 24.751,
+"end": 24.984
+},
+{
+"text": "is",
+"start": 25.042,
+"end": 25.111
+},
+{
+"text": "pulling",
+"start": 25.169,
+"end": 25.402
+},
+{
+"text": "the",
+"start": 25.436,
+"end": 25.506
+},
+{
+"text": "signal",
+"start": 25.541,
+"end": 25.831
+},
+{
+"text": "levers",
+"start": 25.889,
+"end": 26.179
+},
+{
+"text": "himself.",
+"start": 26.214,
+"end": 26.962
+},
+{
+"text": "Then",
+"start": 27.001,
+"end": 27.186
+},
+{
+"text": "a",
+"start": 27.221,
+"end": 27.245
+},
+{
+"text": "passenger",
+"start": 27.314,
+"end": 27.732
+},
+{
+"text": "looks",
+"start": 27.802,
+"end": 27.999
+},
+{
+"text": "out",
+"start": 28.034,
+"end": 28.139
+},
+{
+"text": "of",
+"start": 28.162,
+"end": 28.208
+},
+{
+"text": "her",
+"start": 28.243,
+"end": 28.312
+},
+{
+"text": "train",
+"start": 28.347,
+"end": 28.626
+},
+{
+"text": "and",
+"start": 28.661,
+"end": 28.73
+},
+{
+"text": "sees",
+"start": 28.765,
+"end": 28.974
+},
+{
+"text": "a",
+"start": 29.009,
+"end": 29.032
+},
+{
+"text": "baboon",
+"start": 29.102,
+"end": 29.578
+},
+{
+"text": "working",
+"start": 29.648,
+"end": 29.938
+},
+{
+"text": "the",
+"start": 29.961,
+"end": 30.031
+},
+{
+"text": "signals.",
+"start": 30.066,
+"end": 30.728
+},
+{
+"text": "She",
+"start": 30.864,
+"end": 31.027
+},
+{
+"text": "complains.",
+"start": 31.096,
+"end": 31.805
+},
+{
+"text": "The",
+"start": 31.928,
+"end": 32.044
+},
+{
+"text": "boss",
+"start": 32.079,
+"end": 32.334
+},
+{
+"text": "explodes:",
+"start": 32.404,
+"end": 33.051
+},
+{
+"text": "\"A",
+"start": 33.051,
+"end": 33.158
+},
+{
+"text": "baboon?",
+"start": 33.251,
+"end": 34.099
+},
+{
+"text": "On",
+"start": 34.157,
+"end": 34.319
+},
+{
+"text": "my",
+"start": 34.377,
+"end": 34.505
+},
+{
+"text": "railway?\"",
+"start": 34.609,
+"end": 35.453
+},
+{
+"text": "Wide",
+"start": 35.572,
+"end": 35.92
+},
+{
+"text": "is",
+"start": 35.955,
+"end": 36.024
+},
+{
+"text": "fired.",
+"start": 36.094,
+"end": 36.674
+},
+{
+"text": "But",
+"start": 36.855,
+"end": 37.018
+},
+{
+"text": "how",
+"start": 37.053,
+"end": 37.134
+},
+{
+"text": "would",
+"start": 37.157,
+"end": 37.273
+},
+{
+"text": "a",
+"start": 37.296,
+"end": 37.32
+},
+{
+"text": "baboon",
+"start": 37.355,
+"end": 37.703
+},
+{
+"text": "even",
+"start": 37.738,
+"end": 37.923
+},
+{
+"text": "know",
+"start": 38.005,
+"end": 38.19
+},
+{
+"text": "which",
+"start": 38.249,
+"end": 38.399
+},
+{
+"text": "lever",
+"start": 38.481,
+"end": 38.713
+},
+{
+"text": "to",
+"start": 38.748,
+"end": 38.794
+},
+{
+"text": "pull?",
+"start": 38.821,
+"end": 39.349
+},
+{
+"text": "You",
+"start": 39.477,
+"end": 39.605
+},
+{
+"text": "see,",
+"start": 39.663,
+"end": 39.826
+},
+{
+"text": "drivers",
+"start": 39.849,
+"end": 40.337
+},
+{
+"text": "whistle",
+"start": 40.429,
+"end": 40.847
+},
+{
+"text": "before",
+"start": 40.882,
+"end": 41.173
+},
+{
+"text": "the",
+"start": 41.207,
+"end": 41.277
+},
+{
+"text": "junction,",
+"start": 41.347,
+"end": 41.989
+},
+{
+"text": "and",
+"start": 42.24,
+"end": 42.388
+},
+{
+"text": "each",
+"start": 42.451,
+"end": 42.73
+},
+{
+"text": "number",
+"start": 42.811,
+"end": 43.09
+},
+{
+"text": "of",
+"start": 43.159,
+"end": 43.217
+},
+{
+"text": "blasts",
+"start": 43.287,
+"end": 43.705
+},
+{
+"text": "means",
+"start": 43.775,
+"end": 44.007
+},
+{
+"text": "a",
+"start": 44.042,
+"end": 44.077
+},
+{
+"text": "different",
+"start": 44.181,
+"end": 44.611
+},
+{
+"text": "track.",
+"start": 44.645,
+"end": 45.261
+},
+{
+"text": "Jack",
+"start": 45.4,
+"end": 45.76
+},
+{
+"text": "learns",
+"start": 45.864,
+"end": 46.224
+},
+{
+"text": "the",
+"start": 46.282,
+"end": 46.352
+},
+{
+"text": "code.",
+"start": 46.41,
+"end": 46.919
+},
+{
+"text": "2",
+"start": 46.969,
+"end": 47.201
+},
+{
+"text": "blasts:",
+"start": 47.271,
+"end": 47.908
+},
+{
+"text": "lever",
+"start": 48.088,
+"end": 48.39
+},
+{
+"text": "2.",
+"start": 48.448,
+"end": 48.945
+},
+{
+"text": "4",
+"start": 49.082,
+"end": 49.384
+},
+{
+"text": "blasts:",
+"start": 49.442,
+"end": 50.022
+},
+{
+"text": "he",
+"start": 50.074,
+"end": 50.155
+},
+{
+"text": "runs",
+"start": 50.237,
+"end": 50.504
+},
+{
+"text": "the",
+"start": 50.538,
+"end": 50.608
+},
+{
+"text": "key",
+"start": 50.678,
+"end": 50.875
+},
+{
+"text": "out",
+"start": 50.933,
+"end": 51.061
+},
+{
+"text": "to",
+"start": 51.084,
+"end": 51.131
+},
+{
+"text": "the",
+"start": 51.189,
+"end": 51.258
+},
+{
+"text": "driver.",
+"start": 51.282,
+"end": 51.851
+},
+{
+"text": "So",
+"start": 51.987,
+"end": 52.335
+},
+{
+"text": "an",
+"start": 52.417,
+"end": 52.509
+},
+{
+"text": "inspector",
+"start": 52.579,
+"end": 53.099
+},
+{
+"text": "tests",
+"start": 53.168,
+"end": 53.63
+},
+{
+"text": "him,",
+"start": 53.7,
+"end": 54.07
+},
+{
+"text": "whistle",
+"start": 54.182,
+"end": 54.716
+},
+{
+"text": "after",
+"start": 54.786,
+"end": 55.088
+},
+{
+"text": "whistle.",
+"start": 55.169,
+"end": 55.712
+},
+{
+"text": "Jack",
+"start": 55.89,
+"end": 56.262
+},
+{
+"text": "never",
+"start": 56.436,
+"end": 56.761
+},
+{
+"text": "misses.",
+"start": 56.831,
+"end": 57.551
+},
+{
+"text": "The",
+"start": 57.676,
+"end": 57.827
+},
+{
+"text": "railway",
+"start": 57.909,
+"end": 58.338
+},
+{
+"text": "hires",
+"start": 58.408,
+"end": 58.779
+},
+{
+"text": "him:",
+"start": 58.849,
+"end": 59.165
+},
+{
+"text": "20",
+"start": 59.275,
+"end": 59.6
+},
+{
+"text": "cents",
+"start": 59.658,
+"end": 59.925
+},
+{
+"text": "a",
+"start": 59.96,
+"end": 59.995
+},
+{
+"text": "day,",
+"start": 60.065,
+"end": 60.378
+},
+{
+"text": "and",
+"start": 60.401,
+"end": 60.483
+},
+{
+"text": "half",
+"start": 60.576,
+"end": 60.785
+},
+{
+"text": "a",
+"start": 60.854,
+"end": 60.877
+},
+{
+"text": "bottle",
+"start": 60.935,
+"end": 61.214
+},
+{
+"text": "of",
+"start": 61.237,
+"end": 61.284
+},
+{
+"text": "beer",
+"start": 61.342,
+"end": 61.528
+},
+{
+"text": "a",
+"start": 61.586,
+"end": 61.609
+},
+{
+"text": "week.",
+"start": 61.667,
+"end": 62.099
+},
+{
+"text": "In",
+"start": 62.149,
+"end": 62.358
+},
+{
+"text": "9",
+"start": 62.498,
+"end": 62.823
+},
+{
+"text": "years",
+"start": 62.892,
+"end": 63.241
+},
+{
+"text": "on",
+"start": 63.275,
+"end": 63.333
+},
+{
+"text": "the",
+"start": 63.368,
+"end": 63.438
+},
+{
+"text": "payroll,",
+"start": 63.473,
+"end": 63.96
+},
+{
+"text": "he",
+"start": 64.018,
+"end": 64.088
+},
+{
+"text": "reportedly",
+"start": 64.158,
+"end": 64.727
+},
+{
+"text": "never",
+"start": 64.878,
+"end": 65.156
+},
+{
+"text": "pulled",
+"start": 65.206,
+"end": 65.444
+},
+{
+"text": "the",
+"start": 65.467,
+"end": 65.537
+},
+{
+"text": "wrong",
+"start": 65.571,
+"end": 65.804
+},
+{
+"text": "lever.",
+"start": 65.885,
+"end": 66.245
+}
+]
+}
