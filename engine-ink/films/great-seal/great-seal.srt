@@ -1,0 +1,171 @@
+1
+00:00:00,000 --> 00:00:01,808
+A gift from schoolchildren spied on
+
+2
+00:00:01,808 --> 00:00:04,238
+America's ambassador for seven years.
+
+3
+00:00:04,238 --> 00:00:05,817
+And it had no battery.
+
+4
+00:00:05,817 --> 00:00:07,109
+In 1945,
+
+5
+00:00:07,109 --> 00:00:08,872
+Soviet kids give him a hand-carved
+
+6
+00:00:08,872 --> 00:00:09,859
+wooden eagle.
+
+7
+00:00:10,131 --> 00:00:11,434
+He hangs it in his study,
+
+8
+00:00:11,434 --> 00:00:12,722
+right behind his desk.
+
+9
+00:00:12,722 --> 00:00:13,325
+For years,
+
+10
+00:00:13,325 --> 00:00:15,096
+his private talks happen under that
+
+11
+00:00:15,096 --> 00:00:15,643
+eagle.
+
+12
+00:00:15,643 --> 00:00:17,299
+Security sweeps for bugs.
+
+13
+00:00:17,299 --> 00:00:18,077
+No wires.
+
+14
+00:00:18,077 --> 00:00:18,897
+No battery.
+
+15
+00:00:18,897 --> 00:00:19,748
+Clean.
+
+16
+00:00:19,751 --> 00:00:21,012
+In 1952,
+
+17
+00:00:21,012 --> 00:00:22,742
+a technician asks the new ambassador
+
+18
+00:00:22,742 --> 00:00:24,352
+to read a fake secret report
+
+19
+00:00:24,352 --> 00:00:24,940
+aloud.
+
+20
+00:00:24,940 --> 00:00:25,783
+On his receiver,
+
+21
+00:00:25,783 --> 00:00:27,905
+he hears the ambassador's own voice.
+
+22
+00:00:27,905 --> 00:00:29,406
+He hacks the wall apart with
+
+23
+00:00:29,406 --> 00:00:30,155
+a hammer.
+
+24
+00:00:30,189 --> 00:00:31,062
+Nothing.
+
+25
+00:00:31,080 --> 00:00:32,649
+So he splits open the eagle.
+
+26
+00:00:32,649 --> 00:00:34,401
+Inside sits a capsule not much
+
+27
+00:00:34,401 --> 00:00:35,729
+bigger than a pencil.
+
+28
+00:00:35,784 --> 00:00:37,328
+But how does a bug talk
+
+29
+00:00:37,328 --> 00:00:38,060
+without power?
+
+30
+00:00:38,060 --> 00:00:38,389
+You see,
+
+31
+00:00:38,389 --> 00:00:40,491
+the Soviets aim a radio beam
+
+32
+00:00:40,491 --> 00:00:42,043
+at the house from outside.
+
+33
+00:00:42,043 --> 00:00:43,805
+It hits a tiny antenna hidden
+
+34
+00:00:43,805 --> 00:00:44,642
+in the eagle.
+
+35
+00:00:44,642 --> 00:00:45,956
+Every word in the room shakes
+
+36
+00:00:45,956 --> 00:00:47,571
+a paper-thin metal skin,
+
+37
+00:00:47,571 --> 00:00:49,455
+and that wobble changes the signal
+
+38
+00:00:49,455 --> 00:00:50,488
+bouncing back.
+
+39
+00:00:50,488 --> 00:00:51,069
+Outside,
+
+40
+00:00:51,069 --> 00:00:52,460
+a receiver turns it back into
+
+41
+00:00:52,460 --> 00:00:53,300
+voices.
+
+42
+00:00:53,380 --> 00:00:55,260
+The bug never needed a battery.
+
+43
+00:00:55,260 --> 00:00:56,940
+The spies powered it themselves.

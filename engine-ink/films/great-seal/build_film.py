@@ -36,10 +36,10 @@ shot('s05',18,'hall','stage-spot','medium',camera=med([0.12,STG+1.2,-1.65],-8,2.
      actors=[F(id='amb45',pos=[0.42,STG,-1.75],floorY=STG,poses=[F(at=0,pose='hip'),F(T=24,pose='give')],faces=[F(at=0,eyes='dot',brows='raised',mouth='o'),F(T=25,eyes='happy',brows='raised',mouth='grin')],pops=['T25']),
              F(id='kid1',pos=[-0.18,STG,-1.55],floorY=STG,poses=[F(at=0,pose='hold'),F(T=20,pose='give')],prop='eagle',faces=[F(at=0,eyes='dot',mouth='smile'),F(T=23,eyes='happy',mouth='grin')]),
              F(id='kid2',pos=[-0.02,STG,-2.2],floorY=STG,poses=[F(at=0,pose='stand'),F(T=19,pose='wave')],faces=[F(at=0,eyes='happy',mouth='smile'),F(T=24,eyes='dot',mouth='talk-o')])])
-shot('s06',26,'study',DAY,'medium',camera=med([-0.3,1.62,-2.05],14,2.4,fov=44,f=.40),state=Y45,
+shot('s06',26,'study',DAY,'medium',camera=med(head('amb45',-0.42,-2.02),12,2.5,fov=44,f=.47,dx=.2),state=Y45,
      anim=[F(key='eagleDrop',**{'from':0.22,'to':0},T0=26,T1=31,ease='ios'),F(key='eagleTilt',**{'from':0.3,'to':0},T0=27,T1=32,ease='oback')],
-     actors=[F(id='amb45',pos=[-0.68,0,-2.0],poses=[F(at=0,pose='hang'),F(T=31,pose='hip')],faces=[F(at=0,eyes='squint',brows='flat',mouth='grimace',look=1),F(T=31,eyes='happy',mouth='smile')],pops=['T31'])])
-shot('s07',32,'study',DAY,'wide',camera=F(**{'from':[0.55,1.45,-0.2],'to':[0.7,1.55,1.5],'look':[-0.2,1.45,-2.0],'lookTo':[-0.2,1.3,-1.8],'fov':50}),state=Y45,
+     actors=[F(id='amb45',pos=[-0.42,0,-2.02],poses=[F(at=0,pose='hang'),F(T=31,pose='hip')],faces=[F(at=0,eyes='squint',brows='flat',mouth='grimace',look=1),F(T=31,eyes='happy',mouth='smile')],pops=['T31'])])
+shot('s07',32,'study',DAY,'wide',camera=F(**{'from':[0.6,1.5,0.5],'to':[0.75,1.58,1.7],'look':[-0.2,1.45,-2.0],'lookTo':[-0.2,1.3,-1.8],'fov':50}),state=Y45,
      actors=[F(id='amb45',pos=[-0.15,0,-1.72],walk=F(**{'from':[-0.9,0,-1.72],'to':[-0.1,0,-1.72],'t':[0,0.9]}),poses=[F(at=0,pose='walk'),F(at=0.95,pose='hip')],faces=[F(at=0,eyes='dot',mouth='smile'),F(at=0.95,eyes='smug',mouth='smirk')])])
 shot('s08',36,'study',DAY,'medium','dissolve',camera=med([0.2,1.3,-1.3],-20,2.9,fov=42,f=.40,lookTo=[0.05,1.85,-2.3],ease='ios'),state=Y45,
      actors=[F(id='amb45',pos=[0.05,0,-1.72],pose='talk',faces=[F(at=0,eyes='smug',mouth='smirk'),F(T=40,eyes='dot',brows='raised',mouth='smile')],talk=[[0.2,1.1],[1.9,2.8]]),
@@ -64,9 +64,9 @@ TH=head('tech',0.55,-0.6)
 shot('s16',72,'study',NIGHT,'medium',camera=med(TH,20,2.0,fov=42,snap=F(T=76,fov=30,look=[TH[0],TH[1]-.08,TH[2]])),state=Y52,
      actors=[F(id='tech',pos=[0.55,0,-0.6],pose='listen',prop='receiver',sig=0,faces=[F(at=0,eyes='squint',brows='flat',mouth='line'),F(T=76,eyes='wide',brows='worried',mouth='shout')],pops=['T76'],sweat='T77')])
 # ===== 5 FOLGE + ESKALATION =====
-shot('s17',78,'study',NIGHT,'medium','whip',whipDir=1,camera=med([0.15,1.45,-1.95],-18,2.5,fov=46,f=.40),state=F(eagle='floor',year='1952'),
+shot('s17',78,'study',NIGHT,'medium','whip',whipDir=1,camera=med([0.22,1.45,-2.0],35,2.5,fov=46,f=.40,camDY=.3),state=F(eagle='floor',year='1952'),
      anim=[F(key='hole',**{'from':0.15,'to':1},T0=79,T1=85,ease='lin'),F(key='debrisT',**{'from':0,'to':2.2},T0=79,T1=86,ease='lin')],
-     actors=[F(id='tech',pos=[0.5,0,-1.85],poses=[F(at=0,pose='swingUp',frames=3),F(T=79,pose='swingDn',frames=3),F(T=81,pose='swingUp',frames=3),F(T=82,pose='swingDn',frames=3),F(T=84,pose='swingUp',frames=3),F(T=85,pose='swingDn',frames=3)],prop='hammer',
+     actors=[F(id='tech',pos=[0.5,0,-2.05],poses=[F(at=0,pose='swingUp',frames=3),F(T=79,pose='swingDn',frames=3),F(T=81,pose='swingUp',frames=3),F(T=82,pose='swingDn',frames=3),F(T=84,pose='swingUp',frames=3),F(T=85,pose='swingDn',frames=3)],prop='hammer',
               faces=[F(at=0,eyes='squint',brows='angry',mouth='grimace')],hits=['T79','T82','T85'])])
 shot('s18',86,'study',NIGHT,'wide',camera=F(**{'from':[0.9,1.65,1.6],'to':[0.8,1.65,1.35],'look':[0,1.35,-1.9],'fov':48}),state=F(eagle='floor',year='1952',hole=1),
      actors=[F(id='tech',pos=[0.45,0,-1.5],pose='stand',prop='hammer',propRot=2.6,faces=[F(at=0,eyes='dot',brows='worried',mouth='frown')],sweat=0.05),
@@ -86,13 +86,13 @@ shot('s24',124,'study',NIGHT,'insert',camera=F(**{'from':[0.35,1.9,-1.15],'to':[
 shot('s25',133,'study',NIGHT,'medium',camera=med(head('amb52',-0.15,-1.15),16,2.4,fov=44,f=.42,lookTo=[-0.05,1.75,-1.8]),state=F(eagle='wall',year='1952',xray=0.85,rings=[-0.1,1.35,-1.05]),
      actors=[F(id='amb52',pos=[-0.15,0,-1.15],pose='talk',faces=[F(at=0,eyes='dot',brows='raised',mouth='talk-a')],talk=[[0,1.5]])])
 shot('s26',140,'study',NIGHT,'insert',near=0.01,camera=F(**{'from':[0.14,2.22,-1.78],'to':[0.1,2.21,-1.9],'look':[0,2.2,-2.34],'fov':28}),state=F(eagle='wall',year='1952',xray=1.0,wobble=1.0,antGlow=0.5))
-shot('s27',143,'street','night-street','reveal',camera=F(**{'from':[3.6,3.9,-2.4],'to':[1.2,3.1,5.2],'look':[2.4,4.25,-4.9],'lookTo':[-2.4,2.8,1.4],'fov':44,'ease':'ios'}),state=F(beam=1,antGlow=1),anim=[F(key='echo',**{'from':0,'to':1},T0=145,T1=151,ease='ios')])
+shot('s27',143,'street','night-street','reveal',camera=F(**{'from':[4.6,3.7,0.6],'to':[1.2,3.1,5.6],'look':[2.4,4.25,-4.9],'lookTo':[-2.4,2.8,1.4],'fov':44,'ease':'ios'}),state=F(beam=1,antGlow=1),anim=[F(key='echo',**{'from':0,'to':1},T0=145,T1=151,ease='ios')])
 shot('s28',151,'listen','control-room-blue','medium','whip',whipDir=-1,camera=med(head('spy',0,-0.3),-10,1.85,fov=46,arc=-5),state=F(sig=1),
      actors=[F(id='spy',pos=[0,0,-0.3],pose='listen2',faces=[F(at=0,eyes='squint',brows='flat',mouth='line'),F(T=154,eyes='smug',brows='oneup',mouth='smirk'),F(T=158,eyes='happy',brows='raised',mouth='grin')],pops=['T158'])])
 # ===== 8 SCHLUSS =====
 shot('s29',159,'study',NIGHT,'insert',camera=F(**{'from':[0.55,1.6,-0.4],'to':[0.25,1.9,-1.2],'look':[0,2.07,-2.34],'fov':42,'fovTo':36}),state=Y52,
      anim=[F(key='xray',**{'from':0,'to':0.9},T0=159,T1=162,ease='ios'),F(key='antGlow',**{'from':0,'to':1},T0=162,T1=164,ease='oback')])
-shot('s30',165,'street','night-street','wide',camera=F(**{'from':[1.0,2.4,1.5],'to':[-5.5,6.0,10.0],'look':[2.4,4.0,-4.6],'lookTo':[0.6,3.0,-3.0],'fov':48,'ease':'ios'}),state=F(beam=1,echo=1,antGlow=1))
+shot('s30',165,'street','night-street','wide',camera=F(**{'from':[-1.2,3.0,4.2],'to':[-5.5,6.0,10.0],'look':[2.4,4.0,-4.6],'lookTo':[0.6,3.0,-3.0],'fov':48,'ease':'ios'}),state=F(beam=1,echo=1,antGlow=1))
 
 # ---- Umrechnen: T<n> -> relative Zeit ----
 def rel(v,t0):

@@ -50,9 +50,9 @@ print('VO aktiv',db(VO[a]),'| Musik unter Stimme',db(M[a]),'| Musik in Pausen',d
 raw=f'{D}/mix_raw.wav'
 subprocess.run(['ffmpeg','-v','error','-y','-f','f64le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_s24le',raw],input=mix.tobytes(),check=True)
 # loudnorm zweistufig auf -14 LUFS / -1.5 dBTP
-r=subprocess.run(['ffmpeg','-hide_banner','-i',raw,'-af','loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json','-f','null','-'],capture_output=True,text=True).stderr
+r=subprocess.run(['ffmpeg','-hide_banner','-i',raw,'-af','loudnorm=I=-14:TP=-3:LRA=11:print_format=json','-f','null','-'],capture_output=True,text=True).stderr
 j=json.loads(r[r.rindex('{'):r.rindex('}')+1])
-af=f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
+af=f"loudnorm=I=-14:TP=-3:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
 subprocess.run(['ffmpeg','-v','error','-y','-i',raw,'-af',af,'-ar','48000','-c:a','pcm_s16le',f'{D}/mix.wav'],check=True)
 r=subprocess.run(['ffmpeg','-hide_banner','-i',f'{D}/mix.wav','-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr
 print('\n'.join(l for l in r.splitlines()[-12:] if 'I:' in l or 'Peak:' in l or 'LRA:' in l))

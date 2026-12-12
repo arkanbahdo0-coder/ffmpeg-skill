@@ -276,6 +276,22 @@ SHP(beat, 'LOC', {k:'name', L:'LICHT', fov, a:[x,y,z], l0:[...], b:[...], l:[...
 
 **Wikimedia** ist in dieser Umgebung gesperrt. Für Wahrzeichen um Referenzfotos bitten.
 
+**Ink-Engine, erster Film „The Great Seal Bug“ (Dez. 2026):**
+- **Workflow:** `films/<slug>/build_film.py` erzeugt `film.json` aus Wortzeiten. Zeiten als `T<n>` = Beginn von Wort n; Shot-Start = Wortbeginn − 2 Frames.
+- **Auto-Kadrierung `med()`** (Kopfmitte = Fuß + 1,145 × Skala): Kopf bei ~38 % Bildhöhe, weit über dem Untertitelband (70 %). Hochformat ist schmal: horizontaler Bildwinkel ≈ vertikaler × 0,56. Zwei Figuren nebeneinander brauchen 3 m Abstand; besser hintereinander staffeln.
+- **Kadrier-Check im Builder** projiziert jeden Kopf bei u = 0,05/0,5/0,95 und warnt bei x∉[0,1;0,9] oder y∉[0,12;0,62]. Er fand 20 Fehler, bevor ein Bild gerendert war.
+- **Geometrie-Prüfer `tests/geo.mjs <film> <step> [von] [bis]`:** prüft Kamera im Raum, Füße am Boden, Schatten an, Mittelstrahl trifft Welt und Kopf verdeckt (Raycast Kamera → Kopf). Er fand einen Stuhl vor dem Gesicht und eine Kamera hinter der Wand. Er ist langsam (~1,7 s/Frame), deshalb Schritt 3 und nur geänderte Bereiche neu prüfen.
+- **Sets** stehen je an eigenem Weltursprung (60 m Abstand), nur das aktive ist sichtbar. Licht-Presets sind pro Set `set|preset`.
+- **Falle `lookAt` in Gruppen:** Ziel mit `parent.localToWorld()` umrechnen, sonst zeigt der Strahl ins Nichts.
+- **Falle additive Strahlen nahe der Kamera:** brennen das Bild weiß. Shader blendet unter 0,6–2,5 m aus; Kamerapfade nie entlang des Strahls legen.
+- **Falle Metall ohne Environment-Map** wird schwarz. Metalness ≤ 0,45.
+- **Falle Tag-Innenraum grau:** Hemisphären-Himmel warm (#ffe9cc) statt blau, Godrays-Opazität 0,1. Sonst liegt ein grauer Schleier quer über der Rückwand.
+- **Falle Makro auf zerlegtem Objekt:** Explosionsteile verdecken die Kamera. Für das Makro lieber eine eigene, ruhig liegende Kopie (`capsule`-Zustand) neben dem Vergleichsgegenstand.
+- **Falle JSON:** `.98` ohne führende Null ist ungültig.
+- **Stimme zu lang** (74 s Rohtake für 170 Wörter): `tools/tighten_short.py` kürzt Pausen (Satz 0,20 s, Komma 0,08 s, Beat 0,36 s) plus atempo 1,06 → 57 s.
+- **freesound:** `tools/fs_fetch.py spec.json` (SFX_OUT=Zielordner). Lange Suchbegriffe finden oft nichts; 2-Wort-Begriffe nehmen und Titel prüfen (z. B. kam „Kitchen Ambience“ für Straße).
+- **Render-Zeit:** 4 Worker ≈ 2 Bilder/s → 58 s Film ≈ 15 min.
+
 ---
 
 ## 6. Werkzeuge (Kurzreferenz)
@@ -352,4 +368,5 @@ SHP(beat, 'LOC', {k:'name', L:'LICHT', fov, a:[x,y,z], l0:[...], b:[...], l:[...
 |---|---|---|
 | Cheval | Short | fertig (kit/) |
 | Köpenick „The Shoemaker Who Arrested a Mayor“ | Longform 6:23 | v3 fertig und vom Nutzer hochgeladen. Quellen in `film/`, Frames nicht gesichert |
-| Ink-Stickmen-Engine (`engine-ink/`) | Short-Standard | Look-Test v1 fertig (`engine-ink/looktest/`). Nächster Schritt: Engine datengetrieben ausbauen (film.json), dann erster Film |
+| Ink-Stickmen-Engine (`engine-ink/`) | Short-Standard | Look-Test v1 fertig. Datengetriebener Player (`src/main.js`, film.json) mit 4 Sets, Licht-Presets, Übergängen, POV, Prüfern |
+| „The Great Seal Bug“ (`engine-ink/films/great-seal`, Branch `projekt-great-seal`) | Short 58 s | erster Ink-Film, siehe Abgabe-Nachricht |
