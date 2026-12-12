@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../node_modules/@fontsource/poppins/latin-800.css"><link rel="stylesheet" href="../node_modules/@fontsource/poppins/latin-700.css">
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+import {drawChar,POSES,CW,CH} from '../src/character.js';
+await document.fonts.load('800 74px Poppins');await document.fonts.load('700 30px Poppins');
+const film=await (await fetch('../films/great-seal/film.json')).json().catch(()=>null);
+const cast=film?film.cast:{};
+const tiles=[];const names=Object.keys(cast);
+const faces=[{eyes:'dot',mouth:'smile'},{eyes:'wide',brows:'worried',mouth:'shout'},{eyes:'smug',mouth:'smirk'},{eyes:'happy',brows:'raised',mouth:'grin'},{eyes:'side',brows:'oneup',mouth:'frown'},{eyes:'squint',brows:'angry',mouth:'grimace'},{eyes:'dot',mouth:'talk-a'},{eyes:'dot',mouth:'talk-o'}];
+const props=['secret','hammer','detector','receiver','eagle','capsule','phone',null];
+const poses=['read','swingUp','sweep','hold','give','holdUp','phone','talk'];
+names.forEach((n,i)=>tiles.push({cast:cast[n],face:faces[i%8],pose:POSES[poses[i%8]],prop:props[i%8],label:n}));
+for(let k=0;k<4;k++)tiles.push({cast:cast[names[0]],face:{eyes:'dot',mouth:'closed'},pose:POSES.walk,walk:{phase:k*Math.PI/2,dir:1},label:'walk '+k});
+tiles.push({cast:cast[names[0]],face:{eyes:'dot',mouth:'closed'},pose:POSES.walk,walk:{phase:.6,dir:0},label:'walk front'});
+tiles.push({cast:cast[names[0]],face:{eyes:'dot'},pose:POSES.sit,sit:true,label:'sit'});
+const C=6,TW=320,TH=480,out=document.createElement('canvas');out.width=C*TW;out.height=Math.ceil(tiles.length/C)*TH;const o=out.getContext('2d');o.fillStyle='#8a8f99';o.fillRect(0,0,out.width,out.height);
+const c=document.createElement('canvas');c.width=CW;c.height=CH;const x=c.getContext('2d');
+tiles.forEach((t,i)=>{drawChar(x,{...t,light:.6,sq:1});o.drawImage(c,(i%C)*TW,Math.floor(i/C)*TH,TW,TH);o.fillStyle='#fff';o.font='700 20px Poppins';o.fillText(t.label,(i%C)*TW+8,Math.floor(i/C)*TH+24)});
+window.SHOT=()=>out.toDataURL('image/jpeg',.9);window.READY=true;
+</script></body></html>

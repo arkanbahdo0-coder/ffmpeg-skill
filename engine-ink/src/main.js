@@ -1,86 +1,176 @@
-// Look-Test: eine Einstellung im Aktenarchiv. renderFrame(i) ist eine reine Funktion der Frame-Nummer.
+// Datengetriebener Player: liest films/<slug>/film.json, renderFrame(i) ist eine reine Funktion der Frame-Nummer.
+// Shots, Cast, Sets, Licht-Presets, Übergänge (cut, dissolve, whip, snapZoom mit Bewegungsunschärfe), Laufzyklus,
+// Lippenbewegung, Ink-Boil, Untertitel aus Wortzeiten, Tinten-Kreis am Ende.
 import * as THREE from 'three';
-import {buildRecords,godrays,ROOM} from './set_records.js';
-import {makeCharacter} from './character.js';
+import {makeCharacter,POSES,drawPOV} from './character.js';
 import {makePost} from './post.js';
-const W=1080,H=1920,FPS=30,q=new URLSearchParams(location.search);
-await document.fonts.load('800 74px Poppins');await document.fonts.load('700 30px Poppins');await document.fonts.ready;
+import {makeLighting} from './lights.js';
+import {boilUpdate,blob,rng} from './common.js';
+import {buildStudy} from './sets/study.js';
+const BUILDERS={study:buildStudy};
+try{const m=await import('./sets/hall.js');BUILDERS.hall=m.buildHall}catch(e){}
+try{const m=await import('./sets/street.js');BUILDERS.street=m.buildStreet}catch(e){}
+try{const m=await import('./sets/listen.js');BUILDERS.listen=m.buildListen}catch(e){}
+
+const q=new URLSearchParams(location.search);const slug=q.get('film')||'great-seal';
+const FILM=await (await fetch(`films/${slug}/film.json`)).json();
+const W=FILM.width||1080,H=FILM.height||1920,FPS=FILM.fps||30;
+const WORDS=FILM.words||(await (await fetch(`films/${slug}/${FILM.wordsFile}`)).json()).words;
+await document.fonts.load('800 74px Poppins');await document.fonts.load('700 30px Poppins');await document.fonts.load('800 150px Poppins');await document.fonts.ready;
 const renderer=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});renderer.setPixelRatio(1);renderer.setSize(W,H);
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.38;renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
 document.getElementById('stage').prepend(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x202028);
-const camera=new THREE.PerspectiveCamera(50,W/H,.05,60);
-// Licht: Preset "day-interior-window"
-const sunTo=new THREE.Vector3(1,.74,-.35).normalize();            // Richtung zur Sonne
-const sun=new THREE.DirectionalLight(0xfff1dc,3.2);sun.position.copy(sunTo).multiplyScalar(9);sun.target.position.set(0,0,-.6);
-sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:20});
-sun.shadow.bias=-.0004;sun.shadow.radius=3;sun.shadow.normalBias=.02;scene.add(sun,sun.target);
-scene.add(new THREE.HemisphereLight(0xcfe0ff,0x5a3a40,.75));
-const fill=new THREE.PointLight(0xbfd2ff,1.2,7,1.4);fill.position.set(-1.2,2.6,1.6);scene.add(fill);
-const set=buildRecords(scene);
-const rays=godrays(scene,sunTo.clone().negate(),{opacity:.2});
-const hero=makeCharacter(scene);hero.mesh.scale.setScalar(1.15);hero.sh.scale.setScalar(1.15);
-hero.mat.color.setRGB(1.16,1.12,1.07);              // Szenenlicht-Tönung (warm, sonniger Raum)
-if(q.get('dbg')==='sil'){hero.sh.material.colorWrite=true;hero.sh.material.color.set(0xff0000)}
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x101018);
+const camera=new THREE.PerspectiveCamera(45,W/H,.05,200);
+
+// ---- Sets + Licht (jedes Set an eigenem Weltursprung, nur das aktive ist sichtbar) ----
+const SETS={},LIGHTS={};
+FILM.sets.forEach((sd,i)=>{const o=new THREE.Vector3(...(sd.origin||[i*60,0,0]));const s=BUILDERS[sd.type](scene,o,sd.opts||{});s.G.visible=false;SETS[sd.id]=s;
+  for(const [pr,lo] of Object.entries(s.lighting)){LIGHTS[sd.id+'|'+pr]=makeLighting(scene,pr,{origin:o,...lo})}});
+// ---- Figuren-Pool ----
+const POOL=[];for(let i=0;i<6;i++){const c=makeCharacter(scene,{name:'a'+i});const b=blob(.7,.28,.5);scene.add(b);c.blob=b;c.show(false);b.visible=false;POOL.push(c)}
+// POV-Ebene (an der Kamera)
+scene.add(camera);const povC=document.createElement('canvas');povC.width=W;povC.height=H;const povX=povC.getContext('2d');const povT=new THREE.CanvasTexture(povC);povT.colorSpace=THREE.SRGBColorSpace;
+const povM=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:povT,transparent:true,alphaTest:.5,depthTest:false,depthWrite:false}));povM.renderOrder=999;povM.userData.noAO=true;povM.visible=false;camera.add(povM);
+function setPOV(s,t,lig){const p=s.pov;if(!p){povM.visible=false;return}const lt=t-s.t0;const d=.3;const h=2*d*Math.tan(camera.fov*Math.PI/360);povM.scale.set(h*W/H,h,1);povM.position.set(0,0,-d);
+  drawPOV(povX,W,H,{prop:p.prop,rot:(p.rot||0)+Math.sin(lt*2.1)*.02,t,sig:p.sig!=null?clamp((lt-p.sig)*3):0,lift:p.lift?E.oback(clamp(lt/.25)):0});povT.needsUpdate=true;povM.material.color.setRGB(...lig.P.tint.map(v=>Math.min(1,v)));povM.visible=true}
 const post=makePost(renderer,scene,camera,W,H,{ao:q.get('ao')!=='0',bloom:.5});
 const out2=document.createElement('canvas');out2.width=W;out2.height=H;const o2=out2.getContext('2d');
-function caption(text,scale,col){o2.save();o2.translate(W/2,1344);o2.scale(scale,scale);o2.font='800 74px Poppins';o2.textAlign='center';o2.textBaseline='middle';
+const acc=document.createElement('canvas');acc.width=W;acc.height=H;const ac=acc.getContext('2d');
+
+// ---- Helfer ----
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t;
+const E={lin:x=>x,ios:x=>.5-.5*Math.cos(Math.PI*clamp(x)),oback:x=>{x=clamp(x);const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)},
+  oexpo:x=>x>=1?1:1-Math.pow(2,-10*Math.max(0,x)),iexpo:x=>x<=0?0:Math.pow(2,10*clamp(x)-10),
+  nat:x=>{const u=clamp(x,-.3,1.3);const c=clamp(u);return .55*(.5-.5*Math.cos(Math.PI*c))+.45*c+(u-c)*.7}};
+const V3=a=>new THREE.Vector3(...a);
+const lerpA=(A,B,t)=>A.map((a,i)=>Array.isArray(a)?lerpA(a,B[i],t):lerp(a,B[i],t));
+const lerpPose=(A,B,t)=>({armL:lerpA(A.armL,B.armL,t),armR:lerpA(A.armR,B.armR,t)});
+function keyAt(list,lt){let cur=null;for(const k of list||[])if(lt>=k.at)cur=k;return cur}
+SHOTS_PREP();
+function SHOTS_PREP(){FILM.shots.forEach((s,i)=>{s.i=i;s.next=FILM.shots[i+1]||null;s.prev=FILM.shots[i-1]||null})}
+function shotAt(t){let s=FILM.shots[0];for(const x of FILM.shots)if(t>=x.t0-1e-6)s=x;return s}
+const TR_FR={dissolve:10,whip:5};
+
+// ---- Kamera ----
+function camFor(s,t){const c=s.camera,lt=t-s.t0,D=s.t1-s.t0;const u=lt/D;const e=(E[c.ease]||E.nat)(u);
+  const p=V3(c.from).lerp(V3(c.to||c.from),e);const l=V3(c.look).lerp(V3(c.lookTo||c.look),e);let fov=lerp(c.fov||45,c.fovTo||c.fov||45,e);
+  // Bogen (orbit) um den Blickpunkt
+  if(c.arc){const ang=(e-.5)*c.arc*Math.PI/180;const d=p.clone().sub(l);d.applyAxisAngle(new THREE.Vector3(0,1,0),ang);p.copy(l).add(d)}
+  if(c.snap){const k=(lt-c.snap.at)/((c.snap.frames||4)/FPS);if(k>=0){const se=E.oexpo(k);fov=lerp(fov,c.snap.fov,se);if(c.snap.look)l.lerp(V3(c.snap.look),se);if(c.snap.pos)p.lerp(V3(c.snap.pos),se)}}
+  const hh=c.handheld??1;const sd=s.i*1.37;
+  p.x+=(Math.sin(t*1.7+sd)*.006+Math.sin(t*3.1+sd*2)*.003)*hh;p.y+=Math.sin(t*2.3+1+sd)*.005*hh;l.x+=Math.sin(t*1.1+sd)*.004*hh;
+  return {p,l,fov,roll:c.roll||0}}
+
+// ---- Figuren je Shot ----
+function lightSide(toL){const right=new THREE.Vector3(1,0,0).applyQuaternion(camera.quaternion);return clamp(right.dot(toL)*1.4,-.9,.9)||.6}
+function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=false});
+  const lt=t-s.t0;(s.actors||[]).forEach((a,i)=>{const ch=POOL[i];const cast=FILM.cast[a.id];const sc=(a.scale||cast.scale||1)*1.15;
+    let pos=V3(a.pos);let walk=null;
+    if(a.walk){const [w0,w1]=a.walk.t;const k=clamp((lt-w0)/(w1-w0));const ek=a.walk.ease?E[a.walk.ease](k):k;pos=V3(a.walk.from).lerp(V3(a.walk.to),ek);
+      const dist=V3(a.walk.from).distanceTo(V3(a.walk.to))*ek;const moving=lt>w0&&lt<w1;
+      if(moving||a.walk.always){const sp=V3(a.walk.to).sub(V3(a.walk.from));const pr=sp.clone().project(camera).x-new THREE.Vector3().project(camera).x;
+        const cr=new THREE.Vector3(1,0,0).applyQuaternion(camera.quaternion);const sdir=clamp(cr.dot(sp.clone().normalize())*1.6,-1,1);
+        walk={phase:dist/(.55*sc)*Math.PI,dir:Math.abs(sdir)>.35?sdir:0,amp:1}}}
+    const wp=pos.clone().add(set.origin);
+    // Pose (Snap über 4 Frames mit easeOutBack)
+    const pk=a.poses||[{at:0,pose:a.pose||'stand'}];let pi=-1;for(let k=0;k<pk.length;k++)if(lt>=pk[k].at)pi=k;pi=Math.max(0,pi);
+    const P1=POSES[pk[pi].pose]||POSES.stand;let pose=P1;
+    if(pi>0){const P0=POSES[pk[pi-1].pose]||POSES.stand;const k=(lt-pk[pi].at)/((pk[pi].frames||4)/FPS);if(k<1)pose=lerpPose(P0,P1,E.oback(k))}
+    if(walk&&(pk[pi].pose==='walk'||!a.poses)){const sw=Math.sin(walk.phase)*60;pose={armL:[[0,0],[-60+sw*.5,120],[-22+sw,225]],armR:[[0,0],[60-sw*.5,120],[22-sw,225]]}}
+    // Gesicht (Sofortwechsel), Blinzeln
+    const fk=keyAt(a.faces,lt)||{eyes:'dot',mouth:'line'};const face={...fk};
+    const bs=rng(i*31+s.i*7)();const bp=2.6+bs*1.2;if(((lt+bs*2)%bp)<2/FPS&&['dot','smug','side'].includes(face.eyes))face.eyes='sleep';
+    // Lippenbewegung: in talk-Fenstern wechselt der Mund ~9x/s (deterministisch, vokal/konsonant-artig)
+    for(const [a0,a1] of a.talk||[])if(lt>=a0&&lt<a1){const k=Math.floor((lt-a0)*9);const rr=rng(k*13+i*101+s.i*977)();face.mouth=['talk-a','talk-e','talk-o','closed','talk-a','closed'][Math.floor(rr*6)]}
+    // Squash: Atmen + Aufprall/Hit
+    let sq=1+.015*Math.sin(lt*2*Math.PI*.4+i);
+    for(const h of a.hits||[]){const f=(lt-h)*FPS;if(f>=0&&f<2)sq=.86;else if(f>=2&&f<6)sq=lerp(1.08,sq,(f-2)/4)}
+    for(const h of a.pops||[]){const f=(lt-h)*FPS;if(f>=0&&f<3)sq=lerp(1,1.14,f/3);else if(f>=3&&f<8)sq=lerp(1.14,sq,E.oback((f-3)/5))}
+    const prk=keyAt(a.props,lt);
+    ch.show(true);ch.place(wp,camera,lig.preset==='stage-spot'?lig.key.position.clone().sub(wp).normalize():lig.toLight,sc);
+    const P=lig.P;ch.mat.color.setRGB(...P.tint);
+    ch.draw({cast,sq,tilt:a.tilt||0,pose,face,walk,sit:a.sit,light:lightSide(lig.toLight),rim:a.rim===false?null:P.rim,
+      prop:prk?prk.prop:a.prop,propRot:prk?prk.rot||0:a.propRot||0,propBehind:a.propBehind,
+      sweat:a.sweat!=null&&lt>=a.sweat?(lt-a.sweat)*FPS:null,sig:a.sig?clamp((lt-a.sig)*3):0,t,thumb:a.thumb&&lt>=a.thumb});
+    ch.blob.visible=a.blob!==false;ch.blob.position.set(wp.x,set.origin.y+(a.floorY||0)+.006,wp.z);ch.blob.scale.setScalar(sc)})}
+
+// ---- Zustand des Sets zum Zeitpunkt (state + anim) ----
+function stateAt(s,lt){const st={...(s.state||{})};for(const k of s.stateKeys||[])if(lt>=k.at)Object.assign(st,k.set);
+  for(const a of s.anim||[]){const k=clamp((lt-a.t0)/(a.t1-a.t0));st[a.key]=lerp(a.from,a.to,(E[a.ease]||E.ios)(k))}return st}
+
+// ---- einen Shot zum Zeitpunkt t rendern (ohne Untertitel) ----
+let curSet=null,curLight=null;
+function renderShot(s,t,extra={}){const set=SETS[s.set];const lig=LIGHTS[s.set+'|'+s.lighting];
+  if(!lig)throw new Error('no lighting '+s.set+'|'+s.lighting);
+  for(const k in SETS)SETS[k].G.visible=(k===s.set);for(const k in LIGHTS)LIGHTS[k].visible=(LIGHTS[k]===lig);
+  const c=camFor(s,t);const p=c.p.clone().add(set.origin),l=c.l.clone().add(set.origin);
+  camera.position.copy(p);camera.fov=c.fov;camera.near=s.near||.05;camera.updateProjectionMatrix();camera.up.set(0,1,0);camera.lookAt(l);
+  if(c.roll)camera.rotateZ(c.roll*Math.PI/180);
+  if(extra.yaw)camera.rotateY(extra.yaw);
+  const lt=t-s.t0;set.apply(stateAt(s,lt),t,s.lighting,camera,lt);
+  setupActors(s,t,lig,set);setPOV(s,t,lig);
+  const P=lig.P;renderer.toneMappingExposure=(s.exposure||P.exposure);scene.background=new THREE.Color(P.bg);
+  post.bloom.strength=s.bloom??P.bloom;const gu=post.grade.uniforms;const g=P.grade;
+  gu.lift.value.set(...g.lift);gu.gain.value.set(...g.gain);gu.sat.value=g.sat;gu.warm.value.set(...g.warm);gu.cool.value.set(...g.cool);gu.vig.value=g.vig;
+  post.comp.render();}
+
+// Shot + Übergänge + Bewegungsunschärfe in die 2D-Akkumulation
+function blurPass(fn,n){for(let k=0;k<n;k++){fn(k/n);ac.globalAlpha=1/(k+1);ac.drawImage(renderer.domElement,0,0)}ac.globalAlpha=1}
+function composeAt(t,i){const s=shotAt(t);const lt=t-s.t0;const dt=1/FPS;
+  // Whip aus diesem Shot heraus (letzte Frames) / in diesen Shot hinein (erste Frames)
+  const nx=s.next;const WF=TR_FR.whip/FPS;
+  if(nx&&nx.transitionIn==='whip'&&t>nx.t0-WF){const k=(t-(nx.t0-WF))/WF;const dir=nx.whipDir||1;
+    blurPass(f=>renderShot(s,t+f*dt,{yaw:-dir*E.iexpo(k+f/TR_FR.whip)*1.0}),5);return}
+  if(s.transitionIn==='whip'&&lt<WF){const k=lt/WF;const dir=s.whipDir||1;
+    blurPass(f=>renderShot(s,t+f*dt,{yaw:dir*(1-E.oexpo(k+f/TR_FR.whip))*1.0}),5);return}
+  // Snap-Zoom: 4 Frames mit Unschärfe
+  const sn=s.camera.snap;if(sn&&lt>=sn.at&&lt<sn.at+(sn.frames||4)/FPS){blurPass(f=>renderShot(s,t+f*dt),5);return}
+  if(s.blur){blurPass(f=>renderShot(s,t+f*dt),s.blur);return}
+  renderShot(s,t);ac.globalAlpha=1;ac.drawImage(renderer.domElement,0,0);
+  // Überblendung: vorheriger Shot läuft weiter und wird ausgeblendet
+  const DF=(s.dissolveFrames||TR_FR.dissolve)/FPS;
+  if(s.transitionIn==='dissolve'&&s.prev&&lt<DF){const a=1-lt/DF;o2.drawImage(acc,0,0);renderShot(s.prev,t);ac.drawImage(renderer.domElement,0,0);
+    ac.globalAlpha=1-a;ac.drawImage(o2.canvas,0,0);ac.globalAlpha=1}}
+
+// ---- Untertitel ----
+const EMPH=new Set(FILM.captions?.emph||[]);
+function caption(text,scale,col){o2.save();o2.translate(W/2,FILM.captions?.y||1344);o2.scale(scale,scale);o2.font='800 74px Poppins';o2.textAlign='center';o2.textBaseline='middle';
   o2.lineJoin='round';o2.lineWidth=18;o2.strokeStyle='#000';o2.shadowColor='rgba(0,0,0,.45)';o2.shadowOffsetY=4;o2.shadowBlur=6;o2.strokeText(text,0,4);
   o2.shadowColor='transparent';o2.fillStyle=col;o2.fillText(text,0,4);o2.restore()}
+function wordAt(t){let w=null,wi=-1;WORDS.forEach((x,i)=>{if(t>=x.start-.0001){w=x;wi=i}});if(w&&FILM.captions?.hideAfter!=null&&t>FILM.captions.hideAfter)return [null,-1];return [w,wi]}
 
-// ---- Timeline (3,2 s) ----
-const WORDS=[['Every',0],['morning,',.30],['he',.72],['stamped',.88],['the',1.30],['same',1.44],['form.',1.72],['Again.',2.30,1]];
-const DUR=3.2, HIT=2.30, STAMP=.88;
-const ease={ios:x=>.5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,x))),
-  oback:x=>{x=Math.min(1,Math.max(0,x));const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)},
-  oexpo:x=>x>=1?1:1-Math.pow(2,-10*Math.max(0,x))};
-const lerp=(a,b,t)=>a+(b-a)*t, lerpA=(A,B,t)=>A.map((a,i)=>Array.isArray(a)?lerpA(a,B[i],t):lerp(a,B[i],t)),lerpP=(A,B,t)=>({armL:lerpA(A.armL,B.armL,t),armR:lerpA(A.armR,B.armR,t)});
-const POSE={
-  raise:{armL:[[0,0],[-95,110],[-12,212]],armR:[[0,0],[110,20],[150,-150]]},
-  stamp:{armL:[[0,0],[-95,110],[-12,212]],armR:[[0,0],[150,-30],[260,120]]},
-  shock:{armL:[[0,0],[-90,-70],[-150,-250]],armR:[[0,0],[90,-70],[160,-250]]}};
-function poseAt(t){ // Pose-zu-Pose mit 4-Frame-Snap (easeOutBack)
-  const k=4/FPS;
-  if(t<STAMP)return POSE.raise;
-  if(t<HIT)return lerpP(POSE.raise,POSE.stamp,ease.oback((t-STAMP)/k));
-  return lerpP(POSE.stamp,POSE.shock,ease.oback((t-HIT)/k))}
-function faceAt(t){
-  if(t>=HIT)return {eyes:'wide',brows:'worried',mouth:'shout'};
-  if(t>=1.30)return {eyes:'dot',brows:'flat',mouth:'smirk',look:.6};
-  if(t>=STAMP)return {eyes:'happy',brows:'raised',mouth:'grin'};
-  if(t>.55&&t<.62)return {eyes:'sleep',brows:'flat',mouth:'smirk'};   // Blinzeln (2 Frames)
-  return {eyes:'smug',brows:'flat',mouth:'smirk'}}
-function squashAt(t){
-  const idle=1+.015*Math.sin(t*2*Math.PI*.4);
-  const hitF=(t-(STAMP+4/FPS))*FPS;            // Aufprall des Stempels
-  if(hitF>=0&&hitF<2)return .85;if(hitF>=2&&hitF<5)return lerp(1.06,idle,(hitF-2)/3);
-  const sF=(t-HIT)*FPS;if(sF>=0&&sF<3)return lerp(1,1.14,sF/3);if(sF>=3&&sF<8)return lerp(1.14,idle,ease.oback((sF-3)/5));
-  return idle}
-// Kamera: langsamer Push mit leichtem Bogen, dann Snap-Zoom auf das Schlagwort
-const C0=new THREE.Vector3(-1.2,1.15,2.45),C1=new THREE.Vector3(-.85,1.12,1.55),L0=new THREE.Vector3(.0,1.0,-.85),L1=new THREE.Vector3(-.1,1.08,-.8),LH=new THREE.Vector3(-.3,1.3,-.75);
-function camAt(t){const u=ease.ios(t/HIT);const p=C0.clone().lerp(C1,u);p.x+=Math.sin(u*Math.PI)*.08;
-  let l=L0.clone().lerp(L1,u),fov=52;
-  const s=ease.oexpo((t-HIT)/(4/FPS));if(t>=HIT){l.lerp(LH,s*.45);fov=lerp(52,44,s);p.lerp(LH,.04*s)}
-  // Handkamera-Schweben (deterministisch)
-  p.x+=Math.sin(t*1.7)*.006+Math.sin(t*3.1)*.003;p.y+=Math.sin(t*2.3+1)*.005;
-  return {p,l,fov}}
-const HERO=new THREE.Vector3(-.3,0,-.75);
-// Kontaktschatten unter den Füßen (weich, zusätzlich zum echten Schlagschatten)
-{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(20,12,10,.55)');g.addColorStop(1,'rgba(20,12,10,0)');x.fillStyle=g;x.fillRect(0,0,128,128);
- const m=new THREE.Mesh(new THREE.PlaneGeometry(.75,.28),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(HERO.x,.004,HERO.z);m.userData.noAO=true;scene.add(m)}
-window.renderFrame=function(i){const t0=performance.now();const t=i/FPS;
-  const c=camAt(t);if(q.get('dbg')==='top'){c.p.set(-.9,2.6,.6);c.l.set(-1.1,0,-.9);c.fov=70}camera.position.copy(c.p);camera.fov=c.fov;camera.updateProjectionMatrix();camera.lookAt(c.l);
-  hero.place(HERO,camera,sunTo);
-  hero.draw({sq:squashAt(t),tilt:t>=HIT?-.03:0,pose:poseAt(t),face:faceAt(t),sweat:t>=HIT+.1?(t-HIT-.1)*FPS:null,
-    light:.65,rim:'rgba(255,214,150,0.95)',outfit:'#2fb5a6',hair:'#3a2a22',tag:'CLERK',prop:'stamp',propRot:t>=HIT?.5:0});
-  set.mark.visible=t>=STAMP+4/FPS;
-  rays.update(t);
-  post.grade.uniforms.seed.value=i*1.618;
-  post.comp.render();
-  // Untertitel: ein Wort, Pop-in über 4 Frames
-  let w=null;for(const x of WORDS)if(t>=x[1])w=x;
-  o2.drawImage(renderer.domElement,0,0);
-  if(w){const f=(t-w[1])*FPS;const s=f<4?lerp(.6,1,ease.oback(f/4)):1;caption(w[0],s*(w[2]?1.15:1),w[2]?'#ffd84a':'#fff')}
-  window.LASTMS=performance.now()-t0;return out2.toDataURL('image/jpeg',.95)};
-window.FRAMES=Math.round(DUR*FPS);window.READY=true;
+// ---- Tinten-Kreis (Iris) ----
+function iris(t){const I=FILM.iris;if(!I||t<I.t0)return;const k=clamp((t-I.t0)/I.dur);const s=shotAt(t);const set=SETS[s.set];
+  const tp=V3(I.target).add(set.origin).project(camera);const cx=(tp.x*.5+.5)*W,cy=(-tp.y*.5+.5)*H;
+  const R0=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))*1.05;const rad=R0*(1-E.ios(k));
+  o2.save();o2.fillStyle='#0d0a09';o2.beginPath();o2.rect(0,0,W,H);
+  const r=rng(Math.floor(t*FPS/2)*17);const N=64;for(let j=N;j>=0;j--){const a=j/N*Math.PI*2;const rr=Math.max(0,rad*(1+(r()-.5)*.018));o2.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}
+  o2.fill('evenodd');if(rad>2){o2.strokeStyle='#231a17';o2.lineWidth=14;o2.beginPath();o2.arc(cx,cy,rad,0,7);o2.stroke()}o2.restore()}
+
+window.renderFrame=function(i,{noCaption=false}={}){const t0=performance.now();const t=i/FPS;
+  boilUpdate(i);post.grade.uniforms.seed.value=i*1.618;
+  composeAt(t,i);
+  o2.globalAlpha=1;o2.drawImage(acc,0,0);
+  if(FILM.flash)for(const f of FILM.flash){const k=(t-f.t)*FPS;if(k>=0&&k<(f.frames||2)){o2.fillStyle=f.color||'#fff';o2.globalAlpha=.85*(1-k/(f.frames||2));o2.fillRect(0,0,W,H);o2.globalAlpha=1}}
+  iris(t);
+  const [w,wi]=wordAt(t);
+  if(w&&!noCaption&&q.get('cap')!=='0'){const f=(t-w.start)*FPS;const em=EMPH.has(wi);const sc=f<4?lerp(.6,1,E.oback(f/4)):1;caption(w.text,sc*(em?1.15:1),em?'#ffd84a':'#fff')}
+  window.LASTMS=performance.now()-t0;return out2.toDataURL('image/jpeg',.93)};
+window.shotInfo=(i)=>{const s=shotAt(i/FPS);return {id:s.id,set:s.set,lighting:s.lighting,size:s.size}};
+window.FILM=FILM;window.FRAMES=Math.round(FILM.duration*FPS);window.READY=true;
+// ---- QS-Hilfen (Geometrie) ----
+window.qa=function(i){const t=i/FPS;const s=shotAt(t);renderShot(s,t);const set=SETS[s.set];const p=camera.position.clone().sub(set.origin);const R=set.R;
+  const inside=R?(p.x>R.x0+.05&&p.x<R.x1-.05&&p.z>R.z0+.05&&p.z<R.z1-.05&&p.y>.05&&p.y<R.h-.05):true;
+  const outdoor=!!set.outdoor;const lig=LIGHTS[s.set+'|'+s.lighting];
+  const vis=o=>{for(let q=o;q;q=q.parent)if(!q.visible)return false;return true};
+  const solid=h=>{const o=h.object,m=o.material;if(!o.isMesh||o.userData.noAO||!vis(o))return false;const ms=Array.isArray(m)?m:[m];return ms.some(x=>x&&!(x.transparent&&x.opacity<.6)&&x.blending!==THREE.AdditiveBlending&&!x.isShaderMaterial)};
+  const rc=new THREE.Raycaster();
+  const actors=(s.actors||[]).map((a,k)=>{const ch=POOL[k];const y=ch.mesh.position.y-set.origin.y;
+    const hd=ch.mesh.position.clone().add(new THREE.Vector3(0,1.145*ch.mesh.scale.y,0));const dir=hd.clone().sub(camera.position);const dist=dir.length();rc.set(camera.position,dir.normalize());rc.near=camera.near;rc.far=dist-.25;
+    const hit=rc.intersectObject(set.G,true).find(solid);
+    return {id:a.id,y:+y.toFixed(3),floor:a.floorY||0,vis:ch.mesh.visible,occluder:hit?(hit.object.name||hit.object.geometry.type)+'@'+hit.distance.toFixed(2):null}});
+  // leere Welt: Mittelstrahl muss etwas treffen (außen: Himmel zählt)
+  rc.set(camera.position,new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion));rc.near=0;rc.far=200;const ch0=rc.intersectObject(set.G,true).find(h=>vis(h.object));
+  return {shot:s.id,inside:outdoor?true:inside,cam:p.toArray().map(v=>+v.toFixed(2)),actors,shadow:lig.key.castShadow&&lig.G.visible,center:ch0?+ch0.distance.toFixed(2):null}};
