@@ -8,10 +8,18 @@ const mv=(k,a)=>{for(let i=0;i<3;i++){p[i]+=f[i]*k[0]*a+r[i]*k[1]*a;l[i]+=r[i]*k
 if(t<T0){mv([.9,.5,.05],t-T0)}
 if(t>s.tl){const x=t-s.tl,a=x*x/(x+(s.k0||.35));mv(s.dr||[.1,.1,0],a);if(s.orb){const an=s.orb*a,dx=p[0]-l[0],dz=p[2]-l[2],c=Math.cos(an),sn=Math.sin(an);p[0]=l[0]+dx*c-dz*sn;p[2]=l[2]+dx*sn+dz*c}}
 // Ab Kapitel 2: ständige Grundbewegung (Orbit + leichter Push), damit kein Shot steht wie im Ziel-Look
-if(s.t>=32.3&&!s.calm){const x=t-s.t,sg=hs(Math.round(s.t*10),7)<.5?-1:1,OD=window.KOUT&&KOUT[s.loc],an=sg*.6*Math.tanh((s.ob??(OD?.8:.55))*x/.6),dx=p[0]-l[0],dz=p[2]-l[2],c=Math.cos(an),sn=Math.sin(an);p[0]=l[0]+dx*c-dz*sn;p[2]=l[2]+dx*sn+dz*c;
-const k=Math.min(OD?.3:.25,(s.pu??(OD?.16:.13))*x);for(let i=0;i<3;i++)p[i]+=(l[i]-p[i])*k}
+if(s.t>=32.3){const x=Math.max(0,t-s.t),sd=Math.round(s.t*10),OD=window.KOUT&&KOUT[s.loc],dd=Math.max(.5,Math.hypot(p[0]-l[0],p[1]-l[1],p[2]-l[2]));
+if(!s.calm){const Dn=Math.max(1,(s.e||s.t+2.5)-s.t),u=Math.min(1.2,x/Dn),g=u*(1.25-.25*u)/1.0,sg=hs(sd,7)<.5?-1:1,
+ lat=(s.ob!==undefined?s.ob*1.3:(OD?1.1:.6))*Math.min(1.4,Dn/2.4),an=sg*Math.min(.3,lat/dd)*g,dx=p[0]-l[0],dz=p[2]-l[2],c=Math.cos(an),sn=Math.sin(an);p[0]=l[0]+dx*c-dz*sn;p[2]=l[2]+dx*sn+dz*c;
+ const k=Math.min(Math.min(.14,.75/dd),(s.pu!==undefined?s.pu*.6:(OD?.1:.08))*Dn*g/2);for(let i=0;i<3;i++)p[i]+=(l[i]-p[i])*k}
+// Handkamera: leises, langsames Schweben (mehrere Sinus, je Shot anders), Blickpunkt wandert mit
+const ph=hs(sd,3)*6.28,ha=(s.calm?.5:1)*Math.min(.035,.012*dd),hb=Math.min(.05,.008*dd)*(s.calm?.5:1);
+p[0]+=ha*(Math.sin(t*1.31+ph)+.5*Math.sin(t*2.17+ph*1.7));p[1]+=ha*.7*(Math.sin(t*1.07+ph*2.3)+.4*Math.sin(t*2.9+ph));p[2]+=ha*.6*Math.sin(t*.83+ph*.6);
+l[0]+=hb*Math.sin(t*.71+ph*1.4);l[1]+=hb*.8*Math.sin(t*.93+ph*2.1)}
 return{p,l}}
 function camAt(t,fi){let si=0;if(fi!==undefined)si=fi;else SH.forEach((s,i)=>{if(t>=s.t)si=i});const s=SH[si],ox=OX[s.loc],C=camRaw(s,t);
+const RM=window.ROOMS&&ROOMS[s.loc];if(RM&&!s.free&&s.t>=32.3){const sc=(v,lo,hi,m)=>{const a=lo+2*m,b=hi-2*m;if(v<a)v=a-m*(1-Math.exp(-(a-v)/m));if(v>b)v=b+m*(1-Math.exp(-(v-b)/m));return v};
+ C.p[0]=sc(C.p[0],RM.X0+.08,RM.X1-.08,.17);C.p[1]=sc(C.p[1],-50,RM.HH-.1,.15);C.p[2]=sc(C.p[2],RM.Z0+.08,RM.Z1-.1,.17)}
 return{si,s,ox,p:[C.p[0]+ox,C.p[1],C.p[2]],l:[C.l[0]+ox,C.l[1],C.l[2]]}}
 // ---------- Render nach Zeit t ----------
 const hs=(i,k)=>{const v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v)};

@@ -16,11 +16,12 @@ x.beginPath();x.ellipse(0,0,26,46,0,0,7);x.fill();x.beginPath();x.arc(0,-56,17,0
 for(const d of[-1,1]){x.beginPath();x.moveTo(d*16,-26);for(let i=0;i<6;i++){x.lineTo(d*(40+i*14),-58+i*16);x.lineTo(d*(30+i*12),-40+i*16)}x.lineTo(d*14,20);x.fill();x.beginPath();x.moveTo(d*8,40);x.lineTo(d*30,70);x.lineTo(d*14,70);x.lineTo(d*2,50);x.fill()}
 x.beginPath();x.moveTo(-14,40);x.lineTo(0,82);x.lineTo(14,40);x.fill();x.fillStyle='#e8b830';x.beginPath();x.moveTo(12,-58);x.lineTo(30,-52);x.lineTo(14,-46);x.fill();x.restore()}
 // Raum mit Fenstern in der linken Wand (Sonne kommt von links wie in der Stadtkasse)
-function room(k,o){const g=new THREE.Group();g.position.x=OX[k];g.visible=false;S.add(g);G[k]=g;const {X0,X1,Z0,Z1,HH}=o;
+window.ROOMS={};function room(k,o){ROOMS[k]=o;const g=new THREE.Group();g.position.x=OX[k];g.visible=false;S.add(g);G[k]=g;const {X0,X1,Z0,Z1,HH}=o;
 const wM=M(0xffffff,{map:o.wall}),fl=new THREE.Mesh(new THREE.PlaneGeometry(X1-X0+8,Z1-Z0),M(0xffffff,{map:o.floor}));fl.rotation.x=-Math.PI/2;fl.position.set((X0+X1)/2+4,0,(Z0+Z1)/2);fl.receiveShadow=true;g.add(fl);
 const wall=(w,h,d,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),wM);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;g.add(m);return m};
 const D=o.door;if(D){wall(D[0]-X0,HH,.2,(X0+D[0])/2,HH/2,Z0-.1);wall(X1-D[1],HH,.2,(D[1]+X1)/2,HH/2,Z0-.1);wall(D[1]-D[0],HH-D[2],.2,(D[0]+D[1])/2,(HH+D[2])/2,Z0-.1)}else wall(X1-X0,HH,.2,(X0+X1)/2,HH/2,Z0-.1);
-wall(.3,HH,Z1-Z0,X1+.15,HH/2,(Z0+Z1)/2);
+wall(.3,HH,Z1-Z0,X1+.15,HH/2,(Z0+Z1)/2);{const fw=new THREE.Mesh(new THREE.PlaneGeometry(X1-X0+.6,HH+.4),wM);fw.rotation.y=Math.PI;fw.position.set((X0+X1)/2,HH/2,Z1);fw.receiveShadow=true;g.add(fw);
+if(D){const bd=new THREE.Mesh(new THREE.BoxGeometry(D[1]-D[0]+1.4,HH,3.2),new THREE.MeshLambertMaterial({map:o.wall,color:0x8a8a8a,side:THREE.BackSide}));bd.position.set((D[0]+D[1])/2,HH/2,Z0-1.8);g.add(bd)}}
 const ce=new THREE.Mesh(new THREE.BoxGeometry(X1-X0+8,.2,Z1-Z0),M(o.ceil||0xf0e2c8));ce.position.set((X0+X1)/2+4,HH+.1,(Z0+Z1)/2);ce.castShadow=ce.receiveShadow=true;g.add(ce);
 const sill=o.sill||1,top=o.top||HH-.8,W=o.win||[];let zc=Z0;const lw=(z0,z1,y0,y1)=>{if(z1-z0>.01&&y1-y0>.01){const m=wall(.3,y1-y0,z1-z0,X0-.15,(y0+y1)/2,(z0+z1)/2)}};
 W.forEach(([a,b])=>{lw(zc,a,0,HH);lw(a,b,0,sill);lw(a,b,top,HH);zc=b});lw(zc,Z1,0,HH);

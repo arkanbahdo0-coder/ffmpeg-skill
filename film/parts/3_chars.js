@@ -201,7 +201,7 @@ let wsx=1;for(let o=c.m;o;o=o.parent)wsx*=o.scale.x;const stride=Math.max(.05,2*
 const gp=VM==='side'?P0:P0f,SDV=VM==='side',BKV=VM==='back';
 // Körper: Atmen, Gewichtsverlagerung, Stauchen beim Posenwechsel
 const sq=1-.07*Math.exp(-10*dtp)*Math.cos(dtp*20);const sy=(1+.022*br)*sq;c.b.scale.set((1-.012*br)*(SDV?dir:1),sy,1);
-const [wx,wz]=POS[id];const bob=mv?Math.abs(Math.cos(gp))*(pose==='run'?.09:.05):.012*(.5+.5*Math.sin(6.283*t/3.1+ph+1));
+const [wx,wz]=POS[id];const bob=mv?(VM==='side'?0:Math.pow(Math.abs(Math.sin(gp)),1.4)*(pose==='run'?.09:.04)):.012*(.5+.5*Math.sin(6.283*t/3.1+ph+1));
 c.m.visible=true;c.m.position.set(wx,bob+(e[5]||0)+(e[6]||0)*(t-s.t),wz);c.b.material.map=(SDV?BT[id].side:BKV?BT[id].back:null)||BT[id][texKey(pose)]||BT[id][Object.keys(BT[id])[0]];
 c.h.scale.x=SDV?dir:1;c.h.material.map=BKV&&c.hb?c.hb:c.hf;c.f.visible=!BKV;if(c.fe)c.fe.visible=!SDV&&!BKV;if(c.pf)c.pf.visible=SDV;if(c.ho)c.ho.visible=s.k==='basket';
 if(pose==='trip'){const k=cl01((t-tp)/.55);c.m.position.y+=.32*Math.sin(Math.PI*k)}if(pose==='belly')c.m.position.y+=.03*Math.abs(Math.sin(t*15+ph));
@@ -210,19 +210,21 @@ const kk=Math.exp(-6*Math.min(dtp,dtf));c.m.rotation.z=.05*kk*Math.sin(Math.min(
 const X=v=>(v-512)*U,Y=v=>(2048-v)*U*sy;
 // Beine mit Hüfte, Knie, Fuß. Gehen/Rennen: Phase folgt dem zurückgelegten Weg (Standfuß rutscht nicht), Hüfte als Dreieckswelle, Knie beugt sich in der Schwungphase.
 // Stehen: Gewicht verlagert sich langsam, Knie federn leicht, Füße bleiben stehen.
-{const lw=mv,st=legKey(pose)==='stand';
+{const lw=mv,st=legKey(pose)==='stand';let DROP=0;if(lw&&SDV){const L=Lt+Ls;[0,Math.PI].forEach(po=>{const p=P0+po;if(Math.sin(p)>=0){const hx=L*Math.sin(Ah*1.05*Math.cos(p))*.93;DROP=Math.max(DROP,Math.hypot(hx,615)-(L-2))}})}c.LL.__D=c.LR.__D=DROP;
 const w=Math.sin(t*1.25+ph),fl=.5+.5*Math.sin(6.283*t/3.1+ph);
 [['LL',SDV?500:450,0,-1],['LR',SDV?524:574,Math.PI,1]].forEach(([k,hx,po,sd])=>{const G=c[k];const on=lw||st;Object.values(G).forEach(q=>q.visible=on);if(!on)return;
 const hp=[hx,1330];let kp,fp,fx;
-if(lw&&!SDV){const p=P0f+po,lf=Math.max(0,Math.sin(p));fp=[sd<0?432:592,1945-(BKV?105:70)*lf];kp=[(hp[0]+fp[0])/2+sd*(14+26*lf),1640-(BKV?20:62)*lf];fx=sd*22}
-else if(lw){const p=P0+po,th=Ah*tri(p),kb=Ak*Math.max(0,Math.cos(p))+(RN?.25:.08);kp=[hp[0]+Lt*Math.sin(th)*dir,hp[1]+Lt*Math.cos(th)];const sa=th-kb;fp=[kp[0]+Ls*Math.sin(sa)*dir,kp[1]+Ls*Math.cos(sa)];fx=22*dir}
+if(lw&&!SDV){const p=P0f+po,sw=Math.max(0,Math.sin(p)),lf=Math.pow(sw,.85),stc=Math.max(0,-Math.sin(p)),ld=Math.max(0,Math.sin(2*p+Math.PI))*(Math.sin(p)<0?1:0);fp=[(sd<0?436:588)-sd*10*lf,1945-(BKV?125:105)*lf];kp=[(hp[0]+fp[0])/2+sd*(12+30*lf+8*ld),1640-(BKV?40:118)*lf+10*ld];fx=sd*22}
+else if(lw){const p=P0+po,sp=Math.sin(p),L=Lt+Ls,hx=L*Math.sin(Ah*1.05*Math.cos(p))*.93*dir,swg=Math.max(0,-sp),lh=(RN?250:150)*Math.pow(swg,1.3);
+const DD=G.__D||0;let ft=[hp[0]+hx-(RN?40:25)*swg*dir,1945-DD-lh];let dx=ft[0]-hp[0],dy=ft[1]-hp[1],d=Math.hypot(dx,dy);const dm=L-2;if(d>dm){dx*=dm/d;dy*=dm/d;d=dm;ft=[hp[0]+dx,hp[1]+dy]}
+const a=(Lt*Lt-Ls*Ls+d*d)/(2*d),hh=Math.sqrt(Math.max(0,Lt*Lt-a*a));let nx=-dy/d,ny=dx/d;if(nx*dir<0){nx=-nx;ny=-ny}kp=[hp[0]+a*dx/d+hh*nx,hp[1]+a*dy/d+hh*ny];fp=ft;fx=22*dir}
 else{fp=[sd<0?420:604,1945];kp=[(hp[0]+fp[0])/2+sd*12+7*w,1640+5*fl];fx=sd*22}
-const lift=lw?Math.max(0,fp[1]-1945):0;const P=q=>[X(q[0]),Y(q[1]-lift)];const a0=P(hp),a1=P(kp),a2=P(fp);
+const lift=lw&&!SDV?Math.max(0,fp[1]-1945):0;const P=q=>[X(q[0]),Y(q[1]-lift)];const a0=P(hp),a1=P(kp),a2=P(fp);
 const sg=(m,u,v)=>{m.position.set(u[0],u[1],SDV&&k==='LL'?-.0028:-.002);m.rotation.z=Math.atan2(v[1]-u[1],v[0]-u[0]);m.scale.x=Math.hypot(v[0]-u[0],v[1]-u[1])};
 sg(G.u,a0,a1);sg(G.l,a1,a2);const zl=SDV&&k==='LL'?-.0028:-.002;G.j0.position.set(a0[0],a0[1],zl);G.j1.position.set(a1[0],a1[1],zl);G.j2.position.set(a2[0],a2[1],zl);
-G.ft.position.set(a2[0]+fx*U,a2[1]-23*U,zl+.001);G.ft.scale.set(58*U,(BKV&&a2[1]>Y(1940)?16:24)*U,1);G.ft.rotation.z=0})}
+G.ft.position.set(a2[0]+fx*U,a2[1]-23*U,zl+.001);G.ft.scale.set(58*U,(BKV&&a2[1]>Y(1940)?16:24)*U,1);G.ft.rotation.z=0});if(DROP>0)c.m.position.y-=DROP*U*sy*c.m.scale.y}
 // Kopf: Neigen, Nicken bei Gesichtswechsel, Wippen
-const hyp=920+dy;c.h.position.set(SPEC[id].peek&&pose==='peek'?120*U:0,Y(hyp)+5*U*br+(mv?10*U*Math.abs(Math.cos(gp)):0),.008);
+const hyp=920+dy;c.h.position.set(SPEC[id].peek&&pose==='peek'?120*U:0,Y(hyp)+5*U*br+(mv?8*U*Math.pow(Math.abs(Math.sin(gp)),1.4):0),.008);
 c.h.rotation.z=.05*Math.sin(t*.85+ph*1.3)+.11*Math.exp(-5*dtf)*Math.sin(dtf*11)+(SPEC[id].peek&&pose==='peek'?-.1:0)+(pose==='belly'?.08*Math.sin(t*15):0);
 // Blick: zur Hauptfigur der Szene, sonst zur nächsten Figur, beim Knien nach unten zur Hand
 let tgt=null;{let best=1e9;vis.forEach(o=>{if(o===id)return;const q=POS[o],dd=Math.hypot(q[0]-wx,q[1]-wz);if(dd<best){best=dd;tgt=o}})}
