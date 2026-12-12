@@ -1,0 +1,7 @@
+vo/vo_full.wav
+*.wav
+film/out/fr*/
+film/out/chk/
+film/out/wt/
+film/out/*.mp4
+film/audio/

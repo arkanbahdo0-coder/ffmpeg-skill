@@ -1,0 +1,302 @@
+# PLAYBOOK – Faceless-Cartoon-Videos (Shorts 9:16 und Longform 16:9)
+
+Dieses Dokument ist das Gedächtnis des Projekts. Ein neuer Chat liest es zuerst ganz und arbeitet danach.
+Es fasst alles zusammen, was bei Cheval (Short), Stace (Short) und Köpenick (Longform, 6:23, hochgeladen) gelernt wurde.
+
+---
+
+## 0. Rollen, Sprache, feste Regeln
+
+- **Rolle:** Claude ist Regisseur, Animator und Ingenieur.
+- **Sprache:** Mit dem Nutzer Deutsch. Skript, Stimme, Untertitel, Titel, Beschreibung und Hashtags auf **Englisch**.
+- **Feste Regeln:**
+  - **Keine KI-Offenlegung** in Titel, Beschreibung, Hashtags oder Video. Die setzt der Nutzer selbst beim Upload.
+  - **Nie selbst bei YouTube oder TikTok hochladen.**
+  - **Die E-Mail-Adresse des Nutzers nie an externe Dienste senden.**
+  - „**Getestet**“ und „**nur Theorie**“ immer klar trennen. Nie behaupten, etwas sei perfekt.
+  - Höchstens **eine Frage pro Antwort**.
+  - Wenn der Nutzer „mach einfach weiter“ oder „du darfst alles“ sagt, entscheidet Claude selbst die logischere Variante, nennt kurz die Begründung und fragt nicht mehr.
+  - **Bei Fehlern minimal korrigieren:** Ist die Kamera das Problem, nur die Kamera neu setzen. Nur betroffene Frames neu rendern, nie grundlos alles.
+  - Bei langen Läufen kurze Statusmeldungen geben.
+  - Keine Nachbauten bestehender Spiele oder Filme. Nur wahre, dokumentierte Geschichten.
+
+## 1. Arbeitsumgebung herstellen (jede neue Sitzung)
+
+```bash
+# Repo (Branch koepenick-film) holen, falls nicht vorhanden
+git clone -b koepenick-film https://github.com/arkanbahdo0-coder/ffmpeg-skill /home/user/koepenick-film
+bash /home/user/koepenick-film/tools/setup_workspace.sh
+```
+
+Danach gilt:
+- `/home/user/work/koepenick/film` ist die **Referenz-Engine**: der fertige Köpenick-Film mit allen Verbesserungen.
+- `/home/user/work/kit/cheval_kit` enthält das alte 9:16-Kit (Cheval).
+- `/home/user/ffmpeg-skill/scripts` enthält `check.py`, `look.py`, `audio.py`, `caption.py` und `join.py`.
+
+**Neues Projekt anlegen:**
+
+```bash
+P=/home/user/work/<projekt>; mkdir -p $P/{vo,plan}
+cp -r /home/user/work/koepenick/film $P/film
+rm -rf $P/film/out/fr* $P/film/out/*.mp4
+python3 /home/user/koepenick-film/tools/set_format.py $P/film 916   # für Shorts; 169 für Longform
+```
+
+Danach die storyspezifischen Teile ersetzen (siehe Abschnitt 4).
+
+**Speicherung:**
+- **Was gesichert wird:** Ein neuer Branch pro Projekt im Repo `arkanbahdo0-coder/ffmpeg-skill`, z. B. `projekt-<name>`. Rein kommen Quelltexte, Stimme (FLAC), Plan und Kontaktbögen.
+- **Was nicht hinein darf:**
+  - **Render-Frames.**
+  - **Dateien über 100 MB:** GitHub lehnt den Push sonst mit „pre-receive hook declined“ ab.
+- **main-Branch** nicht anfassen.
+- **Commit-Identität:** `Claude <noreply@anthropic.com>`.
+
+---
+
+## 2. Formate und Zielwerte
+
+| | **Short** | **Longform** |
+|---|---|---|
+| Format | 9:16, 1080×1920, 30 fps | 16:9, 1920×1080, 30 fps |
+| Länge | 55–66 s | 6–8 min, gegliedert in 5–7 Kapitel à 45–80 s |
+| Wörter | 200–245, 3,6–3,8 Wörter/s | ~1.100–1.300, ~3,0–3,2 Wörter/s |
+| Shots | 25–30, neuer Bildausschnitt ~alle 2 s, max. 6 s | ~160–170, Ø ~2,3 s, max. 6 s |
+| Orte / Licht | ≥ 6 Orte, ≥ 2 Lichtstimmungen | ~14 Bausets, mehrfach aus vielen Winkeln genutzt |
+| Hook | Reaktionsfigur mit extremem Gesicht (erst in die Kamera, dann zur Hauptfigur), dann schneller Push | Gleicher Hook; danach Kapitelkarten mit 1,5 s Musikpause |
+| Ende | Letztes Wort = Pointe, 0,4–1,0 s Bild danach, kein Call to Action | Pointe im letzten Kapitel, kein Call to Action |
+| Titelformel | „The [Objekt] That [Verb] [Ding]“ oder „Why [Gruppe] [Verb] [Objekt]“ | Hook-Titel plus bekannter Name in Klammern, z. B. „The Shoemaker Who Arrested a Mayor (The Captain of Köpenick)“ |
+
+**Gemeinsame Zielwerte:**
+- **Helligkeit:** 150–160.
+- **Sättigung:** 110–120.
+- **Kontrast:** ≥ 46.
+- **Kantendichte:** ≥ 11 %.
+- **Farbe:** Kein reines Schwarz, Schatten blau oder violett.
+- **Ton:**
+  - −14 LUFS, LRA ≤ 3, True Peak ≤ −1 dBTP.
+  - Musik etwa 11–14 dB unter der Stimme (Ducking).
+  - Echte CC0-Geräusche von freesound, keine synthetischen Töne.
+- **Untertitel:**
+  - Je 1–2 Wörter, nach Sinn umbrochen.
+  - Weiß mit schwarzer Kontur.
+  - Position:
+    - **16:9:** unten Mitte, `top:905px`.
+    - **9:16:** `top:1340px`, also über der UI-Zone.
+  - Zahlwörter als Ziffern („1906“).
+- **Kamerabewegung:** gemessen mit `motion.py`.
+  - Zielvideos: Median 6–8. Köpenick v2: 5,5 (zu unruhig, Kamera fuhr durch Wände). Köpenick v3: 4,1.
+  - Der Nutzer hat die natürliche v3-Kamera ausdrücklich gewollt. **Natürlichkeit geht vor dem Zahlenwert.** Für Shorts darf es zügiger sein (≥ 5), aber nie ruckartig.
+- **Stehende Frames:** 0–1 %.
+- **Detaildichte:**
+  - Sets voll mit Requisiten, Schildern und Beschriftungen.
+  - Tusche-Umrisse (#1B1F3B).
+  - Mindestens 4 Großaufnahmen von Gegenständen mit lesbarer Schrift (Short), bei Longform viele mehr.
+
+---
+
+## 3. Ablauf (jeder Schritt hat einen Check)
+
+0. **Zielvideos analysieren, falls der Nutzer welche hochlädt.**
+   - Kontaktbogen anlegen.
+   - Messen: `motion.py`, `imgstats.py`, `tools/analyze2.py` (Bewegung, stehende Frames, Helligkeit, Sättigung, Kontrast, Kanten, Schnitte).
+   - Ein TikTok-Outro am Ende **ignorieren**.
+1. **Story:**
+   - 5 wahre, dokumentierte Geschichten vorschlagen: eine Person, ein seltsamer physischer Akt mit einem Objekt, ein verborgener Grund, eine Pointe als Bild.
+   - Per Websuche prüfen, dass es kein ähnliches animiertes Video gibt.
+   - Bevorzugt Orte, die sich als dichte 3D-Welten bauen lassen.
+   - Für Longform muss genug Material für 5–7 Kapitel vorhanden sein.
+   - Der Nutzer wählt.
+   - Schon verwendet: Onoda, Arthur Stace, Ferdinand Cheval, Wilhelm Voigt (Köpenick).
+2. **Skript:**
+   - Englisch.
+   - Satz 1 ist der Akt in der 3. Person mit dem Objekt.
+   - Dann Zweifel, „You see,“, Steigerung, Wendung und Enthüllung.
+   - Fakten mit Quellen belegen und die Quellen auflisten.
+3. **Stimme:** ElevenLabs, siehe Abschnitt 6.
+4. **Beat Sheet:**
+   - Shots aus den Wortzeiten ableiten (`plan/beats.py`).
+   - Die Kamera landet 6–12 Frames vor dem Ankerwort.
+4b. **Look-Test (Pflicht):** EIN Shot auf Zielniveau plus eine Großaufnahme, gerendert als MP4. Dazu Kontaktbogen und Messwerte. Weiter erst nach dem Okay des Nutzers.
+5. **Bauen:**
+   - Longform kapitelweise.
+   - Nach jedem Kapitel: Zwischenstand senden, auf den Branch committen und pushen.
+6. **Qualitätssicherung (QS), siehe Abschnitt 7:** automatische Prüfer plus Sichtung, bevor irgendetwas als fertig gilt.
+7. **Abgabe:**
+   - 1080p-MP4 (≤ 400 MiB für SendUserFile; sonst CRF erhöhen).
+   - 720p-Vorschau, Kontaktbogen, SRT.
+   - Upload-Paket, siehe Abschnitt 8.
+
+---
+
+## 4. Engine (Referenz: `koepenick/film`)
+
+Die Engine besteht aus Three.js r128, einer einzigen HTML-Datei und Software-GL (SwiftShader) mit Playwright/Chromium.
+
+`build.py` setzt `template.html` und `parts/*.js` in **alphabetischer Reihenfolge** zusammen, dazu Stimme (base64), Untertitel und BEAT-Zeiten. Ausgabe ist `out/film.html`.
+- Die Pfade sind relativ zu `film/`: `../vo/vo_full_words.json` und `../plan/beats.json`.
+- Mit `VO_DIR` und `PLAN_DIR` lassen sie sich überschreiben.
+
+| Teil | Inhalt | Bei neuem Projekt |
+|---|---|---|
+| `1_core.js` | FPS, VW/VH, SH (Shots, Kapitel 1), PT/FT (Posen/Gesichter), BEAT, Untertitel-Logik, `CHB` (Shot-Builder) | Shots von Kapitel 1 ersetzen, Rest behalten |
+| `2_world.js` | Helfer: `M()`, `add()`, `outline()`, `tex()`, `parquetT()`, `wpT()`, `wainT()` … | behalten |
+| `3_chars.js` | Figuren (SPEC), Posen, Gesichter, **Beine mit IK** (siehe unten) | behalten, neue Figuren in SPEC |
+| `4_render.js` | `camRaw`, `camAt` (Kamera plus Raumbegrenzung), `scene`, Licht-Presets `LIGHT`, render | behalten |
+| `5_sets.js` | Sets plus `room()` (geschlossener Raum mit Fenstern, Tür, Vorderwand, Flur hinter der Tür, `ROOMS[k]`) | Sets ersetzen, `room()` behalten |
+| `6_c2` … `b_c7` | Kapitel 2–7: je SETB (Set-Bau), CHB (Shots `SHP(beat, loc, {...})`), `addT(PT/FT)` | ersetzen |
+| `c_kulisse.js` | Außen-Kulisse: Skyline-Ring, Himmel, Wolken, Rauch, Vögel, Boden-Details, Passanten (X1–X8) entlang `LANES`, **guard()** | Sets und Lanes anpassen |
+| `d_fix.js` | Korrekturen nach der Durchsicht (Kamera-Overrides per `SH.find(q=>q.t==BEAT[n])`) | leer anfangen |
+
+**Shot-Format:**
+
+```js
+SHP(beat, 'LOC', {k:'name', L:'LICHT', fov, a:[x,y,z], l0:[...], b:[...], l:[...], tl:<Landezeit>, calm:1?, fast:1?, ch:[[id,x,z,(vx|waypoints),vz,yOff,ySlope]]})
+```
+
+- **Kamerafahrt:** von `a` nach `b`, der Blick von `l0` nach `l`.
+- **`src`:** spielt einen anderen Shot erneut ab (Montage).
+
+**Kamera (v3, vom Nutzer als natürlich bestätigt):**
+- **Grundbewegung ab Kapitel 2:** kleiner Orbit von etwa 0,6 m (innen) bzw. 1,1 m (außen) seitlich über die ganze Shotlänge, fast konstante Geschwindigkeit. Dazu ein leichter Push (max. 14 % bzw. 0,75 m).
+- **Handkamera-Schweben:** mehrere langsame Sinus pro Shot.
+- **Kein ruckartiger Start** am Schnitt. Früher fing `tanh` schnell an und der Orbit war bis zu 34° groß. Das wirkte unnatürlich und schob die Kamera durch Wände.
+- **Raumbegrenzung:** In Sets aus `room()` hält `camAt` die Kamera mit einer weichen Begrenzung im Raum (Ausnahme: `s.free`).
+
+**Gehen (v3, vom Nutzer gefordert: „Knie“):**
+- Hüfte, Knie und Fuß per **Zwei-Knochen-IK**.
+- **Seitenansicht:**
+  - Hüftwinkel `cos(p)`.
+  - Schwungbein hebt den Fuß an (150 px), das Knie beugt sich nach vorn.
+  - Der Standfuß bleibt am Boden, der Körper senkt sich passend (`DROP`) statt eines künstlichen Wippens.
+- **Frontansicht:** Das Knie hebt und spreizt sich deutlich, der Fuß hebt sich um 105 px.
+- **Kein Fußrutschen:** Die Phase folgt dem zurückgelegten Weg.
+
+---
+
+## 5. Erkenntnisse und Fallen (unbedingt lesen)
+
+**Geometrie:**
+- Die häufigste Kritik des Nutzers lautete: „Kamera filmt durch die Wand“, „Hintergrund weiß“, „Person schwebt“.
+- **Räume immer geschlossen bauen:** `room()` hat jetzt eine Vorderwand, die nur von innen sichtbar ist, und einen Flur hinter der Tür.
+- **Vor jedem Render `detect2.js` laufen lassen**, siehe Abschnitt 7.
+- **Figuren mit `yOff`** (in der Höhe, z. B. am Fenster) brauchen sichtbaren Halt: Fenster, Brüstung, Bühne.
+- **Partikel nahe der Kamera ausblenden.** Fallende Blätter flogen direkt vor die Linse.
+
+**Licht und Farbe:**
+- Farbe zuletzt per ffmpeg-`eq` je Kapitel einstellen, siehe `final.sh`.
+- Pro Set ein hartes Hauptlicht mit Schattenmaske und warmen Punktlichtern.
+
+**Außen-Sets:**
+- Ohne Kulisse wirkten sie „blank und leer“: nur Häuserreihe und weißer Himmel. Deshalb `c_kulisse.js`:
+  - Skyline-Ring mit Dunst, Wolken, Rauch und Vögeln.
+  - Pfützen, Laub, Fässer und Karren.
+  - Passanten.
+- **`guard()`** entfernt jedes Kulissen-Objekt, das die Kamera berührt oder die Sicht verdeckt.
+
+**Ton und Stimme:**
+- **ElevenLabs-Credits:**
+  - Vorher den Bedarf prüfen, ca. 1 Credit pro Zeichen. 6 min Stimme ≈ 6.300 Credits.
+  - Nie eine Generierung wiederholen, um es „nochmal zu versuchen“. Jeder Versuch kostet.
+- **Stimme:** Voice-ID `UgBBYS2sOqTuMpoF3BR0`, Modell `eleven_multilingual_v2`, je Kapitel ein Take.
+- **Pausen (`tools/tighten_lf.py`):**
+  - Stille-Erkennung bei −50 dB.
+  - Satzpausen ~0,2 s, Kunstpausen ~0,42 s.
+  - Nach Satz 1 0,3 s; das hat der Nutzer so gewünscht, 0,5 s war ihm zu lang.
+  - **Falle:** Scribe lässt Wortenden in die Stille reichen. Pausen deshalb im Audio nachmessen.
+- **Tempo und Reinigung:** atempo ~1,06, Hochpass 70 Hz, De-Esser, Kompressor, Limiter.
+- **Wortzeiten:** per Scribe (`eleven_scribe_v1`). Danach das Transkript Wort für Wort mit dem Skript abgleichen.
+
+**Musik und Geräusche:**
+- freesound-Vorschauen (CC0), kurze Suchbegriffe, **Titel der Treffer prüfen**.
+- Musik pro Kapitel passend zur Stimmung wählen.
+- `film/mix/mix.py` übernimmt Ducking, Geräusche und loudnorm in zwei Durchgängen.
+
+**Rendern:**
+- ~6 Frames/s mit 4 parallelen Prozessen (`video_range.js`). Ein ganzer 6-min-Film dauert ~35 min.
+- Ein Worker-Neustart kann Renders abbrechen. Vollständigkeit deshalb per Frame-Zählung prüfen.
+
+**Auslieferung:**
+- SendUserFile erlaubt max. 400 MiB. CRF 21 ergibt ~355 MB für 6:23.
+
+**Git:**
+- Dateien über 100 MB lehnt GitHub ab.
+- Ist der Tracking-Ref veraltet, meldet der Stop-Hook „unpushed commits“. Abhilfe: `git fetch origin +refs/heads/<b>:refs/remotes/origin/<b>`, dann mit `git ls-remote` beweisen, dass der Stand stimmt.
+
+**Wikimedia** ist in dieser Umgebung gesperrt. Für Wahrzeichen um Referenzfotos bitten.
+
+---
+
+## 6. Werkzeuge (Kurzreferenz)
+
+| Werkzeug | Zweck |
+|---|---|
+| `film/build.py` | Zusammenbau zu `out/film.html` |
+| `film/shoot.js <html> <outdir> t…` | Standbilder `t_<t>.jpg` |
+| `film/sheet.py <out.jpg> t…` | Kontaktbogen aus `out/chk/t_*.jpg` |
+| `film/video_range.js <html> <outdir> F0 F1` | Frames rendern (F1 exklusiv) |
+| `film/render_v3.sh` | Beispiel für 4 parallele Render-Prozesse mit Fertig-Flag |
+| `film/detect2.js <html> STEP F0 F1` | **Geometrie-Prüfer:** pro Probe Anteil Leere (Innen) und Rückseiten (Kamera in oder hinter Geometrie) |
+| `film/roomcheck.js <html>` | Kamera außerhalb der Raumgrenzen pro Innen-Shot |
+| `film/dumpsh.js <html> si…` | Shot-Daten (inkl. Beat-Nummer) ausgeben |
+| `film/walktest.js …` | Testbilder mit fester Kamera, z. B. zur Kontrolle der Laufanimation |
+| `film/probe.js`, `probe2.js`, `ranges.js`, `err.js` | Kamera- und Mesh-Sonde, Außen-Bereiche, Seitenfehler (`err.js` braucht einen **absoluten** Pfad) |
+| `film/mix/mix.py` | Tonmix |
+| `film/final.sh <crf> <out.mp4>` | Endkodierung mit `eq` je Kapitel, BT.709, AAC 256k |
+| `tools/set_format.py <film> 916\|169` | Format umstellen (getestet: 9:16-Standbild korrekt) |
+| `tools/scan_frames.py <framedir>` | Leere oder fast weiße Frames finden |
+| `tools/analyze2.py <mp4>` | Bildmesswerte wie bei den Zielvideos |
+| `tools/tighten_lf.py` | Pausen der Stimme kürzen (Longform) |
+| `ffmpeg-skill/scripts/check.py <mp4> --platform youtube` | YouTube-Endkontrolle (Ziel: 0 Fehler) |
+| `ffmpeg-skill/scripts/look.py <mp4> -o sheet.png --tiles 6x5` | Kontaktbogen des fertigen Videos |
+| `kit/tools/*` | Cheval-Werkzeuge: `motion.py`, `imgstats.py`, `footslip*.js`, `tune.js`, `fs_fetch*.py` (freesound) |
+
+---
+
+## 7. Qualitätssicherung vor jeder Abgabe (Pflicht)
+
+1. `node err.js $PWD/out/film.html`: keine Seitenfehler.
+2. `node detect2.js out/film.html 5 0 <N>`, auf 4 Bereiche verteilt.
+   - **Innen:** Leere > 0,3 % oder Rückseite > 1 % bedeutet, die Kamera ist im Raum falsch.
+   - **Außen:** Nur die Rückseiten zählen, denn der Himmel gilt als „leer“.
+   - Das schlimmste Frame jedes markierten Shots ansehen, dann **nur die Kamera** korrigieren (`d_fix.js`).
+3. `node roomcheck.js out/film.html`: keine Kamera außerhalb der Raumgrenzen.
+4. Stichproben-Kontaktbogen über den ganzen Film, etwa alle 7 s ein Bild, und ansehen.
+5. Laufanimation in Ganzkörper-Testbildern prüfen (`walktest.js`).
+6. Nach dem Render:
+   - `tools/scan_frames.py out/fr` laufen lassen.
+   - `final.sh` ausführen.
+   - `check.py --platform youtube` und `analyze2.py` laufen lassen.
+   - Mit `look.py` einen Kontaktbogen erzeugen.
+7. Im Bericht klar trennen, was getestet ist und was nur Theorie, und Schwächen ehrlich nennen.
+
+---
+
+## 8. Upload-Paket (liefert Claude, der Nutzer lädt selbst hoch)
+
+- **Titel:** englisch, Hook-Formel, siehe Abschnitt 2.
+- **Beschreibung:**
+  - 2 kurze Absätze Story-Teaser ohne Spoiler der Pointe.
+  - Kapitelmarken `0:00 …` (Longform).
+  - Eine Quellenzeile.
+  - Am Ende 3–5 Hashtags; die ersten 3 erscheinen über dem Titel.
+- **Tags:** im Feld unter *Attribute*, kommagetrennt. Kategorie: Bildung.
+- **Untertitel:** SRT unter *Untertitel → Englisch → Datei hochladen → Mit Zeitangaben*.
+- **Thumbnail-Prompt für ChatGPT:**
+  - 16:9, 1280×720 (Shorts: das Titelbild entsteht aus dem Video oder als 9:16).
+  - Gleicher Figurenstil: runde weiße Köpfe, dicke dunkle Umrisse, Strichbeine.
+  - Hauptfigur links mit Geste, Reaktionsfigur rechts mit extremem Gesicht.
+  - Ein klarer Gegenstand mit Beschriftung.
+  - Großer Text (2 Wörter, weiß mit schwarzer Kontur) plus kleine gelbe Zeile.
+  - Ecke unten rechts frei lassen (Zeitstempel).
+  - Keine Zahl oder kein Wort doppelt.
+- **Upload-Zeit (Nutzer in Münster, Publikum USA/UK):** 17–19 Uhr deutscher Zeit, bevorzugt Freitag bis Sonntag. Video 1–2 h vorher als „Geplant“ hochladen. Später nach YouTube Analytics richten.
+
+---
+
+## 9. Projektstand
+
+| Projekt | Format | Status |
+|---|---|---|
+| Cheval | Short | fertig (kit/) |
+| Köpenick „The Shoemaker Who Arrested a Mayor“ | Longform 6:23 | v3 fertig und vom Nutzer hochgeladen. Quellen in `film/`, Frames nicht gesichert |

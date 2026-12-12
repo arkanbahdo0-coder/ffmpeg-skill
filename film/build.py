@@ -1,7 +1,7 @@
 import json,base64,os,subprocess,re
-H='/home/user/work/koepenick/film';VO='/home/user/work/koepenick/vo'
+H=os.path.dirname(os.path.abspath(__file__));VO=os.environ.get('VO_DIR',os.path.join(H,'..','vo'));PLAN=os.environ.get('PLAN_DIR',os.path.join(H,'..','plan'))
 W0=json.load(open(f'{VO}/vo_full_words.json'))['words'];END=round(W0[-1]['end']+1.6,2)
-BEAT=[0]+[r['t'] for r in json.load(open('/home/user/work/koepenick/plan/beats.json'))]
+BEAT=[0]+[r['t'] for r in json.load(open(os.path.join(PLAN,'beats.json')))]
 # Zahlwörter als Ziffern
 REP=[('nineteen oh six','1906'),('nineteen oh eight','1908'),('nineteen ten','1910'),('eighteen forty-nine','1849'),('fifty-four','54'),('Four thousand and two','4,002'),('fifty-seven-year-old','57-year-old'),('fifty-seven','57'),('fifteen','15'),('fourteen','14'),('forty','40')]
 W=[];i=0
@@ -24,6 +24,7 @@ while i<len(W):
   if nx-g[-1]['end']>.45: subs.append([round(g[-1]['end']+.15,2),''])
   i+=len(g)
 CARDS=[[r[0],r[1],r[2]] for r in [[32.46,'CHAPTER 2','The Paper Prison'],[BEAT[50]+.05,'CHAPTER 3','The Costume'],[BEAT[72]+.05,'CHAPTER 4','The Borrowed Army'],[BEAT[96]+.05,'CHAPTER 5','The Town Hall'],[BEAT[128]+.05,'CHAPTER 6','The Laughing Empire'],[BEAT[152]+.05,'CHAPTER 7','The Reveal']]]
+os.makedirs(f'{H}/audio',exist_ok=True);os.makedirs(f'{H}/out',exist_ok=True)
 if not os.path.exists(f'{H}/audio/vo.mp3'): subprocess.run(['ffmpeg','-v','error','-y','-i',f'{VO}/vo_full.wav','-c:a','libmp3lame','-b:a','96k',f'{H}/audio/vo.mp3'],check=True)
 data=f"const END={END},SUBEND={END};\nconst SUBS={json.dumps(subs)};\nconst BEAT={json.dumps([round(x,3) for x in BEAT])};\nwindow.CARDS={json.dumps(CARDS)};"
 html=open(f'{H}/template.html').read().replace('%%TITLE%%','The Uniform That Arrested a Mayor').replace('%%AUDIO%%',base64.b64encode(open(f'{H}/audio/vo.mp3','rb').read()).decode())

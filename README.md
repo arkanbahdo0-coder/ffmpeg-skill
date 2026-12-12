@@ -1,5 +1,7 @@
 # Der Hauptmann von Köpenick – Longform (16:9, ~6:20)
 
+> **Neuer Chat?** Zuerst `PLAYBOOK.md` lesen. Startprompt: `NEXT-CHAT-PROMPT.md`.
+
 Arbeitsstand des Animationsfilms „The Uniform That Arrested a Mayor“.
 
 - `script_v2.md` – freigegebenes Skript (7 Kapitel, englisch)
