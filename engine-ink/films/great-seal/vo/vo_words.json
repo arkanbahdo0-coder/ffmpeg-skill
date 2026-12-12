@@ -1,855 +1,855 @@
 {
-"tempo": 1.06,
+"tempo": 1.0,
 "words": [
 {
 "text": "A",
 "start": 0.0,
-"end": 0.109
+"end": 0.116
 },
 {
 "text": "gift",
-"start": 0.197,
-"end": 0.449
+"start": 0.209,
+"end": 0.476
 },
 {
 "text": "from",
-"start": 0.471,
-"end": 0.592
+"start": 0.499,
+"end": 0.627
 },
 {
 "text": "schoolchildren",
-"start": 0.658,
-"end": 1.314
+"start": 0.697,
+"end": 1.393
 },
 {
 "text": "spied",
-"start": 1.369,
-"end": 1.698
+"start": 1.451,
+"end": 1.8
 },
 {
 "text": "on",
-"start": 1.72,
-"end": 1.775
+"start": 1.823,
+"end": 1.881
 },
 {
 "text": "America's",
-"start": 1.808,
-"end": 2.278
+"start": 1.916,
+"end": 2.415
 },
 {
 "text": "ambassador",
-"start": 2.333,
-"end": 2.903
+"start": 2.473,
+"end": 3.077
 },
 {
 "text": "for",
-"start": 2.979,
-"end": 3.1
+"start": 3.158,
+"end": 3.286
 },
 {
 "text": "seven",
-"start": 3.188,
-"end": 3.559
+"start": 3.379,
+"end": 3.773
 },
 {
 "text": "years.",
-"start": 3.625,
-"end": 4.203
+"start": 3.843,
+"end": 4.455
 },
 {
 "text": "And",
-"start": 4.238,
-"end": 4.402
+"start": 4.492,
+"end": 4.666
 },
 {
 "text": "it",
-"start": 4.457,
-"end": 4.512
+"start": 4.724,
+"end": 4.782
 },
 {
 "text": "had",
-"start": 4.545,
-"end": 4.665
+"start": 4.817,
+"end": 4.945
 },
 {
 "text": "no",
-"start": 4.763,
-"end": 4.928
+"start": 5.049,
+"end": 5.223
 },
 {
 "text": "battery.",
-"start": 5.005,
-"end": 5.673
+"start": 5.305,
+"end": 6.013
 },
 {
 "text": "In",
-"start": 5.817,
-"end": 5.959
+"start": 6.166,
+"end": 6.317
 },
 {
 "text": "1945,",
-"start": 6.025,
-"end": 7.076
+"start": 6.387,
+"end": 7.501
 },
 {
 "text": "Soviet",
-"start": 7.109,
-"end": 7.515
+"start": 7.536,
+"end": 7.966
 },
 {
 "text": "kids",
-"start": 7.548,
-"end": 7.767
+"start": 8.001,
+"end": 8.233
 },
 {
 "text": "give",
-"start": 7.8,
-"end": 7.953
+"start": 8.268,
+"end": 8.43
 },
 {
 "text": "him",
-"start": 7.974,
-"end": 8.062
+"start": 8.453,
+"end": 8.546
 },
 {
 "text": "a",
-"start": 8.117,
-"end": 8.139
+"start": 8.604,
+"end": 8.627
 },
 {
 "text": "hand-carved",
-"start": 8.226,
-"end": 8.839
+"start": 8.72,
+"end": 9.37
 },
 {
 "text": "wooden",
-"start": 8.872,
-"end": 9.136
+"start": 9.405,
+"end": 9.684
 },
 {
 "text": "eagle.",
-"start": 9.212,
-"end": 9.709
+"start": 9.765,
+"end": 10.292
 },
 {
 "text": "He",
-"start": 10.131,
-"end": 10.274
+"start": 10.739,
+"end": 10.89
 },
 {
 "text": "hangs",
-"start": 10.35,
-"end": 10.624
+"start": 10.971,
+"end": 11.261
 },
 {
 "text": "it",
-"start": 10.679,
-"end": 10.733
+"start": 11.319,
+"end": 11.377
 },
 {
 "text": "in",
-"start": 10.766,
-"end": 10.821
+"start": 11.412,
+"end": 11.47
 },
 {
 "text": "his",
-"start": 10.876,
-"end": 10.952
+"start": 11.528,
+"end": 11.609
 },
 {
 "text": "study,",
-"start": 10.985,
-"end": 11.38
+"start": 11.644,
+"end": 12.062
 },
 {
 "text": "right",
-"start": 11.434,
-"end": 11.61
+"start": 12.12,
+"end": 12.306
 },
 {
 "text": "behind",
-"start": 11.664,
-"end": 11.905
+"start": 12.364,
+"end": 12.619
 },
 {
 "text": "his",
-"start": 11.96,
-"end": 12.037
+"start": 12.677,
+"end": 12.759
 },
 {
 "text": "desk.",
-"start": 12.092,
-"end": 12.608
+"start": 12.817,
+"end": 13.364
 },
 {
 "text": "For",
-"start": 12.722,
-"end": 12.898
+"start": 13.486,
+"end": 13.672
 },
 {
 "text": "years,",
-"start": 12.974,
-"end": 13.292
+"start": 13.753,
+"end": 14.09
 },
 {
 "text": "his",
-"start": 13.325,
-"end": 13.423
+"start": 14.125,
+"end": 14.229
 },
 {
 "text": "private",
-"start": 13.458,
-"end": 13.864
+"start": 14.266,
+"end": 14.696
 },
 {
 "text": "talks",
-"start": 13.897,
-"end": 14.225
+"start": 14.731,
+"end": 15.079
 },
 {
 "text": "happen",
-"start": 14.28,
-"end": 14.581
+"start": 15.137,
+"end": 15.455
 },
 {
 "text": "under",
-"start": 14.647,
-"end": 14.822
+"start": 15.525,
+"end": 15.711
 },
 {
 "text": "that",
-"start": 14.877,
-"end": 15.019
+"start": 15.769,
+"end": 15.92
 },
 {
 "text": "eagle.",
-"start": 15.096,
-"end": 15.534
+"start": 16.001,
+"end": 16.466
 },
 {
 "text": "Security",
-"start": 15.643,
-"end": 16.168
+"start": 16.581,
+"end": 17.138
 },
 {
 "text": "sweeps",
-"start": 16.223,
-"end": 16.519
+"start": 17.196,
+"end": 17.51
 },
 {
 "text": "for",
-"start": 16.552,
-"end": 16.64
+"start": 17.545,
+"end": 17.638
 },
 {
 "text": "bugs.",
-"start": 16.695,
-"end": 17.201
+"start": 17.696,
+"end": 18.233
 },
 {
 "text": "No",
-"start": 17.299,
-"end": 17.463
+"start": 18.337,
+"end": 18.511
 },
 {
 "text": "wires.",
-"start": 17.529,
-"end": 18.0
+"start": 18.581,
+"end": 19.08
 },
 {
 "text": "No",
-"start": 18.077,
-"end": 18.219
+"start": 19.162,
+"end": 19.312
 },
 {
 "text": "battery.",
-"start": 18.296,
-"end": 18.817
+"start": 19.394,
+"end": 19.946
 },
 {
 "text": "Clean.",
-"start": 18.897,
-"end": 19.598
+"start": 20.031,
+"end": 20.774
 },
 {
 "text": "In",
-"start": 19.751,
-"end": 19.894
+"start": 20.936,
+"end": 21.087
 },
 {
 "text": "1952,",
-"start": 19.948,
-"end": 20.989
+"start": 21.145,
+"end": 22.248
 },
 {
 "text": "a",
-"start": 21.012,
-"end": 21.044
+"start": 22.272,
+"end": 22.306
 },
 {
 "text": "technician",
-"start": 21.11,
-"end": 21.602
+"start": 22.376,
+"end": 22.898
 },
 {
 "text": "asks",
-"start": 21.679,
-"end": 21.91
+"start": 22.98,
+"end": 23.224
 },
 {
 "text": "the",
-"start": 21.931,
-"end": 21.996
+"start": 23.247,
+"end": 23.316
 },
 {
 "text": "new",
-"start": 22.051,
-"end": 22.15
+"start": 23.374,
+"end": 23.479
 },
 {
 "text": "ambassador",
-"start": 22.183,
-"end": 22.709
+"start": 23.514,
+"end": 24.071
 },
 {
 "text": "to",
-"start": 22.742,
-"end": 22.785
+"start": 24.106,
+"end": 24.152
 },
 {
 "text": "read",
-"start": 22.84,
-"end": 22.961
+"start": 24.21,
+"end": 24.338
 },
 {
 "text": "a",
-"start": 22.982,
-"end": 23.005
+"start": 24.361,
+"end": 24.385
 },
 {
 "text": "fake",
-"start": 23.092,
-"end": 23.41
+"start": 24.477,
+"end": 24.814
 },
 {
 "text": "secret",
-"start": 23.476,
-"end": 23.88
+"start": 24.884,
+"end": 25.313
 },
 {
 "text": "report",
-"start": 23.935,
-"end": 24.297
+"start": 25.371,
+"end": 25.755
 },
 {
 "text": "aloud.",
-"start": 24.352,
-"end": 24.879
+"start": 25.813,
+"end": 26.372
 },
 {
 "text": "On",
-"start": 24.94,
-"end": 25.127
+"start": 26.436,
+"end": 26.634
 },
 {
 "text": "his",
-"start": 25.159,
-"end": 25.247
+"start": 26.668,
+"end": 26.761
 },
 {
 "text": "receiver,",
-"start": 25.301,
-"end": 25.75
+"start": 26.819,
+"end": 27.295
 },
 {
 "text": "he",
-"start": 25.783,
-"end": 25.838
+"start": 27.33,
+"end": 27.388
 },
 {
 "text": "hears",
-"start": 25.893,
-"end": 26.09
+"start": 27.446,
+"end": 27.655
 },
 {
 "text": "the",
-"start": 26.123,
-"end": 26.188
+"start": 27.69,
+"end": 27.759
 },
 {
 "text": "ambassador's",
-"start": 26.244,
-"end": 26.89
+"start": 27.818,
+"end": 28.503
 },
 {
 "text": "own",
-"start": 26.938,
-"end": 27.168
+"start": 28.554,
+"end": 28.798
 },
 {
 "text": "voice.",
-"start": 27.255,
-"end": 27.849
+"start": 28.89,
+"end": 29.52
 },
 {
 "text": "He",
-"start": 27.905,
-"end": 28.059
+"start": 29.58,
+"end": 29.743
 },
 {
 "text": "hacks",
-"start": 28.146,
-"end": 28.486
+"start": 29.835,
+"end": 30.195
 },
 {
 "text": "the",
-"start": 28.519,
-"end": 28.595
+"start": 30.23,
+"end": 30.311
 },
 {
 "text": "wall",
-"start": 28.661,
-"end": 28.88
+"start": 30.381,
+"end": 30.613
 },
 {
 "text": "apart",
-"start": 28.935,
-"end": 29.253
+"start": 30.671,
+"end": 31.008
 },
 {
 "text": "with",
-"start": 29.274,
-"end": 29.373
+"start": 31.031,
+"end": 31.136
 },
 {
 "text": "a",
-"start": 29.406,
-"end": 29.428
+"start": 31.171,
+"end": 31.194
 },
 {
 "text": "hammer.",
-"start": 29.504,
-"end": 30.005
+"start": 31.275,
+"end": 31.805
 },
 {
 "text": "Nothing.",
-"start": 30.189,
-"end": 30.912
+"start": 32.001,
+"end": 32.767
 },
 {
 "text": "So",
-"start": 31.08,
-"end": 31.212
+"start": 32.944,
+"end": 33.084
 },
 {
 "text": "he",
-"start": 31.277,
-"end": 31.321
+"start": 33.153,
+"end": 33.2
 },
 {
 "text": "splits",
-"start": 31.354,
-"end": 31.643
+"start": 33.235,
+"end": 33.542
 },
 {
 "text": "open",
-"start": 31.709,
-"end": 31.928
+"start": 33.612,
+"end": 33.844
 },
 {
 "text": "the",
-"start": 31.983,
-"end": 32.049
+"start": 33.902,
+"end": 33.972
 },
 {
 "text": "eagle.",
-"start": 32.103,
-"end": 32.58
+"start": 34.03,
+"end": 34.535
 },
 {
 "text": "Inside",
-"start": 32.649,
-"end": 33.153
+"start": 34.607,
+"end": 35.142
 },
 {
 "text": "sits",
-"start": 33.175,
-"end": 33.382
+"start": 35.165,
+"end": 35.385
 },
 {
 "text": "a",
-"start": 33.415,
-"end": 33.437
+"start": 35.42,
+"end": 35.443
 },
 {
 "text": "capsule",
-"start": 33.492,
-"end": 33.952
+"start": 35.501,
+"end": 35.989
 },
 {
 "text": "not",
-"start": 33.985,
-"end": 34.128
+"start": 36.024,
+"end": 36.175
 },
 {
 "text": "much",
-"start": 34.161,
-"end": 34.335
+"start": 36.21,
+"end": 36.395
 },
 {
 "text": "bigger",
-"start": 34.401,
-"end": 34.632
+"start": 36.465,
+"end": 36.709
 },
 {
 "text": "than",
-"start": 34.686,
-"end": 34.784
+"start": 36.767,
+"end": 36.871
 },
 {
 "text": "a",
-"start": 34.839,
-"end": 34.862
+"start": 36.929,
+"end": 36.953
 },
 {
 "text": "pencil.",
-"start": 34.916,
-"end": 35.579
+"start": 37.011,
+"end": 37.714
 },
 {
 "text": "But",
-"start": 35.784,
-"end": 35.959
+"start": 37.931,
+"end": 38.117
 },
 {
 "text": "how",
-"start": 36.014,
-"end": 36.168
+"start": 38.175,
+"end": 38.338
 },
 {
 "text": "does",
-"start": 36.233,
-"end": 36.375
+"start": 38.407,
+"end": 38.558
 },
 {
 "text": "a",
-"start": 36.43,
-"end": 36.463
+"start": 38.616,
+"end": 38.651
 },
 {
 "text": "bug",
-"start": 36.594,
-"end": 36.956
+"start": 38.79,
+"end": 39.174
 },
 {
 "text": "talk",
-"start": 37.021,
-"end": 37.273
+"start": 39.243,
+"end": 39.51
 },
 {
 "text": "without",
-"start": 37.328,
-"end": 37.613
+"start": 39.568,
+"end": 39.87
 },
 {
 "text": "power?",
-"start": 37.633,
-"end": 38.038
+"start": 39.891,
+"end": 40.32
 },
 {
 "text": "You",
-"start": 38.06,
-"end": 38.137
-},
-{
-"text": "see,",
-"start": 38.191,
-"end": 38.367
-},
-{
-"text": "the",
-"start": 38.389,
-"end": 38.455
-},
-{
-"text": "Soviets",
-"start": 38.542,
-"end": 39.09
-},
-{
-"text": "aim",
-"start": 39.144,
-"end": 39.418
-},
-{
-"text": "a",
-"start": 39.506,
-"end": 39.539
-},
-{
-"text": "radio",
-"start": 39.681,
-"end": 40.119
-},
-{
-"text": "beam",
-"start": 40.196,
+"start": 40.344,
 "end": 40.425
 },
 {
-"text": "at",
-"start": 40.491,
-"end": 40.601
+"text": "see,",
+"start": 40.483,
+"end": 40.669
 },
 {
 "text": "the",
-"start": 40.634,
-"end": 40.7
+"start": 40.692,
+"end": 40.762
+},
+{
+"text": "Soviets",
+"start": 40.855,
+"end": 41.435
+},
+{
+"text": "aim",
+"start": 41.493,
+"end": 41.783
+},
+{
+"text": "a",
+"start": 41.876,
+"end": 41.911
+},
+{
+"text": "radio",
+"start": 42.062,
+"end": 42.526
+},
+{
+"text": "beam",
+"start": 42.608,
+"end": 42.851
+},
+{
+"text": "at",
+"start": 42.921,
+"end": 43.037
+},
+{
+"text": "the",
+"start": 43.072,
+"end": 43.142
 },
 {
 "text": "house",
-"start": 40.755,
-"end": 41.017
+"start": 43.2,
+"end": 43.478
 },
 {
 "text": "from",
-"start": 41.04,
-"end": 41.149
+"start": 43.502,
+"end": 43.618
 },
 {
 "text": "outside.",
-"start": 41.214,
-"end": 41.974
+"start": 43.687,
+"end": 44.492
 },
 {
 "text": "It",
-"start": 42.043,
-"end": 42.196
+"start": 44.565,
+"end": 44.728
 },
 {
 "text": "hits",
-"start": 42.229,
-"end": 42.427
+"start": 44.763,
+"end": 44.972
 },
 {
 "text": "a",
-"start": 42.459,
-"end": 42.481
+"start": 45.006,
+"end": 45.03
 },
 {
 "text": "tiny",
-"start": 42.535,
-"end": 42.907
+"start": 45.087,
+"end": 45.482
 },
 {
 "text": "antenna",
-"start": 42.972,
-"end": 43.422
+"start": 45.551,
+"end": 46.027
 },
 {
 "text": "hidden",
-"start": 43.499,
-"end": 43.772
+"start": 46.109,
+"end": 46.399
 },
 {
 "text": "in",
-"start": 43.805,
-"end": 43.86
+"start": 46.434,
+"end": 46.492
 },
 {
 "text": "the",
-"start": 43.915,
-"end": 43.98
+"start": 46.55,
+"end": 46.619
 },
 {
 "text": "eagle.",
-"start": 44.046,
-"end": 44.553
+"start": 46.689,
+"end": 47.226
 },
 {
 "text": "Every",
-"start": 44.642,
-"end": 44.894
+"start": 47.32,
+"end": 47.587
 },
 {
 "text": "word",
-"start": 44.948,
-"end": 45.134
+"start": 47.645,
+"end": 47.842
 },
 {
 "text": "in",
-"start": 45.167,
-"end": 45.222
+"start": 47.877,
+"end": 47.935
 },
 {
 "text": "the",
-"start": 45.255,
-"end": 45.321
+"start": 47.97,
+"end": 48.04
 },
 {
 "text": "room",
-"start": 45.353,
-"end": 45.54
+"start": 48.074,
+"end": 48.272
 },
 {
 "text": "shakes",
-"start": 45.616,
-"end": 45.923
+"start": 48.353,
+"end": 48.678
 },
 {
 "text": "a",
-"start": 45.956,
-"end": 45.989
+"start": 48.713,
+"end": 48.748
 },
 {
 "text": "paper-thin",
-"start": 46.029,
-"end": 46.599
+"start": 48.791,
+"end": 49.395
 },
 {
 "text": "metal",
-"start": 46.698,
-"end": 46.982
+"start": 49.5,
+"end": 49.801
 },
 {
 "text": "skin,",
-"start": 47.048,
-"end": 47.571
+"start": 49.871,
+"end": 50.425
 },
 {
 "text": "and",
-"start": 47.571,
-"end": 47.746
+"start": 50.425,
+"end": 50.611
 },
 {
 "text": "that",
-"start": 47.801,
-"end": 47.91
+"start": 50.669,
+"end": 50.785
 },
 {
 "text": "wobble",
-"start": 47.987,
-"end": 48.36
+"start": 50.866,
+"end": 51.261
 },
 {
 "text": "changes",
-"start": 48.393,
-"end": 48.842
+"start": 51.296,
+"end": 51.772
 },
 {
 "text": "the",
-"start": 48.896,
-"end": 48.962
+"start": 51.83,
+"end": 51.9
 },
 {
 "text": "signal",
-"start": 49.027,
-"end": 49.378
+"start": 51.969,
+"end": 52.341
 },
 {
 "text": "bouncing",
-"start": 49.455,
-"end": 49.849
+"start": 52.422,
+"end": 52.84
 },
 {
 "text": "back.",
-"start": 49.915,
-"end": 50.387
+"start": 52.91,
+"end": 53.41
 },
 {
 "text": "Outside,",
-"start": 50.488,
-"end": 51.047
+"start": 53.518,
+"end": 54.11
 },
 {
 "text": "a",
-"start": 51.069,
-"end": 51.09
+"start": 54.133,
+"end": 54.156
 },
 {
 "text": "receiver",
-"start": 51.156,
-"end": 51.551
+"start": 54.226,
+"end": 54.644
 },
 {
 "text": "turns",
-"start": 51.605,
-"end": 51.835
+"start": 54.702,
+"end": 54.946
 },
 {
 "text": "it",
-"start": 51.89,
-"end": 51.945
+"start": 55.004,
+"end": 55.062
 },
 {
 "text": "back",
-"start": 52.0,
-"end": 52.185
+"start": 55.12,
+"end": 55.317
 },
 {
 "text": "into",
-"start": 52.24,
-"end": 52.394
+"start": 55.375,
+"end": 55.538
 },
 {
 "text": "voices.",
-"start": 52.46,
-"end": 53.15
+"start": 55.608,
+"end": 56.339
 },
 {
 "text": "The",
-"start": 53.38,
-"end": 53.511
+"start": 56.583,
+"end": 56.722
 },
 {
 "text": "bug",
-"start": 53.566,
-"end": 53.807
+"start": 56.78,
+"end": 57.036
 },
 {
 "text": "never",
-"start": 53.95,
-"end": 54.223
+"start": 57.187,
+"end": 57.477
 },
 {
 "text": "needed",
-"start": 54.288,
-"end": 54.53
+"start": 57.546,
+"end": 57.802
 },
 {
 "text": "a",
-"start": 54.563,
-"end": 54.585
+"start": 57.837,
+"end": 57.86
 },
 {
 "text": "battery.",
-"start": 54.639,
-"end": 55.204
+"start": 57.918,
+"end": 58.517
 },
 {
 "text": "The",
-"start": 55.26,
-"end": 55.391
+"start": 58.576,
+"end": 58.715
 },
 {
 "text": "spies",
-"start": 55.424,
-"end": 55.801
+"start": 58.75,
+"end": 59.15
 },
 {
 "text": "powered",
-"start": 55.867,
-"end": 56.196
+"start": 59.22,
+"end": 59.568
 },
 {
 "text": "it",
-"start": 56.217,
-"end": 56.262
+"start": 59.591,
+"end": 59.638
 },
 {
 "text": "themselves.",
-"start": 56.295,
-"end": 56.94
+"start": 59.673,
+"end": 60.356
 }
 ]
 }

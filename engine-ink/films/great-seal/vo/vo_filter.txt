@@ -27,4 +27,4 @@
 [0:a]atrim=66.7655:71.8720,asetpts=PTS-STARTPTS,afade=t=in:d=0.010:curve=qsin,afade=t=out:st=5.0965:d=0.010:curve=qsin[s26];
 [0:a]atrim=72.2937:72.6100,asetpts=PTS-STARTPTS,afade=t=in:d=0.010:curve=qsin,afade=t=out:st=0.3063:d=0.010:curve=qsin[s27];
 [0:a]atrim=72.6514:74.1749,asetpts=PTS-STARTPTS,afade=t=in:d=0.010:curve=qsin,afade=t=out:st=1.5135:d=0.010:curve=qsin[s28];
-[s0][s1][s2][s3][s4][s5][s6][s7][s8][s9][s10][s11][s12][s13][s14][s15][s16][s17][s18][s19][s20][s21][s22][s23][s24][s25][s26][s27][s28]concat=n=29:v=0:a=1,atempo=1.0600,highpass=f=70,deesser=i=0.4:m=0.5:f=0.5,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,alimiter=limit=0.89:level=false[o]
+[s0][s1][s2][s3][s4][s5][s6][s7][s8][s9][s10][s11][s12][s13][s14][s15][s16][s17][s18][s19][s20][s21][s22][s23][s24][s25][s26][s27][s28]concat=n=29:v=0:a=1,atempo=1.0000,highpass=f=70,deesser=i=0.4:m=0.5:f=0.5,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,alimiter=limit=0.89:level=false[o]

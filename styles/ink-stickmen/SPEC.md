@@ -229,7 +229,7 @@ Both references follow the same **"absurd rule → broken → weird consequence 
 | 5. WEIRD CONSEQUENCE + ESCALATION | 20–30 s | A strange, visual result that deepens the mystery. A suspense beat with authority arriving. | Hundreds of new stars beside the ship. Radio: "You're drifting off course. Who flushed?" | Surprise search, bunk by bunk; they flip his mattress… nothing. "Clean." |
 | 6. THE PIVOT | ~30 s | Ask the viewer's question out loud, or say "You see,…" | "But how do you get lost from one flush?" | "You see, some prison guards figured out…" |
 | 7. THE MECHANISM | 30–50 s | Explain the real logic step by step, **each clause = one visual** (exploded view, follow-the-hose, macro, cross-section, screen). | No pipes → hose to space → thrust kicks ship sideways → water boils + freezes into crystals → crystals glitter like stars. | Guards slip him a shovel, skip his bunk at headcount → he digs for them → cash leaves in their lunchboxes. |
-| 8. THE BUTTON | 50–60 s | Final consequence + satisfying closing line that ties back to the hook. End on a wide, moving shot. | "…the only way to find home is by lining up the real stars." | "Half for them, and half for him to collect the day he gets out." |
+| 8. THE BUTTON | 52–61 s (Short insgesamt ≥ 61 s, siehe PLAYBOOK §0) | Final consequence + satisfying closing line that ties back to the hook. End on a wide, moving shot. | "…the only way to find home is by lining up the real stars." | "Half for them, and half for him to collect the day he gets out." |
 
 **Writing rules:**
 - Every sentence must be **filmable**: it names a concrete thing someone can see. Strike abstract sentences.
