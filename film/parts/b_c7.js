@@ -1,5 +1,5 @@
 // ===== Kapitel 7: The Reveal =====
-Object.assign(LIGHT,{FRUEH:{sky:0x8cc4f0,skyB:0xfff0d8,fog:0xb8d0e8,n:60,f:320,sun:0xfff0d0,i:2.6,sd:[-.8,.5,.5],hs:0xd0dcff,hg:0x6a7a4a,h:.5,tn:[255,200,160,.08],sh:40}});
+Object.assign(LIGHT,{FRUEH:{sky:0x6aaee8,skyB:0xd4e6f6,fog:0x9ec0e0,n:70,f:330,sun:0xfff0d0,i:2.0,sd:[-.8,.5,.5],hs:0xd0dcff,hg:0x6a7a4a,h:.5,tn:[255,200,160,.08],sh:40}});
 Object.assign(SPEC,{LU:{S:.72,c:['#3a4a3a','#2e3a2e','#1e281e'],hat:'none',hc:'#8a8a8a',col:'tie',tie:'#c8302a',glasses:1,stache:1,mc:'#8a8a8a'}});
 Object.assign(OX,{LX:3000});
 (window.SETB=window.SETB||[]).push(()=>{
@@ -7,14 +7,14 @@ const grp=k=>{const g=new THREE.Group();g.position.x=OX[k];g.visible=false;S.add
 const B=g=>(w,h,d,m,x,y,z,ol)=>add(g,new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m),x,y,z,ol);
 const grassT=tex(256,256,(x,w,h)=>{x.fillStyle='#7aaa4a';x.fillRect(0,0,w,h);for(let i=0;i<500;i++){x.fillStyle=`hsl(${85+rnd()*20},${40+rnd()*20}%,${34+rnd()*15}%)`;x.fillRect(rnd()*w,rnd()*h,3,8)}},[20,20]);
 // ---------- LX: Luxemburg, Schlucht mit Adolphe-Brücke ----------
-{const g=grp('LX'),bx=B(g);const rock=M(0xffffff,{map:stoneT([4,3],'#c8b890')});
+{const g=grp('LX'),bx=B(g);const rock=M(0xffffff,{map:stoneT([4,3],'#9a8462')});
 const vf=new THREE.Mesh(new THREE.PlaneGeometry(200,200),M(0xffffff,{map:grassT}));vf.rotation.x=-Math.PI/2;vf.position.y=-18;vf.receiveShadow=true;g.add(vf);
 const rv=new THREE.Mesh(new THREE.PlaneGeometry(200,5),M(0x5a8ab8));rv.rotation.x=-Math.PI/2;rv.position.set(0,-17.9,0);g.add(rv);
 [-1,1].forEach(sd=>{bx(200,18,60,rock,0,-9,sd*(30+14),1.002);const top=new THREE.Mesh(new THREE.PlaneGeometry(200,60),M(0xffffff,{map:grassT}));top.rotation.x=-Math.PI/2;top.position.set(0,.02,sd*44);top.receiveShadow=true;g.add(top);
 for(let i=0;i<16;i++){const x0=-60+i*8+rnd()*2,z0=sd*(17+rnd()*10),h=4+rnd()*4;bx(5,h,4,M([0xf0e8d8,0xe8dcc0,0xd8c8a8,0xf4f0e6][i%4]),x0,h/2,z0,1.02);const r=new THREE.Mesh(new THREE.BoxGeometry(5.2,2.4,2.4),M(0x5a5a6a));r.rotation.x=Math.PI/4;r.position.set(x0,h,z0);g.add(r)}
 for(let i=0;i<12;i++){const t=new THREE.Mesh(new THREE.IcosahedronGeometry(1.4,0),M(i%2?0xf4b8c8:0x8ac85a));t.position.set(-50+i*9,1.8,sd*(15+rnd()*2));t.castShadow=true;outline(t,1.04);g.add(t)}});
 // Adolphe-Brücke: großer Bogen über die Schlucht, Fahrbahn oben
-const brM=M(0xffffff,{map:stoneT([6,1],'#d8ccb0')});bx(4,1.2,30,brM,0,-.6,0,1.01);
+const brM=M(0xffffff,{map:stoneT([6,1],'#c4b48e')});bx(4,1.2,30,brM,0,-.6,0,1.01);
 const arch=new THREE.Mesh(new THREE.TorusGeometry(15,1.4,8,40,Math.PI),brM);arch.position.set(0,-17,0);arch.rotation.y=Math.PI/2;arch.scale.set(1,1.05,1);g.add(arch);outline(arch,1.01);
 for(let i=-6;i<=6;i++){if(i===0)continue;const z0=i*2.2;const yA=-17+Math.sqrt(Math.max(0,225-z0*z0))*1.05;bx(3.6,Math.max(.2,-1.2-yA),.7,brM,0,(yA-1.2)/2,z0,1.02)}
 // Festungsturm

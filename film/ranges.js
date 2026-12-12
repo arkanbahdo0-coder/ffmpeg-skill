@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage();
+p.on('pageerror',e=>console.log('pageerror',e.message));await p.goto('file://'+require('path').resolve(process.argv[2]),{timeout:600000});await p.waitForFunction(()=>window.__api&&document.getElementById('go').disabled===false,null,{timeout:900000});
+const r=await p.evaluate(()=>{window.__api.render(200,6000);const out=[];SH.forEach((s,i)=>{const loc=s.srcI!==undefined?SH[s.srcI].loc:s.loc;if(KOUT[loc]){const t1=i+1<SH.length?SH[i+1].t:END;out.push([s.t,t1,loc])}});return {out,killed:window.__kulKilled,extras:window.__kulExtras,small:window.__kulSmall}});
+console.log(JSON.stringify(r));await b.close()})();

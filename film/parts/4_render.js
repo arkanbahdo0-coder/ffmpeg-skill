@@ -8,8 +8,8 @@ const mv=(k,a)=>{for(let i=0;i<3;i++){p[i]+=f[i]*k[0]*a+r[i]*k[1]*a;l[i]+=r[i]*k
 if(t<T0){mv([.9,.5,.05],t-T0)}
 if(t>s.tl){const x=t-s.tl,a=x*x/(x+(s.k0||.35));mv(s.dr||[.1,.1,0],a);if(s.orb){const an=s.orb*a,dx=p[0]-l[0],dz=p[2]-l[2],c=Math.cos(an),sn=Math.sin(an);p[0]=l[0]+dx*c-dz*sn;p[2]=l[2]+dx*sn+dz*c}}
 // Ab Kapitel 2: ständige Grundbewegung (Orbit + leichter Push), damit kein Shot steht wie im Ziel-Look
-if(s.t>=32.3&&!s.calm){const x=t-s.t,sg=hs(Math.round(s.t*10),7)<.5?-1:1,an=sg*.6*Math.tanh((s.ob??.55)*x/.6),dx=p[0]-l[0],dz=p[2]-l[2],c=Math.cos(an),sn=Math.sin(an);p[0]=l[0]+dx*c-dz*sn;p[2]=l[2]+dx*sn+dz*c;
-const k=Math.min(.25,(s.pu??.13)*x);for(let i=0;i<3;i++)p[i]+=(l[i]-p[i])*k}
+if(s.t>=32.3&&!s.calm){const x=t-s.t,sg=hs(Math.round(s.t*10),7)<.5?-1:1,OD=window.KOUT&&KOUT[s.loc],an=sg*.6*Math.tanh((s.ob??(OD?.8:.55))*x/.6),dx=p[0]-l[0],dz=p[2]-l[2],c=Math.cos(an),sn=Math.sin(an);p[0]=l[0]+dx*c-dz*sn;p[2]=l[2]+dx*sn+dz*c;
+const k=Math.min(OD?.3:.25,(s.pu??(OD?.16:.13))*x);for(let i=0;i<3;i++)p[i]+=(l[i]-p[i])*k}
 return{p,l}}
 function camAt(t,fi){let si=0;if(fi!==undefined)si=fi;else SH.forEach((s,i)=>{if(t>=s.t)si=i});const s=SH[si],ox=OX[s.loc],C=camRaw(s,t);
 return{si,s,ox,p:[C.p[0]+ox,C.p[1],C.p[2]],l:[C.l[0]+ox,C.l[1],C.l[2]]}}
