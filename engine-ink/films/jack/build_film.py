@@ -83,7 +83,7 @@ shot('s14',55,'market',SUN,'medium',camera=med([2.6,1.0,3.2],15,2.9,fov=44,f=.40
 # ===== 4 TROLLEY + HEBEL (21.1–27.0) =====
 shot('s15',58,'rail',GOLD,'wide','dissolve',camera=F(**{'from':[7,2.6,8],'to':[5,3.2,7],'look':[-3,2.6,-5],'fov':50}),state=F(sig1=0))
 TR=(-16,-6)
-shot('s16',61,'rail',GOLD,'medium',camera=F(**{'from':[TR[0]+.6,1.1,3.8],'to':[TR[1]+.6,1.1,3.8],'look':[TR[0]+.07,.9,0],'lookTo':[TR[1]+.07,.9,0],'fov':46,'ease':'lin'}),
+shot('s16',61,'rail',GOLD,'medium',camera=F(**{'from':[TR[0]+.15,1.05,2.0],'to':[TR[1]+.15,1.05,2.0],'look':[TR[0]-.12,.85,0],'lookTo':[TR[1]-.12,.85,0],'fov':62,'ease':'lin'}),
      actors=[F(id='widePeg',pos=[TR[0]+.5,.25,0],floorY=.25,trolley=F(dir=1,handle=-1),walk=F(**{'from':[TR[0]+.5,.25,0],'to':[TR[1]+.5,.25,0],'t':['T61','T67'],'ride':True}),pose='hip',faces=[FC('happy','grin')],blob=False),
              F(id='jack',pos=[TR[0]-.35,.25,0],floorY=.25,walk=F(**{'from':[TR[0]-.35,.25,0],'to':[TR[1]-.35,.25,0],'t':['T61','T67']}),poses=[F(at=0,pose='give')],faces=[FC('squint','grin',brows='angry')],blob=False)])
 shot('s17',67,'cabin',DAY,'medium',camera=med(head('jack',LV(3)+.3,-.9),20,1.9,fov=44,f=.40,arc=-4),state=L(lev2=1),
