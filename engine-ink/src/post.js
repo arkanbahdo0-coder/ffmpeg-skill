@@ -6,6 +6,7 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {FXAAShader} from 'three/addons/shaders/FXAAShader.js';
+import {SavePass} from 'three/addons/postprocessing/SavePass.js';
 const Grade={uniforms:{tDiffuse:{value:null},lift:{value:new THREE.Vector3(.012,.008,.03)},gamma:{value:new THREE.Vector3(1,1,1)},gain:{value:new THREE.Vector3(1.04,1.03,1.02)},
   sat:{value:.98},warm:{value:new THREE.Vector3(1.04,1.0,.94)},cool:{value:new THREE.Vector3(.93,.96,1.08)},vig:{value:.3},grain:{value:.022},seed:{value:0}},
   vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -15,17 +16,28 @@ const Grade={uniforms:{tDiffuse:{value:null},lift:{value:new THREE.Vector3(.012,
     float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,sat);c*=mix(cool,warm,smoothstep(.15,.75,l));
     vec2 d=vUv-.5;d.x*=.5625;c*=1.-vig*smoothstep(.25,.75,length(d)*1.25);
     c+=(h(vUv*1000.)-.5)*grain;gl_FragColor=vec4(c,1.);}`};
+// Figuren-Maske: Figuren sind im AO-Pass ausgeblendet; ohne Maske liegt die AO des Hintergrunds auf ihnen (Kanten scheinen durch).
+// Lösung: Bild vor dem AO sichern, Figuren-Maske (Layer 2) rendern, nach dem AO dort das ungesicherte Bild zurückmischen.
+const MaskMix={uniforms:{tDiffuse:{value:null},tBeauty:{value:null},tMask:{value:null}},
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform sampler2D tDiffuse,tBeauty,tMask;varying vec2 vUv;void main(){float m=texture2D(tMask,vUv).r;gl_FragColor=mix(texture2D(tDiffuse,vUv),texture2D(tBeauty,vUv),m);}`};
+export const MASK_LAYER=2;
 export function makePost(renderer,scene,camera,W,H,{ao=true,bloom=.45}={}){
   const comp=new EffectComposer(renderer);comp.setSize(W,H);comp.addPass(new RenderPass(scene,camera));
+  const maskRT=new THREE.WebGLRenderTarget(W/2,H/2,{type:THREE.HalfFloatType});let save=null,mm=null;
+  if(ao){save=new SavePass(new THREE.WebGLRenderTarget(W,H,{type:THREE.HalfFloatType}));comp.addPass(save)}
   let gtao=null;
   if(ao){gtao=new GTAOPass(scene,camera,W,H);gtao.blendIntensity=.7;gtao.updateGtaoMaterial({radius:.35,distanceExponent:1.5,thickness:1,scale:1,samples:12});
     gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:4,rings:2,samples:8});
     const ov=gtao._overrideVisibility.bind(gtao);
     gtao._overrideVisibility=function(){ov();scene.traverse(o=>{if(o.userData.noAO&&o.visible){o.visible=false;this._visibilityCache.push(o)}})};
-    comp.addPass(gtao)}
+    comp.addPass(gtao);mm=new ShaderPass(MaskMix);mm.uniforms.tBeauty.value=save.renderTarget.texture;mm.uniforms.tMask.value=maskRT.texture;comp.addPass(mm)}
   const bl=new UnrealBloomPass(new THREE.Vector2(W/2,H/2),bloom,.5,1.6);comp.addPass(bl);
   comp.addPass(new OutputPass());
   const grade=new ShaderPass(Grade);comp.addPass(grade);
   const fx=new ShaderPass(FXAAShader);fx.material.uniforms.resolution.value.set(1/W,1/H);comp.addPass(fx);
-  return {comp,grade,bloom:bl,gtao};
+  const black=new THREE.Color(0);
+  function renderMask(){if(!mm)return;const bg=scene.background,l=camera.layers.mask;scene.background=black;camera.layers.set(MASK_LAYER);
+    renderer.setRenderTarget(maskRT);renderer.clear();renderer.render(scene,camera);renderer.setRenderTarget(null);camera.layers.mask=l;scene.background=bg}
+  return {comp,grade,bloom:bl,gtao,render(){renderMask();comp.render()}};
 }

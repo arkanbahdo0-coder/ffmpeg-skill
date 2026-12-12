@@ -234,7 +234,7 @@ export function drawProp(x,p,hl,hr,rot,s){x.save();x.strokeStyle=INK;x.lineWidth
   else if(p==='letter'){x.translate(mid[0],mid[1]-40);x.rotate(rot);x.fillStyle='#fbf8ef';x.fillRect(-110,-140,220,280);x.strokeRect(-110,-140,220,280);
     x.fillStyle=INK;x.font='800 34px Poppins';x.textAlign='center';x.fillText('COMPLAINT',0,-90);for(let i=0;i<5;i++)x.fillRect(-84,-50+i*34,168-(i*31%50),8);
     x.strokeStyle='#c9342b';x.lineWidth=8;x.beginPath();x.moveTo(-40,110);x.quadraticCurveTo(0,80,50,115);x.stroke()}
-  else if(p==='reins'){x.strokeStyle='#6b4a2e';x.lineWidth=10;x.beginPath();x.moveTo(hl[0],hl[1]);x.quadraticCurveTo(hl[0]-200,hl[1]+120,hl[0]-420,hl[1]+40);x.moveTo(hr[0],hr[1]);x.quadraticCurveTo(hr[0]-200,hr[1]+160,hr[0]-420,hr[1]+60);x.stroke()}
+  else if(p==='reins'){const d=(s&&s.propDir)||-1;x.strokeStyle='#6b4a2e';x.lineWidth=10;x.beginPath();x.moveTo(hl[0],hl[1]);x.quadraticCurveTo(hl[0]+d*200,hl[1]+120,hl[0]+d*420,hl[1]+40);x.moveTo(hr[0],hr[1]);x.quadraticCurveTo(hr[0]+d*200,hr[1]+160,hr[0]+d*420,hr[1]+60);x.stroke()}
   else if(p==='clipboard'){x.translate(mid[0],mid[1]-30);x.rotate(rot);x.fillStyle='#a8743f';x.fillRect(-100,-140,200,270);x.strokeRect(-100,-140,200,270);x.fillStyle='#fbf8ef';x.fillRect(-82,-110,164,226);
     x.fillStyle='#9aa0a8';x.fillRect(-40,-152,80,34);x.strokeRect(-40,-152,80,34);x.strokeStyle='#2f9e44';x.lineWidth=9;
     for(let i=0;i<(s.ticks??4);i++){x.beginPath();x.moveTo(-66,-70+i*50);x.lineTo(-52,-56+i*50);x.lineTo(-30,-86+i*50);x.stroke();x.fillStyle=INK;x.fillRect(-14,-74+i*50,84,8)}}
@@ -245,11 +245,15 @@ export function makeCharacter(scene,{name='actor'}={}){
   const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=8;map.generateMipmaps=true;
   const w=CW/PPM,h=CH/PPM;const geo=new THREE.PlaneGeometry(w,h);geo.translate(0,h/2-(CH-FY)/PPM,0);
   const mat=new THREE.MeshBasicMaterial({map,alphaTest:.5,transparent:false,color:0xffffff});
+  // Blob-Figuren: nicht durch ACES (sonst blasse, entsättigte Flächen), Tönung übernimmt die Szenenfarbe
+  mat.userData.blobToneMap=true;
   const mesh=new THREE.Mesh(geo,mat);mesh.userData.noAO=true;mesh.name=name;scene.add(mesh);
   const smat=new THREE.MeshBasicMaterial({map,alphaTest:.5,colorWrite:false,depthWrite:false,shadowSide:THREE.DoubleSide});
   const sh=new THREE.Mesh(geo,smat);sh.castShadow=true;sh.userData.noAO=true;
   sh.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map,alphaTest:.5});
   scene.add(sh);
+  // Maske für den AO-Ausgleich (nur Layer 2, folgt dem Mesh)
+  const mk=new THREE.Mesh(geo,new THREE.ShaderMaterial({uniforms:{map:{value:map}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D map;varying vec2 vUv;void main(){if(texture2D(map,vUv).a<.5)discard;gl_FragColor=vec4(1.);}'}));mk.layers.set(2);mk.userData.noAO=true;mesh.add(mk);
   return {canvas,ctx:canvas.getContext('2d'),map,mesh,sh,mat,
     show(v){mesh.visible=sh.visible=v},
     place(pos,cam,lightDir,scale=1){mesh.position.copy(pos);sh.position.copy(pos);mesh.scale.setScalar(scale);sh.scale.setScalar(scale);

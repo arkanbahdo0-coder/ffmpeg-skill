@@ -1,8 +1,9 @@
 // Blob-Welt-Figur (styles/blob-world/SPEC.md): ein weicher, kopfloser Körper mit Gesicht, Stick-Arme/-Beine mit Knie-IK.
 // Wird von drawChar() aufgerufen, wenn cast.body==='blob'. Gleiche Canvas-Geometrie wie die Strichmännchen
-// (Fuß bei FY, Gesichtsmitte ~1,145 m über dem Fuß bei Skala 1), damit Kadrierung (med()) und Schatten unverändert gelten.
+// (Fuß bei FY; Gesichtsmitte ~0,86 m über dem Fuß bei Skala 1 = BLOB_FACE), damit Kadrierung (med()) und Schatten unverändert gelten.
 import * as THREE from 'three';
 const INK='#231a17';
+export const BLOB_FACE=0.86;  // Gesichtsmitte über dem Fuß in m (Skala 1, Standardproportionen)
 const shade=(hex,f)=>{const c=new THREE.Color(hex);c.multiplyScalar(f);return '#'+c.getHexString()};
 const mix=(a,b,t)=>{const c=new THREE.Color(a).lerp(new THREE.Color(b),t);return '#'+c.getHexString()};
 
@@ -17,8 +18,8 @@ function limb(x,a,k,b,w,col=INK){x.lineCap='round';x.lineJoin='round';x.strokeSt
 export function drawBlob(x,s,c,K){
   const {FX,FY,POSES,drawProp,dot,bez,drawMouth}=K;
   const ex=c.extras||{};const L=s.light||0.6;
-  const BH=(c.blobH||1)*985, BW=(c.blobW||.86)*BH, w2=BW/2;
-  const legLen=(c.legs||1)*315, LIMB=11;
+  const BH=(c.blobH||1)*640, BW=(c.blobW||.86)*BH, w2=BW/2;
+  const legLen=(c.legs||1)*300, LIMB=11;
   const wk=s.walk;const tro=s.trolley;
   let drop=0;if(wk)drop=(1-Math.abs(Math.cos(wk.phase)))*16*(wk.amp||1);
   let hipY=FY-legLen+drop;if(tro)hipY=FY-250;if(s.sit&&!tro)hipY=FY-legLen*.62;
@@ -54,11 +55,11 @@ export function drawBlob(x,s,c,K){
     x.fillStyle=INK;x.beginPath();x.ellipse(g.f[0]+g.foot*24,g.f[1]+2,42,17,0,0,7);x.fill();
     x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.ellipse(g.f[0]+g.foot*30,g.f[1]-6,16,4,0,0,7);x.fill()}
   // ---- Ohren (Pavian) ----
-  if(c.ears){for(const sd of [-1,1]){const ey=top+BH*.3;const exx=FX+sd*(hw(ey)-6);x.fillStyle=c.ears;x.strokeStyle=INK;x.lineWidth=11;x.beginPath();x.arc(exx,ey,46,0,7);x.fill();x.stroke();
-    x.fillStyle=shade(c.ears,.75);x.beginPath();x.arc(exx+sd*4,ey,22,0,7);x.fill()}}
+  if(c.ears){for(const sd of [-1,1]){const ey=top+BH*.3;const exx=FX+sd*(hw(ey)-6);x.fillStyle=c.ears;x.strokeStyle=INK;x.lineWidth=11;x.beginPath();x.arc(exx,ey,BW*.055,0,7);x.fill();x.stroke();
+    x.fillStyle=shade(c.ears,.75);x.beginPath();x.arc(exx+sd*4,ey,BW*.026,0,7);x.fill()}}
   // ---- Haarbüschel (oben, hinter dem Körperrand) ----
-  if(c.tuft){const tc=c.tuft===true?c.color:c.tuft;x.fillStyle=tc;x.strokeStyle=INK;x.lineWidth=11;
-    for(const [dx,ang,len] of [[-34,-.55,120],[0,-.05,150],[36,.5,115]]){x.save();x.translate(FX+dx+jig,top+30);x.rotate(ang);x.beginPath();
+  if(c.tuft&&!c.hat){const tc=c.tuft===true?c.color:c.tuft;x.fillStyle=tc;x.strokeStyle=INK;x.lineWidth=11;
+    const k=BW/850;for(const [dx,ang,len] of [[-34,-.55,120],[0,-.05,150],[36,.5,115]]){x.save();x.translate(FX+dx*k+jig,top+30*k);x.scale(k,k);x.rotate(ang);x.beginPath();
       x.moveTo(-26,0);x.quadraticCurveTo(-40,-len*.6,0,-len);x.quadraticCurveTo(40,-len*.6,26,0);x.closePath();x.fill();x.stroke();x.restore()}}
   // ---- Körper ----
   const bp=new Path2D();const tx=FX+jig;
@@ -81,24 +82,24 @@ export function drawBlob(x,s,c,K){
   const cy=top+BH*.335+(s.headDY||0), fx=FX+(s.headDX||0)+jig*.5;
   drawBlobFace(x,s.face||{},fx,cy,BW,c,K);
   // ---- Schal (Hauptfigur, immer sichtbar) ----
-  if(ex.scarf){const y0=top+BH*.585,th=82;const a0=hw(y0)+10,a1=hw(y0+th)+10;
+  if(ex.scarf){const y0=top+BH*.585,th=BW*.1;const a0=hw(y0)+10,a1=hw(y0+th)+10;
     const sp=new Path2D();sp.moveTo(FX-a0,y0);sp.quadraticCurveTo(FX,y0+44,FX+a0,y0);sp.lineTo(FX+a1,y0+th);sp.quadraticCurveTo(FX,y0+th+46,FX-a1,y0+th);sp.closePath();
     x.fillStyle=ex.scarf;x.fill(sp);x.save();x.clip(sp);x.fillStyle='rgba(120,70,0,.22)';x.fillRect(FX-a1-10,y0+th*.62,a1*2+20,60);
     x.fillStyle='rgba(255,255,255,.28)';x.beginPath();x.ellipse(FX+w2*.3*L,y0+22,w2*.4,10,0,0,7);x.fill();x.restore();x.lineWidth=10;x.strokeStyle=INK;x.stroke(sp);
     // hängendes Ende mit Fransen
     const ex0=FX+w2*.34,ey0=y0+th*.55,sw=Math.sin((s.t||0)*2.2)*.03+(wk?Math.sin(wk.phase)*.06:0);
-    x.save();x.translate(ex0,ey0);x.rotate(-.05+sw);x.fillStyle=ex.scarf;x.beginPath();x.moveTo(-40,0);x.lineTo(40,0);x.lineTo(48,210);x.lineTo(-30,214);x.closePath();x.fill();
+    x.save();x.translate(ex0,ey0);x.rotate(-.05+sw);x.scale(BW/850,BW/850);x.fillStyle=ex.scarf;x.beginPath();x.moveTo(-40,0);x.lineTo(40,0);x.lineTo(48,210);x.lineTo(-30,214);x.closePath();x.fill();
     x.fillStyle='rgba(120,70,0,.2)';x.fillRect(4,10,40,200);x.stroke();
     x.lineWidth=7;for(let i=0;i<5;i++){const fx2=-24+i*17;x.beginPath();x.moveTo(fx2,212);x.lineTo(fx2+2,250);x.stroke()}
     x.lineWidth=6;x.beginPath();x.moveTo(-36,150);x.lineTo(44,148);x.stroke();x.restore();
-    x.fillStyle=ex.scarf;x.lineWidth=9;x.beginPath();x.ellipse(ex0,ey0,40,32,0,0,7);x.fill();x.stroke()}
+    x.fillStyle=ex.scarf;x.lineWidth=9;x.beginPath();x.ellipse(ex0,ey0,BW*.047,BW*.038,0,0,7);x.fill();x.stroke()}
   if(ex.badge){x.fillStyle='#e6c04a';x.strokeStyle=INK;x.lineWidth=8;x.beginPath();x.arc(FX-w2*.45,top+BH*.68,30,0,7);x.fill();x.stroke();x.fillStyle=INK;x.font='800 30px Poppins';x.textAlign='center';x.textBaseline='middle';x.fillText(ex.badge===true?'★':ex.badge,FX-w2*.45,top+BH*.68+2)}
   if(ex.vest){x.save();x.clip(bp);x.fillStyle=ex.vest;x.beginPath();x.moveTo(FX-w2,top+BH*.6);x.lineTo(FX-40,top+BH*.6);x.lineTo(FX-20,bottom);x.lineTo(FX-w2,bottom);x.fill();
     x.beginPath();x.moveTo(FX+w2,top+BH*.6);x.lineTo(FX+40,top+BH*.6);x.lineTo(FX+20,bottom);x.lineTo(FX+w2,bottom);x.fill();x.strokeStyle=INK;x.lineWidth=8;
     x.beginPath();x.moveTo(FX-40,top+BH*.6);x.lineTo(FX-20,bottom);x.moveTo(FX+40,top+BH*.6);x.lineTo(FX+20,bottom);x.stroke();
     for(let i=0;i<3;i++){x.fillStyle='#e6c04a';x.beginPath();x.arc(FX+56,top+BH*.68+i*58,10,0,7);x.fill();x.stroke()}x.restore();x.lineWidth=13;x.strokeStyle=INK;x.stroke(bp)}
   // ---- Hut ----
-  drawBlobHat(x,c.hat,FX+jig,top,BW,L);
+  {const k=BW/850;x.save();x.translate(FX+jig,top);x.scale(k,k);drawBlobHat(x,c.hat,0,0,850,L);x.restore()}
   // Schweißtropfen
   if(s.sweat!=null){const sx2=FX+w2*.62,sy=top+BH*.15+Math.min(s.sweat,40)*4;x.fillStyle='#8fd3ff';x.strokeStyle=INK;x.lineWidth=6;
     x.beginPath();x.moveTo(sx2,sy-40);x.quadraticCurveTo(sx2+28,sy+4,sx2,sy+16);x.quadraticCurveTo(sx2-28,sy+4,sx2,sy-40);x.fill();x.stroke();x.fillStyle='#fff';x.beginPath();x.arc(sx2-7,sy+2,5,0,7);x.fill()}
@@ -142,21 +143,21 @@ function drawBlobFace(x,f,cx,cy,BW,c,K){
     x.strokeStyle=INK;x.lineWidth=10;x.stroke(ep);
     if(e==='smug'){x.lineWidth=11;x.beginPath();x.moveTo(ox-rx,oy-ry*.05);x.lineTo(ox+rx,oy-ry*.05);x.stroke()}}
   // Brauen: dick, abgerundet
-  x.strokeStyle=INK;x.lineCap='round';x.lineWidth=26;
-  for(const sd of [-1,1]){const bx=cx+sd*ex, by=cy-r*1.42, l=r*.95;x.beginPath();
+  x.strokeStyle=INK;x.lineCap='round';x.lineWidth=BW*.034;
+  for(const sd of [-1,1]){const bx=cx+sd*ex, by=cy-r*1.42, l=r*.95;const k=BW/850;x.beginPath();
     if(b==='flat'){x.moveTo(bx-l,by);x.lineTo(bx+l,by)}
-    else if(b==='raised'){x.moveTo(bx-l,by-10);x.quadraticCurveTo(bx,by-48,bx+l,by-10)}
-    else if(b==='worried'){x.moveTo(bx-l*sd,by-30);x.lineTo(bx+l*sd,by+12)}
-    else if(b==='angry'){x.moveTo(bx-l*sd,by+30);x.lineTo(bx+l*sd,by-22)}
-    else if(b==='oneup'){if(sd>0){x.moveTo(bx-l,by-30);x.quadraticCurveTo(bx,by-60,bx+l,by-34)}else{x.moveTo(bx-l,by+6);x.lineTo(bx+l,by+6)}}
+    else if(b==='raised'){x.moveTo(bx-l,by-10*k);x.quadraticCurveTo(bx,by-48*k,bx+l,by-10*k)}
+    else if(b==='worried'){x.moveTo(bx-l*sd,by-30*k);x.lineTo(bx+l*sd,by+12*k)}
+    else if(b==='angry'){x.moveTo(bx-l*sd,by+30*k);x.lineTo(bx+l*sd,by-22*k)}
+    else if(b==='oneup'){if(sd>0){x.moveTo(bx-l,by-30*k);x.quadraticCurveTo(bx,by-60*k,bx+l,by-34*k)}else{x.moveTo(bx-l,by+6*k);x.lineTo(bx+l,by+6*k)}}
     x.stroke()}
   // Mund (gleiche Formen wie die Strichmännchen, größer)
-  x.save();x.translate(cx,my);x.scale(1.85,1.85);K.drawMouth(x,f.mouth||'line',0);x.restore();
+  x.save();x.translate(cx,my);x.scale(BW/460,BW/460);K.drawMouth(x,f.mouth||'line',0);x.restore();
   if((c.extras||{}).glasses){x.strokeStyle=INK;x.lineWidth=9;for(const sd of [-1,1]){x.beginPath();x.arc(cx+sd*ex,cy,r*1.22,0,7);x.stroke()}
     x.beginPath();x.moveTo(cx-ex+r*1.22,cy-6);x.quadraticCurveTo(cx,cy-24,cx+ex-r*1.22,cy-6);x.stroke();
     x.fillStyle='rgba(200,230,255,.16)';for(const sd of [-1,1]){x.beginPath();x.arc(cx+sd*ex,cy,r*1.18,0,7);x.fill()}}
-  if((c.extras||{}).mustache){x.fillStyle=c.extras.mustache;x.strokeStyle=INK;x.lineWidth=7;const yy=my-r*.55;x.beginPath();x.moveTo(cx,yy);x.bezierCurveTo(cx+50,yy-14,cx+120,yy-4,cx+130,yy+24);x.bezierCurveTo(cx+80,yy+22,cx+40,yy+20,cx,yy+14);
-    x.bezierCurveTo(cx-40,yy+20,cx-80,yy+22,cx-130,yy+24);x.bezierCurveTo(cx-120,yy-4,cx-50,yy-14,cx,yy);x.fill();x.stroke()}
+  if((c.extras||{}).mustache){x.fillStyle=c.extras.mustache;x.strokeStyle=INK;x.lineWidth=7;const yy=my-r*.55;x.save();x.translate(cx,yy);x.scale(BW/850,BW/850);x.translate(-cx,-yy);x.beginPath();x.moveTo(cx,yy);x.bezierCurveTo(cx+50,yy-14,cx+120,yy-4,cx+130,yy+24);x.bezierCurveTo(cx+80,yy+22,cx+40,yy+20,cx,yy+14);
+    x.bezierCurveTo(cx-40,yy+20,cx-80,yy+22,cx-130,yy+24);x.bezierCurveTo(cx-120,yy-4,cx-50,yy-14,cx,yy);x.fill();x.stroke();x.restore()}
 }
 
 function drawBlobHat(x,h,cx,top,BW,L){if(!h)return;x.strokeStyle=INK;x.lineWidth=11;const col=h.color||'#3b3f47',w=BW*.33;x.lineJoin='round';
