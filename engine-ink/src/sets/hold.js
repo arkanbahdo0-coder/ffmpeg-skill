@@ -40,7 +40,7 @@ export function buildHold(scene,origin){
   const rollM=paint('#c9ccd2',{seed:5107,metal:.5,rough:.35});
   for(const rx of [-1.1,1.1])for(let k=0;k<26;k++){const rl=cyl(.04,.04,.4,rollM,8);rl.rotation.z=Math.PI/2;at(rl,rx,.04,-H.len/2+.3+k*.33);rl.rotation.z=Math.PI/2;sway.add(rl)}
   // Spanten (Rippen)
-  const ribM=paint('#8fa69a',{seed:5108});for(let k=0;k<9;k++){const rb=new THREE.Mesh(new THREE.TorusGeometry(H.rad-.04,.06,6,40,Math.PI*1.24),ribM);rb.rotation.z=Math.PI/2-Math.PI*.62+Math.PI/2;
+  const ribM=paint('#8fa69a',{seed:5108});for(let k=0;k<5;k++){const rb=new THREE.Mesh(new THREE.TorusGeometry(H.rad-.04,.06,6,40,Math.PI*1.24),ribM);rb.rotation.z=Math.PI/2-Math.PI*.62+Math.PI/2;
     rb.rotation.set(0,0,-Math.PI*.12);rb.position.set(0,.55,-H.len/2+.6+k*1.0);rb.castShadow=false;sway.add(rb)}
   // Käfiglampen an der Decke
   const lampY=.55+H.rad-.28;const lamps=[];for(let k=0;k<4;k++){const z=-3+k*2;const g=new THREE.Group();const b=sph(.09,glow('#ffd08a',5));b.userData.noAO=true;g.add(b);

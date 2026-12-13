@@ -1,0 +1,410 @@
+[
+ {
+  "t": 0.0,
+  "file": "cabin",
+  "db": -32,
+  "event": "Frachtraum-Brummen (1. Auftritt)"
+ },
+ {
+  "t": 1.47,
+  "file": "pop",
+  "db": -17,
+  "event": "Grinsen"
+ },
+ {
+  "t": 1.99,
+  "file": "whoosh",
+  "db": -13,
+  "event": "Whip zur Karte"
+ },
+ {
+  "t": 2.14,
+  "file": "paper",
+  "db": -24,
+  "event": "Karte"
+ },
+ {
+  "t": 3.27,
+  "file": "ding",
+  "db": -24,
+  "event": "Route erreicht Australien"
+ },
+ {
+  "t": 3.87,
+  "file": "airport",
+  "db": -31,
+  "event": "Flughafen London (1. Auftritt)"
+ },
+ {
+  "t": 4.07,
+  "file": "fog",
+  "db": -26,
+  "event": "Nebelhorn fern"
+ },
+ {
+  "t": 4.25,
+  "file": "thud",
+  "db": -22,
+  "event": "Schulterzucken"
+ },
+ {
+  "t": 5.71,
+  "file": "whoosh",
+  "db": -16,
+  "event": "Snap"
+ },
+ {
+  "t": 5.71,
+  "file": "pop",
+  "db": -15,
+  "event": "Kopf aus der Kiste"
+ },
+ {
+  "t": 8.23,
+  "file": "whoosh",
+  "db": -19,
+  "event": "Speer schwingen"
+ },
+ {
+  "t": 9.2,
+  "file": "wind",
+  "db": -37,
+  "event": "Wind am Fenster"
+ },
+ {
+  "t": 9.6,
+  "file": "fog",
+  "db": -34,
+  "event": "Nebelhorn leise"
+ },
+ {
+  "t": 10.63,
+  "file": "page",
+  "db": -20,
+  "event": "Zeitung"
+ },
+ {
+  "t": 12.08,
+  "file": "hit",
+  "db": -21,
+  "event": "INJURED"
+ },
+ {
+  "t": 13.91,
+  "file": "moth",
+  "db": -20,
+  "event": "Motte aus der B\u00f6rse"
+ },
+ {
+  "t": 14.45,
+  "file": "pop",
+  "db": -17,
+  "event": "Schreck"
+ },
+ {
+  "t": 15.02,
+  "file": "ding",
+  "db": -27,
+  "event": "Foto"
+ },
+ {
+  "t": 16.48,
+  "file": "paper",
+  "db": -21,
+  "event": "Kreis im Kalender"
+ },
+ {
+  "t": 17.61,
+  "file": "pop",
+  "db": -19,
+  "event": "Kuchen erscheint"
+ },
+ {
+  "t": 18.31,
+  "file": "wind",
+  "db": -37,
+  "event": "Wind Vorfeld leise"
+ },
+ {
+  "t": 18.41,
+  "file": "steps",
+  "db": -19,
+  "event": "Schritte mit Wagen"
+ },
+ {
+  "t": 21.33,
+  "file": "paper",
+  "db": -20,
+  "event": "Frachtbrief"
+ },
+ {
+  "t": 22.3,
+  "file": "pop",
+  "db": -16,
+  "event": "Idee"
+ },
+ {
+  "t": 24.22,
+  "file": "pop",
+  "db": -17,
+  "event": "Daumen"
+ },
+ {
+  "t": 26.04,
+  "file": "hammer",
+  "db": -16,
+  "event": "Hammer"
+ },
+ {
+  "t": 26.36,
+  "file": "hammer",
+  "db": -17,
+  "event": "Hammer"
+ },
+ {
+  "t": 26.66,
+  "file": "ding",
+  "db": -25,
+  "event": "Kiste fertig"
+ },
+ {
+  "t": 27.46,
+  "file": "thud",
+  "db": -17,
+  "event": "Reg steigt ein"
+ },
+ {
+  "t": 28.52,
+  "file": "paper",
+  "db": -26,
+  "event": "Wasserflasche"
+ },
+ {
+  "t": 28.66,
+  "file": "pop",
+  "db": -17,
+  "event": "Grinsen"
+ },
+ {
+  "t": 29.36,
+  "file": "spray",
+  "db": -19,
+  "event": "Schablone PERTH"
+ },
+ {
+  "t": 30.24,
+  "file": "fog",
+  "db": -30,
+  "event": "Nebelhorn"
+ },
+ {
+  "t": 31.64,
+  "file": "tick",
+  "db": -22,
+  "event": "Uhr rast"
+ },
+ {
+  "t": 33.0,
+  "file": "whoosh",
+  "db": -13,
+  "event": "Whip nach Bombay"
+ },
+ {
+  "t": 33.0,
+  "file": "cicada",
+  "db": -30,
+  "event": "Hitze-Zikaden"
+ },
+ {
+  "t": 36.18,
+  "file": "thud",
+  "db": -14,
+  "event": "Kiste kippt"
+ },
+ {
+  "t": 36.54,
+  "file": "pop",
+  "db": -19,
+  "event": "auf dem Kopf"
+ },
+ {
+  "t": 37.24,
+  "file": "wind",
+  "db": -38,
+  "event": "Frachtraum leise"
+ },
+ {
+  "t": 38.19,
+  "file": "creak",
+  "db": -17,
+  "event": "T\u00fcr von innen"
+ },
+ {
+  "t": 38.86,
+  "file": "pop",
+  "db": -18,
+  "event": "Reg schaut raus"
+ },
+ {
+  "t": 39.99,
+  "file": "jet",
+  "db": -23,
+  "event": "Flugzeug \u00fcber Wolken (1. Auftritt)"
+ },
+ {
+  "t": 40.8,
+  "file": "wind",
+  "db": -38,
+  "event": "Frachtraum leise"
+ },
+ {
+  "t": 41.26,
+  "file": "steps",
+  "db": -19,
+  "event": "Reg steigt aus"
+ },
+ {
+  "t": 43.33,
+  "file": "groan",
+  "db": -25,
+  "event": "Strecken"
+ },
+ {
+  "t": 43.83,
+  "file": "pop",
+  "db": -17,
+  "event": "Grinsen"
+ },
+ {
+  "t": 44.61,
+  "file": "whoosh",
+  "db": -13,
+  "event": "Whip zur Karte"
+ },
+ {
+  "t": 44.67,
+  "file": "tick",
+  "db": -24,
+  "event": "Stunden z\u00e4hlen"
+ },
+ {
+  "t": 45.89,
+  "file": "ding",
+  "db": -22,
+  "event": "63"
+ },
+ {
+  "t": 46.23,
+  "file": "whoosh",
+  "db": -18,
+  "event": "Landeanflug leise"
+ },
+ {
+  "t": 46.9,
+  "file": "thud",
+  "db": -17,
+  "event": "Aufsetzen"
+ },
+ {
+  "t": 47.72,
+  "file": "night",
+  "db": -30,
+  "event": "Schuppen nachts"
+ },
+ {
+  "t": 48.4,
+  "file": "groan",
+  "db": -18,
+  "event": "Fluchen"
+ },
+ {
+  "t": 48.82,
+  "file": "pop",
+  "db": -16,
+  "event": "Schreck"
+ },
+ {
+  "t": 50.91,
+  "file": "saw",
+  "db": -19,
+  "event": "S\u00e4gen"
+ },
+ {
+  "t": 52.0,
+  "file": "thud",
+  "db": -20,
+  "event": "Brett f\u00e4llt"
+ },
+ {
+  "t": 52.18,
+  "file": "truck",
+  "db": -25,
+  "event": "Laster"
+ },
+ {
+  "t": 52.12,
+  "file": "steps",
+  "db": -21,
+  "event": "Schritte Stra\u00dfe"
+ },
+ {
+  "t": 53.48,
+  "file": "whoosh",
+  "db": -22,
+  "event": "\u00dcberblendung"
+ },
+ {
+  "t": 53.6,
+  "file": "creak",
+  "db": -20,
+  "event": "Haust\u00fcr"
+ },
+ {
+  "t": 54.26,
+  "file": "applause",
+  "db": -37,
+  "event": "Jubel Geburtstag"
+ },
+ {
+  "t": 54.37,
+  "file": "pop",
+  "db": -16,
+  "event": "Tochter springt"
+ },
+ {
+  "t": 55.45,
+  "file": "paper",
+  "db": -21,
+  "event": "Rechnung"
+ },
+ {
+  "t": 58.67,
+  "file": "whoosh",
+  "db": -16,
+  "event": "Snap"
+ },
+ {
+  "t": 58.67,
+  "file": "hit",
+  "db": -20,
+  "event": "C.O.D."
+ },
+ {
+  "t": 60.66,
+  "file": "pop",
+  "db": -17,
+  "event": "Erstaunen"
+ },
+ {
+  "t": 61.2,
+  "file": "applause",
+  "db": -38,
+  "event": "Geburtstag leise"
+ },
+ {
+  "t": 62.44,
+  "file": "hit",
+  "db": -18,
+  "event": "Tinten-Kreis"
+ }
+]

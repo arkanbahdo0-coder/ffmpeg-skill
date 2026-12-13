@@ -1,0 +1,6 @@
+[{"name":"kids","q":"children cheering","dmin":2,"dmax":12},
+ {"name":"popper","q":"party popper","dmin":0.3,"dmax":4},
+ {"name":"crickets","q":"crickets night","dmin":8,"dmax":60},
+ {"name":"swear","q":"man grumbling","dmin":0.6,"dmax":5},
+ {"name":"music3","q":"cheerful acoustic guitar loop","dmin":30,"dmax":200},
+ {"name":"music4","q":"happy loop music","dmin":30,"dmax":200}]

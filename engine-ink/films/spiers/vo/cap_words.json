@@ -1,0 +1,920 @@
+{
+"tempo": 0.965,
+"words": [
+{
+"text": "In",
+"start": 0.0,
+"end": 0.18
+},
+{
+"text": "1964,",
+"start": 0.24,
+"end": 1.432
+},
+{
+"text": "a",
+"start": 1.467,
+"end": 1.54
+},
+{
+"text": "man",
+"start": 1.684,
+"end": 1.961
+},
+{
+"text": "flew",
+"start": 2.057,
+"end": 2.359
+},
+{
+"text": "from",
+"start": 2.419,
+"end": 2.563
+},
+{
+"text": "London",
+"start": 2.659,
+"end": 3.032
+},
+{
+"text": "to",
+"start": 3.092,
+"end": 3.176
+},
+{
+"text": "Australia",
+"start": 3.273,
+"end": 3.874
+},
+{
+"text": "without",
+"start": 3.934,
+"end": 4.223
+},
+{
+"text": "a",
+"start": 4.247,
+"end": 4.272
+},
+{
+"text": "ticket.",
+"start": 4.332,
+"end": 4.785
+},
+{
+"text": "He",
+"start": 4.863,
+"end": 4.996
+},
+{
+"text": "travelled",
+"start": 5.069,
+"end": 5.466
+},
+{
+"text": "as",
+"start": 5.489,
+"end": 5.562
+},
+{
+"text": "a",
+"start": 5.622,
+"end": 5.646
+},
+{
+"text": "parcel.",
+"start": 5.706,
+"end": 6.367
+},
+{
+"text": "Reg",
+"start": 6.673,
+"end": 7.01
+},
+{
+"text": "Spiers",
+"start": 7.167,
+"end": 7.811
+},
+{
+"text": "is",
+"start": 7.895,
+"end": 8.04
+},
+{
+"text": "a",
+"start": 8.1,
+"end": 8.136
+},
+{
+"text": "javelin",
+"start": 8.232,
+"end": 8.75
+},
+{
+"text": "thrower,",
+"start": 8.81,
+"end": 9.231
+},
+{
+"text": "stuck",
+"start": 9.267,
+"end": 9.555
+},
+{
+"text": "in",
+"start": 9.616,
+"end": 9.676
+},
+{
+"text": "London.",
+"start": 9.748,
+"end": 10.314
+},
+{
+"text": "An",
+"start": 10.647,
+"end": 10.827
+},
+{
+"text": "injury",
+"start": 10.923,
+"end": 11.345
+},
+{
+"text": "has",
+"start": 11.417,
+"end": 11.537
+},
+{
+"text": "cost",
+"start": 11.609,
+"end": 11.922
+},
+{
+"text": "him",
+"start": 11.959,
+"end": 12.042
+},
+{
+"text": "the",
+"start": 12.079,
+"end": 12.151
+},
+{
+"text": "Olympics.",
+"start": 12.186,
+"end": 12.98
+},
+{
+"text": "A",
+"start": 13.031,
+"end": 13.139
+},
+{
+"text": "thief",
+"start": 13.283,
+"end": 13.62
+},
+{
+"text": "has",
+"start": 13.693,
+"end": 13.825
+},
+{
+"text": "taken",
+"start": 13.909,
+"end": 14.234
+},
+{
+"text": "his",
+"start": 14.294,
+"end": 14.379
+},
+{
+"text": "wallet.",
+"start": 14.45,
+"end": 14.946
+},
+{
+"text": "And",
+"start": 14.986,
+"end": 15.179
+},
+{
+"text": "back",
+"start": 15.251,
+"end": 15.503
+},
+{
+"text": "in",
+"start": 15.564,
+"end": 15.624
+},
+{
+"text": "Adelaide,",
+"start": 15.708,
+"end": 16.274
+},
+{
+"text": "his",
+"start": 16.298,
+"end": 16.406
+},
+{
+"text": "daughter's",
+"start": 16.478,
+"end": 16.851
+},
+{
+"text": "birthday",
+"start": 16.923,
+"end": 17.382
+},
+{
+"text": "is",
+"start": 17.442,
+"end": 17.539
+},
+{
+"text": "coming.",
+"start": 17.61,
+"end": 18.225
+},
+{
+"text": "But",
+"start": 18.38,
+"end": 18.562
+},
+{
+"text": "Reg",
+"start": 18.633,
+"end": 18.874
+},
+{
+"text": "works",
+"start": 18.934,
+"end": 19.223
+},
+{
+"text": "in",
+"start": 19.247,
+"end": 19.307
+},
+{
+"text": "airport",
+"start": 19.367,
+"end": 19.776
+},
+{
+"text": "cargo.",
+"start": 19.836,
+"end": 20.595
+},
+{
+"text": "He",
+"start": 20.853,
+"end": 20.961
+},
+{
+"text": "knows",
+"start": 21.021,
+"end": 21.25
+},
+{
+"text": "freight",
+"start": 21.334,
+"end": 21.634
+},
+{
+"text": "can",
+"start": 21.671,
+"end": 21.779
+},
+{
+"text": "travel",
+"start": 21.839,
+"end": 22.212
+},
+{
+"text": "cash",
+"start": 22.296,
+"end": 22.609
+},
+{
+"text": "on",
+"start": 22.669,
+"end": 22.741
+},
+{
+"text": "delivery.",
+"start": 22.802,
+"end": 23.489
+},
+{
+"text": "You",
+"start": 23.583,
+"end": 23.728
+},
+{
+"text": "pay",
+"start": 23.766,
+"end": 23.959
+},
+{
+"text": "when",
+"start": 23.995,
+"end": 24.116
+},
+{
+"text": "it",
+"start": 24.152,
+"end": 24.199
+},
+{
+"text": "arrives.",
+"start": 24.223,
+"end": 24.945
+},
+{
+"text": "So",
+"start": 25.075,
+"end": 25.231
+},
+{
+"text": "his",
+"start": 25.304,
+"end": 25.388
+},
+{
+"text": "friend",
+"start": 25.424,
+"end": 25.628
+},
+{
+"text": "John",
+"start": 25.712,
+"end": 25.977
+},
+{
+"text": "builds",
+"start": 26.037,
+"end": 26.278
+},
+{
+"text": "a",
+"start": 26.302,
+"end": 26.327
+},
+{
+"text": "wooden",
+"start": 26.362,
+"end": 26.603
+},
+{
+"text": "crate.",
+"start": 26.663,
+"end": 27.063
+},
+{
+"text": "Reg",
+"start": 27.208,
+"end": 27.46
+},
+{
+"text": "climbs",
+"start": 27.521,
+"end": 27.894
+},
+{
+"text": "in",
+"start": 27.93,
+"end": 27.99
+},
+{
+"text": "with",
+"start": 28.026,
+"end": 28.146
+},
+{
+"text": "food",
+"start": 28.23,
+"end": 28.483
+},
+{
+"text": "and",
+"start": 28.52,
+"end": 28.591
+},
+{
+"text": "water,",
+"start": 28.664,
+"end": 29.06
+},
+{
+"text": "and",
+"start": 29.084,
+"end": 29.157
+},
+{
+"text": "it's",
+"start": 29.229,
+"end": 29.337
+},
+{
+"text": "shipped",
+"start": 29.361,
+"end": 29.554
+},
+{
+"text": "to",
+"start": 29.578,
+"end": 29.627
+},
+{
+"text": "Perth.",
+"start": 29.675,
+"end": 30.219
+},
+{
+"text": "Then",
+"start": 30.303,
+"end": 30.568
+},
+{
+"text": "fog",
+"start": 30.712,
+"end": 31.073
+},
+{
+"text": "grounds",
+"start": 31.145,
+"end": 31.494
+},
+{
+"text": "the",
+"start": 31.53,
+"end": 31.602
+},
+{
+"text": "plane",
+"start": 31.639,
+"end": 31.951
+},
+{
+"text": "for",
+"start": 31.988,
+"end": 32.096
+},
+{
+"text": "a",
+"start": 32.132,
+"end": 32.168
+},
+{
+"text": "whole",
+"start": 32.204,
+"end": 32.432
+},
+{
+"text": "day.",
+"start": 32.492,
+"end": 33.007
+},
+{
+"text": "In",
+"start": 33.068,
+"end": 33.236
+},
+{
+"text": "Bombay,",
+"start": 33.321,
+"end": 33.945
+},
+{
+"text": "the",
+"start": 33.982,
+"end": 34.054
+},
+{
+"text": "crate",
+"start": 34.114,
+"end": 34.439
+},
+{
+"text": "sits",
+"start": 34.464,
+"end": 34.752
+},
+{
+"text": "in",
+"start": 34.788,
+"end": 34.848
+},
+{
+"text": "the",
+"start": 34.884,
+"end": 34.957
+},
+{
+"text": "burning",
+"start": 34.992,
+"end": 35.365
+},
+{
+"text": "sun,",
+"start": 35.45,
+"end": 35.913
+},
+{
+"text": "upside",
+"start": 35.978,
+"end": 36.484
+},
+{
+"text": "down.",
+"start": 36.544,
+"end": 37.157
+},
+{
+"text": "You",
+"start": 37.31,
+"end": 37.442
+},
+{
+"text": "see,",
+"start": 37.502,
+"end": 37.683
+},
+{
+"text": "the",
+"start": 37.707,
+"end": 37.779
+},
+{
+"text": "crate",
+"start": 37.839,
+"end": 38.158
+},
+{
+"text": "opens",
+"start": 38.194,
+"end": 38.596
+},
+{
+"text": "from",
+"start": 38.656,
+"end": 38.8
+},
+{
+"text": "the",
+"start": 38.86,
+"end": 38.932
+},
+{
+"text": "inside.",
+"start": 39.004,
+"end": 39.867
+},
+{
+"text": "Up",
+"start": 40.061,
+"end": 40.176
+},
+{
+"text": "in",
+"start": 40.236,
+"end": 40.296
+},
+{
+"text": "the",
+"start": 40.333,
+"end": 40.417
+},
+{
+"text": "air,",
+"start": 40.489,
+"end": 40.766
+},
+{
+"text": "Reg",
+"start": 40.862,
+"end": 41.175
+},
+{
+"text": "climbs",
+"start": 41.259,
+"end": 41.74
+},
+{
+"text": "out",
+"start": 41.812,
+"end": 41.981
+},
+{
+"text": "into",
+"start": 42.042,
+"end": 42.186
+},
+{
+"text": "the",
+"start": 42.258,
+"end": 42.33
+},
+{
+"text": "cargo",
+"start": 42.366,
+"end": 42.775
+},
+{
+"text": "hold",
+"start": 42.859,
+"end": 43.112
+},
+{
+"text": "and",
+"start": 43.172,
+"end": 43.256
+},
+{
+"text": "stretches",
+"start": 43.329,
+"end": 43.774
+},
+{
+"text": "his",
+"start": 43.834,
+"end": 43.942
+},
+{
+"text": "legs.",
+"start": 44.015,
+"end": 44.516
+},
+{
+"text": "63",
+"start": 44.674,
+"end": 45.433
+},
+{
+"text": "hours",
+"start": 45.468,
+"end": 45.793
+},
+{
+"text": "later,",
+"start": 45.89,
+"end": 46.263
+},
+{
+"text": "it",
+"start": 46.299,
+"end": 46.369
+},
+{
+"text": "lands",
+"start": 46.423,
+"end": 46.796
+},
+{
+"text": "in",
+"start": 46.856,
+"end": 46.917
+},
+{
+"text": "Perth.",
+"start": 47.0,
+"end": 47.629
+},
+{
+"text": "Workers",
+"start": 47.789,
+"end": 48.33
+},
+{
+"text": "swear",
+"start": 48.402,
+"end": 48.788
+},
+{
+"text": "at",
+"start": 48.823,
+"end": 48.884
+},
+{
+"text": "the",
+"start": 48.919,
+"end": 48.992
+},
+{
+"text": "size",
+"start": 49.028,
+"end": 49.377
+},
+{
+"text": "of",
+"start": 49.412,
+"end": 49.473
+},
+{
+"text": "it.",
+"start": 49.533,
+"end": 49.75
+},
+{
+"text": "That",
+"start": 49.874,
+"end": 50.127
+},
+{
+"text": "night,",
+"start": 50.199,
+"end": 50.427
+},
+{
+"text": "Reg",
+"start": 50.511,
+"end": 50.837
+},
+{
+"text": "cuts",
+"start": 50.909,
+"end": 51.197
+},
+{
+"text": "his",
+"start": 51.221,
+"end": 51.317
+},
+{
+"text": "way",
+"start": 51.377,
+"end": 51.534
+},
+{
+"text": "out",
+"start": 51.594,
+"end": 51.69
+},
+{
+"text": "of",
+"start": 51.714,
+"end": 51.763
+},
+{
+"text": "the",
+"start": 51.787,
+"end": 51.859
+},
+{
+"text": "shed",
+"start": 51.896,
+"end": 52.147
+},
+{
+"text": "and",
+"start": 52.184,
+"end": 52.256
+},
+{
+"text": "hitchhikes",
+"start": 52.328,
+"end": 52.822
+},
+{
+"text": "home,",
+"start": 52.882,
+"end": 53.367
+},
+{
+"text": "just",
+"start": 53.552,
+"end": 53.792
+},
+{
+"text": "in",
+"start": 53.852,
+"end": 53.924
+},
+{
+"text": "time",
+"start": 53.984,
+"end": 54.225
+},
+{
+"text": "for",
+"start": 54.262,
+"end": 54.345
+},
+{
+"text": "the",
+"start": 54.369,
+"end": 54.442
+},
+{
+"text": "birthday.",
+"start": 54.477,
+"end": 55.223
+},
+{
+"text": "The",
+"start": 55.412,
+"end": 55.581
+},
+{
+"text": "airline",
+"start": 55.641,
+"end": 56.014
+},
+{
+"text": "wanted",
+"start": 56.074,
+"end": 56.448
+},
+{
+"text": "its",
+"start": 56.483,
+"end": 56.615
+},
+{
+"text": "freight",
+"start": 56.676,
+"end": 56.965
+},
+{
+"text": "paid.",
+"start": 57.025,
+"end": 57.591
+},
+{
+"text": "But",
+"start": 57.668,
+"end": 57.859
+},
+{
+"text": "the",
+"start": 57.884,
+"end": 57.956
+},
+{
+"text": "bill",
+"start": 58.016,
+"end": 58.209
+},
+{
+"text": "said",
+"start": 58.305,
+"end": 58.569
+},
+{
+"text": "cash",
+"start": 58.666,
+"end": 59.099
+},
+{
+"text": "on",
+"start": 59.171,
+"end": 59.292
+},
+{
+"text": "delivery.",
+"start": 59.376,
+"end": 60.218
+},
+{
+"text": "And",
+"start": 60.346,
+"end": 60.513
+},
+{
+"text": "the",
+"start": 60.55,
+"end": 60.622
+},
+{
+"text": "delivery",
+"start": 60.659,
+"end": 61.067
+},
+{
+"text": "had",
+"start": 61.127,
+"end": 61.212
+},
+{
+"text": "already",
+"start": 61.272,
+"end": 61.572
+},
+{
+"text": "gone",
+"start": 61.633,
+"end": 61.849
+},
+{
+"text": "home.",
+"start": 61.909,
+"end": 62.238
+}
+]
+}

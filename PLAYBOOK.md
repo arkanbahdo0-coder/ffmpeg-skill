@@ -322,6 +322,21 @@ SHP(beat, 'LOC', {k:'name', L:'LICHT', fov, a:[x,y,z], l0:[...], b:[...], l:[...
 - **Bodenschrift** (Plane mit `rotation.x=-π/2`) steht von der Fahrbahnseite aus betrachtet auf dem Kopf; deshalb `rotation.set(-π/2,0,π)`.
 - **Freesound:** Die Suche liefert bei gleicher Anfrage nicht immer dieselben Treffer; gezielte IDs mehrfach versuchen. „city night ambience“ lieferte eine Küche, deshalb jeden Treffer am Titel prüfen.
 
+
+#### Blob-Welt, dritter Film „The Man Who Posted Himself“ (Reg Spiers, Dezember 2026)
+- **Tempo für die 61-s-Regel:** `tighten_short.py … 0.965` statt 1,0, wenn der Film sonst unter ~62 s landet (Spiers: 1,0 → 61,3 s Film, 0,965 → 63,5 s). Lieber 2 s Reserve als 0,3 s.
+- **Neue Sets (Muster `src/sets/`):** `flat` (Londoner Zimmer, Zeitung mit `cross`, Kalender mit `circle`), `apron` (Vorfeld mit `look` london/bombay/perth/air, Wagen, Kisten-Kippen `flip`, Uhr `clock`, Flugzeug `planeX/Y`), `hold` (Frachtraum, gewölbt), `shed` (Frachtschuppen, Loch `hole` 0..1), `road` (Outback, Schild, Laster `truckX`), `home` (Geburtstag, Tür, Kerzen, Konfetti), `map` (Papier-Weltkarte, Route `route` 0..1 als Tube mit drawRange, Nadeln fallen, Stundenzettel `hours`). Kiste als Modul `crate.js` (`build`, `lid`, `door`, `perth`, `cod`, `tins`, `empty`).
+- **Licht-Presets neu:** `fog-day` (heller Nebel, gegen Schwarzanteil) und `hot-noon` (Bombay).
+- **Wolkenmeer (aus vanta „clouds“, MIT):** Der Raymarch-Port zeigte nur Beige. Grund: ShaderMaterial wird nicht linearisiert und danach stark belichtet. Lösung: eigene Wolkendecke als Ebenen-Schnitt + fbm-Rauschen, Ausgabe `pow(col,2.2)*0.55`. Ein Frame ≈ 3 s.
+- **Karten-Insert (Idee aus claude-animation-skills „map-route“, MIT):** Papierkarte dreht unter Lampenlicht sofort ins Weiße. Map-Licht `keyI ≈ 0,9`, `ambI ≈ 0,45`, Ozean kräftig (#6fbcc4). Kamera folgt der Route; `ll(lon,lat)` gibt es gleich in JS und in build_film.py.
+- **Figur in der Kiste:** Actor mit `floorY` = Kistenboden. Soll sie ganz in der Kiste verschwinden (Tür-Insert), `scale ≈ 0,62` am Actor setzen, sonst sticht der Kopf durch den Deckel.
+- **Gegenlicht macht Außenschilder und Büsche schwarz:** Bei golden-hour die Sonne von der Kameraseite (`toLight` mit +z) und Schilder mit `emissiveMap` (0,35).
+- **Spanten/Pfosten direkt vor der Kamera** bei gewölbten Innenräumen ausdünnen (Frachtraum: nur die hinteren Spanten).
+- **Requisiten neu:** `water` (Flasche mit WATER), `tin` (Dose FOOD TIN), `saw`, `bill` (FREIGHT BILL mit C.O.D.), `wallet` (mit Motte), `javelin`, `hammer`; Hut `bow`.
+- **Musik „8 dB unter der Stimme“** heißt: Musik während der Sprache ≈ VO − 8 dB (Spiers: VO −24,3, Musik −32,0; Ducking 8 dB). Nicht nur Ducking-Tiefe.
+- **loudness.py überschreibt nicht** ohne `--overwrite`. Sonst bleibt die alte mix.wav liegen (Zeitstempel prüfen!).
+- **Geräusche vor dem Einbau mit librosa messen:** Clipping-Samples, Dauer, Spektral-Schwerpunkt. Der Jack-Stempel hat 16 geclippte Samples → nicht mehr verwenden.
+
 ## 6. Werkzeuge (Kurzreferenz)
 
 | Werkzeug | Zweck |

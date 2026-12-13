@@ -64,6 +64,7 @@ Format „Blob-Welt Story-Short“: 9:16, mindestens 61 s, Blob-Figuren (`body: 
 |---|---|---|---|
 | „Jack the Signalman“ (Pavian als Weichensteller) | `projekt-jack` | 67,5 s | fertig, Upload-Paket geliefert |
 | „The Human Ruler“ (Oliver Smoot, MIT 1958) | `projekt-smoot` | 69,4 s | fertig, Upload-Paket geliefert |
+| „The Man Who Posted Himself“ (Reg Spiers, 1964) | `projekt-spiers` | 63,5 s | in Arbeit/geliefert, siehe films/spiers |
 
 Vorlage für den nächsten Short: `engine-ink/films/smoot/` auf `projekt-smoot` (build_film.py, cast.json, audio/mix.py, make_srt.py, SCRIPT.md, UPLOAD.md).
 
@@ -83,4 +84,6 @@ Vorlage für den nächsten Short: `engine-ink/films/smoot/` auf `projekt-smoot` 
 
 **Hinweis ElevenLabs:** Bisher wurde im Free-Tarif generiert. Vor der Monetarisierung beim Nutzer prüfen lassen.
 
-**Bereits verwendete Geschichten:** Onoda, Arthur Stace, Ferdinand Cheval, Wilhelm Voigt, Great Seal Bug, Jack the Signalman, Oliver Smoot.
+**Bereits verwendete Geschichten:** Onoda, Arthur Stace, Ferdinand Cheval, Wilhelm Voigt, Great Seal Bug, Jack the Signalman, Oliver Smoot, Reg Spiers.
+
+**Repos des Nutzers (Dezember 2026):** 18 Repos liegen in der Sitzung unter `/home/user/arkanbahdo0-coder/`. Genutzt für Spiers: vanta (Wolken-Shader, MIT, umgebaut), claude-animation-skills/map-route (Idee für den Karten-Insert, MIT), librosa (Geräusch-QS). pixelfx verworfen (Pixel-Look passt nicht).
