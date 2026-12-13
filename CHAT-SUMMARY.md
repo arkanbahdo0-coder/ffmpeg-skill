@@ -64,7 +64,7 @@ Format „Blob-Welt Story-Short“: 9:16, mindestens 61 s, Blob-Figuren (`body: 
 |---|---|---|---|
 | „Jack the Signalman“ (Pavian als Weichensteller) | `projekt-jack` | 67,5 s | fertig, Upload-Paket geliefert |
 | „The Human Ruler“ (Oliver Smoot, MIT 1958) | `projekt-smoot` | 69,4 s | fertig, Upload-Paket geliefert |
-| „The Man Who Posted Himself“ (Reg Spiers, 1964) | `projekt-spiers` | 63,5 s | in Arbeit/geliefert, siehe films/spiers |
+| „The Man Who Posted Himself“ (Reg Spiers, 1964) | `projekt-spiers` | 63,5 s | fertig, Upload-Paket geliefert (MP4 nicht im Repo, 95 MB) |
 
 Vorlage für den nächsten Short: `engine-ink/films/smoot/` auf `projekt-smoot` (build_film.py, cast.json, audio/mix.py, make_srt.py, SCRIPT.md, UPLOAD.md).
 

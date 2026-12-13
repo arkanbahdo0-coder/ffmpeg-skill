@@ -335,6 +335,10 @@ SHP(beat, 'LOC', {k:'name', L:'LICHT', fov, a:[x,y,z], l0:[...], b:[...], l:[...
 - **Requisiten neu:** `water` (Flasche mit WATER), `tin` (Dose FOOD TIN), `saw`, `bill` (FREIGHT BILL mit C.O.D.), `wallet` (mit Motte), `javelin`, `hammer`; Hut `bow`.
 - **Musik „8 dB unter der Stimme“** heißt: Musik während der Sprache ≈ VO − 8 dB (Spiers: VO −24,3, Musik −32,0; Ducking 8 dB). Nicht nur Ducking-Tiefe.
 - **loudness.py überschreibt nicht** ohne `--overwrite`. Sonst bleibt die alte mix.wav liegen (Zeitstempel prüfen!).
+- **AAC hebt den True Peak:** WAV mit −1,2 dBTP kam im MP4 auf +0,1 dBFS. loudness.py mit `--tp -2` → MP4 −1,1 dBTP (check.py PASS). Immer am MP4 messen, nicht am WAV.
+- **Farbmatrix:** JPEG-Frames direkt kodiert = bt470bg (check.py WARN). Mit `scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv` und bt709-Tags kodieren.
+- **Tagfilme werden zu hell/satt** (Spiers roh: Hell 160, Sätt 123). Nachkorrektur beim Kodieren `eq=gamma=0.80:contrast=1.08,hue=s=0.75` → Hell 134, Sätt 108, Kanten 13,0 %, Schwarz 4,7 %. Besser beim nächsten Film direkt in `grade` (gamma/sat) einstellen; `eq=saturation` senkt den Messwert kaum, `hue=s` schon.
+- **geo.mjs „Kamera in Wand/außerhalb“** meldet auch Kameras hinter der einseitigen Vorderwand; das ist im Bild unsichtbar. Trotzdem im Kontaktbogen prüfen.
 - **Geräusche vor dem Einbau mit librosa messen:** Clipping-Samples, Dauer, Spektral-Schwerpunkt. Der Jack-Stempel hat 16 geclippte Samples → nicht mehr verwenden.
 
 ## 6. Werkzeuge (Kurzreferenz)

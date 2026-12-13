@@ -109,7 +109,7 @@ shot('s23',126,'hold',LAMP,'medium',camera=med(head('reg',1.55,.6),-20,2.5,fov=4
 
 # ===== 6 ANKUNFT (44.6–55.3) =====
 shot('s24',130,'map',LAMP,'insert','whip',whipDir=1,camera=cam([BOM[0]+.4,1.5,BOM[1]+1.3],[PER[0]-.2,1.3,PER[1]+1.1],[BOM[0]+.4,0,BOM[1]],[PER[0]-.4,0,PER[1]+.3],fov=48,fovTo=54),
-     state=F(route=R_BOM,hours=30),anim=[F(key='route',**{'from':R_BOM,'to':R_PER},T0=130,T1=132,ease='ios'),F(key='hours',**{'from':30.0,'to':63.0},T0=130,T1=132,ease='ios')])
+     state=F(route=R_BOM,hours=30),anim=[F(key='route',**{'from':R_BOM,'to':R_PER},T0=130,T1=132,ease='ios'),F(key='hours',**{'from':30.0,'to':63.0},T0=130,T1=131,ease='oexpo')])
 shot('s25',133,'apron',BH,'wide',camera=cam([6,1.8,8],[5,1.6,7],[-1,2.4,-9.5],[0,1.6,-9.5],fov=46),state=F(look='perth',crate=False,planeY=2.2,planeX=-4),
      anim=[F(key='planeY',**{'from':2.2,'to':0.0},T0=133,T1=136,ease='ios'),F(key='planeX',**{'from':-4.0,'to':0.0},T0=133,T1=136,ease='ios')])
 shot('s26',137,'shed',LAMP,'medium',camera=cam([1.7,1.35,2.7],[1.5,1.3,2.4],[1.0,.9,.3],fov=48),state=F(lid=0,perth=1,hole=0),
