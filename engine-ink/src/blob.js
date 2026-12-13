@@ -194,4 +194,7 @@ function drawBlobHat(x,h,cx,top,BW,L){if(!h)return;x.strokeStyle=INK;x.lineWidth
     x.fillStyle=h.band||'#7d4fc9';x.fillRect(cx-w*1.0,y-52,w*2.0,34);x.strokeRect(cx-w*1.0,y-52,w*2.0,34);
     const fc=h.flower||'#ff6f91';for(let k=0;k<5;k++){const a=k/5*Math.PI*2;x.fillStyle=fc;x.beginPath();x.arc(cx+w*.7+Math.cos(a)*26,y-60+Math.sin(a)*26,22,0,7);x.fill();x.lineWidth=6;x.stroke()}
     x.fillStyle='#ffd24d';x.beginPath();x.arc(cx+w*.7,y-60,16,0,7);x.fill();x.stroke();x.lineWidth=11}
+  else if(h.type==='bow'){ // große Haarschleife oben auf dem Körper
+    const y=top+30;x.fillStyle=col;for(const s of [-1,1]){x.beginPath();x.moveTo(cx,y);x.bezierCurveTo(cx+s*w*.5,y-110,cx+s*w*1.15,y-90,cx+s*w*1.05,y-10);x.bezierCurveTo(cx+s*w*1.0,y+60,cx+s*w*.45,y+50,cx,y);x.fill();x.stroke()}
+    x.fillStyle=shade(col,.75);x.beginPath();x.ellipse(cx,y,30,34,0,0,7);x.fill();x.stroke();x.fillStyle='rgba(255,255,255,.3)';x.beginPath();x.ellipse(cx-w*.55,y-40,22,10,-.5,0,7);x.fill()}
 }
