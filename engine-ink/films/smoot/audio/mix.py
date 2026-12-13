@@ -17,7 +17,7 @@ vo=load(f'{D}/../vo/vo.flac');VO=np.zeros((N,2));VO[:min(N,len(vo))]=vo[:N]
 m0=load(f'{D}/music_user.wav')  # Musik vom Nutzer (57 s): bei 54 s per 0,5-s-Überblendung auf 30 s zurück (gemessen ähnlichste Stelle)
 X=int(.5*SR);A=int(54*SR);B=int(30*SR);r=np.linspace(0,1,X)[:,None]
 m0=np.concatenate([m0[:A],m0[A:A+X]*(1-r)+m0[B:B+X]*r,m0[B+X:]])
-m=np.concatenate([m0]*(N//len(m0)+1))[:N];m=m/rms(m)*10**(-23/20);M=np.zeros((N,2));M[:len(m)]=fade(m,.05,1.6)
+m=np.concatenate([m0]*(N//len(m0)+1))[:N];m=m/rms(m)*10**(-21/20);M=np.zeros((N,2));M[:len(m)]=fade(m,.05,1.6)
 hop=int(.02*SR);env=np.array([rms(VO[j:j+hop]) for j in range(0,N,hop)])
 act=(20*np.log10(env+1e-9)>-42).astype(float);k=int(.2/.02);act=np.convolve(act,np.ones(2*k+1),'same')>0
 g=np.where(act,10**(-11/20),1.0);s=np.zeros_like(g);s[0]=g[0]
