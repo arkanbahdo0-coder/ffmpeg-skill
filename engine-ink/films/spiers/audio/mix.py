@@ -3,8 +3,8 @@
 # Regel (Jack/Smoot): breitbandige Teppiche (Flughafen, Kabine, Jet) nur beim ersten Auftritt voll, danach ein anderer, leiserer Sound.
 import numpy as np, subprocess, os, json
 D=os.path.dirname(os.path.abspath(__file__)); SR=48000
-CODE=os.environ.get('MUSIC')=='code';PB=os.environ.get('PB')=='1';DIP=os.environ.get('DIP')=='1'
-SUF=('_code' if CODE else '')+('_pb' if PB else '')+('_dip' if DIP else '')
+MUS=os.environ.get('MUSIC','');CODE=MUS in('code','tone');MFILE={'code':'score_code.wav','tone':'score_tone_matched.wav'}.get(MUS);PB=os.environ.get('PB')=='1';DIP=os.environ.get('DIP')=='1'
+SUF=(('_'+MUS) if CODE else '')+('_pb' if PB else '')+('_dip' if DIP else '')
 W=json.load(open(f'{D}/../vo/vo_words.json'))['words'];w=lambda i:W[i]['start']
 FILM=json.load(open(f'{D}/../film.json'));END=FILM['duration'];N=int(END*SR)
 def load(f):
@@ -23,7 +23,7 @@ while sum(len(p) for p in parts)<N+SR:
     prev=parts[-1];parts[-1]=prev;parts.append(np.concatenate([m0[-X:]*(1-r)+m0[:X]*r,m0[X:-X]]))
 m=np.concatenate(parts)[:N]
 if CODE:  # Musik aus Code (score_code.py), keine Schleife
-    c=load(f'{D}/score_code.wav');m=np.zeros((N,2));m[:min(N,len(c))]=c[:N]
+    c=load(f'{D}/{MFILE}');m=np.zeros((N,2));m[:min(N,len(c))]=c[:N]
 m=m/rms(m)*10**(-24/20);M=fade(m,.05,1.8)
 hop=int(.02*SR);env=np.array([rms(VO[j:j+hop]) for j in range(0,N,hop)])
 act=(20*np.log10(env+1e-9)>-42).astype(float);k=int(.2/.02);act=np.convolve(act,np.ones(2*k+1),'same')>0
