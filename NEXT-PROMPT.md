@@ -32,7 +32,7 @@ BESSER ALS SPIERS (gezielt angehen, Messwerte aus PLAYBOOK „Repo-Tests“)
 - Nebel- oder Dunst-Shots: dunklere Vordergrundobjekte statt Overlays; dicke Kanten (feat=30, featw=3) nur dort.
 - Aufpralle in Totalen mit Staub-Effekt ("dust" im Shot), nicht in Inserts.
 - Ton: Ein Geräusch direkt nach einem lauten Teppich (Nebelhorn) war verdeckt; Abstand lassen oder Teppich absenken. Lange, breitbandige Geräusche (Zug, Menge, Verkehr) nur beim ersten Auftritt voll, danach ein anderer, leiserer Sound. Applaus nur sauber, leise einsetzend.
-- Musik: [ENTWEDER: Ukulele-Schleife wie Spiers / Code-Musik (score_code.py) / Tone.js (score_tone.js) + matchering, je nachdem, was ich gewählt habe. ODER: Ich lade dir einen Song hoch, nutze ihn leise als Hintergrund.] Jede Tonänderung am fertigen MP4 nachweisen (mix_raw.wav, Zeitstempel, Korrelation im MP4).
+- Musik: Tone.js-Partitur (Vorlage films/spiers/audio/score_tone.js, rendern mit tests/tone_render.mjs), dann mit matchering an eine echte Instrumentalaufnahme angleichen, `MUSIC=tone python3 mix.py`. Die Partitur auf die Abschnitte der neuen Geschichte umschreiben. Ausnahme: Ich lade einen Song hoch, dann den leise als Hintergrund. Jede Tonänderung am fertigen MP4 nachweisen (mix_raw.wav, Zeitstempel, Korrelation im MP4). Nach AAC-Kodierung steigt der True Peak um bis zu 2 dB: mit --tp -3 normalisieren.
 - Weiterhin: Kanten Ziel etwa 15 % (analyze2), Schwarzanteil unter 15 %, liegende oder getragene Figuren nicht in Längsansicht, Laufbeine mindestens einmal in einer Halbtotale, Requisiten in Aktion groß und lesbar.
 
 REPOS
