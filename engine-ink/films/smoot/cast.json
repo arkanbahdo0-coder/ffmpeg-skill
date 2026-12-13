@@ -1,0 +1,58 @@
+{
+ "smoot": {
+  "name": "Oliver Smoot (hero)",
+  "body": "blob",
+  "color": "#2fb5a6",
+  "tuft": true,
+  "extras": {
+   "scarf": "#f2c230"
+  }
+ },
+ "smootOld": {
+  "name": "Oliver Smoot, decades later",
+  "body": "blob",
+  "color": "#2fb5a6",
+  "tuft": "#d8dde0",
+  "extras": {
+   "scarf": "#f2c230",
+   "glasses": true
+  }
+ },
+ "brother": {
+  "name": "Fraternity brother (paint brush)",
+  "body": "blob",
+  "color": "#ff8a3d",
+  "blobH": 0.95,
+  "hat": {
+   "type": "beanie",
+   "color": "#c9342b",
+   "band": "#f4efe6"
+  },
+  "scale": 1.06
+ },
+ "master": {
+  "name": "Pledgemaster (clipboard, bow tie)",
+  "body": "blob",
+  "color": "#8a5cf0",
+  "blobH": 1.08,
+  "extras": {
+   "bowtie": "#ffd23f"
+  },
+  "scale": 1.14
+ },
+ "cop": {
+  "name": "Police officer (notebook)",
+  "body": "blob",
+  "color": "#4a7fe0",
+  "blobH": 1.04,
+  "extras": {
+   "mustache": "#3a2a22"
+  },
+  "hat": {
+   "type": "police",
+   "color": "#1d2b5a",
+   "band": "#231a17"
+  },
+  "scale": 1.08
+ }
+}

@@ -4,7 +4,7 @@ import {box,cyl,sph,at,outline,paint,tex,rng,dabs,signTex,planeWith,glow,room,wa
 import {particles} from '../fx.js';
 export const R={x0:-4,x1:4,z0:-3.2,z1:4,h:4.4};
 export const STAGE_Y=.5;
-export function buildHall(scene,origin){
+export function buildHall(scene,origin,opts={}){
   const G=new THREE.Group();G.position.copy(origin);scene.add(G);const r=rng(6161);const W=R.x1-R.x0,D=R.z1-R.z0;
   const wm=k=>new THREE.MeshStandardMaterial({map:wallTex(k==='B'||k==='F'?W+.3:D,R.h,{B:91,L:92,R:93,F:94}[k],{top:'#e6d3b0',bottom:'#7a3b2e',band:1.2,bricks:false,pattern:'stripes',P:160}),roughness:.85});
   room(G,R,{wallMat:wm,floorMat:new THREE.MeshStandardMaterial({map:planksTex(W,D,95,{base:'#a06a3c',pw:.18,P:150}),roughness:.5}),ceilMat:paint('#d8ccb4',{seed:96}),
@@ -22,7 +22,7 @@ export function buildHall(scene,origin){
   const val=box(7.6,.6,.2,paint('#7a1a24',{seed:101}),{bevel:.04});at(val,0,R.h-.45,-.85);G.add(val);
   for(let i=0;i<16;i++){const t=cyl(.04,.0,.12,paint('#d8b54a',{seed:102,metal:.6}),6);at(t,-3.6+i*.48,R.h-.82,-.74);G.add(t)}
   // Banner (eigener Text, keine echten Symbole)
-  const ban=planeWith(signTex([['FRIENDSHIP',150,.42],['· DAY OF GIFTS · 1945 ·',62,.8,700]],{bg:'#f4ecd9',fg:'#8e1f2a',w:1400,h:380,accent:'#d8b54a',seed:103}),3.4,.92);at(ban,0,3.0,R.z0+.3);G.add(ban);
+  const ban=planeWith(signTex(opts.banner||[['FRIENDSHIP',150,.42],['· DAY OF GIFTS · 1945 ·',62,.8,700]],{bg:'#f4ecd9',fg:'#8e1f2a',w:1400,h:380,accent:'#d8b54a',seed:103}),3.4,.92);at(ban,0,3.0,R.z0+.3);G.add(ban);
   const banb=box(3.5,.06,.06,paint('#5b3620',{seed:104}),{bevel:.01});at(banb,0,3.48,R.z0+.32);G.add(banb);
   // Girlande mit bunten Wimpeln
   const cols=['#f28a2e','#f5c518','#2fb5a6','#ef8fb3','#2f5fd0','#4caf50'];

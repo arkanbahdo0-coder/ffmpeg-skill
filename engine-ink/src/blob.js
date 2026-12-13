@@ -51,7 +51,7 @@ export function drawBlob(x,s,c,K){
   for(const g of legs){
     if(pegs){const k=knee(g.h,g.f,L1,L1,g.bend*.15);x.lineCap='round';x.strokeStyle=INK;x.lineWidth=34;x.beginPath();x.moveTo(...g.h);x.lineTo(...k);x.lineTo(...g.f);x.stroke();
       x.strokeStyle='#c08a52';x.lineWidth=20;x.stroke();x.fillStyle=INK;x.beginPath();x.arc(g.f[0],g.f[1],14,0,7);x.fill();continue}
-    const k=knee(g.h,g.f,L1,L1,g.bend);limb(x,g.h,k,g.f,LIMB+1);
+    const k=knee(g.h,g.f,L1,L1,g.bend);if(s.halo){limb(x,g.h,k,g.f,LIMB+15,s.halo);x.fillStyle=s.halo;x.beginPath();x.ellipse(g.f[0]+g.foot*24,g.f[1]+2,50,25,0,0,7);x.fill()}limb(x,g.h,k,g.f,LIMB+1);
     x.fillStyle=INK;x.beginPath();x.ellipse(g.f[0]+g.foot*24,g.f[1]+2,42,17,0,0,7);x.fill();
     x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.ellipse(g.f[0]+g.foot*30,g.f[1]-6,16,4,0,0,7);x.fill()}
   // ---- Ohren (Pavian) ----
@@ -80,7 +80,8 @@ export function drawBlob(x,s,c,K){
     x.ellipse(FX+(L>0?8:-8),top+BH*.55,w2-6,BH*.5,0,L>0?-1.2:1.9,L>0?1.2:4.3);x.stroke();x.restore()}
   // ---- Gesicht ----
   const cy=top+BH*.335+(s.headDY||0), fx=FX+(s.headDX||0)+jig*.5;
-  drawBlobFace(x,s.face||{},fx,cy,BW,c,K);
+  if(s.lie){x.save();x.translate(fx,cy);x.rotate(-(s.lieDir||-1)*s.lie*Math.PI/2*.8);x.translate(-fx,-cy)}
+  drawBlobFace(x,s.face||{},fx,cy,BW,c,K);if(s.lie)x.restore();
   // ---- Schal (Hauptfigur, immer sichtbar) ----
   if(ex.scarf){const y0=top+BH*.585,th=BW*.1;const a0=hw(y0)+10,a1=hw(y0+th)+10;
     const sp=new Path2D();sp.moveTo(FX-a0,y0);sp.quadraticCurveTo(FX,y0+44,FX+a0,y0);sp.lineTo(FX+a1,y0+th);sp.quadraticCurveTo(FX,y0+th+46,FX-a1,y0+th);sp.closePath();
@@ -93,6 +94,9 @@ export function drawBlob(x,s,c,K){
     x.lineWidth=7;for(let i=0;i<5;i++){const fx2=-24+i*17;x.beginPath();x.moveTo(fx2,212);x.lineTo(fx2+2,250);x.stroke()}
     x.lineWidth=6;x.beginPath();x.moveTo(-36,150);x.lineTo(44,148);x.stroke();x.restore();
     x.fillStyle=ex.scarf;x.lineWidth=9;x.beginPath();x.ellipse(ex0,ey0,BW*.047,BW*.038,0,0,7);x.fill();x.stroke()}
+  if(ex.bowtie){const by=top+BH*.6,k=BW/850;x.save();x.translate(FX,by);x.scale(k,k);x.fillStyle=ex.bowtie;x.strokeStyle=INK;x.lineWidth=9;x.lineJoin='round';
+    for(const sd of [-1,1]){x.beginPath();x.moveTo(0,0);x.lineTo(sd*120,-58);x.quadraticCurveTo(sd*140,0,sd*120,58);x.closePath();x.fill();x.stroke()}
+    x.beginPath();x.roundRect(-28,-30,56,60,14);x.fill();x.stroke();x.fillStyle='rgba(255,255,255,.3)';x.fillRect(-90,-34,40,10);x.restore()}
   if(ex.badge){x.fillStyle='#e6c04a';x.strokeStyle=INK;x.lineWidth=8;x.beginPath();x.arc(FX-w2*.45,top+BH*.68,30,0,7);x.fill();x.stroke();x.fillStyle=INK;x.font='800 30px Poppins';x.textAlign='center';x.textBaseline='middle';x.fillText(ex.badge===true?'★':ex.badge,FX-w2*.45,top+BH*.68+2)}
   if(ex.vest){x.save();x.clip(bp);x.fillStyle=ex.vest;x.beginPath();x.moveTo(FX-w2,top+BH*.6);x.lineTo(FX-40,top+BH*.6);x.lineTo(FX-20,bottom);x.lineTo(FX-w2,bottom);x.fill();
     x.beginPath();x.moveTo(FX+w2,top+BH*.6);x.lineTo(FX+40,top+BH*.6);x.lineTo(FX+20,bottom);x.lineTo(FX+w2,bottom);x.fill();x.strokeStyle=INK;x.lineWidth=8;
@@ -111,6 +115,8 @@ export function drawBlob(x,s,c,K){
   const prop=()=>{if(!s.prop)return;x.save();const m=[(aL[2][0]+aR[2][0])/2,(aL[2][1]+aR[2][1])/2];const piv=['paper','secret','receiver','eagle','letter'].includes(s.prop)?m:aR[2];
     x.translate(piv[0],piv[1]);x.scale(PS,PS);x.translate(-piv[0],-piv[1]);drawProp(x,s.prop,aL[2],aR[2],s.propRot||0,s);x.restore()};
   if(s.propBehind)prop();
+  if(s.halo){x.strokeStyle=s.halo;x.lineWidth=LIMB+14;x.lineCap='round';for(const a of [aL,aR]){x.beginPath();x.moveTo(...a[0]);x.quadraticCurveTo(...a[1],...a[2]);x.stroke()}
+    x.fillStyle=s.halo;for(const a of [aL,aR]){x.beginPath();x.arc(a[2][0],a[2][1],31,0,7);x.fill()}}
   bez(x,aL[0],aL[1],aL[2],LIMB);bez(x,aR[0],aR[1],aR[2],LIMB);
   if(!s.propBehind)prop();
   dot(x,aL[2],24);dot(x,aR[2],24);
@@ -167,6 +173,16 @@ function drawBlobHat(x,h,cx,top,BW,L){if(!h)return;x.strokeStyle=INK;x.lineWidth
     x.fillStyle=h.band||'#231a17';x.fillRect(cx-w*1.05,y-44,w*2.1,40);x.strokeRect(cx-w*1.05,y-44,w*2.1,40);
     x.fillStyle=shade(col,.6);x.beginPath();x.ellipse(cx+(h.peak||0)*w*.6,y+6,w*1.0,24,0,0,Math.PI);x.fill();x.stroke();
     x.fillStyle='#e6c04a';x.beginPath();x.arc(cx,y-80,24,0,7);x.fill();x.stroke();shine(y-130,w)}
+  else if(h.type==='beanie'){ // College-Mütze: Halbkugel mit Segmenten, kleiner Schirm, Knopf
+    const y=top+70;x.fillStyle=col;x.beginPath();x.moveTo(cx-w*1.15,y);x.bezierCurveTo(cx-w*1.15,y-190,cx+w*1.15,y-190,cx+w*1.15,y);x.closePath();x.fill();x.stroke();
+    x.strokeStyle=h.band||'#f4efe6';x.lineWidth=14;for(const k of [-.5,0,.5]){x.beginPath();x.moveTo(cx+k*w*2.1,y-6);x.quadraticCurveTo(cx+k*w*.9,y-120,cx,y-142);x.stroke()}
+    x.strokeStyle=INK;x.lineWidth=11;x.fillStyle=shade(col,.65);x.beginPath();x.ellipse(cx+w*.55,y+4,w*.75,20,-.05,0,Math.PI);x.fill();x.stroke();
+    x.fillStyle=h.band||'#f4efe6';x.beginPath();x.arc(cx,y-146,22,0,7);x.fill();x.stroke();shine(y-100,w)}
+  else if(h.type==='police'){ // Schirmmütze mit hoher Krone und Stern
+    const y=top+56;x.fillStyle=col;x.beginPath();x.moveTo(cx-w*1.0,y);x.lineTo(cx-w*1.45,y-120);x.quadraticCurveTo(cx,y-175,cx+w*1.45,y-120);x.lineTo(cx+w*1.0,y);x.closePath();x.fill();x.stroke();
+    x.fillStyle=h.band||'#231a17';x.fillRect(cx-w*1.0,y-40,w*2.0,36);x.strokeRect(cx-w*1.0,y-40,w*2.0,36);
+    x.fillStyle=INK;x.beginPath();x.ellipse(cx,y+6,w*1.0,26,0,0,Math.PI);x.fill();
+    x.fillStyle='#e6c04a';x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?14:34;x.lineTo(cx+Math.cos(a)*rr,y-80+Math.sin(a)*rr)}x.closePath();x.fill();x.lineWidth=7;x.stroke();x.lineWidth=11;shine(y-125,w)}
   else if(h.type==='bowler'){const y=top+46;x.fillStyle=col;x.beginPath();x.ellipse(cx,y,w*1.45,30,0,0,7);x.fill();x.stroke();
     x.beginPath();x.moveTo(cx-w*.95,y-8);x.bezierCurveTo(cx-w*1.05,y-200,cx+w*1.05,y-200,cx+w*.95,y-8);x.closePath();x.fill();x.stroke();
     x.fillStyle=h.band||'#231a17';x.fillRect(cx-w*.95,y-46,w*1.9,32);shine(y-120,w)}

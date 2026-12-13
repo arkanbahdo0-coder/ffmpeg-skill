@@ -10,6 +10,7 @@ export const PRESETS={
   'exterior-sunny':{exposure:1.2,bloom:.42,bg:0x8fb8ff,grade:{lift:[.01,.008,.025],gain:[1.05,1.03,1.0],sat:1.06,warm:[1.07,1.0,.9],cool:[.9,.96,1.1],vig:.28},tint:[1.12,1.08,1.02],rim:'rgba(255,226,170,0.95)',blobTint:.66},
   'golden-hour':{exposure:1.28,bloom:.6,bg:0xf2a35e,grade:{lift:[.02,.01,.035],gain:[1.08,1.0,.92],sat:1.08,warm:[1.12,.98,.82],cool:[.86,.92,1.14],vig:.34},tint:[1.18,1.0,.86],rim:'rgba(255,170,90,0.95)',blobTint:.66},
   'office-lamp':{exposure:1.45,bloom:.6,bg:0x14100c,grade:{lift:[.012,.008,.03],gain:[1.06,1.02,.98],sat:1.06,warm:[1.1,1.0,.86],cool:[.86,.92,1.12],vig:.4},tint:[1.12,1.04,.94],rim:'rgba(255,200,130,0.95)',blobTint:.6},
+  'blue-hour':{exposure:1.5,bloom:.75,bg:0x1a2050,grade:{lift:[.01,.012,.04],gain:[1.05,1.02,1.04],sat:1.1,warm:[1.12,.98,.84],cool:[.86,.94,1.14],vig:.34},tint:[1.04,1.02,1.12],rim:'rgba(255,196,120,0.95)',blobTint:.66},
   'control-room-blue':{exposure:1.55,bloom:.85,bg:0x04060e,grade:{lift:[.01,.015,.06],gain:[1.0,1.03,1.08],sat:1.06,warm:[1.06,1,.9],cool:[.82,.94,1.2],vig:.4},tint:[.84,.95,1.2],rim:'rgba(110,230,255,0.95)'}
 };
 // opts: {origin:Vector3, toLight:[x,y,z] (Richtung zur Hauptlichtquelle), center:[x,y,z], extent, practicals:[{pos,color,intensity,distance}], spot:{pos,target,angle}}
@@ -19,11 +20,11 @@ export function makeLighting(scene,preset,opts={}){const P=PRESETS[preset];const
   if(preset==='stage-spot'){const s=opts.spot||{pos:[0,5,1],target:[0,0,0],angle:.42};key=new THREE.SpotLight(0xffe6b8,opts.keyI||90,14,s.angle,.45,1.2);
     key.position.copy(V(s.pos).add(o));key.target.position.copy(V(s.target).add(o));key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;key.shadow.radius=3;key.shadow.camera.near=.5;key.shadow.camera.far=14;
     G.add(key,key.target);G.add(new THREE.HemisphereLight(0x3a4058,0x1a1410,opts.ambI??.45));toL.copy(V(s.pos).sub(V(s.target))).normalize()}
-  else{const col={'exterior-sunny':0xfff0d6,'golden-hour':0xffb46a,'office-lamp':0xffe2b8,'day-interior-window':0xfff1dc,'night-lamp':0x8ea2ff,'night-street':0x7f95ff,'control-room-blue':0x6a7cff}[preset];
-    const I={'exterior-sunny':3.4,'golden-hour':3.0,'office-lamp':1.6,'day-interior-window':3.2,'night-lamp':1.1,'night-street':1.5,'control-room-blue':.55}[preset];
+  else{const col={'exterior-sunny':0xfff0d6,'golden-hour':0xffb46a,'office-lamp':0xffe2b8,'day-interior-window':0xfff1dc,'night-lamp':0x8ea2ff,'night-street':0x7f95ff,'blue-hour':0xb4bfff,'control-room-blue':0x6a7cff}[preset];
+    const I={'exterior-sunny':3.4,'golden-hour':3.0,'office-lamp':1.6,'day-interior-window':3.2,'night-lamp':1.1,'night-street':1.5,'blue-hour':2.1,'control-room-blue':.55}[preset];
     key=new THREE.DirectionalLight(col,opts.keyI??I);key.position.copy(ctr).addScaledVector(toL,10);key.target.position.copy(ctr);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
     Object.assign(key.shadow.camera,{left:-ext,right:ext,top:ext,bottom:-ext,near:1,far:24});key.shadow.bias=-.0004;key.shadow.radius=3;key.shadow.normalBias=.02;G.add(key,key.target);
-    const hemi={'exterior-sunny':[0xbcd6ff,0x8a5a3a,1.1],'golden-hour':[0x9a8ac8,0x6a3a2a,.85],'office-lamp':[0xffe2c0,0x3a2a20,.6],'day-interior-window':[0xffe9cc,0x6a4a3a,.95],'night-lamp':[0x2a3670,0x140e1c,.55],'night-street':[0x24306a,0x0e0c16,.6],'control-room-blue':[0x1a2a6a,0x0a0a14,.7]}[preset];
+    const hemi={'exterior-sunny':[0xbcd6ff,0x8a5a3a,1.1],'golden-hour':[0x9a8ac8,0x6a3a2a,.85],'office-lamp':[0xffe2c0,0x3a2a20,.6],'day-interior-window':[0xffe9cc,0x6a4a3a,.95],'night-lamp':[0x2a3670,0x140e1c,.55],'night-street':[0x24306a,0x0e0c16,.6],'blue-hour':[0x7080d0,0x30243a,1.05],'control-room-blue':[0x1a2a6a,0x0a0a14,.7]}[preset];
     G.add(new THREE.HemisphereLight(hemi[0],hemi[1],opts.ambI??hemi[2]));
     if(preset==='day-interior-window'){const f=new THREE.PointLight(0xffe2bf,1.6,7,1.4);f.position.copy(o).add(V(opts.fillPos||[-1.2,2.6,1.6]));G.add(f)}}
   for(const p of opts.practicals||[]){const l=new THREE.PointLight(new THREE.Color(p.color),p.intensity,p.distance||4,p.decay??1.6);l.position.copy(V(p.pos).add(o));G.add(l)}
