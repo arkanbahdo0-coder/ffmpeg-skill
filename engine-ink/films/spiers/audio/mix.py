@@ -3,7 +3,8 @@
 # Regel (Jack/Smoot): breitbandige Teppiche (Flughafen, Kabine, Jet) nur beim ersten Auftritt voll, danach ein anderer, leiserer Sound.
 import numpy as np, subprocess, os, json
 D=os.path.dirname(os.path.abspath(__file__)); SR=48000
-CODE=os.environ.get('MUSIC')=='code';SUF='_code' if CODE else ''
+CODE=os.environ.get('MUSIC')=='code';PB=os.environ.get('PB')=='1';DIP=os.environ.get('DIP')=='1'
+SUF=('_code' if CODE else '')+('_pb' if PB else '')+('_dip' if DIP else '')
 W=json.load(open(f'{D}/../vo/vo_words.json'))['words'];w=lambda i:W[i]['start']
 FILM=json.load(open(f'{D}/../film.json'));END=FILM['duration'];N=int(END*SR)
 def load(f):
@@ -69,7 +70,7 @@ SFX=[
  (sh['s30']+.1,'paper',-21,.6,'Rechnung'),(w(173),'whoosh',-16,.4,'Snap'),(w(173),'hit',-20,.9,'C.O.D.'),
  (w(178),'pop',-17,.3,'Erstaunen'),
  (sh['s33'],'applause',-38,END-sh['s33'],'Geburtstag leise'),(IR,'hit',-18,1.4,'Tinten-Kreis')]
-S=np.zeros((N,2));cache={}
+S=np.zeros((N,2));cache={};HITS=[];AMBS=np.zeros((N,2))
 AMB={'cabin','airport','wind','cicada','night','jet','applause','truck','tick','saw'}
 for t,f,db,ln,_ in SFX:
     x=cache.get(f)
@@ -79,8 +80,18 @@ for t,f,db,ln,_ in SFX:
         fi=.35 if f=='applause' else .12;y=fade(y,fi,min(.5,ln/3));y=y/(rms(y)+1e-9)*10**((db-6)/20)
     else:
         mm=np.abs(x).max(1);on=int(np.argmax(mm>.3*mm.max()))
-        y=x[max(0,on-int(.03*SR)):][:int(ln*SR)];y=fade(y,.005,min(.4,ln/3));y=y/(np.abs(y).max()+1e-9)*10**(db/20)
-    p=max(0,int((t-.03)*SR));S[p:p+len(y)]+=y[:N-p]
+        y=x[max(0,on-int(.03*SR)):][:int(ln*SR)];y=fade(y,.005,min(.4,ln/3))
+        if PB:  # pedalboard (GPL-3, nur als Werkzeug): Praesenz + Kompression, damit kurze Geraeusche sich gegen Teppiche durchsetzen
+            from pedalboard import Pedalboard,HighpassFilter,PeakFilter,Compressor
+            y=Pedalboard([HighpassFilter(140),PeakFilter(3200,4,1.0),Compressor(threshold_db=-24,ratio=4,attack_ms=2,release_ms=90)])(y.T.astype(np.float32),SR).T.astype(np.float64)
+        y=y/(np.abs(y).max()+1e-9)*10**(db/20);HITS.append((t,len(y)/SR))
+    p=max(0,int((t-.03)*SR));(AMBS if f in AMB else S)[p:p+len(y)]+=y[:N-p]
+if DIP:  # Teppiche 4 dB unter jedem kurzen Geraeusch absenken (20 ms rein, 250 ms raus)
+    g=np.ones(N)
+    for t,l in HITS:
+        a=max(0,int((t-.05)*SR));b=min(N,int((t+min(l,.35))*SR));g[a:b]=np.minimum(g[a:b],10**(-4/20))
+    k=int(.12*SR);g=np.convolve(g,np.ones(k)/k,'same');AMBS*=g[:,None]
+S=S+AMBS
 S=np.tanh(S/.45)*.45
 mix=VO+M+S
 a=np.repeat(act,hop)[:N];dbf=lambda x:round(20*np.log10(rms(x)),1)
