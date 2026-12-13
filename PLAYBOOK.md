@@ -310,6 +310,7 @@ SHP(beat, 'LOC', {k:'name', L:'LICHT', fov, a:[x,y,z], l0:[...], b:[...], l:[...
 ---
 
 #### Blob-Welt, zweiter Film „The Human Ruler“ (Oliver Smoot, Dezember 2026)
+- **Applaus/Publikum: weglassen.** Nutzer-Feedback: freesound-Applaus klang billig und zu laut, auch nach −14 dB. Bühnen-Momente nur mit Whoosh/Pop/Schritten vertonen. Gleiches Muster wie der Zug bei Jack: lange, breitbandige Geräuschteppiche (Zug, Menge) stören zuerst – sparsam, leise, oder gar nicht.
 - **Figuren-Sättigung getrennt vom Hintergrund:** `FILM.grade.charSat` sättigt nur die Figuren (Maske Layer 2), `grade.sat` nur die Kulisse. Ohne diese Trennung wird Türkis (#2fb5a6) mintgrün, sobald die Bild-Sättigung ins Zielband 86–95 gedrückt wird. Werte Smoot: `exposure 1.04, sat .22, charSat .88, contrast 1.1, scurve .6, ink .7, gamma 1.12` → Hell 100, Sätt 92, Kontrast 69,6, Schwarz 13,6 %.
 - **Masken-Vorpass mit Verdeckung:** Die Figuren-Maske rendert erst die Kulisse schwarz (Tiefe) und dann die Figuren. Sonst färben Gegenstände vor einer Figur mit (Sofakissen wurden knallrot). Dabei Figuren-Billboards, ihre unsichtbaren Schatten-Quads (`colorWrite:false`) und transparente Flächen im Vorpass ausblenden. Achtung: `scene.background` als Farbe erzwingt in three.js ein Clear (auch der Tiefe), deshalb im zweiten Durchgang `background=null`.
 - **Helligkeit hebt man mit `grade.gamma`, nicht mit `exposure`:** Exposure wirkt nicht auf die Figuren (nicht tonemapped) und kaum auf Nachtsets.
