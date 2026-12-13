@@ -36,7 +36,7 @@ BESSER ALS SPIERS (gezielt angehen, Messwerte aus PLAYBOOK „Repo-Tests“)
 - Weiterhin: Kanten Ziel etwa 15 % (analyze2), Schwarzanteil unter 15 %, liegende oder getragene Figuren nicht in Längsansicht, Laufbeine mindestens einmal in einer Halbtotale, Requisiten in Aktion groß und lesbar.
 
 REPOS
-Meine Repos und getestete Fremd-Repos liegen nach Bedarf in /home/user/arkanbahdo0-coder/ (neu klonen, die Sitzung ist frisch). Was sich bewährt hat und was nicht, steht in PLAYBOOK „Repo-Tests“; nichts davon ungeprüft wieder einführen. Du darfst weiter experimentieren, aber jede Übernahme messen.
+Alle Links mit Urteil stehen in REPOS.md (im Repo-Wurzelordner). Nach Bedarf nach /home/user/arkanbahdo0-coder/ klonen (die Sitzung ist frisch). Was sich bewährt hat und was nicht, steht in PLAYBOOK „Repo-Tests“; nichts davon ungeprüft wieder einführen. Du darfst weiter experimentieren, aber jede Übernahme messen.
 
 FESTE REGELN
 - "getestet" und "nur Theorie" trennen; nie "perfekt" behaupten, Schwächen ehrlich nennen; eigene Fehldeutungen offen korrigieren.
