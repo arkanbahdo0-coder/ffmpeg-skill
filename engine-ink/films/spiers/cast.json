@@ -1,0 +1,53 @@
+{
+ "reg": {
+  "name": "Reg Spiers (hero)",
+  "body": "blob",
+  "color": "#2fb5a6",
+  "tuft": true,
+  "extras": {
+   "scarf": "#f2c230"
+  }
+ },
+ "john": {
+  "name": "John, friend (hammer, flat cap)",
+  "body": "blob",
+  "color": "#ff8a3d",
+  "blobH": 0.96,
+  "hat": {
+   "type": "beanie",
+   "color": "#6b4a2e",
+   "band": "#3a2a20"
+  },
+  "scale": 1.06
+ },
+ "worker": {
+  "name": "Cargo worker (cap, clipboard)",
+  "body": "blob",
+  "color": "#4a7fe0",
+  "blobH": 1.05,
+  "extras": {
+   "mustache": "#3a2a22",
+   "vest": "#ff8a1e"
+  },
+  "hat": {
+   "type": "cap",
+   "color": "#1d2b5a",
+   "band": "#f2c230"
+  },
+  "scale": 1.1
+ },
+ "daughter": {
+  "name": "Daughter (bow)",
+  "body": "blob",
+  "color": "#f48fb1",
+  "blobH": 0.78,
+  "extras": {
+   "blush": true
+  },
+  "hat": {
+   "type": "bow",
+   "color": "#c9342b"
+  },
+  "scale": 0.72
+ }
+}
