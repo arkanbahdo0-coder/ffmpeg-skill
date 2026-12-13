@@ -27,8 +27,8 @@ SFX=[
  # Brücke Nacht: leise Stadt + Wasser als durchgehende Betten je Abschnitt
  (0.0,'night',-32,seg('s01','s02'),'Stadt nachts'),(0.0,'river',-33,seg('s01','s02'),'Fluss'),
  (w(2),'brush',-17,3.0,'Pinselstrich Kopflinie'),(w(9),'pop',-16,.3,'Lächeln'),
- (sh['s03'],'whoosh',-12,.4,'Whip'),(sh['s03']+.1,'steps',-22,L('s03'),'Auftritt'),(sh['s03'],'applause',-28,seg('s03','s04'),'Saal'),
- (w(18),'whoosh',-16,.4,'Snap'),(w(18),'pop',-15,.3,'Jubel'),(w(18),'applause',-17,2.6,'Applaus'),
+ (sh['s03'],'whoosh',-12,.4,'Whip'),(sh['s03']+.1,'steps',-22,L('s03'),'Auftritt'),(sh['s03'],'applause',-38,seg('s03','s04'),'Saal'),
+ (w(18),'whoosh',-16,.4,'Snap'),(w(18),'pop',-15,.3,'Jubel'),(w(18),'applause',-31,2.6,'Applaus'),
  (sh['s05']+.3,'paper',-24,.6,'Klemmbrett'),(w(25),'chalk',-16,1.4,'Kreide'),(w(28),'chalk',-14,2.2,'Kreide'),
  (sh['s08']+.15,'tape',-15,1.2,'Maßband'),(w(33),'thud',-17,.5,'Nein'),(w(33),'pop',-17,.3,'Schreck'),
  (w(37),'whoosh',-15,.4,'Snap Person'),(w(37),'pop',-15,.3,'Schreck'),(w(44),'pop',-19,.3,'Grinsen'),
@@ -47,8 +47,8 @@ SFX=[
  (w(130),'marker',-17,.8,'Notiz'),(w(132),'whoosh',-16,.4,'Snap'),(w(132),'pop',-15,.3,'Aha'),
  (w(141),'brush',-15,4.0,'Neu malen'),(w(146),'pop',-15,.3,'Daumen'),
  (sh['s35'],'page',-14,.8,'Seite'),(w(151),'marker',-14,1.6,'Textmarker'),
- (sh['s37'],'whoosh',-12,.4,'Whip'),(sh['s37']+.1,'steps',-20,w(157)-sh['s37'],'Auftritt'),(sh['s37'],'applause',-22,seg('s37','s38'),'Saal'),
- (sh['s39'],'whoosh',-12,.4,'Whip'),(w(174),'applause',-15,3.0,'Applaus'),(w(174),'pop',-15,.3,'Jubel'),
+ (sh['s37'],'whoosh',-12,.4,'Whip'),(sh['s37']+.1,'steps',-20,w(157)-sh['s37'],'Auftritt'),(sh['s37'],'applause',-36,seg('s37','s38'),'Saal'),
+ (sh['s39'],'whoosh',-12,.4,'Whip'),(w(174),'applause',-31,3.0,'Applaus'),(w(174),'pop',-15,.3,'Jubel'),
  (sh['s40'],'night',-31,L('s40'),'Stadt nachts'),(sh['s40'],'river',-31,L('s40'),'Fluss'),(w(177)+.35,'thud',-18,.6,'Hinlegen'),(w(182),'pop',-16,.3,'Lächeln'),
  (FILM['iris']['t0'],'hit',-15,1.4,'Tinten-Kreis')]
 S=np.zeros((N,2));cache={}

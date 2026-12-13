@@ -38,7 +38,7 @@
  {
   "t": 3.82,
   "file": "applause",
-  "db": -28,
+  "db": -38,
   "event": "Saal"
  },
  {
@@ -56,7 +56,7 @@
  {
   "t": 5.87,
   "file": "applause",
-  "db": -17,
+  "db": -31,
   "event": "Applaus"
  },
  {
@@ -362,7 +362,7 @@
  {
   "t": 56.01,
   "file": "applause",
-  "db": -22,
+  "db": -36,
   "event": "Saal"
  },
  {
@@ -374,7 +374,7 @@
  {
   "t": 64.11,
   "file": "applause",
-  "db": -15,
+  "db": -31,
   "event": "Applaus"
  },
  {
