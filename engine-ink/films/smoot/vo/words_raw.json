@@ -1,0 +1,929 @@
+{
+"words": [
+{
+"text": "In",
+"start": 0.0,
+"end": 0.186
+},
+{
+"text": "1958,",
+"start": 0.267,
+"end": 1.358
+},
+{
+"text": "a",
+"start": 1.382,
+"end": 1.44
+},
+{
+"text": "college",
+"start": 1.533,
+"end": 1.916
+},
+{
+"text": "student",
+"start": 1.939,
+"end": 2.218
+},
+{
+"text": "was",
+"start": 2.241,
+"end": 2.334
+},
+{
+"text": "used",
+"start": 2.415,
+"end": 2.612
+},
+{
+"text": "as",
+"start": 2.635,
+"end": 2.717
+},
+{
+"text": "a",
+"start": 2.775,
+"end": 2.798
+},
+{
+"text": "ruler.",
+"start": 2.868,
+"end": 3.46
+},
+{
+"text": "Decades",
+"start": 4.272,
+"end": 4.841
+},
+{
+"text": "later,",
+"start": 4.911,
+"end": 5.259
+},
+{
+"text": "he",
+"start": 5.294,
+"end": 5.352
+},
+{
+"text": "was",
+"start": 5.41,
+"end": 5.515
+},
+{
+"text": "in",
+"start": 5.584,
+"end": 5.642
+},
+{
+"text": "charge",
+"start": 5.7,
+"end": 6.026
+},
+{
+"text": "of",
+"start": 6.049,
+"end": 6.095
+},
+{
+"text": "the",
+"start": 6.153,
+"end": 6.223
+},
+{
+"text": "world's",
+"start": 6.258,
+"end": 6.536
+},
+{
+"text": "standards.",
+"start": 6.56,
+"end": 7.279
+},
+{
+"text": "MIT",
+"start": 8.092,
+"end": 8.858
+},
+{
+"text": "fraternity",
+"start": 9.033,
+"end": 9.601
+},
+{
+"text": "pledges",
+"start": 9.671,
+"end": 10.089
+},
+{
+"text": "get",
+"start": 10.147,
+"end": 10.333
+},
+{
+"text": "one",
+"start": 10.437,
+"end": 10.774
+},
+{
+"text": "strange",
+"start": 10.832,
+"end": 11.343
+},
+{
+"text": "task:",
+"start": 11.401,
+"end": 12.028
+},
+{
+"text": "measure",
+"start": 12.725,
+"end": 13.096
+},
+{
+"text": "the",
+"start": 13.131,
+"end": 13.2
+},
+{
+"text": "Harvard",
+"start": 13.27,
+"end": 13.653
+},
+{
+"text": "Bridge.",
+"start": 13.688,
+"end": 14.199
+},
+{
+"text": "Not",
+"start": 15.011,
+"end": 15.255
+},
+{
+"text": "with",
+"start": 15.278,
+"end": 15.406
+},
+{
+"text": "a",
+"start": 15.464,
+"end": 15.487
+},
+{
+"text": "tape.",
+"start": 15.557,
+"end": 16.126
+},
+{
+"text": "With",
+"start": 16.939,
+"end": 17.136
+},
+{
+"text": "a",
+"start": 17.171,
+"end": 17.194
+},
+{
+"text": "person.",
+"start": 17.264,
+"end": 17.867
+},
+{
+"text": "They",
+"start": 18.146,
+"end": 18.297
+},
+{
+"text": "pick",
+"start": 18.355,
+"end": 18.506
+},
+{
+"text": "the",
+"start": 18.541,
+"end": 18.61
+},
+{
+"text": "shortest",
+"start": 18.692,
+"end": 19.156
+},
+{
+"text": "pledge.",
+"start": 19.214,
+"end": 19.76
+},
+{
+"text": "Oliver",
+"start": 20.863,
+"end": 21.327
+},
+{
+"text": "Smoot.",
+"start": 21.408,
+"end": 21.989
+},
+{
+"text": "Five",
+"start": 22.929,
+"end": 23.243
+},
+{
+"text": "foot",
+"start": 23.266,
+"end": 23.44
+},
+{
+"text": "seven.",
+"start": 23.498,
+"end": 24.09
+},
+{
+"text": "Smoot",
+"start": 24.903,
+"end": 25.228
+},
+{
+"text": "lies",
+"start": 25.263,
+"end": 25.507
+},
+{
+"text": "down.",
+"start": 25.542,
+"end": 26.029
+},
+{
+"text": "A",
+"start": 26.54,
+"end": 26.633
+},
+{
+"text": "brother",
+"start": 26.726,
+"end": 27.028
+},
+{
+"text": "paints",
+"start": 27.097,
+"end": 27.364
+},
+{
+"text": "a",
+"start": 27.399,
+"end": 27.434
+},
+{
+"text": "line",
+"start": 27.515,
+"end": 27.782
+},
+{
+"text": "at",
+"start": 27.806,
+"end": 27.875
+},
+{
+"text": "his",
+"start": 27.91,
+"end": 28.003
+},
+{
+"text": "head.",
+"start": 28.061,
+"end": 28.514
+},
+{
+"text": "Smoot",
+"start": 29.617,
+"end": 29.953
+},
+{
+"text": "gets",
+"start": 30.011,
+"end": 30.244
+},
+{
+"text": "up,",
+"start": 30.325,
+"end": 30.534
+},
+{
+"text": "steps",
+"start": 30.592,
+"end": 30.917
+},
+{
+"text": "to",
+"start": 30.94,
+"end": 30.998
+},
+{
+"text": "the",
+"start": 31.056,
+"end": 31.126
+},
+{
+"text": "line,",
+"start": 31.184,
+"end": 31.474
+},
+{
+"text": "and",
+"start": 31.498,
+"end": 31.567
+},
+{
+"text": "lies",
+"start": 31.637,
+"end": 31.904
+},
+{
+"text": "down",
+"start": 31.939,
+"end": 32.159
+},
+{
+"text": "again.",
+"start": 32.194,
+"end": 32.775
+},
+{
+"text": "Every",
+"start": 33.878,
+"end": 34.226
+},
+{
+"text": "ten",
+"start": 34.296,
+"end": 34.551
+},
+{
+"text": "Smoots,",
+"start": 34.656,
+"end": 35.132
+},
+{
+"text": "they",
+"start": 35.166,
+"end": 35.306
+},
+{
+"text": "paint",
+"start": 35.375,
+"end": 35.619
+},
+{
+"text": "a",
+"start": 35.677,
+"end": 35.7
+},
+{
+"text": "number.",
+"start": 35.759,
+"end": 36.339
+},
+{
+"text": "Halfway",
+"start": 36.85,
+"end": 37.326
+},
+{
+"text": "across,",
+"start": 37.384,
+"end": 37.86
+},
+{
+"text": "he",
+"start": 37.883,
+"end": 37.941
+},
+{
+"text": "can't",
+"start": 37.999,
+"end": 38.243
+},
+{
+"text": "get",
+"start": 38.266,
+"end": 38.371
+},
+{
+"text": "up",
+"start": 38.429,
+"end": 38.522
+},
+{
+"text": "anymore.",
+"start": 38.58,
+"end": 39.218
+},
+{
+"text": "So",
+"start": 40.321,
+"end": 40.495
+},
+{
+"text": "his",
+"start": 40.565,
+"end": 40.658
+},
+{
+"text": "brothers",
+"start": 40.728,
+"end": 41.134
+},
+{
+"text": "carry",
+"start": 41.204,
+"end": 41.598
+},
+{
+"text": "him.",
+"start": 41.668,
+"end": 42.016
+},
+{
+"text": "Down,",
+"start": 42.457,
+"end": 43.201
+},
+{
+"text": "up,",
+"start": 43.375,
+"end": 43.688
+},
+{
+"text": "again",
+"start": 43.711,
+"end": 44.176
+},
+{
+"text": "and",
+"start": 44.28,
+"end": 44.443
+},
+{
+"text": "again.",
+"start": 44.501,
+"end": 45.128
+},
+{
+"text": "At",
+"start": 45.824,
+"end": 45.999
+},
+{
+"text": "the",
+"start": 46.033,
+"end": 46.103
+},
+{
+"text": "far",
+"start": 46.161,
+"end": 46.382
+},
+{
+"text": "end,",
+"start": 46.463,
+"end": 46.684
+},
+{
+"text": "the",
+"start": 46.707,
+"end": 46.788
+},
+{
+"text": "total:",
+"start": 46.858,
+"end": 47.497
+},
+{
+"text": "three",
+"start": 48.007,
+"end": 48.344
+},
+{
+"text": "hundred",
+"start": 48.414,
+"end": 48.739
+},
+{
+"text": "sixty-four",
+"start": 48.832,
+"end": 49.54
+},
+{
+"text": "point",
+"start": 49.621,
+"end": 49.877
+},
+{
+"text": "four",
+"start": 49.946,
+"end": 50.202
+},
+{
+"text": "Smoots,",
+"start": 50.271,
+"end": 50.98
+},
+{
+"text": "plus",
+"start": 51.258,
+"end": 51.549
+},
+{
+"text": "or",
+"start": 51.607,
+"end": 51.653
+},
+{
+"text": "minus",
+"start": 51.711,
+"end": 52.117
+},
+{
+"text": "one",
+"start": 52.292,
+"end": 52.559
+},
+{
+"text": "ear.",
+"start": 52.593,
+"end": 53.046
+},
+{
+"text": "So",
+"start": 53.987,
+"end": 54.161
+},
+{
+"text": "why",
+"start": 54.219,
+"end": 54.358
+},
+{
+"text": "were",
+"start": 54.416,
+"end": 54.521
+},
+{
+"text": "the",
+"start": 54.544,
+"end": 54.614
+},
+{
+"text": "marks",
+"start": 54.637,
+"end": 54.915
+},
+{
+"text": "never",
+"start": 54.985,
+"end": 55.182
+},
+{
+"text": "scrubbed",
+"start": 55.24,
+"end": 55.531
+},
+{
+"text": "off?",
+"start": 55.6,
+"end": 56.007
+},
+{
+"text": "Because",
+"start": 56.599,
+"end": 56.877
+},
+{
+"text": "the",
+"start": 56.901,
+"end": 56.97
+},
+{
+"text": "police",
+"start": 57.005,
+"end": 57.365
+},
+{
+"text": "started",
+"start": 57.388,
+"end": 57.69
+},
+{
+"text": "using",
+"start": 57.748,
+"end": 58.015
+},
+{
+"text": "them.",
+"start": 58.073,
+"end": 58.398
+},
+{
+"text": "The",
+"start": 58.909,
+"end": 59.06
+},
+{
+"text": "numbers",
+"start": 59.095,
+"end": 59.397
+},
+{
+"text": "told",
+"start": 59.455,
+"end": 59.687
+},
+{
+"text": "them",
+"start": 59.722,
+"end": 59.838
+},
+{
+"text": "exactly",
+"start": 59.908,
+"end": 60.512
+},
+{
+"text": "where",
+"start": 60.546,
+"end": 60.721
+},
+{
+"text": "a",
+"start": 60.755,
+"end": 60.779
+},
+{
+"text": "crash",
+"start": 60.837,
+"end": 61.22
+},
+{
+"text": "happened.",
+"start": 61.278,
+"end": 61.963
+},
+{
+"text": "So",
+"start": 62.659,
+"end": 62.81
+},
+{
+"text": "when",
+"start": 62.845,
+"end": 62.961
+},
+{
+"text": "the",
+"start": 62.996,
+"end": 63.066
+},
+{
+"text": "bridge",
+"start": 63.089,
+"end": 63.368
+},
+{
+"text": "was",
+"start": 63.391,
+"end": 63.495
+},
+{
+"text": "rebuilt,",
+"start": 63.577,
+"end": 64.145
+},
+{
+"text": "they",
+"start": 64.204,
+"end": 64.413
+},
+{
+"text": "asked",
+"start": 64.505,
+"end": 64.796
+},
+{
+"text": "for",
+"start": 64.819,
+"end": 64.9
+},
+{
+"text": "the",
+"start": 64.923,
+"end": 64.993
+},
+{
+"text": "marks",
+"start": 65.028,
+"end": 65.341
+},
+{
+"text": "to",
+"start": 65.365,
+"end": 65.423
+},
+{
+"text": "come",
+"start": 65.492,
+"end": 65.666
+},
+{
+"text": "back.",
+"start": 65.701,
+"end": 66.293
+},
+{
+"text": "Today,",
+"start": 66.99,
+"end": 67.64
+},
+{
+"text": "the",
+"start": 67.675,
+"end": 67.803
+},
+{
+"text": "word",
+"start": 67.872,
+"end": 68.209
+},
+{
+"text": "is",
+"start": 68.29,
+"end": 68.406
+},
+{
+"text": "in",
+"start": 68.488,
+"end": 68.615
+},
+{
+"text": "the",
+"start": 68.673,
+"end": 68.743
+},
+{
+"text": "dictionary.",
+"start": 68.813,
+"end": 69.753
+},
+{
+"text": "And",
+"start": 70.345,
+"end": 70.752
+},
+{
+"text": "Oliver",
+"start": 70.891,
+"end": 71.344
+},
+{
+"text": "Smoot?",
+"start": 71.425,
+"end": 72.087
+},
+{
+"text": "He",
+"start": 72.365,
+"end": 72.493
+},
+{
+"text": "became",
+"start": 72.563,
+"end": 72.876
+},
+{
+"text": "chairman",
+"start": 72.911,
+"end": 73.271
+},
+{
+"text": "of",
+"start": 73.306,
+"end": 73.364
+},
+{
+"text": "the",
+"start": 73.387,
+"end": 73.457
+},
+{
+"text": "American",
+"start": 73.515,
+"end": 74.014
+},
+{
+"text": "National",
+"start": 74.107,
+"end": 74.594
+},
+{
+"text": "Standards",
+"start": 74.664,
+"end": 75.117
+},
+{
+"text": "Institute,",
+"start": 75.152,
+"end": 75.895
+},
+{
+"text": "then",
+"start": 76.405,
+"end": 76.603
+},
+{
+"text": "president",
+"start": 76.696,
+"end": 77.183
+},
+{
+"text": "of",
+"start": 77.218,
+"end": 77.265
+},
+{
+"text": "the",
+"start": 77.299,
+"end": 77.369
+},
+{
+"text": "International",
+"start": 77.427,
+"end": 78.054
+},
+{
+"text": "Organization",
+"start": 78.124,
+"end": 78.844
+},
+{
+"text": "for",
+"start": 78.902,
+"end": 79.006
+},
+{
+"text": "Standardization.",
+"start": 79.041,
+"end": 80.167
+},
+{
+"text": "The",
+"start": 81.108,
+"end": 81.247
+},
+{
+"text": "human",
+"start": 81.305,
+"end": 81.63
+},
+{
+"text": "ruler",
+"start": 81.688,
+"end": 82.025
+},
+{
+"text": "ended",
+"start": 82.118,
+"end": 82.373
+},
+{
+"text": "up",
+"start": 82.408,
+"end": 82.501
+},
+{
+"text": "in",
+"start": 82.559,
+"end": 82.628
+},
+{
+"text": "charge",
+"start": 82.71,
+"end": 83.046
+},
+{
+"text": "of",
+"start": 83.07,
+"end": 83.116
+},
+{
+"text": "the",
+"start": 83.174,
+"end": 83.244
+},
+{
+"text": "rulers.",
+"start": 83.279,
+"end": 84.196
+}
+]
+}
