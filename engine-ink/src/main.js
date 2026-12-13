@@ -27,8 +27,8 @@ const scene=new THREE.Scene();scene.background=new THREE.Color(0x101018);
 const camera=new THREE.PerspectiveCamera(45,W/H,.05,200);
 
 // ---- Sets + Licht (jedes Set an eigenem Weltursprung, nur das aktive ist sichtbar) ----
-const DUST=makeDust(scene);const SETS={},LIGHTS={};const FEAT=q.has('feat')||!!FILM.featureEdges;
-FILM.sets.forEach((sd,i)=>{const o=new THREE.Vector3(...(sd.origin||[i*60,0,0]));const s=BUILDERS[sd.type](scene,o,sd.opts||{});if(FEAT)featureEdges(s.G,{angle:+(q.get('feat'))||30,op:+(q.get('featop')||.5)});s.G.visible=false;SETS[sd.id]=s;
+const DUST=makeDust(scene);const SETS={},LIGHTS={};const FEAT=q.has('feat')||!!FILM.featureEdges;const FW=+(q.get('featw')||0);const ML=FW?await import('meshline'):null;const MERGE=FW?(await import('three/addons/utils/BufferGeometryUtils.js')).mergeGeometries:null;
+FILM.sets.forEach((sd,i)=>{const o=new THREE.Vector3(...(sd.origin||[i*60,0,0]));const s=BUILDERS[sd.type](scene,o,sd.opts||{});if(FEAT)featureEdges(s.G,{angle:+(q.get('feat'))||30,op:+(q.get('featop')||.5),width:FW,ML,merge:MERGE,res:new THREE.Vector2(W,H)});s.G.visible=false;SETS[sd.id]=s;
   for(const [pr,lo] of Object.entries(s.lighting)){LIGHTS[sd.id+'|'+pr]=makeLighting(scene,pr,{origin:o,...lo})}});
 // ---- Figuren-Pool ----
 const POOL=[];for(let i=0;i<6;i++){const c=makeCharacter(scene,{name:'a'+i});const b=blob(.7,.28,.5);scene.add(b);c.blob=b;c.show(false);b.visible=false;POOL.push(c)}
@@ -37,7 +37,7 @@ scene.add(camera);const povC=document.createElement('canvas');povC.width=W;povC.
 const povM=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:povT,transparent:true,alphaTest:.5,depthTest:false,depthWrite:false}));povM.renderOrder=999;povM.userData.noAO=true;povM.visible=false;camera.add(povM);
 function setPOV(s,t,lig){const p=s.pov;if(!p){povM.visible=false;return}const lt=t-s.t0;const d=.3;const h=2*d*Math.tan(camera.fov*Math.PI/360);povM.scale.set(h*W/H,h,1);povM.position.set(0,0,-d);
   drawPOV(povX,W,H,{prop:p.prop,rot:(p.rot||0)+Math.sin(lt*2.1)*.02,t,sig:p.sig!=null?clamp((lt-p.sig)*3):0,lift:p.lift?E.oback(clamp(lt/.25)):0});povT.needsUpdate=true;povM.material.color.setRGB(...lig.P.tint.map(v=>Math.min(1,v)));povM.visible=true}
-const post=makePost(renderer,scene,camera,W,H,{ao:q.get('ao')!=='0',bloom:.5,geo:+(q.get('geo')||FILM.geoEdges||0)});
+const post=makePost(renderer,scene,camera,W,H,{ao:q.get('ao')!=='0',bloom:.5,geo:+(q.get('geo')||FILM.geoEdges||0),n8ao:(q.has('n8ao')||FILM.n8ao)?await import('n8ao'):null,n8cfg:JSON.parse(q.get('n8cfg')||'{}')});
 if(q.has('smaa')||FILM.smaa)post.useSMAA(await import('postprocessing'));if(post.geoInk&&q.get('geodbg'))post.geoInk.uniforms.dbg.value=1;
 const out2=document.createElement('canvas');out2.width=W;out2.height=H;const o2=out2.getContext('2d');
 const acc=document.createElement('canvas');acc.width=W;acc.height=H;const ac=acc.getContext('2d');

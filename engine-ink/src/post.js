@@ -45,12 +45,15 @@ const GeoInk={uniforms:{tDiffuse:{value:null},tN:{value:null},tD:{value:null},tM
     float m=texture2D(tMask,vUv).r;e*=1.-smoothstep(.02,.3,m);
     if(dbg>0.){gl_FragColor=vec4(e,abs(n0.x),dd/max(-d0,.1)*10.,1.);return;}gl_FragColor=vec4(mix(c,ink,e*amt),1.);}`};
 export const MASK_LAYER=2;
-export function makePost(renderer,scene,camera,W,H,{ao=true,bloom=.45,geo=0}={}){
+export function makePost(renderer,scene,camera,W,H,{ao=true,bloom=.45,geo=0,n8ao=null,n8cfg={}}={}){
   const comp=new EffectComposer(renderer);comp.setSize(W,H);comp.addPass(new RenderPass(scene,camera));
   const maskRT=new THREE.WebGLRenderTarget(W/2,H/2,{type:THREE.HalfFloatType});let save=null,mm=null;
   if(ao){save=new SavePass(new THREE.WebGLRenderTarget(W,H,{type:THREE.HalfFloatType}));comp.addPass(save)}
   let gtao=null;
-  if(ao){gtao=new GTAOPass(scene,camera,W,H);gtao.blendIntensity=.7;gtao.updateGtaoMaterial({radius:.35,distanceExponent:1.5,thickness:1,scale:1,samples:12});
+  if(ao&&n8ao){// N8AO (CC0, N8python) statt GTAO: rendert die Szene selbst und legt AO darueber
+    gtao=new n8ao.N8AOPass(scene,camera,W,H);Object.assign(gtao.configuration,{aoRadius:1.2,distanceFalloff:1,intensity:3,aoSamples:16,denoiseSamples:8,denoiseRadius:12,gammaCorrection:false,halfRes:false},n8cfg);
+    comp.addPass(gtao);mm=new ShaderPass(MaskMix);mm.uniforms.tBeauty.value=save.renderTarget.texture;mm.uniforms.tMask.value=maskRT.texture;comp.addPass(mm)}
+  else if(ao){gtao=new GTAOPass(scene,camera,W,H);gtao.blendIntensity=.7;gtao.updateGtaoMaterial({radius:.35,distanceExponent:1.5,thickness:1,scale:1,samples:12});
     gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:4,rings:2,samples:8});
     const ov=gtao._overrideVisibility.bind(gtao);
     gtao._overrideVisibility=function(){ov();scene.traverse(o=>{if(o.userData.noAO&&o.visible){o.visible=false;this._visibilityCache.push(o)}})};
