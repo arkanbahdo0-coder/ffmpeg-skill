@@ -309,6 +309,17 @@ SHP(beat, 'LOC', {k:'name', L:'LICHT', fov, a:[x,y,z], l0:[...], b:[...], l:[...
 
 ---
 
+#### Blob-Welt, zweiter Film „The Human Ruler“ (Oliver Smoot, Dezember 2026)
+- **Figuren-Sättigung getrennt vom Hintergrund:** `FILM.grade.charSat` sättigt nur die Figuren (Maske Layer 2), `grade.sat` nur die Kulisse. Ohne diese Trennung wird Türkis (#2fb5a6) mintgrün, sobald die Bild-Sättigung ins Zielband 86–95 gedrückt wird. Werte Smoot: `exposure 1.04, sat .22, charSat .88, contrast 1.1, scurve .6, ink .7, gamma 1.12` → Hell 100, Sätt 92, Kontrast 69,6, Schwarz 13,6 %.
+- **Masken-Vorpass mit Verdeckung:** Die Figuren-Maske rendert erst die Kulisse schwarz (Tiefe) und dann die Figuren. Sonst färben Gegenstände vor einer Figur mit (Sofakissen wurden knallrot). Dabei Figuren-Billboards, ihre unsichtbaren Schatten-Quads (`colorWrite:false`) und transparente Flächen im Vorpass ausblenden. Achtung: `scene.background` als Farbe erzwingt in three.js ein Clear (auch der Tiefe), deshalb im zweiten Durchgang `background=null`.
+- **Helligkeit hebt man mit `grade.gamma`, nicht mit `exposure`:** Exposure wirkt nicht auf die Figuren (nicht tonemapped) und kaum auf Nachtsets.
+- **Kanten-Messwert:** analyze2 misst Kanten auf 90×160 px. Feine Tuschelinien und der Sobel-Ink-Pass (`grade.ink`) bewegen ihn kaum (≈10 %). Mehr Kanten gibt es nur mit kleinteiligeren Hintergründen. Bisher offen.
+- **Liegen:** Actor `lie` (Zahl oder Keyframes `[{at|T, v, frames}]`) und `lieDir` (±1 = Kopf links/rechts im Bild). Drehpunkt ist die Körpermitte, die Figur liegt danach auf dem Boden, das Gesicht dreht nur zu 20 % mit. Bei Kameras auf der −z-Seite ist +x links im Bild.
+- **Halo um Arme/Beine:** `halo:'rgba(…)'` (pro Actor oder pro Set) legt einen hellen Rand unter die Gliedmaßen. Pflicht auf dunklen Nachtböden, sonst verschwinden die Stick-Beine.
+- **Snap-Zoom:** Blur nur noch über 35 % des Frame-Intervalls, `frames:6` und Ziel-FOV ≥ 34. FOV 28–30 schneidet Gesichter an.
+- **Bodenschrift** (Plane mit `rotation.x=-π/2`) steht von der Fahrbahnseite aus betrachtet auf dem Kopf; deshalb `rotation.set(-π/2,0,π)`.
+- **Freesound:** Die Suche liefert bei gleicher Anfrage nicht immer dieselben Treffer; gezielte IDs mehrfach versuchen. „city night ambience“ lieferte eine Küche, deshalb jeden Treffer am Titel prüfen.
+
 ## 6. Werkzeuge (Kurzreferenz)
 
 | Werkzeug | Zweck |
@@ -385,4 +396,5 @@ SHP(beat, 'LOC', {k:'name', L:'LICHT', fov, a:[x,y,z], l0:[...], b:[...], l:[...
 | Köpenick „The Shoemaker Who Arrested a Mayor“ | Longform 6:23 | v3 fertig und vom Nutzer hochgeladen. Quellen in `film/`, Frames nicht gesichert |
 | Ink-Stickmen-Engine (`engine-ink/`) | Short-Standard | Look-Test v1 fertig. Datengetriebener Player (`src/main.js`, film.json) mit 4 Sets, Licht-Presets, Übergängen, POV, Prüfern |
 | „The Great Seal Bug“ (`engine-ink/films/great-seal`, Branch `projekt-great-seal`) | Short 58 s | erster Ink-Film, siehe Abgabe-Nachricht |
+| „The Human Ruler“ (`engine-ink/films/smoot`, Branch `projekt-smoot`) | Short 69,4 s, Blob-Welt | Sets bridge, frat, hall×2; Liegen, Halo, Figuren-Sättigung |
 | „Jack the Signalman“ (`engine-ink/films/jack`, Branch `projekt-jack`) | Short 67,5 s, Blob-Welt | erster Blob-Film. Sets rail, cabin, market, office |
