@@ -1,4 +1,4 @@
-# Zusammenfassung des bisherigen Chats (Stand 12.12.2026)
+# Zusammenfassung des bisherigen Chats (Stand 13.12.2026)
 
 **Projekt:** faceless Cartoon-Videos mit wahren Geschichten für YouTube und TikTok. Claude ist Regisseur, Animator und Ingenieur. Mit dem Nutzer wird Deutsch gesprochen; alle Inhalte (Skript, Stimme, Untertitel, Titel) sind Englisch.
 
@@ -56,3 +56,31 @@
 - Nächster Short nach demselben Ablauf, mindestens 61 s.
 - Bereits verwendet: Onoda, Arthur Stace, Ferdinand Cheval, Wilhelm Voigt, Great Seal Bug.
 - Vorher ElevenLabs-Credits prüfen (~1.000 pro Short, gemessen: 943).
+
+## Blob-Welt-Shorts (Stand 13.12.2026)
+Format „Blob-Welt Story-Short“: 9:16, mindestens 61 s, Blob-Figuren (`body: "blob"` in cast.json, `src/blob.js`), Held türkis #2fb5a6 mit gelbem Schal. Ablauf A–H wie in PLAYBOOK §5 „Blob-Welt“.
+
+| Short | Branch | Länge | Stand |
+|---|---|---|---|
+| „Jack the Signalman“ (Pavian als Weichensteller) | `projekt-jack` | 67,5 s | fertig, Upload-Paket geliefert |
+| „The Human Ruler“ (Oliver Smoot, MIT 1958) | `projekt-smoot` | 69,4 s | fertig, Upload-Paket geliefert |
+
+Vorlage für den nächsten Short: `engine-ink/films/smoot/` auf `projekt-smoot` (build_film.py, cast.json, audio/mix.py, make_srt.py, SCRIPT.md, UPLOAD.md).
+
+**Feedback des Nutzers zum Ton:**
+- Lange, breitbandige Geräusche nerven schnell. Bei Jack war der Zug zu laut. Nach dem ersten Auftritt einen anderen, leiseren Sound nehmen. Pfiff und Dampf waren gut.
+- Applaus ist erwünscht, aber nur als saubere, leise Aufnahme. Der alte Applaus (#51743) klang schlecht, ersetzt durch #637159.
+- Musik: Der Nutzer hat für Smoot eigene Musik geliefert („Meaningful Love“, aus einem TikTok-Clip). Das Rechte-Risiko bei Content ID ist genannt. Die Musik liegt etwa 8 dB unter der Stimme (Musik −21 im Mix). Das war dem Nutzer recht, vorher war sie ihm zu leise.
+- **Fehler bei Smoot:** mix.py schreibt `mix_raw.wav`. Gemuxt wurde dreimal die alte `mix.wav`. Deshalb jede Tonänderung am fertigen MP4 nachweisen.
+
+**Offene Schwächen für die nächste Runde:**
+- Kanten etwa 10–11 %, die Referenz liegt bei etwa 15 %.
+- Schwarzanteil 17–18 % in Nachtfilmen.
+- Liegende Figuren wirken in Längsansicht wie flache Aufsteller.
+- Trage-Shots sind eng.
+- Einzelne dunkle Shots, z. B. die Baustelle bei Smoot.
+- Laufbeine sind kaum in Nahaufnahme zu sehen.
+
+**Hinweis ElevenLabs:** Bisher wurde im Free-Tarif generiert. Vor der Monetarisierung beim Nutzer prüfen lassen.
+
+**Bereits verwendete Geschichten:** Onoda, Arthur Stace, Ferdinand Cheval, Wilhelm Voigt, Great Seal Bug, Jack the Signalman, Oliver Smoot.
