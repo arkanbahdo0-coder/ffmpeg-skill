@@ -10,3 +10,4 @@ engine-ink/out/
 engine-ink/films/*/out/
 engine-ink/films/*/audio/*.wav
 __pycache__/
+engine-ink/films/spierstest/
