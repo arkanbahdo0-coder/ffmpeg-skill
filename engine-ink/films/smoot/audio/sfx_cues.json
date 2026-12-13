@@ -36,12 +36,6 @@
   "event": "Auftritt"
  },
  {
-  "t": 3.82,
-  "file": "applause",
-  "db": -38,
-  "event": "Saal"
- },
- {
   "t": 5.87,
   "file": "whoosh",
   "db": -16,
@@ -52,12 +46,6 @@
   "file": "pop",
   "db": -15,
   "event": "Jubel"
- },
- {
-  "t": 5.87,
-  "file": "applause",
-  "db": -31,
-  "event": "Applaus"
  },
  {
   "t": 7.41,
@@ -360,22 +348,10 @@
   "event": "Auftritt"
  },
  {
-  "t": 56.01,
-  "file": "applause",
-  "db": -36,
-  "event": "Saal"
- },
- {
   "t": 61.41,
   "file": "whoosh",
   "db": -12,
   "event": "Whip"
- },
- {
-  "t": 64.11,
-  "file": "applause",
-  "db": -31,
-  "event": "Applaus"
  },
  {
   "t": 64.11,
