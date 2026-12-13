@@ -7,6 +7,7 @@ import {makePost} from './post.js';
 import {makeLighting} from './lights.js';
 import {boilUpdate,blob,rng} from './common.js';
 import {buildStudy} from './sets/study.js';
+import {featureEdges} from './featureEdges.js';import {makeDust} from './dust.js';
 const BUILDERS={study:buildStudy};
 try{const m=await import('./sets/hall.js');BUILDERS.hall=m.buildHall}catch(e){}
 try{const m=await import('./sets/street.js');BUILDERS.street=m.buildStreet}catch(e){}
@@ -26,8 +27,8 @@ const scene=new THREE.Scene();scene.background=new THREE.Color(0x101018);
 const camera=new THREE.PerspectiveCamera(45,W/H,.05,200);
 
 // ---- Sets + Licht (jedes Set an eigenem Weltursprung, nur das aktive ist sichtbar) ----
-const SETS={},LIGHTS={};
-FILM.sets.forEach((sd,i)=>{const o=new THREE.Vector3(...(sd.origin||[i*60,0,0]));const s=BUILDERS[sd.type](scene,o,sd.opts||{});s.G.visible=false;SETS[sd.id]=s;
+const DUST=makeDust(scene);const SETS={},LIGHTS={};const FEAT=q.has('feat')||!!FILM.featureEdges;
+FILM.sets.forEach((sd,i)=>{const o=new THREE.Vector3(...(sd.origin||[i*60,0,0]));const s=BUILDERS[sd.type](scene,o,sd.opts||{});if(FEAT)featureEdges(s.G,{angle:+(q.get('feat'))||30,op:+(q.get('featop')||.5)});s.G.visible=false;SETS[sd.id]=s;
   for(const [pr,lo] of Object.entries(s.lighting)){LIGHTS[sd.id+'|'+pr]=makeLighting(scene,pr,{origin:o,...lo})}});
 // ---- Figuren-Pool ----
 const POOL=[];for(let i=0;i<6;i++){const c=makeCharacter(scene,{name:'a'+i});const b=blob(.7,.28,.5);scene.add(b);c.blob=b;c.show(false);b.visible=false;POOL.push(c)}
@@ -113,7 +114,7 @@ function renderShot(s,t,extra={}){const set=SETS[s.set];const lig=LIGHTS[s.set+'
   if(c.roll)camera.rotateZ(c.roll*Math.PI/180);
   if(extra.yaw)camera.rotateY(extra.yaw);
   const lt=t-s.t0;set.apply(stateAt(s,lt),t,s.lighting,camera,lt);
-  setupActors(s,t,lig,set);setPOV(s,t,lig);
+  setupActors(s,t,lig,set);setPOV(s,t,lig);DUST.update(s,t,set,camera);
   if(set.fog){const f=set.fog[s.lighting]||(s.lighting==='golden-hour'?set.fog.gold:set.fog.day);if(!scene.fog)scene.fog=new THREE.Fog(f[0],f[1],f[2]);scene.fog.color.set(f[0]);scene.fog.near=f[1];scene.fog.far=f[2]}else scene.fog=null;
   const P=lig.P;const FG=FILM.grade||{};renderer.toneMappingExposure=(s.exposure||P.exposure)*(FG.exposure||1);scene.background=new THREE.Color(P.bg);
   post.bloom.strength=s.bloom??P.bloom;const gu=post.grade.uniforms;const g=P.grade;

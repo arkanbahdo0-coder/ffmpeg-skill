@@ -86,4 +86,4 @@ Vorlage für den nächsten Short: `engine-ink/films/smoot/` auf `projekt-smoot` 
 
 **Bereits verwendete Geschichten:** Onoda, Arthur Stace, Ferdinand Cheval, Wilhelm Voigt, Great Seal Bug, Jack the Signalman, Oliver Smoot, Reg Spiers.
 
-**Repos des Nutzers (Dezember 2026):** 18 Repos liegen in der Sitzung unter `/home/user/arkanbahdo0-coder/`. Genutzt für Spiers: vanta (Wolken-Shader, MIT, umgebaut), claude-animation-skills/map-route (Idee für den Karten-Insert, MIT), librosa (Geräusch-QS). pixelfx verworfen (Pixel-Look passt nicht).
+**Repos des Nutzers (Dezember 2026):** 18 Repos liegen in der Sitzung unter `/home/user/arkanbahdo0-coder/`. Genutzt für Spiers: vanta (Wolken-Shader, MIT, umgebaut), claude-animation-skills/map-route (Idee für den Karten-Insert, MIT), librosa (Geräusch-QS). pixelfx verworfen (Pixel-Look passt nicht). Seit 13.12. 30 Repos gerankt; Top 10: style-short, inkworks-skill, claude-animation-skills, ffmpeg-skill, threejs-game-skills, reverse-video, librosa, vanta, claude-video, pixelfx. Die Top 5 sind getestet, Ergebnisse in PLAYBOOK 5 „Repo-Tests“.

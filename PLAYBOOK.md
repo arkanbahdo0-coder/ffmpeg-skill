@@ -341,6 +341,14 @@ SHP(beat, 'LOC', {k:'name', L:'LICHT', fov, a:[x,y,z], l0:[...], b:[...], l:[...
 - **geo.mjs „Kamera in Wand/außerhalb“** meldet auch Kameras hinter der einseitigen Vorderwand; das ist im Bild unsichtbar. Trotzdem im Kontaktbogen prüfen.
 - **Geräusche vor dem Einbau mit librosa messen:** Clipping-Samples, Dauer, Spektral-Schwerpunkt. Der Jack-Stempel hat 16 geclippte Samples → nicht mehr verwenden.
 
+### Repo-Tests (13.12.2026, an Spiers gemessen)
+- **style-short `detail.py`** (Kantenanteil pro Sekunde, Canny 80/160 auf den oberen 62 %, volle Größe): Spiers Median 2,6 % (p10 0,9, p90 4,6). Am schwächsten sind die Inserts und Großaufnahmen (Zeitung, Kalender, Rechnung, erstes Bild): 0,8–1,4 %; Halbtotalen im Frachtraum 8–10 %. Mehr Details kommen über die Bildgröße (mehr Halbtotalen, Requisiten im Raum), nicht über mehr Linien. Andere Zahl als `analyze2` „Kanten“: nicht vergleichen.
+- **Schnittrate:** ffmpeg-Szenenerkennung findet 30 Schnitte in 63,5 s (~28/min). style-short nennt 5–21/min für seine Referenzen. Nächster Short: Teilsätze zu Kamerafahrten zusammenfassen.
+- **inkworks-Feature-Linien** (`src/featureEdges.js`, Schalter `?feat=30` oder `"featureEdges":true` in film.json): Linien an harten Kanten. An den schwachen Shots +0–10 % Kanten, kaum sichtbar. Standard bleibt aus.
+- **Musik aus Code** (`films/spiers/audio/score_code.py`, Instrumente nach claude-animation-skills/stick-figure, MIT): Abschnitte folgen der Story. Fast gleiche 4-s-Stellen: Ukulele-Schleife 22,9 %, Code-Musik 0,6 %. `MUSIC=code python3 mix.py` schreibt `mix_raw_code.wav`. Klangqualität muss ein Mensch beurteilen.
+- **ffmpeg-skill `caption.py --mode mux --srt datei.srt:eng`** bettet die SRT als Untertitelspur ein, Bild bleibt bitgleich. Danach `check.py`: 0 Warnungen. Ab jetzt Standard bei der Abgabe.
+- **Staub-Effekt** (`src/dust.js`, Technik nach threejs-game-skills VFX-Kit, MIT): im Shot `"dust":[{"at":s,"pos":[x,y,z],"size":m}]`. Gut in Totalen (Aufsetzen des Flugzeugs), in Inserts und engen Shots kaum lesbar. Textur-Rand muss ausgeblendet werden (ist eingebaut).
+
 ## 6. Werkzeuge (Kurzreferenz)
 
 | Werkzeug | Zweck |

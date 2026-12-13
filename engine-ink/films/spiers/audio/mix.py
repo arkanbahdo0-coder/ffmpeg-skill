@@ -3,6 +3,7 @@
 # Regel (Jack/Smoot): breitbandige Teppiche (Flughafen, Kabine, Jet) nur beim ersten Auftritt voll, danach ein anderer, leiserer Sound.
 import numpy as np, subprocess, os, json
 D=os.path.dirname(os.path.abspath(__file__)); SR=48000
+CODE=os.environ.get('MUSIC')=='code';SUF='_code' if CODE else ''
 W=json.load(open(f'{D}/../vo/vo_words.json'))['words'];w=lambda i:W[i]['start']
 FILM=json.load(open(f'{D}/../film.json'));END=FILM['duration'];N=int(END*SR)
 def load(f):
@@ -19,7 +20,10 @@ vo=load(f'{D}/../vo/vo.flac');VO=np.zeros((N,2));VO[:min(N,len(vo))]=vo[:N]
 m0=load(f'{D}/music.mp3');X=int(.4*SR);r=np.linspace(0,1,X)[:,None];parts=[m0[:-X]]
 while sum(len(p) for p in parts)<N+SR:
     prev=parts[-1];parts[-1]=prev;parts.append(np.concatenate([m0[-X:]*(1-r)+m0[:X]*r,m0[X:-X]]))
-m=np.concatenate(parts)[:N];m=m/rms(m)*10**(-24/20);M=fade(m,.05,1.8)
+m=np.concatenate(parts)[:N]
+if CODE:  # Musik aus Code (score_code.py), keine Schleife
+    c=load(f'{D}/score_code.wav');m=np.zeros((N,2));m[:min(N,len(c))]=c[:N]
+m=m/rms(m)*10**(-24/20);M=fade(m,.05,1.8)
 hop=int(.02*SR);env=np.array([rms(VO[j:j+hop]) for j in range(0,N,hop)])
 act=(20*np.log10(env+1e-9)>-42).astype(float);k=int(.2/.02);act=np.convolve(act,np.ones(2*k+1),'same')>0
 DUCK=8;g=np.where(act,10**(-DUCK/20),1.0);s=np.zeros_like(g);s[0]=g[0]
@@ -82,7 +86,7 @@ mix=VO+M+S
 a=np.repeat(act,hop)[:N];dbf=lambda x:round(20*np.log10(rms(x)),1)
 print('Geräusche:',len(SFX),'| peaks VO/M/S',[round(float(np.abs(z).max()),2) for z in (VO,M,S)])
 print('VO aktiv',dbf(VO[a]),'| Musik unter Stimme',dbf(M[a]),'| Musik in Pausen',dbf(M[~a]),'| SFX',dbf(S))
-subprocess.run(['ffmpeg','-v','error','-y','-f','f64le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_s24le',f'{D}/mix_raw.wav'],input=mix.tobytes(),check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-f','f64le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_s24le',f'{D}/mix_raw{SUF}.wav'],input=mix.tobytes(),check=True)
 for nm,z in (('music_only',M),('sfx_only',S)):
-    subprocess.run(['ffmpeg','-v','error','-y','-f','f64le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_s16le',f'{D}/{nm}.wav'],input=z.tobytes(),check=True)
+    subprocess.run(['ffmpeg','-v','error','-y','-f','f64le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_s16le',f'{D}/{nm}{SUF}.wav'],input=z.tobytes(),check=True)
 json.dump([dict(t=round(t,2),file=f,db=db_,event=e) for t,f,db_,ln,e in SFX],open(f'{D}/sfx_cues.json','w'),indent=1)
