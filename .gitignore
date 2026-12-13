@@ -11,3 +11,4 @@ engine-ink/films/*/out/
 engine-ink/films/*/audio/*.wav
 __pycache__/
 deliver/jack/*.mp4
+deliver/*/*.mp4

@@ -40,7 +40,7 @@ BOARD=[-.6,1.75,-2.14];TABLE=[1.3,.78,-.2];HCX=1.0
 ST=.5
 
 # ===== 1 HOOK (0–7.2) =====
-shot('s01',0,'bridge',BH,'reveal',camera=cam([lyc(3)+1.5,7.5,-9],[lyc(3)+.6,1.6,-3.6],[lyc(3)+.5,6,30],[lyc(3)+.2,.4,1.0],fov=48,fovTo=44),
+shot('s01',0,'bridge',BH,'reveal',camera=cam([lyc(3)+.5,1.1,-2.4],[lyc(3)+1.3,2.4,-5.2],[lyc(3)+.4,.45,1.0],[lyc(3)+.2,.9,1.0],fov=46,fovTo=50),
      state=F(paint=4.1,kBase=7,canX=MX(4)-.45),
      anim=[F(key='paint',**{'from':4.1,'to':5.0},T0=2,T1=5,ease='ios')],
      actors=[F(id='smoot',pos=[lyc(3),0,LIEZ],lie=1,lieDir=-1,pose='stand',faces=[FC('dot','smile')]),
@@ -160,7 +160,7 @@ shot('s38',158,'hallA',SPOT,'medium',camera=med(head('smootOld',-.4,-1.5,ST),8,2
 shot('s39',167,'hallB',SPOT,'reveal','whip',whipDir=1,camera=cam([0,1.4,1.0],[0,3.2,4.6],[-.2,1.4,-1.4],[-.2,1.9,-1.6],fov=40,fovTo=50),
      actors=[F(id='smootOld',pos=[-.2,ST,-1.4],floorY=ST,poses=[F(at=0,pose='give'),F(T=174,pose='raise',frames=4)],faces=[FC('happy','grin')],pops=['T174'])])
 KF=EX
-shot('s40',175,'bridge',BH,'reveal','dissolve',camera=cam([KF-.5,1.1,-2.0],[KF-1.5,7.0,-7.5],[KF-.6,.7,1.0],[KF-.6,.2,1.0],fov=44,fovTo=52),state=F(paint=KE+1,kBase=340,endMark=EX+.15),
+shot('s40',175,'bridge',BH,'reveal','dissolve',camera=cam([KF-.5,1.1,-2.0],[KF-1.2,3.6,-5.2],[KF-.6,.7,1.0],[KF-.6,.4,1.0],fov=44,fovTo=50),state=F(paint=KE+1,kBase=340,endMark=EX+.15),
      actors=[F(id='smootOld',pos=[KF-1.0,0,LIEZ],lie=[F(at=0,v=0),F(T=177,v=1,frames=12)],lieDir=-1,pose='stand',faces=[FC('dot','smile'),FC('happy','smile',T=180)],pops=['T182'])])
 
 # ---- Umrechnen: T<n> -> relative Zeit ----
