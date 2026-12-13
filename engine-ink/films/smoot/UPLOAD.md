@@ -1,10 +1,10 @@
 # Upload-Paket: „The Human Ruler“ (YouTube Short, Blob-Welt)
 
-## Titel (englisch, 49 Zeichen)
-They Measured a Bridge With a Student. He Won.
+## Titel (englisch, 54 Zeichen)
+A Student Was Used as a Ruler. Then He Ran the Rulers
 
 Alternativen:
-- A Student Was Used as a Ruler. Then He Ran the Rulers
+- They Measured a Bridge With a Student
 - This Bridge Is 364.4 Smoots Long (Really)
 
 ## Beschreibung
