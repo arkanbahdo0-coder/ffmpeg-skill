@@ -1,0 +1,82 @@
+[
+ {
+  "id": 72191,
+  "user": "snowflakes",
+  "mp3": "https://cdn.freesound.org/previews/72/72191_1070711-hq.mp3",
+  "title": "whip03.wav",
+  "dur": 0.419637,
+  "dl": 14137,
+  "file": "whoosh.mp3",
+  "query": "whoosh whip"
+ },
+ {
+  "id": 245646,
+  "user": "unfa",
+  "mp3": "https://cdn.freesound.org/previews/245/245646_1038806-hq.mp3",
+  "title": "Cartoon Pop (Distorted)",
+  "dur": 0.171958,
+  "dl": 35551,
+  "file": "pop.mp3",
+  "query": "pop cartoon"
+ },
+ {
+  "id": 736849,
+  "user": "xkeril",
+  "mp3": "https://cdn.freesound.org/previews/736/736849_13504080-hq.mp3",
+  "title": "Bright sfx hit",
+  "dur": 3.25,
+  "dl": 1578,
+  "file": "hit.mp3",
+  "query": "cinematic hit impact"
+ },
+ {
+  "id": 629987,
+  "user": "Flem0527",
+  "mp3": "https://cdn.freesound.org/previews/629/629987_12715066-hq.mp3",
+  "title": "Knocking on Wood Door (1)",
+  "dur": 0.704422,
+  "dl": 9824,
+  "file": "thud.mp3",
+  "query": "wood knock"
+ },
+ {
+  "id": 611113,
+  "user": "5ro4",
+  "mp3": "https://cdn.freesound.org/previews/611/611113_1629501-hq.mp3",
+  "title": "bell ding 1.wav",
+  "dur": 2.51937,
+  "dl": 11587,
+  "file": "ding.mp3",
+  "query": "bell ding"
+ },
+ {
+  "id": 353125,
+  "user": "BenjaminNelan",
+  "mp3": "https://cdn.freesound.org/previews/353/353125_1196020-hq.mp3",
+  "title": "Paper Rustle",
+  "dur": 1.12964,
+  "dl": 1965,
+  "file": "paper.mp3",
+  "query": "paper rustle"
+ },
+ {
+  "id": 119914,
+  "user": "ftpalad",
+  "mp3": "https://cdn.freesound.org/previews/119/119914_1990698-hq.mp3",
+  "title": "Footsteps on Wooden Floor.aif",
+  "dur": 5.80579,
+  "dl": 9111,
+  "file": "steps.mp3",
+  "query": "footsteps wooden floor"
+ },
+ {
+  "id": 459981,
+  "user": "florianreichelt",
+  "mp3": "https://cdn.freesound.org/previews/459/459981_6253486-hq.mp3",
+  "title": "Strong Wind",
+  "dur": 43.5341,
+  "dl": 9911,
+  "file": "wind.mp3",
+  "query": "wind"
+ }
+]

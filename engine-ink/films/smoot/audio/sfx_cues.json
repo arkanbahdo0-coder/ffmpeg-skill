@@ -1,0 +1,416 @@
+[
+ {
+  "t": 0.0,
+  "file": "night",
+  "db": -32,
+  "event": "Stadt nachts"
+ },
+ {
+  "t": 0.0,
+  "file": "river",
+  "db": -33,
+  "event": "Fluss"
+ },
+ {
+  "t": 1.38,
+  "file": "brush",
+  "db": -17,
+  "event": "Pinselstrich Kopflinie"
+ },
+ {
+  "t": 2.87,
+  "file": "pop",
+  "db": -16,
+  "event": "L\u00e4cheln"
+ },
+ {
+  "t": 3.82,
+  "file": "whoosh",
+  "db": -12,
+  "event": "Whip"
+ },
+ {
+  "t": 3.92,
+  "file": "steps",
+  "db": -22,
+  "event": "Auftritt"
+ },
+ {
+  "t": 3.82,
+  "file": "applause",
+  "db": -28,
+  "event": "Saal"
+ },
+ {
+  "t": 5.87,
+  "file": "whoosh",
+  "db": -16,
+  "event": "Snap"
+ },
+ {
+  "t": 5.87,
+  "file": "pop",
+  "db": -15,
+  "event": "Jubel"
+ },
+ {
+  "t": 5.87,
+  "file": "applause",
+  "db": -17,
+  "event": "Applaus"
+ },
+ {
+  "t": 7.41,
+  "file": "paper",
+  "db": -24,
+  "event": "Klemmbrett"
+ },
+ {
+  "t": 9.91,
+  "file": "chalk",
+  "db": -16,
+  "event": "Kreide"
+ },
+ {
+  "t": 11.54,
+  "file": "chalk",
+  "db": -14,
+  "event": "Kreide"
+ },
+ {
+  "t": 12.85,
+  "file": "tape",
+  "db": -15,
+  "event": "Ma\u00dfband"
+ },
+ {
+  "t": 13.22,
+  "file": "thud",
+  "db": -17,
+  "event": "Nein"
+ },
+ {
+  "t": 13.22,
+  "file": "pop",
+  "db": -17,
+  "event": "Schreck"
+ },
+ {
+  "t": 14.24,
+  "file": "whoosh",
+  "db": -15,
+  "event": "Snap Person"
+ },
+ {
+  "t": 14.24,
+  "file": "pop",
+  "db": -15,
+  "event": "Schreck"
+ },
+ {
+  "t": 17.27,
+  "file": "pop",
+  "db": -19,
+  "event": "Grinsen"
+ },
+ {
+  "t": 18.38,
+  "file": "marker",
+  "db": -15,
+  "event": "Strich 5'7\""
+ },
+ {
+  "t": 18.58,
+  "file": "ding",
+  "db": -21,
+  "event": "Gr\u00f6\u00dfe"
+ },
+ {
+  "t": 19.35,
+  "file": "night",
+  "db": -32,
+  "event": "Stadt nachts"
+ },
+ {
+  "t": 19.35,
+  "file": "river",
+  "db": -32,
+  "event": "Fluss"
+ },
+ {
+  "t": 20.05,
+  "file": "thud",
+  "db": -15,
+  "event": "Hinlegen"
+ },
+ {
+  "t": 21.14,
+  "file": "brush",
+  "db": -15,
+  "event": "Linie malen"
+ },
+ {
+  "t": 22.76,
+  "file": "groan",
+  "db": -21,
+  "event": "Aufstehen"
+ },
+ {
+  "t": 23.49,
+  "file": "steps",
+  "db": -17,
+  "event": "Schritte"
+ },
+ {
+  "t": 24.9,
+  "file": "thud",
+  "db": -17,
+  "event": "Hinlegen"
+ },
+ {
+  "t": 24.4,
+  "file": "steps",
+  "db": -23,
+  "event": "Bruder"
+ },
+ {
+  "t": 25.9,
+  "file": "whoosh",
+  "db": -21,
+  "event": "Kranfahrt"
+ },
+ {
+  "t": 27.46,
+  "file": "brush",
+  "db": -15,
+  "event": "Zahl malen"
+ },
+ {
+  "t": 27.85,
+  "file": "ding",
+  "db": -22,
+  "event": "Zahl fertig"
+ },
+ {
+  "t": 28.53,
+  "file": "wind",
+  "db": -31,
+  "event": "Nachtwind"
+ },
+ {
+  "t": 29.75,
+  "file": "groan",
+  "db": -16,
+  "event": "Kann nicht mehr"
+ },
+ {
+  "t": 30.18,
+  "file": "thud",
+  "db": -18,
+  "event": "Zur\u00fcckfallen"
+ },
+ {
+  "t": 31.84,
+  "file": "whoosh",
+  "db": -17,
+  "event": "Hochheben"
+ },
+ {
+  "t": 32.3,
+  "file": "pop",
+  "db": -16,
+  "event": "\u00dcberrascht"
+ },
+ {
+  "t": 33.56,
+  "file": "thud",
+  "db": -15,
+  "event": "Ablegen"
+ },
+ {
+  "t": 33.49,
+  "file": "steps",
+  "db": -16,
+  "event": "Tragen"
+ },
+ {
+  "t": 36.46,
+  "file": "paper",
+  "db": -18,
+  "event": "Klemmbrett"
+ },
+ {
+  "t": 36.46,
+  "file": "pop",
+  "db": -15,
+  "event": "Ausruf"
+ },
+ {
+  "t": 36.96,
+  "file": "whoosh",
+  "db": -19,
+  "event": "Kranfahrt"
+ },
+ {
+  "t": 36.96,
+  "file": "ding",
+  "db": -13,
+  "event": "Ergebnis"
+ },
+ {
+  "t": 40.95,
+  "file": "brush",
+  "db": -19,
+  "event": "Ohr"
+ },
+ {
+  "t": 40.95,
+  "file": "pop",
+  "db": -16,
+  "event": "Grinsen"
+ },
+ {
+  "t": 41.88,
+  "file": "traffic",
+  "db": -25,
+  "event": "Verkehr Tag"
+ },
+ {
+  "t": 43.13,
+  "file": "whoosh",
+  "db": -15,
+  "event": "Auto f\u00e4hrt vorbei"
+ },
+ {
+  "t": 44.55,
+  "file": "siren",
+  "db": -19,
+  "event": "Sirene"
+ },
+ {
+  "t": 45.34,
+  "file": "door",
+  "db": -15,
+  "event": "Autot\u00fcr"
+ },
+ {
+  "t": 45.54,
+  "file": "steps",
+  "db": -21,
+  "event": "Polizist"
+ },
+ {
+  "t": 46.49,
+  "file": "ding",
+  "db": -21,
+  "event": "180"
+ },
+ {
+  "t": 47.94,
+  "file": "marker",
+  "db": -17,
+  "event": "Notiz"
+ },
+ {
+  "t": 48.23,
+  "file": "whoosh",
+  "db": -16,
+  "event": "Snap"
+ },
+ {
+  "t": 48.23,
+  "file": "pop",
+  "db": -15,
+  "event": "Aha"
+ },
+ {
+  "t": 51.24,
+  "file": "brush",
+  "db": -15,
+  "event": "Neu malen"
+ },
+ {
+  "t": 52.23,
+  "file": "pop",
+  "db": -15,
+  "event": "Daumen"
+ },
+ {
+  "t": 53.14,
+  "file": "page",
+  "db": -14,
+  "event": "Seite"
+ },
+ {
+  "t": 54.51,
+  "file": "marker",
+  "db": -14,
+  "event": "Textmarker"
+ },
+ {
+  "t": 56.01,
+  "file": "whoosh",
+  "db": -12,
+  "event": "Whip"
+ },
+ {
+  "t": 56.11,
+  "file": "steps",
+  "db": -20,
+  "event": "Auftritt"
+ },
+ {
+  "t": 56.01,
+  "file": "applause",
+  "db": -22,
+  "event": "Saal"
+ },
+ {
+  "t": 61.41,
+  "file": "whoosh",
+  "db": -12,
+  "event": "Whip"
+ },
+ {
+  "t": 64.11,
+  "file": "applause",
+  "db": -15,
+  "event": "Applaus"
+ },
+ {
+  "t": 64.11,
+  "file": "pop",
+  "db": -15,
+  "event": "Jubel"
+ },
+ {
+  "t": 65.42,
+  "file": "night",
+  "db": -31,
+  "event": "Stadt nachts"
+ },
+ {
+  "t": 65.42,
+  "file": "river",
+  "db": -31,
+  "event": "Fluss"
+ },
+ {
+  "t": 66.42,
+  "file": "thud",
+  "db": -18,
+  "event": "Hinlegen"
+ },
+ {
+  "t": 67.43,
+  "file": "pop",
+  "db": -16,
+  "event": "L\u00e4cheln"
+ },
+ {
+  "t": 68.38,
+  "file": "hit",
+  "db": -15,
+  "event": "Tinten-Kreis"
+ }
+]

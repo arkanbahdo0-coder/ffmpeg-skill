@@ -1,0 +1,16 @@
+[
+ {"name":"brush","q":"paint brush","dmin":0.5,"dmax":6},
+ {"name":"chalk","q":"chalk writing","dmin":1,"dmax":8},
+ {"name":"night","q":"city night ambience","dmin":10,"dmax":120},
+ {"name":"river","q":"water lapping","dmin":5,"dmax":60},
+ {"name":"siren","q":"police siren","dmin":1,"dmax":10},
+ {"name":"door","q":"car door","dmin":0.4,"dmax":3},
+ {"name":"applause","q":"applause","dmin":3,"dmax":20},
+ {"name":"page","q":"page turn","dmin":0.3,"dmax":3},
+ {"name":"marker","q":"marker pen","dmin":0.5,"dmax":5},
+ {"name":"traffic","q":"traffic passing","dmin":4,"dmax":40},
+ {"name":"tape","q":"tape measure","dmin":0.3,"dmax":4},
+ {"name":"groan","q":"cartoon groan","dmin":0.3,"dmax":3},
+ {"name":"music","q":"jazz piano","dmin":60,"dmax":200},
+ {"name":"music2","q":"swing jazz","dmin":60,"dmax":200}
+]
