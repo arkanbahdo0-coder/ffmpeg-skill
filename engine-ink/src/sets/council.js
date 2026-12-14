@@ -8,8 +8,8 @@ export const RC={x0:-3.2,x1:3.2,z0:-2.4,z1:3.0,h:3.6};export const EASEL={x:1.5,
 
 export function buildCouncil(scene,origin){
   const G=new THREE.Group();G.position.copy(origin);scene.add(G);const r=rng(9700);const W=RC.x1-RC.x0,D=RC.z1-RC.z0;
-  const wm={};const wallMat=k=>wm[k]||(wm[k]=new THREE.MeshStandardMaterial({map:wallTex(k==='B'||k==='F'?W+.3:D,RC.h,{B:971,L:972,R:973,F:974}[k],{top:'#3f6a5a',bottom:'#5a3622',band:1.3,bricks:false,pattern:'stripes',P:200}),roughness:.85}));
-  const floorMat=new THREE.MeshStandardMaterial({map:planksTex(W,D,975,{base:'#7a4a2a',pw:.12}),roughness:.55});
+  const wm={};const wallMat=k=>wm[k]||(wm[k]=new THREE.MeshStandardMaterial({map:wallTex(k==='B'||k==='F'?W+.3:D,RC.h,{B:971,L:972,R:973,F:974}[k],{top:'#9cbfa9',bottom:'#8a5a36',band:1.3,bricks:false,pattern:'stripes',P:200}),roughness:.85}));
+  const floorMat=new THREE.MeshStandardMaterial({map:planksTex(W,D,975,{base:'#a8703f',pw:.12}),roughness:.55});
   const ceilMat=new THREE.MeshStandardMaterial({map:planksTex(W,D,976,{base:'#efe4cc',pw:.6}),roughness:.9});
   room(G,RC,{wallMat,floorMat,ceilMat,holes:{B:[{a0:-2.6,a1:-1.4,y0:1.0,y1:3.0},{a0:-.6,a1:.6,y0:1.0,y1:3.0}]}});
   // Vertäfelungs-Pilaster

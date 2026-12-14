@@ -37,7 +37,7 @@
  {
   "t": 9.14,
   "file": "tick",
-  "db": -23,
+  "db": -16,
   "dur": 1.68,
   "event": "Pegelmarke rutscht"
  },
@@ -72,7 +72,7 @@
  {
   "t": 12.94,
   "file": "tick",
-  "db": -36,
+  "db": -24,
   "dur": 4.54,
   "event": "Wanduhr Rathaus"
  },
@@ -93,7 +93,7 @@
  {
   "t": 19.33,
   "file": "paper",
-  "db": -24,
+  "db": -16,
   "dur": 0.6,
   "event": "Zeitung"
  },
@@ -128,7 +128,7 @@
  {
   "t": 23.8,
   "file": "tick",
-  "db": -36,
+  "db": -24,
   "dur": 3.65,
   "event": "Wanduhr"
  },
@@ -142,14 +142,14 @@
  {
   "t": 28.24,
   "file": "marker",
-  "db": -18,
+  "db": -11,
   "dur": 1.0,
   "event": "\u00d72"
  },
  {
   "t": 28.95,
   "file": "marker",
-  "db": -18,
+  "db": -11,
   "dur": 1.2,
   "event": "+$1,000 \u00d7 60"
  },
@@ -177,14 +177,14 @@
  {
   "t": 32.18,
   "file": "brush",
-  "db": -18,
+  "db": -11,
   "dur": 0.9,
   "event": "Pinsel"
  },
  {
   "t": 33.04,
   "file": "brush",
-  "db": -18,
+  "db": -11,
   "dur": 0.9,
   "event": "Pinsel"
  },
@@ -317,42 +317,42 @@
  {
   "t": 52.17,
   "file": "digger",
-  "db": -24,
+  "db": -31,
   "dur": 2.91,
   "event": "Bagger (1. Auftritt)"
  },
  {
   "t": 53.01,
   "file": "thud",
-  "db": -18,
+  "db": -14,
   "dur": 0.5,
   "event": "Staub 1"
  },
  {
   "t": 53.9,
   "file": "thud",
-  "db": -19,
+  "db": -14,
   "dur": 0.5,
   "event": "Staub 2"
  },
  {
   "t": 54.61,
   "file": "thud",
-  "db": -20,
+  "db": -15,
   "dur": 0.5,
   "event": "Staub 3"
  },
  {
   "t": 55.17,
   "file": "water",
-  "db": -20,
+  "db": -25,
   "dur": 1.56,
   "event": "Wasser rauscht ein"
  },
  {
   "t": 55.82,
   "file": "pop",
-  "db": -18,
+  "db": -14,
   "dur": 0.3,
   "event": "Jubel Figur"
  },

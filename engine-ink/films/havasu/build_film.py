@@ -94,7 +94,7 @@ shot('s17',153,'havasu',SUN,'wide',camera=cam([-21.0,9.5,23.0],[-15.0,8.2,20.0],
 shot('s18',162,'havasu',SUN,'wide',camera=cam([17.2,1.4,19.0],[16.4,1.15,17.6],[3.0,-.2,-6.0],[2.5,-.3,-3.0],fov=48),noAim=True,state=F(build=1,skin=1,dig=1,water=.3,site=False),
      anim=[F(key='water',**{'from':.3,'to':1.0},T0=163,T1=167,ease='ios')],
      actors=[F(id='mcc',pos=[13.4,0,12.4],poses=[F(at=0,pose='point'),F(T=166,pose='raise',frames=4)],faces=[FC('wide','o',brows='raised'),FC('happy','grin',T=166)],pops=['T166'])])
-shot('s19',168,'havasu',GOLD,'halbtotale',camera=cam([-2.4,DK+1.3,1.0],[-1.7,DK+1.25,.85],[1.0,DK+.9,.35],[1.1,DK+.9,.3],fov=48),state=dict(DONE),
+shot('s19',168,'havasu',SUN,'halbtotale',camera=cam([-2.4,DK+1.3,1.0],[-1.7,DK+1.25,.85],[1.0,DK+.9,.35],[1.1,DK+.9,.3],fov=48),state=dict(DONE),
      stateKeys=[F(T=175,set=F(fireworks=1))],
      actors=[F(id='mayor',pos=[1.0,DK,-.75],floorY=DK,poses=[F(at=0,pose='wave'),F(T=175,pose='raise',frames=5)],faces=[FC('happy','smile'),FC('happy','grin',T=175)],pops=['T175'],talk=[['T170',1.2]]),
              F(id='mcc',pos=[1.1,DK,.3],floorY=DK,poses=[F(at=0,pose='stand'),F(T=175,pose='raise',frames=5)],faces=[FC('dot','smile'),FC('happy','grin',T=175)])])
@@ -107,6 +107,10 @@ shot('s20',177,'havasu',BH,'reveal',camera=cam([10.5,6.2,17.0],[15.5,2.0,25.0],[
 def rel(v,t0):
     if isinstance(v,str) and v.startswith('T'):return round(w(int(v[1:]))-t0,3)
     return v
+for s_ in S:
+    EXP={'council':float(__import__('os').environ.get('CEXP','1.6')),'tycoon':float(__import__('os').environ.get('TEXP','1.9'))}
+    if s_['set'] in EXP:s_['exposure']=EXP[s_['set']]
+    if s_['id']=='s19':s_['exposure']=float(__import__('os').environ.get('GEXP','1.4'))
 for k,s in enumerate(S):s['t0']=0.0 if k==0 else round(w(s['wi'])-LEAD,3)
 for k,s in enumerate(S):
     s['t1']=S[k+1]['t0'] if k+1<len(S) else END

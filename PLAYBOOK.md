@@ -375,7 +375,12 @@ SHP(beat, 'LOC', {k:'name', L:'LICHT', fov, a:[x,y,z], l0:[...], b:[...], l:[...
 - **tighten_short.py, 6. Argument `idx:min_pause,...`:** fügt digitale Stille nach Wort idx ein, wenn die Pause kürzer ist. Für Schlusssätze mit Pointe (Havasu: 0,55 s / 0,32 s, mit silencedetect nachgemessen).
 - **Scribe im Free-Tarif „busy“:** nicht sofort wiederholen; mit send_later ein paar Minuten später erneut, kostet nichts.
 - **freesound:** Zahlen in spec.json mit führender Null (`0.3`, nicht `.3`), sonst JSON-Fehler. Treffertitel prüfen: „cartoon laugh“ brachte einen Schrei, „knock concrete“ ein Metallrohr.
-- **Render-Zeit:** 4 Worker auf 4 Kernen mit SwiftShader ≈ 15 Bilder/min für Außen-Sets mit vielen Instanzen (Brücke, Kakteen), also ≈ 2 h für 64 s. Testbilder vorher (1 Worker) 2–3 s/Bild.
+- **Render-Zeit:** 4 Worker auf 4 Kernen: 2,2–2,5 s/Bild je Worker, 1942 Bilder in ≈ 21 min. (Korrektur: Meine erste Schätzung von 2 h war falsch, sie stammte aus einem Zwischenstand, während parallel Tone.js und Tests liefen.)
+- **Dunkle Innen-Sets messen:** Pro Shot Schwarzanteil und Kanten aus der MP4 (3 Bilder je Shot). Der Ratssaal (dunkelgrüne Vertäfelung) lag bei 0,8 % Kanten und 87–90 % sehr dunklen Pixeln. Hellere Wand (#9cbfa9) und Boden plus `exposure` je Shot (`"exposure":1.6`) → 2,0–2,6 % Kanten. Belichtung allein (1,38 → 2,0) brachte 0 % mehr Kanten; die Farbe der Flächen entscheidet. Film gesamt: Schwarz 14,7 → 7,8 %, Kanten 14,7 → 15,4 % (analyze2), detail-Median 3,44 → 3,90 %.
+- **Abendlicht auf der Brückenfahrbahn:** Bei `golden-hour` liegt der Belag im Schatten der Brüstung, die untere Bildhälfte wird schwarz. Für Szenen auf der Fahrbahn Tageslicht nehmen.
+- **True Peak nach AAC: Ursache suchen statt nur tiefer normalisieren.** Havasu: WAV −3,4 dBTP → MP4 +1,0 dBTP. Spitze bei 9,86 s = `tick.mp3` (37 % Energie über 12 kHz, Crest 31 dB), als Teppich nach RMS gepegelt. Lösung: Tick nach Spitze pegeln und bei 9 kHz tiefpassfiltern → MP4 −2,5 dBTP bei `--tp -3`. Spitzen in WAV und MP4 per 192-kHz-Dekodierung orten.
+- **caption.py überschreibt nicht** ohne `--overwrite` (wie loudness.py). Der Hinweis „pass --overwrite“ kam von caption.py, die MP4 war noch die alte. Immer Zeitstempel und Korrelation (MP4 gegen mix.wav, Ziel > 0,99) prüfen.
+- **Verdeckte Geräusche (librosa):** Staub-Schläge unter dem Bagger-Teppich (−24) und ein Pop unter dem Wasserrauschen wurden nicht erkannt. Teppich auf −31 bzw. −25, Schläge auf −14 → 35 von 38 kurzen Geräuschen erkannt (vorher 33). Weiche Geräusche (Pinsel, Marker, Papier) liegen unter Stimme 20–24 dB unter dem Mix; um 7 dB angehoben.
 
 ## 6. Werkzeuge (Kurzreferenz)
 

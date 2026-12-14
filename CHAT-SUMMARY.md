@@ -65,8 +65,9 @@ Format „Blob-Welt Story-Short“: 9:16, mindestens 61 s, Blob-Figuren (`body: 
 | „Jack the Signalman“ (Pavian als Weichensteller) | `projekt-jack` | 67,5 s | fertig, Upload-Paket geliefert |
 | „The Human Ruler“ (Oliver Smoot, MIT 1958) | `projekt-smoot` | 69,4 s | fertig, Upload-Paket geliefert |
 | „The Man Who Posted Himself“ (Reg Spiers, 1964) | `projekt-spiers` | 63,5 s | fertig, Upload-Paket geliefert (MP4 nicht im Repo, 95 MB) |
+| „The Bridge That Moved to the Desert“ (London Bridge, Lake Havasu, 1968–71) | `projekt-havasu` | 64,7 s | fertig, Upload-Paket geliefert (MP4 nicht im Repo, 102 MB) |
 
-Vorlage für den nächsten Short: `engine-ink/films/smoot/` auf `projekt-smoot` (build_film.py, cast.json, audio/mix.py, make_srt.py, SCRIPT.md, UPLOAD.md).
+Vorlage für den nächsten Short: `engine-ink/films/havasu/` auf `projekt-havasu` (mit Auto-Aim im build_film.py, Tone.js-Partitur, Belichtung je Set) (build_film.py, cast.json, audio/mix.py, make_srt.py, SCRIPT.md, UPLOAD.md).
 
 **Feedback des Nutzers zum Ton:**
 - Lange, breitbandige Geräusche nerven schnell. Bei Jack war der Zug zu laut. Nach dem ersten Auftritt einen anderen, leiseren Sound nehmen. Pfiff und Dampf waren gut.
@@ -84,6 +85,8 @@ Vorlage für den nächsten Short: `engine-ink/films/smoot/` auf `projekt-smoot` 
 
 **Hinweis ElevenLabs:** Bisher wurde im Free-Tarif generiert. Vor der Monetarisierung beim Nutzer prüfen lassen.
 
-**Bereits verwendete Geschichten:** Onoda, Arthur Stace, Ferdinand Cheval, Wilhelm Voigt, Great Seal Bug, Jack the Signalman, Oliver Smoot, Reg Spiers.
+**Bereits verwendete Geschichten:** Onoda, Arthur Stace, Ferdinand Cheval, Wilhelm Voigt, Great Seal Bug, Jack the Signalman, Oliver Smoot, Reg Spiers, London Bridge/Lake Havasu.
 
 **Repos des Nutzers (Dezember 2026):** 18 Repos liegen in der Sitzung unter `/home/user/arkanbahdo0-coder/`. Genutzt für Spiers: vanta (Wolken-Shader, MIT, umgebaut), claude-animation-skills/map-route (Idee für den Karten-Insert, MIT), librosa (Geräusch-QS). pixelfx verworfen (Pixel-Look passt nicht). Seit 13.12. 30 Repos gerankt; Top 10: style-short, inkworks-skill, claude-animation-skills, ffmpeg-skill, threejs-game-skills, reverse-video, librosa, vanta, claude-video, pixelfx. Alle Top 10 sind getestet, dazu 5 neue Empfehlungen (webgl-outlines, pmndrs/postprocessing, theatre, PySceneDetect, pedalboard), lokal geklont unter `/home/user/arkanbahdo0-coder/`. Runde 4 (n8ao, three-good-godrays, meshline, Tone.js, matchering) ebenfalls geklont und getestet. Übernommen: SMAA (Schalter), Staub-Effekt, caption.py mux, PySceneDetect, dicke Kanten für Nebel-Totalen, Musik: Tone.js + matchering, vom Nutzer gewählt, Standard ab jetzt; Spiers damit neu abgemischt. Ergebnisse in PLAYBOOK 5 „Repo-Tests“.
+
+**Havasu gegen Spiers (gemessen am fertigen MP4):** Schnitte 15,8/min (PySceneDetect, 17 erkannte Schnitte; geplant 19, Whip und Dissolve werden nicht erkannt) statt ~28; detail.py-Median 3,90 % statt 2,6 % (p10 1,97 statt 0,9); erstes Bild 1,88 % statt 1,15 %; analyze2 Kanten 15,4 %, Schwarz 7,8 %; check.py 0 Fehler/0 Warnungen (−14,4 LUFS, −2,5 dBTP). Neue Sets: havasu (Wüste, Brücke mit steinweiser Verkleidung, Kanal, Flutung, Eröffnung), thames (Nebel, Pegel, Verkehr, Abbau), council, tycoon (Flipchart-Preis), canal (Panamaschleuse), road mit `look:'arizona'`.
