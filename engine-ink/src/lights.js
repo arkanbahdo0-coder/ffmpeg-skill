@@ -28,7 +28,7 @@ export function makeLighting(scene,preset,opts={}){const P=PRESETS[preset];const
     Object.assign(key.shadow.camera,{left:-ext,right:ext,top:ext,bottom:-ext,near:1,far:24});key.shadow.bias=-.0004;key.shadow.radius=3;key.shadow.normalBias=.02;G.add(key,key.target);
     const hemi={'exterior-sunny':[0xbcd6ff,0x8a5a3a,1.1],'golden-hour':[0x9a8ac8,0x6a3a2a,.85],'office-lamp':[0xffe2c0,0x3a2a20,.6],'day-interior-window':[0xffe9cc,0x6a4a3a,.95],'night-lamp':[0x2a3670,0x140e1c,.55],'night-street':[0x24306a,0x0e0c16,.6],'blue-hour':[0x7080d0,0x30243a,1.05],'fog-day':[0xdfe6f0,0x8a8478,1.35],'hot-noon':[0xffe8c0,0xa06a3a,1.15],'control-room-blue':[0x1a2a6a,0x0a0a14,.7]}[preset];
     G.add(new THREE.HemisphereLight(hemi[0],hemi[1],opts.ambI??hemi[2]));
-    if(preset==='day-interior-window'){const f=new THREE.PointLight(0xffe2bf,1.6,7,1.4);f.position.copy(o).add(V(opts.fillPos||[-1.2,2.6,1.6]));G.add(f)}}
+    if(preset==='day-interior-window'){const f=new THREE.PointLight(0xffe2bf,opts.fillI??1.6,opts.fillD??7,1.4);f.position.copy(o).add(V(opts.fillPos||[-1.2,2.6,1.6]));G.add(f)}}
   for(const p of opts.practicals||[]){const l=new THREE.PointLight(new THREE.Color(p.color),p.intensity,p.distance||4,p.decay??1.6);l.position.copy(V(p.pos).add(o));G.add(l)}
   G.visible=false;
   return {G,key,toLight:toL,P,preset,set visible(v){G.visible=v;key.castShadow=v}};

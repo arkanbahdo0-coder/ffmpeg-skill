@@ -4,398 +4,455 @@
   "file": "desert",
   "db": -31,
   "dur": 7.03,
-  "event": "W\u00fcstenwind (1. Auftritt)"
+  "event": "W\u00fcstenwind (1. Auftritt)",
+  "kind": "bed"
  },
  {
   "t": 1.76,
   "file": "pop",
   "db": -17,
   "dur": 0.3,
-  "event": "Winken"
+  "event": "Winken",
+  "kind": "hit"
  },
  {
   "t": 5.35,
   "file": "ding",
   "db": -23,
   "dur": 0.8,
-  "event": "Geisterwasser erscheint"
+  "event": "Geisterwasser erscheint",
+  "kind": "hit"
  },
  {
   "t": 6.16,
   "file": "whoosh",
   "db": -21,
   "dur": 0.5,
-  "event": "Geisterwasser verschwindet"
+  "event": "Geisterwasser verschwindet",
+  "kind": "hit"
  },
  {
   "t": 7.03,
   "file": "traffic",
   "db": -30,
   "dur": 3.73,
-  "event": "Verkehr London Bridge (1. Auftritt)"
+  "event": "Verkehr London Bridge (1. Auftritt)",
+  "kind": "bed"
  },
  {
   "t": 9.14,
   "file": "tick",
   "db": -16,
   "dur": 1.68,
-  "event": "Pegelmarke rutscht"
+  "event": "Pegelmarke rutscht",
+  "kind": "hit"
  },
  {
   "t": 9.68,
   "file": "ding",
   "db": -24,
   "dur": 0.6,
-  "event": "1 inch"
+  "event": "1 inch",
+  "kind": "hit"
  },
  {
   "t": 10.75,
   "file": "bus",
   "db": -31,
   "dur": 2.19,
-  "event": "Stau, Busmotor leise"
+  "event": "Stau, Busmotor leise",
+  "kind": "bed"
  },
  {
   "t": 11.65,
   "file": "thud",
   "db": -17,
   "dur": 0.6,
-  "event": "Br\u00fccke sackt + Staub"
+  "event": "Br\u00fccke sackt + Staub",
+  "kind": "hit"
  },
  {
   "t": 11.9,
   "file": "pop",
   "db": -20,
   "dur": 0.3,
-  "event": "Schwei\u00dftropfen"
+  "event": "Schwei\u00dftropfen",
+  "kind": "hit"
  },
  {
   "t": 12.94,
   "file": "tick",
   "db": -24,
   "dur": 4.54,
-  "event": "Wanduhr Rathaus"
+  "event": "Wanduhr Rathaus",
+  "kind": "hit"
  },
  {
   "t": 15.42,
   "file": "pop",
   "db": -19,
   "dur": 0.3,
-  "event": "Zeigen"
+  "event": "Zeigen",
+  "kind": "hit"
  },
  {
   "t": 16.16,
   "file": "cloth",
   "db": -15,
   "dur": 1.0,
-  "event": "Tuch vom Plakat"
+  "event": "Tuch vom Plakat",
+  "kind": "hit"
  },
  {
   "t": 19.33,
   "file": "paper",
   "db": -16,
   "dur": 0.6,
-  "event": "Zeitung"
+  "event": "Zeitung",
+  "kind": "hit"
  },
  {
   "t": 19.84,
   "file": "chuckle",
   "db": -19,
   "dur": 2.2,
-  "event": "Lachen"
+  "event": "Lachen",
+  "kind": "hit"
  },
  {
   "t": 20.97,
   "file": "thud",
   "db": -22,
   "dur": 0.4,
-  "event": "Hand auf Tisch"
+  "event": "Hand auf Tisch",
+  "kind": "hit"
  },
  {
   "t": 22.81,
   "file": "stamp",
   "db": -12,
   "dur": 0.6,
-  "event": "SOLD-Stempel"
+  "event": "SOLD-Stempel",
+  "kind": "hit"
  },
  {
   "t": 22.89,
   "file": "pop",
   "db": -18,
   "dur": 0.3,
-  "event": "Schreck"
+  "event": "Schreck",
+  "kind": "hit"
  },
  {
   "t": 23.8,
   "file": "tick",
   "db": -24,
   "dur": 3.65,
-  "event": "Wanduhr"
+  "event": "Wanduhr",
+  "kind": "hit"
  },
  {
   "t": 25.68,
   "file": "cash",
   "db": -20,
   "dur": 1.6,
-  "event": "$1,200,000"
+  "event": "$1,200,000",
+  "kind": "hit"
  },
  {
   "t": 28.24,
   "file": "marker",
   "db": -11,
   "dur": 1.0,
-  "event": "\u00d72"
+  "event": "\u00d72",
+  "kind": "hit"
  },
  {
   "t": 28.95,
   "file": "marker",
   "db": -11,
   "dur": 1.2,
-  "event": "+$1,000 \u00d7 60"
+  "event": "+$1,000 \u00d7 60",
+  "kind": "hit"
  },
  {
   "t": 30.83,
   "file": "cash",
   "db": -21,
   "dur": 1.6,
-  "event": "$2,460,000"
+  "event": "$2,460,000",
+  "kind": "hit"
  },
  {
   "t": 30.88,
   "file": "pop",
   "db": -17,
   "dur": 0.3,
-  "event": "Scheck hoch"
+  "event": "Scheck hoch",
+  "kind": "hit"
  },
  {
   "t": 31.55,
   "file": "wind",
   "db": -37,
   "dur": 4.4,
-  "event": "Wind am Kai leise"
+  "event": "Wind am Kai leise",
+  "kind": "bed"
  },
  {
   "t": 32.18,
   "file": "brush",
   "db": -11,
   "dur": 0.9,
-  "event": "Pinsel"
+  "event": "Pinsel",
+  "kind": "hit"
  },
  {
   "t": 33.04,
   "file": "brush",
   "db": -11,
   "dur": 0.9,
-  "event": "Pinsel"
+  "event": "Pinsel",
+  "kind": "hit"
  },
  {
   "t": 33.87,
   "file": "pop",
   "db": -19,
   "dur": 0.3,
-  "event": "arch"
+  "event": "arch",
+  "kind": "hit"
  },
  {
   "t": 34.56,
   "file": "pop",
   "db": -18,
   "dur": 0.3,
-  "event": "row"
+  "event": "row",
+  "kind": "hit"
  },
  {
   "t": 35.23,
   "file": "ding",
   "db": -21,
   "dur": 0.6,
-  "event": "position"
+  "event": "position",
+  "kind": "hit"
  },
  {
   "t": 35.95,
   "file": "whoosh",
   "db": -13,
   "dur": 0.4,
-  "event": "Whip zum Kanal"
+  "event": "Whip zum Kanal",
+  "kind": "hit"
  },
  {
   "t": 35.95,
   "file": "jungle",
   "db": -33,
   "dur": 2.8,
-  "event": "Dschungel Panama"
+  "event": "Dschungel Panama",
+  "kind": "bed"
  },
  {
   "t": 36.45,
   "file": "shiphorn",
   "db": -24,
   "dur": 2.2,
-  "event": "Schiffshorn"
+  "event": "Schiffshorn",
+  "kind": "hit"
  },
  {
   "t": 38.75,
   "file": "truck",
   "db": -25,
   "dur": 2.66,
-  "event": "Laster mit Steinen"
+  "event": "Laster mit Steinen",
+  "kind": "bed"
  },
  {
   "t": 39.58,
   "file": "pop",
   "db": -17,
   "dur": 0.3,
-  "event": "Daumen hoch"
+  "event": "Daumen hoch",
+  "kind": "hit"
  },
  {
   "t": 41.41,
   "file": "birds",
   "db": -37,
   "dur": 10.77,
-  "event": "W\u00fcste leise"
+  "event": "W\u00fcste leise",
+  "kind": "bed"
  },
  {
   "t": 41.61,
   "file": "steps",
   "db": -22,
   "dur": 2.7,
-  "event": "Schritte im Sand"
+  "event": "Schritte im Sand",
+  "kind": "bed"
  },
  {
   "t": 41.86,
   "file": "crane",
   "db": -30,
   "dur": 3.0,
-  "event": "Kran"
+  "event": "Kran",
+  "kind": "bed"
  },
  {
   "t": 42.9,
   "file": "thud",
   "db": -17,
   "dur": 0.6,
-  "event": "Bogenstein + Staub"
+  "event": "Bogenstein + Staub",
+  "kind": "hit"
  },
  {
   "t": 44.1,
   "file": "pop",
   "db": -19,
   "dur": 0.3,
-  "event": "Staunen"
+  "event": "Staunen",
+  "kind": "hit"
  },
  {
   "t": 46.9,
   "file": "knock",
   "db": -12,
   "dur": 0.8,
-  "event": "Klopfen auf Beton"
+  "event": "Klopfen auf Beton",
+  "kind": "hit"
  },
  {
   "t": 46.38,
   "file": "pop",
   "db": -20,
   "dur": 0.3,
-  "event": "Grinsen"
+  "event": "Grinsen",
+  "kind": "hit"
  },
  {
   "t": 47.84,
   "file": "crane",
   "db": -31,
   "dur": 2.5,
-  "event": "Kran hebt Stein"
+  "event": "Kran hebt Stein",
+  "kind": "bed"
  },
  {
   "t": 49.79,
   "file": "thud",
   "db": -19,
   "dur": 0.5,
-  "event": "Stein eingeh\u00e4ngt"
+  "event": "Stein eingeh\u00e4ngt",
+  "kind": "hit"
  },
  {
   "t": 50.59,
   "file": "ding",
   "db": -22,
   "dur": 0.6,
-  "event": "one number"
+  "event": "one number",
+  "kind": "hit"
  },
  {
   "t": 52.17,
   "file": "digger",
   "db": -31,
   "dur": 2.91,
-  "event": "Bagger (1. Auftritt)"
+  "event": "Bagger (1. Auftritt)",
+  "kind": "bed"
  },
  {
   "t": 53.01,
   "file": "thud",
   "db": -14,
   "dur": 0.5,
-  "event": "Staub 1"
+  "event": "Staub 1",
+  "kind": "hit"
  },
  {
   "t": 53.9,
   "file": "thud",
   "db": -14,
   "dur": 0.5,
-  "event": "Staub 2"
+  "event": "Staub 2",
+  "kind": "hit"
  },
  {
   "t": 54.61,
   "file": "thud",
   "db": -15,
   "dur": 0.5,
-  "event": "Staub 3"
+  "event": "Staub 3",
+  "kind": "hit"
  },
  {
   "t": 55.17,
   "file": "water",
   "db": -25,
   "dur": 1.56,
-  "event": "Wasser rauscht ein"
+  "event": "Wasser rauscht ein",
+  "kind": "bed"
  },
  {
   "t": 55.82,
   "file": "pop",
   "db": -14,
   "dur": 0.3,
-  "event": "Jubel Figur"
+  "event": "Jubel Figur",
+  "kind": "hit"
  },
  {
   "t": 56.64,
   "file": "crowd",
   "db": -34,
   "dur": 3.77,
-  "event": "kleine Menge, sauber"
+  "event": "kleine Menge, sauber",
+  "kind": "bed"
  },
  {
   "t": 59.55,
   "file": "fireworks",
   "db": -27,
   "dur": 0.95,
-  "event": "Feuerwerk (1. Auftritt)"
+  "event": "Feuerwerk (1. Auftritt)",
+  "kind": "bed"
  },
  {
   "t": 59.55,
   "file": "pop",
   "db": -18,
   "dur": 0.3,
-  "event": "Arme hoch"
+  "event": "Arme hoch",
+  "kind": "hit"
  },
  {
   "t": 60.41,
   "file": "waves",
   "db": -34,
   "dur": 4.31,
-  "event": "Wellen am See leise"
+  "event": "Wellen am See leise",
+  "kind": "bed"
  },
  {
   "t": 60.8,
   "file": "fireworks",
   "db": -36,
   "dur": 2.6,
-  "event": "Feuerwerk fern"
+  "event": "Feuerwerk fern",
+  "kind": "bed"
  },
  {
   "t": 63.72,
   "file": "hit",
   "db": -18,
   "dur": 1.0,
-  "event": "Tinten-Kreis"
+  "event": "Tinten-Kreis",
+  "kind": "hit"
  }
 ]

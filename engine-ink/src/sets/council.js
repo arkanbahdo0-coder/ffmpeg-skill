@@ -57,6 +57,6 @@ export function buildCouncil(scene,origin){
     c.font='700 62px Poppins';c.fillText('COST TO DISMANTLE',w/2,150);c.font='900 150px Poppins';c.fillStyle='#ffd24d';c.fillText('$1,200,000',w/2,350);c.font='600 50px Poppins';c.fillStyle='#f4f1e8';c.fillText('estimate, 1968',w/2,460)});
   const board=planeWith(costT,1.5,.93,{rough:.8});board.position.set(RC.x0+.04,1.7,1.6);board.rotation.y=Math.PI/2;G.add(board);
   return {G,R:RC,origin,
-    lighting:{'day-interior-window':{toLight:[-.2,.55,-1],center:[0,1,-.6],extent:4.2,fillPos:[1.5,2.8,2.0]},'office-lamp':{toLight:[-.2,.55,-1],center:[0,1,-.6],extent:4.2,practicals:[{pos:[-.6,RC.h-.7,-.2],color:'#ffd59a',intensity:3,distance:6}]}},
+    lighting:{'day-interior-window':{toLight:[-.2,.55,-1],center:[0,1,-.6],extent:4.2,fillPos:[.6,2.7,2.2],fillI:4.5,fillD:9,ambI:1.6},'office-lamp':{toLight:[-.2,.55,-1],center:[0,1,-.6],extent:4.2,practicals:[{pos:[-.6,RC.h-.7,-.2],color:'#ffd59a',intensity:3,distance:6}]}},
     apply(o,t){const k=o.poster??1;cloth.position.y=1.6+k*1.6;cloth.visible=k<.99;stamp.visible=!!o.sold;board.visible=o.cost!==false}};
 }

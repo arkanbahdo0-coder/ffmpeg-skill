@@ -28,6 +28,7 @@ def shot(id,wi,set,light,size,tr='cut',**k):S.append(dict(id=id,wi=wi,set=set,li
 F=lambda **k:k
 FC=lambda e,m,**k:F(eyes=e,mouth=m,**k)
 FOG,SUN,GOLD,BH,WIN='fog-day','exterior-sunny','golden-hour','blue-hour','day-interior-window'
+CL=os.environ.get('CLIGHT','day-interior-window')  # Ratssaal: Fenster-Gegenlicht machte ihn dunkel (look.py Luma 0,18–0,26)
 # Set-Konstanten (aus src/sets/*.js)
 DK=4.06            # Fahrbahn-Oberkante der Brücke (LB.D + Belag)
 QY=1.6             # Kai-Höhe London
@@ -49,17 +50,17 @@ shot('s04',33,'thames',FOG,'halbtotale',camera=cam([-24.6,QY+1.25,9.2],[-24.0,QY
      actors=[F(id='luckin',pos=[-22.2,QY,5.6],floorY=QY,pose='hold',prop='umbrella',faces=[FC('dot','line',brows='raised'),FC('wide','o',T=35,brows='raised')],sweat='T36')])
 
 # ===== 3 IDEE + SKEPTIKER (13.0–23.8) =====
-shot('s05',39,'council',WIN,'halbtotale',camera=cam([-.1,2.05,2.8],[.4,1.95,2.5],[1.6,1.2,-1.1],[1.7,1.25,-1.1],fov=46),state=F(poster=0,cost=False),
+shot('s05',39,'council',CL,'halbtotale',camera=cam([-.1,2.05,2.8],[.4,1.95,2.5],[1.6,1.2,-1.1],[1.7,1.25,-1.1],fov=46),state=F(poster=0,cost=False),
      anim=[F(key='poster',**{'from':0.0,'to':1.0},T0=46,T1=48,ease='ios')],
      actors=[F(id='luckin',pos=[2.35,0,-.7],poses=[F(at=0,pose='hold'),F(T=45,pose='point',frames=4),F(T=46,pose='raise',frames=5)],prop='umbrella',faces=[FC('dot','smile'),FC('happy','grin',T=45)],pops=['T46'])])
 shot('s06',50,'tycoon',WIN,'halbtotale',camera=cam([-1.9,1.85,3.1],[.5,1.6,3.1],[-1.3,1.5,-2.4],[-.3,1.2,-.2],fov=50,fovTo=46),state=F(price=0,paper=True),
      actors=[F(id='mcc',pos=[-.3,0,-.05],poses=[F(at=0,pose='hip'),F(T=58,pose='shock',frames=4)],talk=[['T55',.8]],faces=[FC('dot','smile'),FC('happy','grin',T=58),FC('squint','grin',T=61)],pops=['T58'],hits=['T61'])])
-shot('s07',64,'council',WIN,'medium',camera=cam([.0,2.0,2.6],[.2,1.95,2.4],[1.5,1.25,-.9],fov=46,snap=F(T=66,fov=40,look=[1.45,1.4,-1.15])),state=F(poster=1,cost=False,sold=False),
+shot('s07',64,'council',CL,'medium',camera=cam([.0,2.0,2.6],[.2,1.95,2.4],[1.5,1.25,-.9],fov=46,snap=F(T=66,fov=40,look=[1.45,1.4,-1.15])),state=F(poster=1,cost=False,sold=False),
      stateKeys=[F(T=66,set=F(sold=True))],
      actors=[F(id='luckin',pos=[2.3,0,-.5],pose='hold',prop='umbrella',faces=[FC('dot','smile'),FC('wide','o',T=66,brows='raised')],pops=['T66'])])
 
 # ===== 4 PREIS (23.8–31.6) =====
-shot('s08',68,'council',WIN,'halbtotale',camera=cam([1.6,1.65,2.9],[1.1,1.6,2.8],[-2.7,1.45,1.0],[-2.9,1.5,1.0],fov=50),state=F(poster=1,sold=True,cost=True),
+shot('s08',68,'council',CL,'halbtotale',camera=cam([1.6,1.65,2.9],[1.1,1.6,2.8],[-2.7,1.45,1.0],[-2.9,1.5,1.0],fov=50),state=F(poster=1,sold=True,cost=True),
      actors=[F(id='luckin',pos=[-2.15,0,.95],poses=[F(at=0,pose='hold'),F(T=74,pose='point',frames=4)],propDir=-1,prop='umbrella',faces=[FC('dot','line'),FC('wide','o',T=75,brows='raised')],talk=[['T68',1.0]])])
 shot('s09',80,'tycoon',WIN,'halbtotale',camera=cam([-.6,1.45,2.7],[.4,1.4,1.75],[1.2,1.35,-1.0],[1.4,1.35,-1.1],fov=46),state=F(price=1,paper=True,check=False),
      stateKeys=[F(T=82,set=F(price=2)),F(T=85,set=F(price=3)),F(T=94,set=F(price=4,check=True))],
