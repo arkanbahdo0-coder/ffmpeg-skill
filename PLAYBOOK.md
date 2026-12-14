@@ -420,6 +420,7 @@ Ziele neuer Look (`tools/ref_look.py`): kräftig ≥ 25 %, Farbigkeit ≥ 45, Sc
 - Angesehen 64,0 %, weggewischt 36,0 %. Quelle 96,7 % Shorts-Feed, Suche 1,1 %. Neue Zuschauer 99,8 %, regelmäßige < 0,1 %.
 - Aufrufe pro Short: Arthur Stace „One word kept appearing on Sydney's…“ 3.967; alle anderen eng zusammen bei 1.183–1.355 (Ruler/Smoot 1.355, Cheval 1.350, Great Seal 1.278, Jack 1.232, Havasu 1.301 nach 5 h, Spiers 1.183 nach 19 h).
 - Deutung (Hypothese, nicht bewiesen): Jeder Short bekommt eine erste Testgruppe von ca. 1.000–1.300 Zuschauern und danach keine zweite Welle. Engpass ist eher die Bindung (ca. 25 s von über 60 s) als die Reichweite. Nur Stace hat die zweite Welle geschafft; er ist der einzige Titel mit Rätsel statt Auflösung („One word kept appearing…“ statt „He Bought London Bridge“). Bei n = 1 nur als Test für die nächsten Titel verwenden.
+- Spiers einzeln (Studio, 13.12.): 672 Engaged Views, 650 einzelne Zuschauer, angesehen 61,8 % / weggewischt 38,2 %, 76 % Mobil, 9 % TV. Die Engaged-Views-Kurve steigt nur in den ersten ca. 6 von 23 Stunden und ist danach flach: bestätigt die Testgruppe ohne zweite Welle.
 - Nächste Messung: pro Short „Angesehen/Weggewischt“, durchschnittliche Wiedergabedauer und Bindungskurve (Studio, Inhalte, Video, Analytics), vor allem Stace gegen Havasu.
 
 ## 6. Werkzeuge (Kurzreferenz)
