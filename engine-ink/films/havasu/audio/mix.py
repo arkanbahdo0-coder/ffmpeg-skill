@@ -32,13 +32,13 @@ SFX=[
  (0.0,'desert',-31,seg('s01','s02'),'Wüstenwind (1. Auftritt)'),(w(4),'pop',-17,.3,'Winken'),
  (w(15),'ding',-23,.8,'Geisterwasser erscheint'),(w(19),'whoosh',-21,.5,'Geisterwasser verschwindet'),
  # 2 London: Verkehr (1. Auftritt voll), Pegel, Bus-Stau leiser
- (sh['s03'],'traffic',-30,L('s03'),'Verkehr London Bridge (1. Auftritt)'),(w(27),'tick',-16,w(33)-w(27),'Pegelmarke rutscht'),(w(29),'ding',-24,.6,'1 inch'),
+ (sh['s03'],'traffic',-30,L('s03'),'Verkehr London Bridge (1. Auftritt)'),(w(27),'tick',-9,w(33)-w(27),'Pegelmarke rutscht'),(w(29),'ding',-24,.6,'1 inch'),
  (sh['s04'],'bus',-31,L('s04'),'Stau, Busmotor leise'),(w(36),'thud',-17,.6,'Brücke sackt + Staub'),(w(36)+.25,'pop',-20,.3,'Schweißtropfen'),
  # 3 Rathaus und Büro
- (sh['s05'],'tick',-24,L('s05'),'Wanduhr Rathaus'),(w(45),'pop',-19,.3,'Zeigen'),(w(46),'cloth',-15,1.0,'Tuch vom Plakat'),
+ (sh['s05'],'tick',-13,L('s05'),'Wanduhr Rathaus'),(w(45),'pop',-19,.3,'Zeigen'),(w(46),'cloth',-15,1.0,'Tuch vom Plakat'),
  (w(55)-.1,'paper',-16,.6,'Zeitung'),(w(58),'chuckle',-19,2.2,'Lachen'),(w(61),'thud',-22,.4,'Hand auf Tisch'),
  (w(66),'stamp',-12,.6,'SOLD-Stempel'),(w(66)+.08,'pop',-18,.3,'Schreck'),
- (w(68),'tick',-24,L('s08'),'Wanduhr'),(w(75),'cash',-20,1.6,'$1,200,000'),
+ (w(68),'tick',-13,L('s08'),'Wanduhr'),(w(75),'cash',-20,1.6,'$1,200,000'),
  (w(82),'marker',-11,1.0,'×2'),(w(85),'marker',-11,1.2,'+$1,000 × 60'),(w(94),'cash',-21,1.6,'$2,460,000'),(w(94)+.05,'pop',-17,.3,'Scheck hoch'),
  # 4 Abbau, Reise (London 2. Auftritt: Wind statt Verkehr)
  (sh['s10'],'wind',-37,seg('s10','s11'),'Wind am Kai leise'),(w(96),'brush',-11,.9,'Pinsel'),(w(98),'brush',-11,.9,'Pinsel'),

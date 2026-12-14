@@ -3,11 +3,11 @@
   "fails": 0,
   "warns": 0,
   "lufs": -14.4,
-  "tp": -2.5
+  "tp": -1.6
  },
- "analyze2": "havasu.mp4             Bewegung Median  3.0 | stehend   4% | Hell 126 S\u00e4tt 112 | Kontrast 66.3 | Kanten 15.4% | Schwarz 7.8% | Schnitte 23",
- "detail": "/tmp/claude-0/s/689206341597/scratchpad/havasu.mp4: edge pixels median 3.90% (p10 1.97, p90 10.08), laplacian median 821 (p10 225, p90 2180), 65 frames",
- "look": "0- 3s luma 0.632 black 0.037 white 0.931  dark 0/12\n 3- 6s luma 0.573 black 0.035 white 0.926  dark 0/12\n 6- 9s luma 0.530 black 0.032 white 0.912  dark 0/12\n 9-12s luma 0.423 black 0.011 white 0.875  dark 0/12\n12-15s luma 0.257 black 0.006 white 0.775  dark 8/12\n15-18s luma 0.238 black 0.005 white 0.785  dark 6/12\n18-21s luma 0.365 black 0.006 white 0.976  dark 0/12\n21-24s luma 0.329 black 0.005 white 0.882  dark 1/12\n24-27s luma 0.184 black 0.000 white 0.773  dark 12/12\n27-30s luma 0.321 black 0.005 white 0.912  dark 2/12\n30-33s luma 0.346 black 0.007 white 0.922  dark 0/12\n33-36s luma 0.345 black 0.052 white 0.889  dark 0/12\n36-39s luma 0.504 black 0.017 white 0.889  dark 0/12\n39-42s luma 0.458 black 0.027 white 0.861  dark 0/12\n42-45s luma 0.561 black 0.020 white 0.917  dark 0/12\n45-48s luma 0.382 black 0.071 white 0.800  dark 0/12\n48-51s luma 0.490 black 0.044 white 0.896  dark 0/12\n51-54s luma 0.612 black 0.073 white 0.897  dark 0/12\n54-57s luma 0.600 black 0.075 white 0.924  dark 0/12\n57-60s luma 0.459 black 0.000 white 0.952  dark 0/12\n60-63s luma 0.323 black 0.016 white 0.655  dark 0/12\n63-66s luma 0.208 black 0.018 white 0.569  dark 2/7\nALL brightness 0.419 black 0.017 white 0.893 dark 12.0% light 5.8%",
+ "analyze2": "havasu.mp4             Bewegung Median  3.0 | stehend   3% | Hell 132 S\u00e4tt 112 | Kontrast 67.2 | Kanten 16.3% | Schwarz 6.9% | Schnitte 23",
+ "detail": "/tmp/claude-0/s/689206341597/scratchpad/havasu.mp4: edge pixels median 4.08% (p10 2.24, p90 10.08), laplacian median 852 (p10 367, p90 2180), 65 frames",
+ "look": "0- 3s luma 0.632 black 0.037 white 0.931  dark 0/12\n 3- 6s luma 0.573 black 0.035 white 0.926  dark 0/12\n 6- 9s luma 0.530 black 0.032 white 0.912  dark 0/12\n 9-12s luma 0.423 black 0.011 white 0.875  dark 0/12\n12-15s luma 0.328 black 0.020 white 0.774  dark 0/12\n15-18s luma 0.330 black 0.014 white 0.849  dark 0/12\n18-21s luma 0.365 black 0.006 white 0.976  dark 0/12\n21-24s luma 0.390 black 0.006 white 0.933  dark 0/12\n24-27s luma 0.336 black 0.010 white 0.785  dark 0/12\n27-30s luma 0.346 black 0.006 white 0.912  dark 0/12\n30-33s luma 0.346 black 0.007 white 0.922  dark 0/12\n33-36s luma 0.345 black 0.052 white 0.889  dark 0/12\n36-39s luma 0.504 black 0.017 white 0.889  dark 0/12\n39-42s luma 0.458 black 0.027 white 0.861  dark 0/12\n42-45s luma 0.561 black 0.020 white 0.917  dark 0/12\n45-48s luma 0.382 black 0.071 white 0.800  dark 0/12\n48-51s luma 0.490 black 0.044 white 0.896  dark 0/12\n51-54s luma 0.612 black 0.073 white 0.897  dark 0/12\n54-57s luma 0.600 black 0.075 white 0.924  dark 0/12\n57-60s luma 0.459 black 0.000 white 0.952  dark 0/12\n60-63s luma 0.323 black 0.016 white 0.655  dark 0/12\n63-66s luma 0.208 black 0.018 white 0.569  dark 2/7\nALL brightness 0.438 black 0.018 white 0.894 dark 0.8% light 5.8%",
  "shots": [
   {
    "shot": "s01",
@@ -36,8 +36,8 @@
   {
    "shot": "s05",
    "set": "council",
-   "luma": 0.18,
-   "edges": 1.85
+   "luma": 0.29,
+   "edges": 3.04
   },
   {
    "shot": "s06",
@@ -48,20 +48,20 @@
   {
    "shot": "s07",
    "set": "council",
-   "luma": 0.26,
-   "edges": 2.72
+   "luma": 0.38,
+   "edges": 4.09
   },
   {
    "shot": "s08",
    "set": "council",
-   "luma": 0.18,
-   "edges": 1.98
+   "luma": 0.34,
+   "edges": 3.91
   },
   {
    "shot": "s09",
    "set": "tycoon",
    "luma": 0.37,
-   "edges": 3.84
+   "edges": 3.85
   },
   {
    "shot": "s10",
@@ -136,13 +136,9 @@
   "planned_per_min": 17.6
  },
  "sfx": {
-  "hits": 41,
-  "found": 38,
+  "hits": 37,
+  "found": 35,
   "missing": [
-   [
-    36.45,
-    "shiphorn"
-   ],
    [
     53.01,
     "thud"
@@ -153,16 +149,6 @@
    ]
   ],
   "quietest": [
-   [
-    -57.6,
-    23.8,
-    "tick"
-   ],
-   [
-    -50.2,
-    12.94,
-    "tick"
-   ],
    [
     -23.6,
     32.18,
@@ -177,15 +163,25 @@
     -22.0,
     28.24,
     "marker"
+   ],
+   [
+    -20.4,
+    19.33,
+    "paper"
+   ],
+   [
+    -20.3,
+    20.97,
+    "thud"
    ]
   ]
  },
  "audio_proof": {
   "corr": 0.9995,
-  "order_ok": false,
-  "mix_raw": "11:10:48",
-  "mix": "09:28:50",
-  "mp4": "09:29:12"
+  "order_ok": true,
+  "mix_raw": "11:23:31",
+  "mix": "11:23:37",
+  "mp4": "11:28:49"
  },
  "geo": [
   "s06 Kamera in Wand/au\u00dferhalb: 10\u00d7 (Frames 525\u2013660)",

@@ -42,7 +42,7 @@
  {
   "t": 9.14,
   "file": "tick",
-  "db": -16,
+  "db": -9,
   "dur": 1.68,
   "event": "Pegelmarke rutscht",
   "kind": "hit"
@@ -82,7 +82,7 @@
  {
   "t": 12.94,
   "file": "tick",
-  "db": -24,
+  "db": -13,
   "dur": 4.54,
   "event": "Wanduhr Rathaus",
   "kind": "hit"
@@ -146,7 +146,7 @@
  {
   "t": 23.8,
   "file": "tick",
-  "db": -24,
+  "db": -13,
   "dur": 3.65,
   "event": "Wanduhr",
   "kind": "hit"

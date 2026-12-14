@@ -63,7 +63,7 @@ try:
     sfxf = sorted(glob.glob(f'{AUD}/sfx_only*.wav'), key=os.path.getmtime)[-1]; rawf = sorted(glob.glob(f'{AUD}/mix_raw*.wav'), key=os.path.getmtime)[-1]
     y, sr = librosa.load(sfxf, sr=22050, mono=True); mx, _ = librosa.load(rawf, sr=22050, mono=True)
     on = librosa.onset.onset_detect(y=y, sr=sr, units='time')
-    hits = [c for c in cues if c.get('kind', 'hit' if c.get('dur', 1) < 2.5 else 'bed') == 'hit']
+    hits = [c for c in cues if c.get('kind', 'hit') == 'hit' and c.get('dur', 1) < 2.0]  # lange Ticks/Teppiche: 150-ms-Fenster fällt zwischen Einsätze
     found = [c for c in hits if len(on) and np.min(np.abs(on - c['t'])) < .12]
     db = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
     rel = sorted([(round(float(db(y[int(c['t'] * sr):int((c['t'] + .15) * sr)]) - db(mx[int(c['t'] * sr):int((c['t'] + .15) * sr)])), 1), c['t'], c['file']) for c in hits])

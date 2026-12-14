@@ -30,5 +30,17 @@ Lokal klonen nach `/home/user/arkanbahdo0-coder/<name>` (`git clone --depth 1 <l
 | theatre | https://github.com/theatre-js/theatre | Apache 2.0 | nicht übernommen (Wert liegt im Editor) |
 | three-good-godrays | https://github.com/Ameobea/three-good-godrays | Zlib | in unserer Kette nicht lauffähig |
 
+## Kurztest 14.12.2026 (die 6 aussichtsreichsten übrigen)
+| Repo | Lizenz | Test | Urteil |
+|---|---|---|---|
+| hyperframes (HeyGen) | Apache 2.0 | npm `hyperframes@0.10.43`; 4-s-Preiszähler über Havasu s09: deckend 36 s, transparent (VP9-WebM mit Alpha) 15 s, zwei Läufe bitgleich; Overlay per ffmpeg in den Film gelegt | **nutzen** für animierte 2D-Overlays (Zähler, Etiketten, Routen-Linien): `tools/hf_overlay/overlay.sh`. Sparsam: Requisiten im Raum bleiben besser. Telemetrie aus (`DO_NOT_TRACK=1 HYPERFRAMES_NO_TELEMETRY=1`). GSAP kommt per CDN. |
+| react-three-rapier → `@dimforge/rapier3d-compat` | Apache 2.0 | Node: 12 fallende Steine, 180 Schritte in 144 ms, zwei Läufe identisch | **nächster Kandidat**: Physik in build_film.py vorberechnen und als Keyframes in film.json schreiben (fallende Steine, Kisten, Staub-Zeitpunkte). Noch nicht im Film. |
+| blender-skills | MIT | Inhalt gesichtet (190 Skills, u. a. cartoon-shape-language, npr-rendering, ink-tone); Blender nicht installiert | nur als **Nachschlagewerk** für Formsprache/NPR beim Set- und Figurendesign; kein Blender-Umstieg |
+| context-mode | Elastic-2.0 | braucht Node ≥ 24.15 (hier 22), Claude-Code-Plugin | nicht übernommen: hilft den Sitzungen, nicht den Shorts; Lizenz eingeschränkt |
+| basic-memory | AGPL-3 | README/Install gesichtet | nicht übernommen: Gedächtnis doppelt zu PLAYBOOK/CHAT-SUMMARY, drängt zu Cloud-Abo |
+| claude-memory-compiler | – | Code gesichtet: Hooks rufen zusätzlich `claude_agent_sdk` auf | nicht übernommen: doppelt zu PLAYBOOK/CHAT-SUMMARY, zusätzliche Claude-Aufrufe |
+
+Aus **style-short** zusätzlich übernommen: `look.py` (dunkle 3-s-Abschnitte, fand den dunklen Ratssaal) in `tools/qa_short.py`. Noch offen: `words.py` (lokale Wortzeiten via faster-whisper, braucht Modell-Download von Hugging Face) als Ersatz, wenn Scribe ausgelastet ist; `side.py` für Vergleiche mit Referenz-Shorts.
+
 ## Restliche eigene Repos (nicht nützlich für Shorts)
 blender-skills, three-scope-map-skill (Lizenz verbietet Weiterverwendung), skills (Scenario, kostenpflichtig), Open-Higgsfield-AI, react-three-rapier, 3DCellForge, 3d-model-generator, cad-skill, obsidian-skills, basic-memory, claude-memory-compiler, MGM, Pixel2Mesh, 3D-City-Model-Generator, 3d-portfolio, t3code, o3de, armory, physim-dataset-generator, atv-bilibili-demo. Alle unter https://github.com/arkanbahdo0-coder/<name>.

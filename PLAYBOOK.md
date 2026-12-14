@@ -382,6 +382,13 @@ SHP(beat, 'LOC', {k:'name', L:'LICHT', fov, a:[x,y,z], l0:[...], b:[...], l:[...
 - **caption.py überschreibt nicht** ohne `--overwrite` (wie loudness.py). Der Hinweis „pass --overwrite“ kam von caption.py, die MP4 war noch die alte. Immer Zeitstempel und Korrelation (MP4 gegen mix.wav, Ziel > 0,99) prüfen.
 - **Verdeckte Geräusche (librosa):** Staub-Schläge unter dem Bagger-Teppich (−24) und ein Pop unter dem Wasserrauschen wurden nicht erkannt. Teppich auf −31 bzw. −25, Schläge auf −14 → 35 von 38 kurzen Geräuschen erkannt (vorher 33). Weiche Geräusche (Pinsel, Marker, Papier) liegen unter Stimme 20–24 dB unter dem Mix; um 7 dB angehoben.
 
+### Ablauf-Werkzeuge ab 14.12.2026 (an Havasu getestet)
+- **`tools/shot_preflight.py <slug> [--per 1|3] [--only s05,s08]`** nach build_film.py und VOR dem großen Render: 1 Bild pro Shot, Luma/Schwarz/Kanten, markiert „dunkel“ (Luma < 0,30), „detailarm“ (Kanten < 2 %), „schwarz“ (> 30 %), Kontaktbogen mit Werten. ~1 min für 20 Shots. Markierte Shots beheben (Flächenfarbe, Fülllicht `fillI`/`ambI` in der Lighting-Definition des Sets, Kamera weiter), erneut prüfen, erst dann rendern.
+- **`tools/qa_short.py <slug> <film.mp4> [--skip-geo]`** nach Encode + Mux: check.py, analyze2, detail.py, look.py, Werte je Shot, PySceneDetect, librosa (Einsätze und Pegel kurzer Geräusche), Tonnachweis (Korrelation + Zeitstempel), True-Peak-Ort, geo.mjs → `films/<slug>/QA.md`. ~6,5 min mit geo. Fand bei Havasu drei Fehler, die die Einzelprüfung übersehen hatte (dunkler Ratssaal laut look.py, unhörbares Ticken, Zeitstempel). Ziel: alle Zeilen OK; WARN begründen.
+- **`tools/hf_overlay/overlay.sh <overlay.html> <film_nosub.mp4> <start> <out.mp4>`** (hyperframes): animierte 2D-Overlays (Zähler, Etiketten) transparent rendern und über den Film legen; danach caption.py mux und qa_short.py. Vorlage `price_counter.html`.
+- **Lichtoptionen in Sets:** `lighting:{'day-interior-window':{…,fillPos,fillI,fillD,ambI}}` – Fülllicht-Stärke/Reichweite und Umgebungslicht je Set (Engine `src/lights.js`). Ratssaal: fillI 4,5, fillD 9, ambI 1,6 → Luma 0,18 → 0,29–0,39, Kanten 1,8 → 3–4 %. Eine Lampe (`office-lamp`) machte ihn dunkler.
+- **mix.py schreibt `kind` (bed/hit) in sfx_cues.json**, damit qa_short.py Teppiche nicht als kurze Geräusche wertet. Regelmäßig tickende Geräusche (Uhr) nach Spitze pegeln, Tiefpass 9 kHz (AAC-Überschwinger).
+
 ## 6. Werkzeuge (Kurzreferenz)
 
 | Werkzeug | Zweck |
