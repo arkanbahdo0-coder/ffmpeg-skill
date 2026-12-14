@@ -14,10 +14,11 @@ START
 FIGUREN (verbindlich)
 - Blob-Figuren laut Blob-SPEC (body "blob"). Hauptfigur: türkiser Blob #2fb5a6 mit gelbem Schal, in jedem Video gleich, ab dem ersten Bild zu sehen.
 - Nebenfiguren: eigene Farbe und je ein festes Requisit, höchstens 3 bis 4 benannte Figuren pro Short. Nur eigene Figuren.
+- NEUES FIGUREN-DESIGN (Pflicht): Hauptfigur und alle Blobs nach `styles/blob-world/hero_target.jpg` umbauen (SPEC-Abschnitt „Zielbild Hauptfigur“): flache 2D-Figuren, schlankere Eiform statt „fett“, dünnere Kontur, große Augen mit schrägen Brauen, Schal mit hängendem Ende. Zuerst 3 Testbilder neben dem Zielbild zeigen.
 - Komparsen erlaubt: namenlose, vereinfachte Blobs in gedeckten Farben, ohne Requisit, meist von hinten, als Publikum/Menge in Totalen (10–20 Stück).
 
-NEUER LOOK „SPIELZEUGWELT“ (Pflicht ab diesem Video, Grundlage: PLAYBOOK „Stilvergleich mit erfolgreichen Shorts“)
-- Vor Schritt D zuerst die Engine umstellen und am Einzelbild testen: neues Grade-/Look-Preset (Sättigung ca. 1,1 statt .85, Tuschekanten ink 0, keine Körnung, keine S-Kurve, weiche farbige Schatten), Himmel mit Wolken und Horizont (Berge/Baumreihe), Set-Texturen ohne Punkte/Ringe/Striche, stattdessen feine kontrastarme Materialmuster (Holz, Pflaster, Ziegel) und abgerundete Kanten. Alter Tusche-Look bleibt als Option erhalten.
+NEUER LOOK „SPIELZEUGWELT / FILMISCHE WELT“ (Pflicht ab diesem Video, Grundlage: PLAYBOOK „Stilvergleich mit erfolgreichen Shorts“)
+- Vor Schritt D zuerst die Engine umstellen und am Einzelbild testen: neues Grade-/Look-Preset (Sättigung ca. 1,1 statt .85, Tuschekanten ink 0, keine Körnung, keine S-Kurve, weiche farbige Schatten), Himmel mit Wolken und Horizont (Berge/Baumreihe), Set-Texturen ohne Punkte/Ringe/Striche, stattdessen feine kontrastarme Materialmuster (Holz, Pflaster, Ziegel) und abgerundete Kanten. Alter Tusche-Look bleibt als Option erhalten. Vorbild für Welt und Licht zusätzlich PLAYBOOK „Referenz leapy“ und hero_target.jpg: realistisch wirkende Welt (Fels, Holz, Schotter, Himmel mit Sonne und Wolken), warmes Licht, satte Farben; Konturen nur an den Figuren.
 - Komparsen-Generator (Menge aus 10–20 Blobs mit leichtem Wippen) und Deko-Bausatz für bewohnte Orte (Laternenreihen, Bäume, Autos, Fahnen, Stände, Beete, Häuserzeilen bis zum Horizont).
 - Weltaufbau: pro Akt ein Ort mit klarem Mittelpunkt; erst Übersicht von schräg oben, dann nah auf denselben Ort; Requisit im Nahbild groß, Welt dahinter sichtbar. (Die Zahlen über den Köpfen in den Referenz-Shorts gehören zu deren Story und werden NICHT übernommen.)
 - Messung mit `python3 tools/ref_look.py <bilder|mp4>`: kräftig ≥ 25 %, Farbigkeit ≥ 45, Schwarz ≤ 5 % (Bild ohne Untertitel), Kanten 3–7 %. Das alte Ziel „Kanten ~15 %“ gilt NICHT mehr.

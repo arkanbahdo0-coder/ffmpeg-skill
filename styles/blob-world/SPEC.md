@@ -26,3 +26,14 @@ Gilt zusätzlich zu `styles/ink-stickmen/SPEC.md`. Es ändert sich nur die Figur
 
 ## Verboten
 - Keine bekannten Figuren, Marken oder Figuren aus Referenz-Shorts nachbauen.
+
+## Zielbild Hauptfigur ab dem nächsten Video (Nutzer, 14.12.2026)
+
+Referenz: `styles/blob-world/hero_target.jpg` (vom Nutzer, „wenn sie so aussehen, wären sie perfekt“). Nur Stilziel, das Bild selbst nie im Video verwenden.
+- Figuren als flache 2D-Figuren (Billboard im 3D-Raum) in einer filmisch-realistischen Welt; die Welt bekommt KEINEN Comicfilter mehr, nur die Figuren haben Konturen.
+- „Nicht so fett“: schlankere Eiform, oben etwas schmaler als unten, sichtbar höher als breit (Startwert blobW ca. .74–.78 statt .86, im Test messen). Kein Bauch-Ausbeulen durch den Schal.
+- Flache Farbe mit weichem Verlauf und kleinem Glanzlicht, Kontur gleichmäßig und dünner als bisher (Startwert ca. 8 statt 13 bei BH 640, im Test anpassen).
+- Große weiße Augen mit Pupillen und dicken, schrägen Augenbrauen als Hauptträger der Gefühle; kleiner Mund.
+- Schal gelb mit Knoten und einem hängenden Ende; Arme/Beine schwarze Striche, Hände als Kugeln, Füße als runde schwarze Schuhe; Pose mit Hand in der Hüfte möglich.
+- Nebenfiguren und Komparsen im selben Bauprinzip, andere Farben/Requisiten.
+- Test vor der Produktion: Hauptfigur in 3 Posen neben hero_target.jpg rendern, mir zeigen, Seitenverhältnis Körper und Konturstärke notieren.
