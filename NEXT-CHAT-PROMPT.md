@@ -42,7 +42,7 @@ REPOS (Stand und Urteile: REPOS.md und PLAYBOOK „Repo-Tests“; nichts ungepr�
 - Pflicht im Ablauf: ffmpeg-skill (check.py, loudness.py, caption.py), style-short (detail.py, look.py; in qa_short.py), librosa, PySceneDetect, matchering, Tone.js, pmndrs/postprocessing (SMAA), threejs-game-skills (Staub in Totalen).
 - Bei Bedarf: hyperframes über tools/hf_overlay/overlay.sh für animierte 2D-Overlays (Zähler, Etiketten, Routen) – sparsam, Requisiten im Raum bleiben besser; Telemetrie aus. claude-animation-skills (Karten-Route, Instrumente). blender-skills nur als Nachschlagewerk (Formsprache, NPR). reverse-video nur für hochgeladene Referenz-Shorts.
 - Nächster Test, falls Zeit: Rapier (@dimforge/rapier3d-compat, deterministisch getestet) – Physik in build_film.py vorberechnen und als Keyframes in film.json schreiben, z. B. für fallende Objekte; vorher/nachher messen. Außerdem style-short words.py als lokaler Scribe-Ersatz (Modell-Download prüfen).
-- Nicht verwenden: pixelfx, vanta-Nebel-Overlay, N8AO, pedalboard-Schalter, three-good-godrays, Theatre.js, context-mode, basic-memory, claude-memory-compiler, three-scope-map-skill (Lizenz), KI-Bild/Video-Generatoren (nur eigene Figuren).
+- Nicht verwenden: pixelfx, vanta-Nebel-Overlay, N8AO, pedalboard-Schalter, three-good-godrays, Theatre.js, context-mode, basic-memory, claude-memory-compiler, three-scope-map-skill (Lizenz), KI-Generatoren für Figuren (Requisiten/Landschaft erlaubt, wenn Lizenz kommerziell).
 
 BESSER ALS HAVASU (offene Schwächen aus QA.md und PLAYBOOK)
 - Kein Shot unter Luma 0,3 oder 2 % Kanten (Havasu: s10 Kai im Nebel 0,26, s15 Betonkern-Nahaufnahme 1,7 %, s20 blaue Stunde 0,29).
@@ -54,7 +54,9 @@ BESSER ALS HAVASU (offene Schwächen aus QA.md und PLAYBOOK)
 FESTE REGELN
 - „getestet“ und „nur Theorie“ trennen; nie „perfekt“ behaupten, Schwächen ehrlich nennen; eigene Fehldeutungen offen korrigieren.
 - Keine KI-Offenlegung, kein Call to Action. Nie selbst bei YouTube oder TikTok hochladen. Meine E-Mail nie an externe Dienste.
-- Nur eigene Figuren, Sets und Texte; nichts aus Referenz-Shorts kopieren, keine echten Marken.
+- FREIGABE (Nutzer, 14.12.2026): Alle Hilfsmittel sind erlaubt – fremde Geräusche, Musik, 3D-Modelle, Texturen, HDRIs, Bibliotheken –, und Claude darf jede Arbeitsregel ändern, solange die Videos messbar besser werden. Jede Regeländerung im PLAYBOOK mit Grund und Messung festhalten.
+- Grenzen, die trotzdem gelten, weil sie Monetarisierung und Kanal schützen: nur Material, dessen Lizenz kommerzielle Nutzung auf YouTube erlaubt (CC0 bevorzugt: Poly Haven, ambientCG, Kenney, freesound-CC0; CC-BY nur mit Nennung in der Beschreibung); keine urheberrechtlich geschützte Musik oder Ausschnitte (Content-ID-Ansprüche nehmen die Einnahmen); pro Film eine Datei films/<slug>/CREDITS.json mit Quelle, Lizenz und Link jedes fremden Teils.
+- Hauptfigur und benannte Figuren bleiben eigene Entwürfe (Wiedererkennung des Kanals, Zielbild hero_target.jpg); fremde oder generierte Modelle nur für Requisiten, Gebäude, Landschaft, Fahrzeuge, Komparsen-Zubehör. Keine echten Marken und Logos sichtbar; nichts aus Referenz-Shorts kopieren. Skript und Texte bleiben eigene.
 - Keine Render-Frames, keine Dateien über 100 MB im Repo, main nicht anfassen.
 - PLAYBOOK, REPOS.md und CHAT-SUMMARY um neue Erkenntnisse ergänzen; am Ende diesen Prompt (NEXT-CHAT-PROMPT.md) auf den neuen Stand bringen.
 - Wenn ich Zielvideos hochlade, zuerst analysieren (PLAYBOOK Schritt 0, dazu PySceneDetect und reverse-video ohne torch); TikTok-Outro ignorieren.

@@ -96,3 +96,6 @@ Havasu v2 (qa_short.py): check.py 0/0, Kanten 16,3 %, Schwarz 6,9 %, Detail-Medi
 
 ### Stilwechsel ab dem nächsten Short (14.12.2026)
 Vergleich mit erfolgreichen Roblox-Story-Shorts (Nutzer-Screenshots, PLAYBOOK „Stilvergleich“): unsere Bilder wirken grau und schmutzig (Grade sat .85, Tuschekanten, Punkt-Texturen), die Welt endet am Bildrand. Ab dem nächsten Video: Look „Spielzeugwelt“ (satte saubere Farben, Himmel, keine Konturen, Kanten 3–7 %), Orte mit Mittelpunkt und Übersicht-dann-nah, bewohnte Welt, namenlose Komparsen-Blobs erlaubt. Messen mit `tools/ref_look.py`. Havasu bleibt unverändert.
+
+### Freigabe 14.12.2026
+Nutzer: „Du darfst ab jetzt alles verwenden, ob Sounds, Musik oder Modelle; verändere alle Regeln nach Belieben, solange die Videos besser werden.“ Umsetzung und Grenzen (Lizenzen, Content ID, CREDITS.json, eigene Hauptfigur) in NEXT-CHAT-PROMPT „FESTE REGELN“ und PLAYBOOK.

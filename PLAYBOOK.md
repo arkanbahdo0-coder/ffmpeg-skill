@@ -436,6 +436,9 @@ Video-Download aus der Cloud blockiert (YouTube 429/403), analysiert nur über T
 ### Blender in der Cloud (getestet 14.12.2026)
 Blender 4.2.23 LTS läuft headless (Installation in tools/setup_workspace.sh). Testszene (Ebene, Kugel, Sonne, Himmel) in 1080x1920: Cycles CPU 32 Samples mit Denoiser 27,5 s, EEVEE über Mesa-Software 66 s (inkl. Shader-Kompilierung). Ganze Filme (ca. 1.900 Bilder) damit zu rendern dauert geschätzt 15–50 h und ist zu langsam. Sinnvoll (nur Theorie, ungetestet): Licht/Schatten in Blender in Texturen backen und in three.js verwenden, Hintergrund-Plates oder Himmel/HDRI in Blender rendern, Modelle als glTF exportieren.
 
+### Freigabe aller Hilfsmittel (Nutzer, 14.12.2026)
+Der Nutzer erlaubt ab jetzt fremde Geräusche, Musik, Modelle, Texturen und Bibliotheken und überlässt Claude alle Arbeitsregeln, solange die Videos besser werden. Claudes Auslegung: Lizenz muss kommerzielle YouTube-Nutzung erlauben (CC0 bevorzugt, CC-BY mit Nennung), keine geschützte Musik (Content ID), CREDITS.json pro Film, Hauptfigur und benannte Figuren bleiben eigene Entwürfe, keine echten Marken. Unverändert bleiben die Sicherheitsregeln (nie selbst hochladen, E-Mail privat, keine Dateien > 100 MB, main nicht anfassen) und die Ehrlichkeitsregeln.
+
 ## 6. Werkzeuge (Kurzreferenz)
 
 | Werkzeug | Zweck |
