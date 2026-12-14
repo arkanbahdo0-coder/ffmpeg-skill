@@ -1,0 +1,11 @@
+[
+{"name":"desert","q":"desert wind","dmin":10,"dmax":300},
+{"name":"stamp","q":"stamp paper","dmin":0.2,"dmax":3},
+{"name":"stone","q":"rock impact","dmin":0.3,"dmax":4},
+{"name":"water","q":"water rushing","dmin":5,"dmax":90},
+{"name":"crane","q":"winch","dmin":2,"dmax":40},
+{"name":"knock","q":"knock wall","dmin":0.3,"dmax":4},
+{"name":"cloth","q":"cloth","dmin":0.3,"dmax":3},
+{"name":"chuckle","q":"man laugh","dmin":0.8,"dmax":4,"avoid":["evil","scream","woman","girl"]},
+{"name":"cash","q":"cash register","dmin":0.5,"dmax":4}
+]

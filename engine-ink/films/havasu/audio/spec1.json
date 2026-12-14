@@ -1,0 +1,21 @@
+[
+{"name":"desert","q":"desert wind ambience","dmin":15,"dmax":200,"avoid":["music"]},
+{"name":"traffic","q":"city traffic ambience london","dmin":15,"dmax":300},
+{"name":"bus","q":"bus engine idle","dmin":4,"dmax":60},
+{"name":"stamp","q":"rubber stamp","dmin":0.2,"dmax":3},
+{"name":"marker","q":"marker writing whiteboard","dmin":1,"dmax":8},
+{"name":"stone","q":"stone block drop","dmin":0.3,"dmax":4},
+{"name":"brush","q":"paint brush stroke","dmin":0.5,"dmax":6},
+{"name":"shiphorn","q":"ship horn","dmin":2,"dmax":15},
+{"name":"water","q":"water rushing flood","dmin":5,"dmax":60},
+{"name":"digger","q":"excavator digging","dmin":5,"dmax":80},
+{"name":"fireworks","q":"fireworks","dmin":5,"dmax":60},
+{"name":"crowd","q":"small crowd cheer","dmin":3,"dmax":30},
+{"name":"crane","q":"crane winch motor","dmin":3,"dmax":40},
+{"name":"knock","q":"knock concrete","dmin":0.3,"dmax":4},
+{"name":"cloth","q":"cloth whoosh fabric","dmin":0.3,"dmax":3},
+{"name":"waves","q":"lake waves gentle","dmin":10,"dmax":120},
+{"name":"laugh","q":"cartoon laugh short","dmin":0.5,"dmax":4},
+{"name":"phone","q":"old telephone ring","dmin":1,"dmax":8},
+{"name":"jungle","q":"jungle birds ambience","dmin":10,"dmax":200}
+]

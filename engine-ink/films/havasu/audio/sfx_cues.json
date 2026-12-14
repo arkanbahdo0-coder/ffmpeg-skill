@@ -1,0 +1,401 @@
+[
+ {
+  "t": 0.0,
+  "file": "desert",
+  "db": -31,
+  "dur": 7.03,
+  "event": "W\u00fcstenwind (1. Auftritt)"
+ },
+ {
+  "t": 1.76,
+  "file": "pop",
+  "db": -17,
+  "dur": 0.3,
+  "event": "Winken"
+ },
+ {
+  "t": 5.35,
+  "file": "ding",
+  "db": -23,
+  "dur": 0.8,
+  "event": "Geisterwasser erscheint"
+ },
+ {
+  "t": 6.16,
+  "file": "whoosh",
+  "db": -21,
+  "dur": 0.5,
+  "event": "Geisterwasser verschwindet"
+ },
+ {
+  "t": 7.03,
+  "file": "traffic",
+  "db": -30,
+  "dur": 3.73,
+  "event": "Verkehr London Bridge (1. Auftritt)"
+ },
+ {
+  "t": 9.14,
+  "file": "tick",
+  "db": -23,
+  "dur": 1.68,
+  "event": "Pegelmarke rutscht"
+ },
+ {
+  "t": 9.68,
+  "file": "ding",
+  "db": -24,
+  "dur": 0.6,
+  "event": "1 inch"
+ },
+ {
+  "t": 10.75,
+  "file": "bus",
+  "db": -31,
+  "dur": 2.19,
+  "event": "Stau, Busmotor leise"
+ },
+ {
+  "t": 11.65,
+  "file": "thud",
+  "db": -17,
+  "dur": 0.6,
+  "event": "Br\u00fccke sackt + Staub"
+ },
+ {
+  "t": 11.9,
+  "file": "pop",
+  "db": -20,
+  "dur": 0.3,
+  "event": "Schwei\u00dftropfen"
+ },
+ {
+  "t": 12.94,
+  "file": "tick",
+  "db": -36,
+  "dur": 4.54,
+  "event": "Wanduhr Rathaus"
+ },
+ {
+  "t": 15.42,
+  "file": "pop",
+  "db": -19,
+  "dur": 0.3,
+  "event": "Zeigen"
+ },
+ {
+  "t": 16.16,
+  "file": "cloth",
+  "db": -15,
+  "dur": 1.0,
+  "event": "Tuch vom Plakat"
+ },
+ {
+  "t": 19.33,
+  "file": "paper",
+  "db": -24,
+  "dur": 0.6,
+  "event": "Zeitung"
+ },
+ {
+  "t": 19.84,
+  "file": "chuckle",
+  "db": -19,
+  "dur": 2.2,
+  "event": "Lachen"
+ },
+ {
+  "t": 20.97,
+  "file": "thud",
+  "db": -22,
+  "dur": 0.4,
+  "event": "Hand auf Tisch"
+ },
+ {
+  "t": 22.81,
+  "file": "stamp",
+  "db": -12,
+  "dur": 0.6,
+  "event": "SOLD-Stempel"
+ },
+ {
+  "t": 22.89,
+  "file": "pop",
+  "db": -18,
+  "dur": 0.3,
+  "event": "Schreck"
+ },
+ {
+  "t": 23.8,
+  "file": "tick",
+  "db": -36,
+  "dur": 3.65,
+  "event": "Wanduhr"
+ },
+ {
+  "t": 25.68,
+  "file": "cash",
+  "db": -20,
+  "dur": 1.6,
+  "event": "$1,200,000"
+ },
+ {
+  "t": 28.24,
+  "file": "marker",
+  "db": -18,
+  "dur": 1.0,
+  "event": "\u00d72"
+ },
+ {
+  "t": 28.95,
+  "file": "marker",
+  "db": -18,
+  "dur": 1.2,
+  "event": "+$1,000 \u00d7 60"
+ },
+ {
+  "t": 30.83,
+  "file": "cash",
+  "db": -21,
+  "dur": 1.6,
+  "event": "$2,460,000"
+ },
+ {
+  "t": 30.88,
+  "file": "pop",
+  "db": -17,
+  "dur": 0.3,
+  "event": "Scheck hoch"
+ },
+ {
+  "t": 31.55,
+  "file": "wind",
+  "db": -37,
+  "dur": 4.4,
+  "event": "Wind am Kai leise"
+ },
+ {
+  "t": 32.18,
+  "file": "brush",
+  "db": -18,
+  "dur": 0.9,
+  "event": "Pinsel"
+ },
+ {
+  "t": 33.04,
+  "file": "brush",
+  "db": -18,
+  "dur": 0.9,
+  "event": "Pinsel"
+ },
+ {
+  "t": 33.87,
+  "file": "pop",
+  "db": -19,
+  "dur": 0.3,
+  "event": "arch"
+ },
+ {
+  "t": 34.56,
+  "file": "pop",
+  "db": -18,
+  "dur": 0.3,
+  "event": "row"
+ },
+ {
+  "t": 35.23,
+  "file": "ding",
+  "db": -21,
+  "dur": 0.6,
+  "event": "position"
+ },
+ {
+  "t": 35.95,
+  "file": "whoosh",
+  "db": -13,
+  "dur": 0.4,
+  "event": "Whip zum Kanal"
+ },
+ {
+  "t": 35.95,
+  "file": "jungle",
+  "db": -33,
+  "dur": 2.8,
+  "event": "Dschungel Panama"
+ },
+ {
+  "t": 36.45,
+  "file": "shiphorn",
+  "db": -24,
+  "dur": 2.2,
+  "event": "Schiffshorn"
+ },
+ {
+  "t": 38.75,
+  "file": "truck",
+  "db": -25,
+  "dur": 2.66,
+  "event": "Laster mit Steinen"
+ },
+ {
+  "t": 39.58,
+  "file": "pop",
+  "db": -17,
+  "dur": 0.3,
+  "event": "Daumen hoch"
+ },
+ {
+  "t": 41.41,
+  "file": "birds",
+  "db": -37,
+  "dur": 10.77,
+  "event": "W\u00fcste leise"
+ },
+ {
+  "t": 41.61,
+  "file": "steps",
+  "db": -22,
+  "dur": 2.7,
+  "event": "Schritte im Sand"
+ },
+ {
+  "t": 41.86,
+  "file": "crane",
+  "db": -30,
+  "dur": 3.0,
+  "event": "Kran"
+ },
+ {
+  "t": 42.9,
+  "file": "thud",
+  "db": -17,
+  "dur": 0.6,
+  "event": "Bogenstein + Staub"
+ },
+ {
+  "t": 44.1,
+  "file": "pop",
+  "db": -19,
+  "dur": 0.3,
+  "event": "Staunen"
+ },
+ {
+  "t": 46.9,
+  "file": "knock",
+  "db": -12,
+  "dur": 0.8,
+  "event": "Klopfen auf Beton"
+ },
+ {
+  "t": 46.38,
+  "file": "pop",
+  "db": -20,
+  "dur": 0.3,
+  "event": "Grinsen"
+ },
+ {
+  "t": 47.84,
+  "file": "crane",
+  "db": -31,
+  "dur": 2.5,
+  "event": "Kran hebt Stein"
+ },
+ {
+  "t": 49.79,
+  "file": "thud",
+  "db": -19,
+  "dur": 0.5,
+  "event": "Stein eingeh\u00e4ngt"
+ },
+ {
+  "t": 50.59,
+  "file": "ding",
+  "db": -22,
+  "dur": 0.6,
+  "event": "one number"
+ },
+ {
+  "t": 52.17,
+  "file": "digger",
+  "db": -24,
+  "dur": 2.91,
+  "event": "Bagger (1. Auftritt)"
+ },
+ {
+  "t": 53.01,
+  "file": "thud",
+  "db": -18,
+  "dur": 0.5,
+  "event": "Staub 1"
+ },
+ {
+  "t": 53.9,
+  "file": "thud",
+  "db": -19,
+  "dur": 0.5,
+  "event": "Staub 2"
+ },
+ {
+  "t": 54.61,
+  "file": "thud",
+  "db": -20,
+  "dur": 0.5,
+  "event": "Staub 3"
+ },
+ {
+  "t": 55.17,
+  "file": "water",
+  "db": -20,
+  "dur": 1.56,
+  "event": "Wasser rauscht ein"
+ },
+ {
+  "t": 55.82,
+  "file": "pop",
+  "db": -18,
+  "dur": 0.3,
+  "event": "Jubel Figur"
+ },
+ {
+  "t": 56.64,
+  "file": "crowd",
+  "db": -34,
+  "dur": 3.77,
+  "event": "kleine Menge, sauber"
+ },
+ {
+  "t": 59.55,
+  "file": "fireworks",
+  "db": -27,
+  "dur": 0.95,
+  "event": "Feuerwerk (1. Auftritt)"
+ },
+ {
+  "t": 59.55,
+  "file": "pop",
+  "db": -18,
+  "dur": 0.3,
+  "event": "Arme hoch"
+ },
+ {
+  "t": 60.41,
+  "file": "waves",
+  "db": -34,
+  "dur": 4.31,
+  "event": "Wellen am See leise"
+ },
+ {
+  "t": 60.8,
+  "file": "fireworks",
+  "db": -36,
+  "dur": 2.6,
+  "event": "Feuerwerk fern"
+ },
+ {
+  "t": 63.72,
+  "file": "hit",
+  "db": -18,
+  "dur": 1.0,
+  "event": "Tinten-Kreis"
+ }
+]
