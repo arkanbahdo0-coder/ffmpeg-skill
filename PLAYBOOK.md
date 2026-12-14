@@ -424,6 +424,15 @@ Ziele neuer Look (`tools/ref_look.py`): kräftig ≥ 25 %, Farbigkeit ≥ 45, Sc
 - Stace einzeln (Studio): angesehen 72,6 % / weggewischt 27,4 %, durchschnittlich 0:44 von ca. 1:04 (69,6 %). Bindungskurve: Start über 100 % (Wiederholungen des Anfangs), steiler Abfall bis ca. 0:30 auf 64 %, danach fast flach bis ca. 55 % am Ende. Folgerung: Wer die ersten 30 s übersteht, bleibt; Verluste entstehen am Anfang. Spiers dagegen 38,2 % weggewischt (erstes Bild nur Gesicht vor dunklem Grund). Skript des Stace-Shorts liegt in keinem Branch.
 - Nächste Messung: pro Short „Angesehen/Weggewischt“, durchschnittliche Wiedergabedauer und Bindungskurve (Studio, Inhalte, Video, Analytics), vor allem Stace gegen Havasu.
 
+### Referenz „They thought he was crazy, but they were wrong...“ (leapy, youtube.com/shorts/ROu2x-yKfgc, 14.12.2026)
+
+Video-Download aus der Cloud blockiert (YouTube 429/403), analysiert nur über Titel (oEmbed) und 5 Vorschaubilder (i.ytimg.com oar2/hq1–3). Tempo, Schnitte, Ton und Bindung daher NICHT gemessen.
+- Look: sehr einfache 2D-Strichfiguren mit dicken Konturen in einer filmisch-realistischen 3D-Welt (Holzhütte, Schnee an der Tür, Herdfeuer, Dampf, Herbstpark mit Gegenlicht und Lichtstrahlen, Tiefenunschärfe).
+- Licht: warme Lichtquellen im Raum (Feuer, Lampe) gegen kaltes Blau draußen; Titelbild Luma 0,24, Schwarz 36 %, kräftig 65 %, Kanten 1,5 %. Also dunkel, aber sehr satt: Bestätigt, dass unser Problem Entsättigung und Schmutz ist, nicht Dunkelheit. Korrektur: Die Zielwerte „Schwarz ≤ 5 %“ und „Kanten 3–7 %“ gelten nur für den hellen Spielzeug-Look; bei Nacht-/Innenszenen mit warmen Lichtquellen ist mehr Schwarz in Ordnung, wenn die Farben satt sind.
+- Lebendige Bilder durch bewegte Requisiten: Dampf aus Schalen, Flammen, wehender Schnee, Kette am Fuß.
+- Figuren groß im Bild, Zweier-Einstellungen, sehr deutliche Gesichtsausdrücke (Staunen, Grinsen, Mitleid).
+- Geschichte mit Gefühl: Gefangener und Wächter, Geste mit Essen, Ende versöhnlich auf einer Parkbank. Titel als Rätsel ohne Auflösung, mit Urteil („They thought he was crazy, but they were wrong“).
+
 ## 6. Werkzeuge (Kurzreferenz)
 
 | Werkzeug | Zweck |
