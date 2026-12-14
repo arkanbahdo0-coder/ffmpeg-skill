@@ -82,3 +82,12 @@ blender-skills, three-scope-map-skill (Lizenz verbietet Weiterverwendung), skill
 - Telemetrie: minimaler anonymer Nutzungsdatensatz auch ohne Zustimmung (abschaltbar mit DISABLE_TELEMETRY=true); mit Zustimmung u. a. Prompts, Code, Screenshots.
 - Eingebaute Quellen: Poly Haven (CC0), Sketchfab (Lizenzen gemischt), Poly Pizza (hier 403), dazu KI-3D-Generatoren (Hyper3D, Hunyuan3D, Tripo, Meshy, World Labs) → KI-Generatoren verboten (nur eigene Figuren).
 - Einziger Nutzen: Poly Haven direkt über api.polyhaven.com erreichbar (getestet: 125 Fels-Texturen, 301 Himmel-HDRIs, alles CC0) – Einsatz in Sets nur nach Freigabe durch den Nutzer (Regel „nur eigene Sets“).
+
+### blender-shorts (ZIP vom Nutzer, 14.12.2026) – GETESTET, stärkster Kandidat für den neuen Look
+- Claude-Skill „blender-shorts“ (Quelle/Autor unbekannt, KEINE Lizenzangabe → Code nicht ins öffentliche Repo kopieren; ZIP im neuen Chat erneut hochladen lassen oder Quelle erfragen). three.js 0.187 wie unsere Engine; eine Szenen-Datei `scene.js`, zwei Render-Wege.
+- Linux-Fix nötig (Autor testete nur Mac): in `cartoon/make.mjs` nach der darwin-Zeile einfügen
+  `if (process.platform === 'linux') flags.splice(1, 0, '--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader');`
+  und `CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` setzen; vorher `cd web && npm install`.
+- Ohne Blender (Browser): Beispiel night-baker, 3 Bilder 1080x1920 in 10,6 s (≈ 3,5 s/Bild). Look = genau die Vorbild-Shorts: flache Figuren mit dunkelbrauner Linie in beleuchteter 3D-Welt, Glühen, Dunst, Tiefenunschärfe, Kamera zoomt immer, Untertitel Wort für Wort. ref_look: kräftig 52 %, Farbigkeit 86, Schwarz 4–11 %, Kanten 1,2 %.
+- Mit Blender (`node make.mjs scene.js x.png --at T --handoff out/light`, `blender5 -b --factory-startup -P light.py -- out/light`, `node make.mjs scene.js y.png --at T --lit out/light`): echte Schatten, dunkler/stimmungsvoller (Schwarz 22 %), aber 3,4 min pro Bild auf 4 CPU-Kernen → ganzer Short hier unrealistisch (≈ 100 h); nur für Schlüsselbilder oder über GPU (z. B. Colab). Unveränderte Bilder werden beim erneuten Übergeben wiederverwendet.
+- Plan: Look, Licht, Kamera und Szenenaufbau dieses Kits übernehmen; Figuren durch unseren Blob (hero_target.jpg / 3D-Toon-Blob) ersetzen; unsere Kette behalten (Stimme, tighten_short, mix.py, qa_short.py, Untertitel-Mux). Erst Probe-Szene mit Blob, messen, dann entscheiden.
