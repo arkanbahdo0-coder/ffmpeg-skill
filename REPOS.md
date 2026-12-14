@@ -49,3 +49,14 @@ blender-skills, three-scope-map-skill (Lizenz verbietet Weiterverwendung), skill
 - Inhalt: 95 Fach-Anleitungen (Markdown, MIT) plus gemeinsame Referenzen; keine einzige Python-Datei. Gedacht für Blender mit MCP-Addon (laufende Blender-Oberfläche + Socket); hier nicht nötig, Blender-Python-Skripte laufen headless direkt (`blender -b -P skript.py`).
 - Nützlich als Checklisten: `references/reference-image-match.md` + `visual-match-checklist.md` (Ablauf Referenzanalyse → Kamera → Silhouette → Material → Licht → Vergleich, max. 3 Runden; passt für den Abgleich mit hero_target.jpg), `lighting` (Schlüssel-/Füll-/Kantenlicht, Farbtemperaturen), `environment-artist`, `set-dressing`, `cartoon-style`, `cozy-wholesome-mood`, `export-pipeline` (GLB für three.js), `texture-workflow` (Backen).
 - Urteil: Nachschlagewerk, kein Werkzeug. Bringt Arbeitsdisziplin für Blender-Sets, aber keinen Code. Ob der Weg Blender → gebackenes Licht → GLB → three.js den Look verbessert, ist ungetestet (erster Test im nächsten Video).
+
+### EL4CTEO/blender-skills (Kurztest 14.12.2026) – ÜBERNEHMEN als Blender-Werkzeugkasten
+- MIT, Version 2.0.0, 32 Skills + 45 echte Headless-Werkzeuge (121 Python-Dateien), braucht Blender 5.2 LTS oder 5.3 (5.2.5 installiert als `blender5`). Aufruf: `BLENDER_EXE=/usr/local/bin/blender5 python3 skills/blender-core/scripts/run_in_blender.py --blend X.blend --tool NAME -- …`; `-- --help` liefert JSON-Optionen.
+- Getestet (alles headless, JSON-Ergebnis mit ok/Warnungen):
+  - `terrain --type ridged --erosion 20 --material --flatten 0 0 12`: Gebirge mit Erosion und automatischem Fels/Gras/Schnee-Material, 131 Tsd. Dreiecke, Sekunden.
+  - `scene_mood --time afternoon --mood desert`: physikalischer Himmel + Sonne + Höhennebel + Belichtung + Grade in einem Aufruf.
+  - `render_batch --engine CYCLES --samples 32 --device CPU`: 540x960 in 27 s pro Bild.
+  - `bake_maps --low Terrain --maps combined --res 1024`: Licht und Schatten in 32 s in eine Textur gebacken.
+  - `export_asset --preset web`: GLB 768 KB mit meshopt-Kompression (three.js braucht MeshoptDecoder). Die gebackene Textur steckt NICHT automatisch im GLB (images 0) – in three.js separat laden oder Material vorher auf die Textur umstellen.
+- Ergebnis Look: technisch sauber, aber Standard-Material (grau-weiß mit Schnee) und dunstiger Himmel – für den Canyon-Look aus hero_target.jpg müssen Farben/Material eigens gesetzt werden. Nicht getestet: toon_setup, scatter, environment kits, weather_fx, camera_frame.
+- Vergleich: arjun988/blender-skills = nur Anleitungen; EL4CTEO = Werkzeuge. Für uns EL4CTEO als Werkzeug, arjun988 nur als Checkliste.

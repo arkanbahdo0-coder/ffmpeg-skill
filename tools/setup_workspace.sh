@@ -31,3 +31,11 @@ if ! command -v blender >/dev/null 2>&1; then
     && ln -sf /opt/blender-dl/blender-4.2.23-linux-x64/blender /usr/local/bin/blender
   (apt-get update -q && apt-get install -y -q libxi6 libxkbcommon0 libxrender1 libsm6 libgl1 libegl1 libegl-mesa0 libgl1-mesa-dri) >/dev/null 2>&1 || true
 fi
+
+# Blender 5.2 LTS + EL4CTEO/blender-skills (45 headless Werkzeuge, MIT) – getestet 14.12.2026
+if ! command -v blender5 >/dev/null 2>&1; then
+  mkdir -p /opt/blender-dl && curl -s https://download.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz | tar xJ -C /opt/blender-dl \
+    && ln -sf /opt/blender-dl/blender-5.2.5-linux-x64/blender /usr/local/bin/blender5
+fi
+[ -d /home/user/arkanbahdo0-coder/blender-skills-el ] || git clone -q --depth 1 https://github.com/EL4CTEO/blender-skills /home/user/arkanbahdo0-coder/blender-skills-el
+# Nutzung: BLENDER_EXE=/usr/local/bin/blender5 python3 /home/user/arkanbahdo0-coder/blender-skills-el/skills/blender-core/scripts/run_in_blender.py --list
