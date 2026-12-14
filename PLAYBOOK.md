@@ -447,6 +447,14 @@ Nur Titel + 4 Vorschaubilder (Download blockiert). Titelbild: Luma 0,38, kräfti
 - Story-Typ: kluge Lösung eines Rätsels („How do you …?“) – Titel als Frage, Mechanismus Bild für Bild. Passt genau zu unserer Formel. Geschichte selbst (Cao Chong) nicht übernehmen.
 - Folgerung: Für diesen Look reichen three.js + Blender-gebackenes Licht + Sky.js + saubere Texturen (Poly Haven) + 2D-Figuren nach hero_target.jpg. Das ist realistischer erreichbar als der fotorealistische leapy-Look.
 
+### Lehren aus Lutacyts „Claude + Blender - Is it worth it?“ (Beschreibung + Kapitel, 14.12.2026; Video selbst nicht ansehbar)
+Gleicher 9-s-Cartoon zweimal: Mac M5 1 h mit Blender, 28 s ohne. Die drei Dinge, die den „toten“ KI-Cartoon lebendig machten:
+1. Dunkelbraune statt schwarzer Linien.
+2. Figuren stehen nie still.
+3. Die Kamera zoomt immer (langsames, ständiges Hinein-/Herausfahren).
+Blender bringt vor allem nasse Straßen und Spiegelungen; ohne Blender gibt es dafür einen „Pfützen-Trick“. Immer erst ein Testbild (≈ 13 s) statt eine Stunde zu rendern. Vorbild-Kanal: „Ricks Clips“.
+Für uns: Konturfarbe der Blobs dunkelbraun (z. B. #2b1d16) statt Schwarz testen; jede Einstellung mit leichtem Dauer-Zoom; Idle-Bewegung für jede Figur in jedem Bild.
+
 ## 6. Werkzeuge (Kurzreferenz)
 
 | Werkzeug | Zweck |

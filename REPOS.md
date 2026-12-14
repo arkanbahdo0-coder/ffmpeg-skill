@@ -84,7 +84,7 @@ blender-skills, three-scope-map-skill (Lizenz verbietet Weiterverwendung), skill
 - Einziger Nutzen: Poly Haven direkt über api.polyhaven.com erreichbar (getestet: 125 Fels-Texturen, 301 Himmel-HDRIs, alles CC0) – Einsatz in Sets nur nach Freigabe durch den Nutzer (Regel „nur eigene Sets“).
 
 ### blender-shorts (ZIP vom Nutzer, 14.12.2026) – GETESTET, stärkster Kandidat für den neuen Look
-- Claude-Skill „blender-shorts“ (Quelle/Autor unbekannt, KEINE Lizenzangabe → Code nicht ins öffentliche Repo kopieren; ZIP im neuen Chat erneut hochladen lassen oder Quelle erfragen). three.js 0.187 wie unsere Engine; eine Szenen-Datei `scene.js`, zwei Render-Wege.
+- Claude-Skill „blender-shorts“ von Lutacyt (YouTube „Claude + Blender - Is it worth it?“, youtu.be/2p41xWBLsxU; kostenlos über Google-Drive-Link in der Beschreibung; Vorbild-Kanal laut Video: „Ricks Clips“). Weiterhin keine Lizenzangabe ( KEINE Lizenzangabe → Code nicht ins öffentliche Repo kopieren; ZIP im neuen Chat erneut hochladen lassen oder Quelle erfragen). three.js 0.187 wie unsere Engine; eine Szenen-Datei `scene.js`, zwei Render-Wege.
 - Linux-Fix nötig (Autor testete nur Mac): in `cartoon/make.mjs` nach der darwin-Zeile einfügen
   `if (process.platform === 'linux') flags.splice(1, 0, '--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader');`
   und `CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` setzen; vorher `cd web && npm install`.
