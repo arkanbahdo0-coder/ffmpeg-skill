@@ -93,3 +93,6 @@ Vorlage für den nächsten Short: `engine-ink/films/havasu/` auf `projekt-havasu
 
 **Workflow ab 14.12.2026:** `tools/shot_preflight.py` vor dem Render, `tools/qa_short.py` nach dem Encode (Bericht QA.md), `tools/hf_overlay/overlay.sh` (hyperframes) für 2D-Overlays. 6 weitere Repos kurz getestet (REPOS.md): hyperframes übernommen, Rapier als nächster Kandidat, blender-skills als Nachschlagewerk, context-mode/basic-memory/claude-memory-compiler nicht. Startprompt für den nächsten Chat: `NEXT-CHAT-PROMPT.md` (Branch projekt-havasu).
 Havasu v2 (qa_short.py): check.py 0/0, Kanten 16,3 %, Schwarz 6,9 %, Detail-Median 4,08 %, keine dunklen Abschnitte, 15,8 Schnitte/min, Ton-Korrelation 0,9995. WARN: s10 (0,26), s15 (Kanten 1,7 %), s20 (0,29), s05 (0,29).
+
+### Stilwechsel ab dem nächsten Short (14.12.2026)
+Vergleich mit erfolgreichen Roblox-Story-Shorts (Nutzer-Screenshots, PLAYBOOK „Stilvergleich“): unsere Bilder wirken grau und schmutzig (Grade sat .85, Tuschekanten, Punkt-Texturen), die Welt endet am Bildrand. Ab dem nächsten Video: Look „Spielzeugwelt“ (satte saubere Farben, Himmel, keine Konturen, Kanten 3–7 %), Orte mit Mittelpunkt und Übersicht-dann-nah, bewohnte Welt, namenlose Komparsen-Blobs erlaubt. Messen mit `tools/ref_look.py`. Havasu bleibt unverändert.

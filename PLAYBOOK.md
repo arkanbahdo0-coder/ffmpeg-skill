@@ -389,6 +389,31 @@ SHP(beat, 'LOC', {k:'name', L:'LICHT', fov, a:[x,y,z], l0:[...], b:[...], l:[...
 - **Lichtoptionen in Sets:** `lighting:{'day-interior-window':{…,fillPos,fillI,fillD,ambI}}` – Fülllicht-Stärke/Reichweite und Umgebungslicht je Set (Engine `src/lights.js`). Ratssaal: fillI 4,5, fillD 9, ambI 1,6 → Luma 0,18 → 0,29–0,39, Kanten 1,8 → 3–4 %. Eine Lampe (`office-lamp`) machte ihn dunkler.
 - **mix.py schreibt `kind` (bed/hit) in sfx_cues.json**, damit qa_short.py Teppiche nicht als kurze Geräusche wertet. Regelmäßig tickende Geräusche (Uhr) nach Spitze pegeln, Tiefpass 9 kHz (AAC-Überschwinger).
 
+### Stilvergleich mit erfolgreichen Shorts (14.12.2026, Nutzer-Screenshots)
+
+Der Nutzer hat 2 Havasu-Screenshots neben 5 Bilder erfolgreicher Roblox-Story-Shorts (110–230 Tsd. Likes) gelegt: „unsere Farben sind zu düster, das World-Building ist anders“. Gemessen mit `tools/ref_look.py --phone` (YouTube-UI abgeschnitten):
+
+| Bild | Luma | kräftig (Sat > .5) | Farbigkeit | Schwarz | Kanten |
+|---|---|---|---|---|---|
+| Havasu Brücke im Nebel | 0,57 | 10 % | 25 | 7,5 % | 8,4 % |
+| Havasu Blob im Sand | 0,63 | 19 % | 52 | 11 % | 8,2 % |
+| 5 Referenzen (Spanne) | 0,41–0,54 | 25–49 % | 45–87 | 2–8 % | 3,2–6,4 % |
+
+Erkenntnisse (gemessen):
+- „Düster“ heißt bei uns NICHT dunkel (wir sind heller), sondern grau, ausgewaschen und „schmutzig“: Grade `sat=.85`, `ink=.7` (schwarze Tuschekanten), `scurve=.6`, Körnung, Punkt-/Ring-/Strichtexturen auf Stein, Sand, Wasser.
+- Die Referenzen haben halb so viele Kanten (3–6 %): Detail kommt aus vielen Gegenständen, nicht aus Linien. Das alte Ziel „Kanten ~15 % (analyze2)“ hat die schmutzigen Texturen gefördert und gilt für den neuen Look nicht mehr.
+- Eigene Fehldeutung korrigiert: Ein dominanter Farbton ist kein Problem (Referenz „Axt nah“ ist 81 % Orange und wirkt freundlich). Entscheidend ist sauber gegen verrauscht.
+- Ganzer Havasu-Film (alle 4 s): Farbigkeit-Median 57, kräftig 27 % – also nicht überall blass; Problem sind Nebel-/Grau-Shots und Schwarz-Median 17,7 % (Tuschekanten, Untertitel-Kontur, Iris am Ende).
+
+Erkenntnisse zum Weltaufbau (Beobachtung, nicht gemessen):
+- Trend ist „Spielzeugwelt“: sehr einfache Formen mit glaubwürdigen, kontrastarmen Materialien (Holzmaserung, Pflaster, Mauerwerk), weiches echtes Licht, blauer Himmel mit Wolken und Bergen, keine Konturen. Unser Blob passt schon dazu, unsere Sets (Radierungs-Look) nicht – Stilbruch zwischen Figur und Welt.
+- Ein Ort pro Akt mit klarem Mittelpunkt (z. B. Holzbühne auf dem Marktplatz); zuerst Übersicht von schräg oben, dann nah auf denselben Ort; das Requisit im Nahbild riesig, die Welt bleibt dahinter sichtbar.
+- Bevölkert (15–20 Komparsen, meist von hinten) und bewohnt (Autos, Laternen, Bäume, Beete, Fahnen, Stände, Häuserzeilen bis zum Horizont).
+- Zahlen als 3D-Text in der Welt über Figuren statt Papier-Insert.
+
+Entscheidung Nutzer (14.12.2026): Look „Spielzeugwelt“ und namenlose Komparsen-Blobs ohne Requisit (zusätzlich zu höchstens 3–4 benannten Figuren) sind erlaubt – umzusetzen ab dem nächsten Video, Havasu bleibt wie es ist.
+Ziele neuer Look (`tools/ref_look.py`): kräftig ≥ 25 %, Farbigkeit ≥ 45, Schwarz ≤ 5 % (Bild ohne Untertitel messen), Kanten 3–7 %.
+
 ## 6. Werkzeuge (Kurzreferenz)
 
 | Werkzeug | Zweck |

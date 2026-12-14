@@ -13,7 +13,15 @@ START
 
 FIGUREN (verbindlich)
 - Blob-Figuren laut Blob-SPEC (body "blob"). Hauptfigur: türkiser Blob #2fb5a6 mit gelbem Schal, in jedem Video gleich, ab dem ersten Bild zu sehen.
-- Nebenfiguren: eigene Farbe und je ein festes Requisit, höchstens 3 bis 4 Figuren pro Short. Nur eigene Figuren.
+- Nebenfiguren: eigene Farbe und je ein festes Requisit, höchstens 3 bis 4 benannte Figuren pro Short. Nur eigene Figuren.
+- Komparsen erlaubt: namenlose, vereinfachte Blobs in gedeckten Farben, ohne Requisit, meist von hinten, als Publikum/Menge in Totalen (10–20 Stück).
+
+NEUER LOOK „SPIELZEUGWELT“ (Pflicht ab diesem Video, Grundlage: PLAYBOOK „Stilvergleich mit erfolgreichen Shorts“)
+- Vor Schritt D zuerst die Engine umstellen und am Einzelbild testen: neues Grade-/Look-Preset (Sättigung ca. 1,1 statt .85, Tuschekanten ink 0, keine Körnung, keine S-Kurve, weiche farbige Schatten), Himmel mit Wolken und Horizont (Berge/Baumreihe), Set-Texturen ohne Punkte/Ringe/Striche, stattdessen feine kontrastarme Materialmuster (Holz, Pflaster, Ziegel) und abgerundete Kanten. Alter Tusche-Look bleibt als Option erhalten.
+- Komparsen-Generator (Menge aus 10–20 Blobs mit leichtem Wippen) und Deko-Bausatz für bewohnte Orte (Laternenreihen, Bäume, Autos, Fahnen, Stände, Beete, Häuserzeilen bis zum Horizont).
+- Weltaufbau: pro Akt ein Ort mit klarem Mittelpunkt; erst Übersicht von schräg oben, dann nah auf denselben Ort; Requisit im Nahbild groß, Welt dahinter sichtbar; Zahlen als 3D-Text in der Szene statt Papier-Insert.
+- Messung mit `python3 tools/ref_look.py <bilder|mp4>`: kräftig ≥ 25 %, Farbigkeit ≥ 45, Schwarz ≤ 5 % (Bild ohne Untertitel), Kanten 3–7 %. Das alte Ziel „Kanten ~15 %“ gilt NICHT mehr.
+- Erst 3 Testbilder im neuen Look (Hauptfigur, Übersicht mit Komparsen, Nahbild mit Requisit) messen und mir zeigen, dann ohne Rückfrage weiter.
 
 ABLAUF (jeder Schritt mit gemessenem Check)
 A. Story: 5 wahre, belegbare Kandidaten „klingt unmöglich, ist aber echt“ mit Mechanismus, der sich Bild für Bild erklären lässt; Prüfung auf ähnliche animierte Shorts; stärkste wählen und begründen. Bereits verwendet: Onoda, Arthur Stace, Ferdinand Cheval, Wilhelm Voigt, Great Seal Bug, Jack the Signalman, Oliver Smoot, Reg Spiers, London Bridge/Lake Havasu.
@@ -22,7 +30,7 @@ C. Stimme: ElevenLabs, Stimme UgBBYS2sOqTuMpoF3BR0, Modell eleven_multilingual_v
 D. Engine und Sets: neue Sets/Requisiten nach dem Muster in engine-ink/src/sets/, jedes Teil zuerst am Einzelbild testen. Helle Flächenfarben in Innenräumen, Fülllicht über fillI/fillD/ambI. 3 Testbilder der Hauptfigur selbst prüfen und mir zeigen, danach ohne Rückfrage weiter.
 E. films/<slug>/build_film.py erzeugt film.json (Auto-Aim, Kadrier-Check 0 Warnungen). Dann PFLICHT `python3 tools/shot_preflight.py <slug>` VOR dem Render: alle markierten Shots beheben (dunkel/detailarm/schwarz), Kontaktbogen mit 1 Bild pro Shot selbst prüfen (Verdeckung durch Möbel, Paletten, Geländer sieht der Kadrier-Check nicht).
 F. Render mit 4 Workern (~21 min), "smaa":true. Tonmix (mix.py nach Havasu-Muster): Stimme; CC0-Geräusch von freesound (tools/fs_fetch.py, Zahlen mit führender Null, Treffertitel prüfen) auf jedem sichtbaren Ereignis; Teppiche nur beim ersten Auftritt voll; Tone.js-Partitur für die Abschnitte der neuen Geschichte (Vorlage havasu/audio/score_tone.js, tests/tone_render.mjs), mit matchering angleichen, `MUSIC=tone python3 mix.py`, Musik ca. 8 dB unter der Stimme; loudness.py -I -14 --tp -3 (ohne --overwrite vorher mix.wav löschen). Ausnahme: Ich lade einen Song hoch, dann den leise als Hintergrund.
-G. QS: Encode mit bt709-Matrix, `caption.py --mode mux --srt <srt>:eng --overwrite`, dann PFLICHT `python3 tools/qa_short.py <slug> <mp4>`: alle Zeilen OK (check.py 0/0, Kanten ~15 %, Schwarz < 15 %, Detail-Median ≥ 3 %, keine dunklen 3-s-Abschnitte, Schnitte 15–21/min, ≥ 85 % Geräusch-Einsätze, leisestes Geräusch > −25 dB, Ton-Korrelation > 0,99 mit richtiger Zeitstempel-Reihenfolge). WARN begründen. Dazu Kontaktbogen alle 0,5 s selbst ansehen. Nur Fehlerhaftes neu rendern, danach qa_short.py erneut.
+G. QS: Encode mit bt709-Matrix, `caption.py --mode mux --srt <srt>:eng --overwrite`, dann PFLICHT `python3 tools/qa_short.py <slug> <mp4>`: alle Zeilen OK (check.py 0/0, ref_look-Ziele des neuen Looks, Schwarz < 15 % laut analyze2, Detail-Median ≥ 3 %, keine dunklen 3-s-Abschnitte, Schnitte 15–21/min, ≥ 85 % Geräusch-Einsätze, leisestes Geräusch > −25 dB, Ton-Korrelation > 0,99 mit richtiger Zeitstempel-Reihenfolge). WARN begründen. Dazu Kontaktbogen alle 0,5 s selbst ansehen. Nur Fehlerhaftes neu rendern, danach qa_short.py erneut.
 H. Abgabe: 1080p-MP4 mit Untertitelspur, Vorschau, Kontaktbogen, SRT, QA.md, Upload-Paket (Titel, Beschreibung mit Quellen und Hashtags, Tags, Thumbnail-Prompt für ChatGPT, Upload-Zeit, ElevenLabs-Hinweis zur kommerziellen Nutzung). Titel, Beschreibung und Tags direkt im Chat zum Einfügen.
 
 REPOS (Stand und Urteile: REPOS.md und PLAYBOOK „Repo-Tests“; nichts ungeprüft wieder einführen, jede Übernahme messen)
