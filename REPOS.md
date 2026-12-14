@@ -66,3 +66,13 @@ blender-skills, three-scope-map-skill (Lizenz verbietet Weiterverwendung), skill
 - Look (Aquarell auf Papier, flache Hügel) passt nicht zur neuen Richtung „filmische Welt“; Engine nicht übernehmen.
 - Wertvoll ist ANIMATION_GUIDE.md (Regeln, kein Code nötig): „Reads“ (pro Shot auflisten, was der Zuschauer verstehen muss, eins nach dem anderen, jedes mit Zeit zum Landen), Ursache → Reaktion nacheinander, Gefühlswechsel mit Vorwegnahme/Blinzeln/Take statt Umschalten, kein Zwilling-Bewegen (Arme, Figuren, Komparsen phasenversetzt), Figur groß (Halbtotale ≈ 20–28 % Bildbreite pro Figurenbreite), nichts steht je still, jede Naht mit passendem Übergang, Ende reimt auf den Anfang, Liste typischer Fehler.
 - 31 Emotionen als Datensatz (Augen, Mund, Farbe, eigene Idle-Bewegung, Take-Größe) – Vorbild für unser Gesichtssystem mit Augenbrauen nach hero_target.jpg.
+
+### three.js (mrdoob/three.js) – unsere Engine, Stand 14.12.2026
+- Wir nutzen bereits die neueste Version 0.187 (npm). Bisher genutzte Addons: EffectComposer, RenderPass, UnrealBloomPass, GTAOPass, FXAA, RoundedBoxGeometry; SMAA kommt aus pmndrs/postprocessing.
+- NEU getestet (engine-ink/tests/hybrid/, `cd tests/hybrid && ln -s ../../node_modules nm && node shot.mjs`, braucht terrain.glb + T_Terrain_C.png aus dem Blender-Test):
+  - GLTFLoader + MeshoptDecoder lädt das Blender-GLB (EL4CTEO export_asset --preset web), gebackene Textur separat geladen (flipY=false, sRGB) auf MeshBasicMaterial: Licht und Schatten aus Cycles sichtbar.
+  - Sky.js (physikalischer Himmel) funktioniert; mit ACES und Belichtung .6 noch fast weiß – für blauen Himmel Belichtung/Rayleigh/Sonnenhöhe einstellen.
+  - BokehPass (Tiefenunschärfe): Hintergrund weich, Figur scharf – funktioniert unter SwiftShader.
+  - Laden + Rendern zusammen 224 ms bei 540x960 → der Hybrid-Weg (Blender backt, three.js rendert) ist schnell genug.
+  - 2D-Figur als Sprite: wirkt nach OutputPass etwas blasser → Figuren nach dem Tonemapping einsetzen oder Farbe vorkompensieren (prüfen).
+- Noch ungenutzt und passend für die filmische Welt (nur Theorie): Water.js/Water2, GroundedSkybox + HDR-Umgebung (PMREM), Lensflare, PCSS-Schatten, SSRPass, LUTPass für den Farblook.
