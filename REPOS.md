@@ -44,3 +44,8 @@ Aus **style-short** zusätzlich übernommen: `look.py` (dunkle 3-s-Abschnitte, f
 
 ## Restliche eigene Repos (nicht nützlich für Shorts)
 blender-skills, three-scope-map-skill (Lizenz verbietet Weiterverwendung), skills (Scenario, kostenpflichtig), Open-Higgsfield-AI, react-three-rapier, 3DCellForge, 3d-model-generator, cad-skill, obsidian-skills, basic-memory, claude-memory-compiler, MGM, Pixel2Mesh, 3D-City-Model-Generator, 3d-portfolio, t3code, o3de, armory, physim-dataset-generator, atv-bilibili-demo. Alle unter https://github.com/arkanbahdo0-coder/<name>.
+
+### blender-skills neu bewertet (14.12.2026, Blender 4.2 jetzt installiert)
+- Inhalt: 95 Fach-Anleitungen (Markdown, MIT) plus gemeinsame Referenzen; keine einzige Python-Datei. Gedacht für Blender mit MCP-Addon (laufende Blender-Oberfläche + Socket); hier nicht nötig, Blender-Python-Skripte laufen headless direkt (`blender -b -P skript.py`).
+- Nützlich als Checklisten: `references/reference-image-match.md` + `visual-match-checklist.md` (Ablauf Referenzanalyse → Kamera → Silhouette → Material → Licht → Vergleich, max. 3 Runden; passt für den Abgleich mit hero_target.jpg), `lighting` (Schlüssel-/Füll-/Kantenlicht, Farbtemperaturen), `environment-artist`, `set-dressing`, `cartoon-style`, `cozy-wholesome-mood`, `export-pipeline` (GLB für three.js), `texture-workflow` (Backen).
+- Urteil: Nachschlagewerk, kein Werkzeug. Bringt Arbeitsdisziplin für Blender-Sets, aber keinen Code. Ob der Weg Blender → gebackenes Licht → GLB → three.js den Look verbessert, ist ungetestet (erster Test im nächsten Video).
