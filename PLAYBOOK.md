@@ -433,6 +433,9 @@ Video-Download aus der Cloud blockiert (YouTube 429/403), analysiert nur über T
 - Figuren groß im Bild, Zweier-Einstellungen, sehr deutliche Gesichtsausdrücke (Staunen, Grinsen, Mitleid).
 - Geschichte mit Gefühl: Gefangener und Wächter, Geste mit Essen, Ende versöhnlich auf einer Parkbank. Titel als Rätsel ohne Auflösung, mit Urteil („They thought he was crazy, but they were wrong“).
 
+### Blender in der Cloud (getestet 14.12.2026)
+Blender 4.2.23 LTS läuft headless (Installation in tools/setup_workspace.sh). Testszene (Ebene, Kugel, Sonne, Himmel) in 1080x1920: Cycles CPU 32 Samples mit Denoiser 27,5 s, EEVEE über Mesa-Software 66 s (inkl. Shader-Kompilierung). Ganze Filme (ca. 1.900 Bilder) damit zu rendern dauert geschätzt 15–50 h und ist zu langsam. Sinnvoll (nur Theorie, ungetestet): Licht/Schatten in Blender in Texturen backen und in three.js verwenden, Hintergrund-Plates oder Himmel/HDRI in Blender rendern, Modelle als glTF exportieren.
+
 ## 6. Werkzeuge (Kurzreferenz)
 
 | Werkzeug | Zweck |

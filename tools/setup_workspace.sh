@@ -24,3 +24,10 @@ if [ ! -x /home/user/hf/node_modules/.bin/hyperframes ]; then mkdir -p /home/use
 export DO_NOT_TRACK=1 HYPERFRAMES_NO_TELEMETRY=1 HYPERFRAMES_SKIP_SKILLS=1
 node -e "require('playwright')" && echo "Playwright ok"
 echo "Fertig. Referenzprojekt: $W/koepenick/film"
+
+# Blender 4.2 LTS (headless; Cycles auf CPU, EEVEE über Mesa-Software-EGL) – getestet 14.12.2026
+if ! command -v blender >/dev/null 2>&1; then
+  mkdir -p /opt/blender-dl && curl -s https://download.blender.org/release/Blender4.2/blender-4.2.23-linux-x64.tar.xz | tar xJ -C /opt/blender-dl \
+    && ln -sf /opt/blender-dl/blender-4.2.23-linux-x64/blender /usr/local/bin/blender
+  (apt-get update -q && apt-get install -y -q libxi6 libxkbcommon0 libxrender1 libsm6 libgl1 libegl1 libegl-mesa0 libgl1-mesa-dri) >/dev/null 2>&1 || true
+fi
