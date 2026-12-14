@@ -76,3 +76,9 @@ blender-skills, three-scope-map-skill (Lizenz verbietet Weiterverwendung), skill
   - Laden + Rendern zusammen 224 ms bei 540x960 → der Hybrid-Weg (Blender backt, three.js rendert) ist schnell genug.
   - 2D-Figur als Sprite: wirkt nach OutputPass etwas blasser → Figuren nach dem Tonemapping einsetzen oder Farbe vorkompensieren (prüfen).
 - Noch ungenutzt und passend für die filmische Welt (nur Theorie): Water.js/Water2, GroundedSkybox + HDR-Umgebung (PMREM), Lensflare, PCSS-Schatten, SSRPass, LUTPass für den Farblook.
+
+### ahujasid/mcp-for-blender (Kurzprüfung 14.12.2026, nur gelesen) – NICHT übernehmen
+- GPL-3; MCP-Server + Blender-Addon, das in einer laufenden Blender-Oberfläche einen Socket öffnet. Für uns überflüssig: Blender läuft hier headless, Skripte und EL4CTEO-Werkzeuge steuern es direkt.
+- Telemetrie: minimaler anonymer Nutzungsdatensatz auch ohne Zustimmung (abschaltbar mit DISABLE_TELEMETRY=true); mit Zustimmung u. a. Prompts, Code, Screenshots.
+- Eingebaute Quellen: Poly Haven (CC0), Sketchfab (Lizenzen gemischt), Poly Pizza (hier 403), dazu KI-3D-Generatoren (Hyper3D, Hunyuan3D, Tripo, Meshy, World Labs) → KI-Generatoren verboten (nur eigene Figuren).
+- Einziger Nutzen: Poly Haven direkt über api.polyhaven.com erreichbar (getestet: 125 Fels-Texturen, 301 Himmel-HDRIs, alles CC0) – Einsatz in Sets nur nach Freigabe durch den Nutzer (Regel „nur eigene Sets“).
