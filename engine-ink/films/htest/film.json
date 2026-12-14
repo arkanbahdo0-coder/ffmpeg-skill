@@ -72,8 +72,8 @@
    ]
   },
   {
-   "id": "th",
-   "type": "thames",
+   "id": "ca",
+   "type": "canal",
    "origin": [
     300,
     0,
@@ -81,22 +81,16 @@
    ]
   },
   {
-   "id": "co",
-   "type": "council",
+   "id": "rd",
+   "type": "road",
    "origin": [
     0,
     0,
     300
-   ]
-  },
-  {
-   "id": "ty",
-   "type": "tycoon",
-   "origin": [
-    300,
-    0,
-    300
-   ]
+   ],
+   "opts": {
+    "look": "arizona"
+   }
   }
  ],
  "grade": {
@@ -114,129 +108,116 @@
    "id": "a",
    "t0": 0,
    "t1": 1,
-   "set": "co",
-   "lighting": "day-interior-window",
+   "set": "ca",
+   "lighting": "exterior-sunny",
    "size": "wide",
    "transitionIn": "cut",
    "camera": {
     "from": [
-     0.2,
-     1.45,
-     2.6
+     6,
+     4.6,
+     8.5
     ],
     "look": [
-     1.0,
-     1.15,
-     -1.0
+     0,
+     2.2,
+     0
     ],
-    "fov": 46
+    "fov": 50
    },
    "state": {
-    "poster": 1,
-    "cost": true
+    "shipX": 0,
+    "gate": 0.6
    },
-   "actors": [
-    {
-     "id": "luckin",
-     "pos": [
-      0.7,
-      0,
-      -0.6
-     ],
-     "pose": "point",
-     "prop": "umbrella",
-     "faces": [
-      {
-       "at": 0,
-       "eyes": "happy",
-       "mouth": "grin"
-      }
-     ]
-    }
-   ]
+   "actors": []
   },
   {
    "id": "b",
    "t0": 1,
    "t1": 2,
-   "set": "ty",
-   "lighting": "day-interior-window",
+   "set": "rd",
+   "lighting": "golden-hour",
    "size": "wide",
    "transitionIn": "cut",
    "camera": {
     "from": [
-     0.4,
+     2.5,
      1.4,
-     2.2
+     4.0
     ],
     "look": [
-     0.8,
-     1.15,
-     -1.0
+     0,
+     1.3,
+     0
     ],
-    "fov": 46
+    "fov": 48
    },
    "state": {
-    "price": 4,
-    "paper": true,
-    "check": true
+    "truckX": -1
    },
-   "actors": [
-    {
-     "id": "mcc",
-     "pos": [
-      0.5,
-      0,
-      -0.4
-     ],
-     "pose": "holdUp",
-     "prop": "check",
-     "faces": [
-      {
-       "at": 0,
-       "eyes": "smug",
-       "mouth": "smirk"
-      }
-     ]
-    }
-   ]
+   "actors": []
   },
   {
    "id": "c",
    "t0": 2,
    "t1": 3,
-   "set": "th",
-   "lighting": "fog-day",
+   "set": "hav",
+   "lighting": "exterior-sunny",
    "size": "wide",
    "transitionIn": "cut",
    "camera": {
     "from": [
-     22.4,
-     2.35,
-     6.6
+     8,
+     6,
+     22
     ],
     "look": [
-     22.0,
-     2.2,
-     4.4
+     0,
+     1,
+     0
     ],
-    "fov": 44
+    "fov": 50
    },
    "state": {
-    "pallets": true,
-    "skin": 0.6,
+    "ghost": 1,
+    "site": false
+   },
+   "actors": []
+  },
+  {
+   "id": "d",
+   "t0": 3,
+   "t1": 4,
+   "set": "hav",
+   "lighting": "exterior-sunny",
+   "size": "wide",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     -14.6,
+     1.5,
+     4.5
+    ],
+    "look": [
+     -14.6,
+     1.5,
+     1.6
+    ],
+    "fov": 46
+   },
+   "state": {
+    "skin": 0.45,
     "numbers": true,
-    "crane": true
+    "scaffold": false
    },
    "actors": [
     {
      "id": "worker",
      "pos": [
-      22.0,
-      1.6,
-      4.6
+      -15.6,
+      0,
+      2.4
      ],
-     "floorY": 1.6,
      "pose": "holdUp",
      "prop": "stone",
      "note": "3\u00b712\u00b707",
@@ -245,71 +226,6 @@
        "at": 0,
        "eyes": "happy",
        "mouth": "grin"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "d",
-   "t0": 3,
-   "t1": 4,
-   "set": "hav",
-   "lighting": "golden-hour",
-   "size": "wide",
-   "transitionIn": "cut",
-   "camera": {
-    "from": [
-     2.6,
-     5.3,
-     3.2
-    ],
-    "look": [
-     1.4,
-     4.95,
-     0
-    ],
-    "fov": 46
-   },
-   "state": {
-    "ceremony": true,
-    "lampsOn": true,
-    "site": false,
-    "dig": 1,
-    "water": 1
-   },
-   "actors": [
-    {
-     "id": "mayor",
-     "pos": [
-      1.4,
-      4.06,
-      0.2
-     ],
-     "floorY": 4.06,
-     "pose": "wave",
-     "faces": [
-      {
-       "at": 0,
-       "eyes": "happy",
-       "mouth": "grin"
-      }
-     ]
-    },
-    {
-     "id": "mcc",
-     "pos": [
-      0.5,
-      4.06,
-      -0.4
-     ],
-     "floorY": 4.06,
-     "pose": "raise",
-     "faces": [
-      {
-       "at": 0,
-       "eyes": "happy",
-       "mouth": "o"
       }
      ]
     }

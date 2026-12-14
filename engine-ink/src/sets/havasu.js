@@ -18,7 +18,7 @@ function sandTex(w,d,seed,P=10,base='#e6c08c'){const r=rng(seed);const TS=8,PP=9
   // kleine Windrippel
   x.strokeStyle='rgba(140,100,60,.22)';x.lineWidth=2;for(let i=0;i<50;i++){const px=r()*W,py=r()*H,l=20+r()*40;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+l/2,py-5,px+l,py);x.stroke()}});
   t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(w/TS,d/TS);return t}
-function saguaro(G,x,z,h,seed){const r=rng(seed);const m=paint('#5f8a46',{seed:seed,rough:.7});const g=new THREE.Group();
+export function saguaro(G,x,z,h,seed){const r=rng(seed);const m=paint('#5f8a46',{seed:seed,rough:.7});const g=new THREE.Group();
   const tr=cyl(.16*h/3,.2*h/3,h,m,12);tr.position.y=h/2;g.add(outline(tr,1.06,.9,{boil:false}));const top=sph(.16*h/3,m);top.position.y=h;g.add(top);
   for(const sd of [-1,1])if(r()<.85){const y0=h*(.35+r()*.25),len=h*(.25+r()*.2);const a=cyl(.11*h/3,.12*h/3,.5,m,10);a.rotation.z=Math.PI/2;a.position.set(sd*.3*h/3,y0,0);g.add(a);
     const up=cyl(.11*h/3,.12*h/3,len,m,10);up.position.set(sd*.55*h/3,y0+len/2,0);g.add(outline(up,1.07,.9,{boil:false}));const t=sph(.11*h/3,m);t.position.set(sd*.55*h/3,y0+len,0);g.add(t)}
@@ -61,6 +61,7 @@ export function buildHavasu(scene,origin){
   // Wasser im Kanal, läuft von hinten (−z) nach vorn
   const wT=tex(512,512,(x,w,h)=>{x.fillStyle='#3f93a3';x.fillRect(0,0,w,h);const rr=rng(9107);for(let i=0;i<260;i++){x.strokeStyle=`rgba(255,255,255,${.15+rr()*.3})`;x.lineWidth=2+rr()*3;const y=rr()*h,x0=rr()*w;x.beginPath();x.moveTo(x0,y);x.quadraticCurveTo(x0+20,y-6,x0+44,y);x.stroke()}},{repeat:[cw/6,30]});
   const water=new THREE.Mesh(new THREE.PlaneGeometry(cw,1),new THREE.MeshStandardMaterial({map:wT,roughness:.3,metalness:.0,color:'#e8f4f4',transparent:true,opacity:.95}));water.rotation.x=-Math.PI/2;water.receiveShadow=true;G.add(water);
+  const ghost=new THREE.Mesh(new THREE.PlaneGeometry(cw+6,70),new THREE.MeshStandardMaterial({map:wT,roughness:.2,color:'#cfeff4',transparent:true,opacity:0,depthWrite:false}));ghost.rotation.x=-Math.PI/2;ghost.position.set(cx,.05,0);ghost.userData.noAO=true;G.add(ghost);
   const foam=new THREE.Mesh(new THREE.BoxGeometry(cw,.18,.9),new THREE.MeshStandardMaterial({color:'#f4fbff',roughness:.6}));G.add(foam);
   // See im Hintergrund (hinter dem Damm, immer da) und Damm, der beim Fluten verschwindet
   const lake=new THREE.Mesh(new THREE.PlaneGeometry(300,120),new THREE.MeshStandardMaterial({map:tex(512,256,(x,w,h)=>{x.fillStyle='#3aa7c0';x.fillRect(0,0,w,h);dabs(x,0,0,w,h,'#3aa7c0',300,rng(9108))}),roughness:.2}));
@@ -133,7 +134,7 @@ export function buildHavasu(scene,origin){
       S.visible=o.site!==false;scaf.visible=!(o.dig>0)&&o.scaffold!==false;pals.visible=o.pallets!==false;
       const cr=o.crane??.5;cable.position.set(MX+10.5,15.3-(7+cr*5)/2,-6.5);cable.scale.y=7+cr*5;load.position.set(MX+10.5,15.3-(7+cr*5)-.5,-6.5);load.rotation.y=Math.sin(t*.7)*.15;
       EX.forEach((e,i)=>{const a=o.arm!=null?o.arm:.5;e.pose(.5+.5*Math.sin((t+i*1.3)*2.2)*(o.dig>0&&o.dig<1?1:.15)*(a));e.up.rotation.y=Math.sin(t*.8+i)*.25*(o.dig>0&&o.dig<1?1:0)});
-      C.visible=!!o.ceremony;
+      C.visible=!!o.ceremony;const gh=o.ghost||0;ghost.visible=gh>.001;ghost.material.opacity=gh*.6;
       const fwt=o.fireworks;FW.forEach(f=>{const tt=fwt!=null?((lt??0)-f.t0):-1;const on=fwt!=null&&tt>0&&tt<1.6;f.im.visible=on;if(!on)return;const k=1-Math.pow(1-Math.min(1,tt/1.2),3);
         f.dirs.forEach((d,j)=>{v.set(f.c[0]+d[0]*k*4,f.c[1]+d[1]*k*4-tt*tt*.8,f.c[2]+d[2]*k*4);m4.makeScale(1-tt/1.8,1-tt/1.8,1-tt/1.8);m4.setPosition(v);f.im.setMatrixAt(j,m4)});f.im.instanceMatrix.needsUpdate=true;f.im.material.opacity=Math.max(0,1-tt/1.6)})}};
 }

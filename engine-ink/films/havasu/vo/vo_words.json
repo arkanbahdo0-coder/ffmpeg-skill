@@ -1,0 +1,930 @@
+{
+"tempo": 1.08,
+"words": [
+{
+"text": "In",
+"start": 0.0,
+"end": 0.095
+},
+{
+"text": "1968,",
+"start": 0.149,
+"end": 1.051
+},
+{
+"text": "an",
+"start": 1.074,
+"end": 1.181
+},
+{
+"text": "American",
+"start": 1.235,
+"end": 1.708
+},
+{
+"text": "bought",
+"start": 1.762,
+"end": 1.976
+},
+{
+"text": "London",
+"start": 2.105,
+"end": 2.46
+},
+{
+"text": "Bridge.",
+"start": 2.525,
+"end": 3.052
+},
+{
+"text": "Then",
+"start": 3.135,
+"end": 3.447
+},
+{
+"text": "he",
+"start": 3.522,
+"end": 3.575
+},
+{
+"text": "rebuilt",
+"start": 3.65,
+"end": 4.037
+},
+{
+"text": "it",
+"start": 4.07,
+"end": 4.113
+},
+{
+"text": "in",
+"start": 4.145,
+"end": 4.188
+},
+{
+"text": "the",
+"start": 4.221,
+"end": 4.285
+},
+{
+"text": "desert,",
+"start": 4.338,
+"end": 4.758
+},
+{
+"text": "over",
+"start": 5.038,
+"end": 5.275
+},
+{
+"text": "water",
+"start": 5.35,
+"end": 5.64
+},
+{
+"text": "that",
+"start": 5.672,
+"end": 5.769
+},
+{
+"text": "did",
+"start": 5.801,
+"end": 5.909
+},
+{
+"text": "not",
+"start": 5.963,
+"end": 6.102
+},
+{
+"text": "exist",
+"start": 6.156,
+"end": 6.489
+},
+{
+"text": "yet.",
+"start": 6.543,
+"end": 6.916
+},
+{
+"text": "London",
+"start": 7.092,
+"end": 7.415
+},
+{
+"text": "Bridge",
+"start": 7.469,
+"end": 7.716
+},
+{
+"text": "really",
+"start": 7.748,
+"end": 7.942
+},
+{
+"text": "was",
+"start": 7.995,
+"end": 8.253
+},
+{
+"text": "falling",
+"start": 8.329,
+"end": 8.651
+},
+{
+"text": "down:",
+"start": 8.705,
+"end": 9.037
+},
+{
+"text": "sinking",
+"start": 9.141,
+"end": 9.507
+},
+{
+"text": "an",
+"start": 9.539,
+"end": 9.603
+},
+{
+"text": "inch",
+"start": 9.679,
+"end": 9.873
+},
+{
+"text": "every",
+"start": 9.948,
+"end": 10.195
+},
+{
+"text": "eight",
+"start": 10.26,
+"end": 10.431
+},
+{
+"text": "years,",
+"start": 10.463,
+"end": 10.797
+},
+{
+"text": "and",
+"start": 10.818,
+"end": 10.915
+},
+{
+"text": "too",
+"start": 11.001,
+"end": 11.281
+},
+{
+"text": "weak",
+"start": 11.356,
+"end": 11.582
+},
+{
+"text": "for",
+"start": 11.646,
+"end": 11.743
+},
+{
+"text": "modern",
+"start": 11.818,
+"end": 12.109
+},
+{
+"text": "traffic.",
+"start": 12.141,
+"end": 12.797
+},
+{
+"text": "So",
+"start": 13.007,
+"end": 13.33
+},
+{
+"text": "councilman",
+"start": 13.416,
+"end": 13.975
+},
+{
+"text": "Ivan",
+"start": 14.068,
+"end": 14.401
+},
+{
+"text": "Luckin",
+"start": 14.497,
+"end": 14.896
+},
+{
+"text": "had",
+"start": 15.036,
+"end": 15.24
+},
+{
+"text": "an",
+"start": 15.294,
+"end": 15.348
+},
+{
+"text": "idea:",
+"start": 15.423,
+"end": 16.049
+},
+{
+"text": "sell",
+"start": 16.157,
+"end": 16.404
+},
+{
+"text": "it",
+"start": 16.469,
+"end": 16.533
+},
+{
+"text": "to",
+"start": 16.565,
+"end": 16.651
+},
+{
+"text": "America.",
+"start": 16.737,
+"end": 17.424
+},
+{
+"text": "Robert",
+"start": 17.552,
+"end": 17.874
+},
+{
+"text": "McCulloch,",
+"start": 17.907,
+"end": 18.455
+},
+{
+"text": "an",
+"start": 18.476,
+"end": 18.584
+},
+{
+"text": "oil",
+"start": 18.669,
+"end": 18.874
+},
+{
+"text": "tycoon,",
+"start": 18.939,
+"end": 19.401
+},
+{
+"text": "called",
+"start": 19.433,
+"end": 19.616
+},
+{
+"text": "it",
+"start": 19.637,
+"end": 19.691
+},
+{
+"text": "the",
+"start": 19.723,
+"end": 19.788
+},
+{
+"text": "craziest",
+"start": 19.842,
+"end": 20.444
+},
+{
+"text": "idea",
+"start": 20.508,
+"end": 20.819
+},
+{
+"text": "he",
+"start": 20.884,
+"end": 20.938
+},
+{
+"text": "had",
+"start": 20.97,
+"end": 21.057
+},
+{
+"text": "ever",
+"start": 21.084,
+"end": 21.364
+},
+{
+"text": "heard.",
+"start": 21.439,
+"end": 21.99
+},
+{
+"text": "Then",
+"start": 22.436,
+"end": 22.641
+},
+{
+"text": "he",
+"start": 22.695,
+"end": 22.748
+},
+{
+"text": "bought",
+"start": 22.813,
+"end": 23.049
+},
+{
+"text": "it.",
+"start": 23.082,
+"end": 23.361
+},
+{
+"text": "London",
+"start": 23.8,
+"end": 24.133
+},
+{
+"text": "said",
+"start": 24.197,
+"end": 24.434
+},
+{
+"text": "taking",
+"start": 24.488,
+"end": 24.789
+},
+{
+"text": "it",
+"start": 24.821,
+"end": 24.886
+},
+{
+"text": "apart",
+"start": 24.918,
+"end": 25.176
+},
+{
+"text": "would",
+"start": 25.197,
+"end": 25.327
+},
+{
+"text": "cost",
+"start": 25.359,
+"end": 25.595
+},
+{
+"text": "one",
+"start": 25.681,
+"end": 25.864
+},
+{
+"text": "point",
+"start": 25.917,
+"end": 26.154
+},
+{
+"text": "two",
+"start": 26.208,
+"end": 26.39
+},
+{
+"text": "million",
+"start": 26.455,
+"end": 26.756
+},
+{
+"text": "dollars.",
+"start": 26.81,
+"end": 27.358
+},
+{
+"text": "McCulloch",
+"start": 27.453,
+"end": 27.861
+},
+{
+"text": "offered",
+"start": 27.915,
+"end": 28.173
+},
+{
+"text": "double,",
+"start": 28.238,
+"end": 28.539
+},
+{
+"text": "plus",
+"start": 28.56,
+"end": 28.786
+},
+{
+"text": "a",
+"start": 28.84,
+"end": 28.861
+},
+{
+"text": "thousand",
+"start": 28.948,
+"end": 29.346
+},
+{
+"text": "dollars",
+"start": 29.399,
+"end": 29.71
+},
+{
+"text": "per",
+"start": 29.764,
+"end": 29.904
+},
+{
+"text": "year",
+"start": 29.958,
+"end": 30.087
+},
+{
+"text": "of",
+"start": 30.119,
+"end": 30.162
+},
+{
+"text": "his",
+"start": 30.195,
+"end": 30.281
+},
+{
+"text": "age",
+"start": 30.345,
+"end": 30.603
+},
+{
+"text": "at",
+"start": 30.624,
+"end": 30.668
+},
+{
+"text": "the",
+"start": 30.699,
+"end": 30.764
+},
+{
+"text": "opening.",
+"start": 30.829,
+"end": 31.345
+},
+{
+"text": "Workers",
+"start": 31.618,
+"end": 32.102
+},
+{
+"text": "numbered",
+"start": 32.177,
+"end": 32.522
+},
+{
+"text": "every",
+"start": 32.55,
+"end": 32.963
+},
+{
+"text": "outer",
+"start": 33.038,
+"end": 33.328
+},
+{
+"text": "stone:",
+"start": 33.382,
+"end": 33.852
+},
+{
+"text": "arch,",
+"start": 33.874,
+"end": 34.39
+},
+{
+"text": "row,",
+"start": 34.558,
+"end": 35.132
+},
+{
+"text": "position.",
+"start": 35.228,
+"end": 35.944
+},
+{
+"text": "A",
+"start": 36.014,
+"end": 36.1
+},
+{
+"text": "ship",
+"start": 36.229,
+"end": 36.487
+},
+{
+"text": "carried",
+"start": 36.551,
+"end": 36.896
+},
+{
+"text": "them",
+"start": 36.917,
+"end": 37.068
+},
+{
+"text": "through",
+"start": 37.122,
+"end": 37.315
+},
+{
+"text": "the",
+"start": 37.336,
+"end": 37.401
+},
+{
+"text": "Panama",
+"start": 37.427,
+"end": 37.921
+},
+{
+"text": "Canal,",
+"start": 37.996,
+"end": 38.642
+},
+{
+"text": "and",
+"start": 38.816,
+"end": 38.99
+},
+{
+"text": "trucks",
+"start": 39.055,
+"end": 39.419
+},
+{
+"text": "hauled",
+"start": 39.58,
+"end": 39.914
+},
+{
+"text": "them",
+"start": 39.935,
+"end": 40.085
+},
+{
+"text": "across",
+"start": 40.139,
+"end": 40.505
+},
+{
+"text": "the",
+"start": 40.558,
+"end": 40.623
+},
+{
+"text": "desert.",
+"start": 40.677,
+"end": 41.246
+},
+{
+"text": "There,",
+"start": 41.474,
+"end": 41.839
+},
+{
+"text": "the",
+"start": 41.861,
+"end": 41.946
+},
+{
+"text": "arches",
+"start": 42.011,
+"end": 42.355
+},
+{
+"text": "went",
+"start": 42.409,
+"end": 42.549
+},
+{
+"text": "up",
+"start": 42.603,
+"end": 42.652
+},
+{
+"text": "on",
+"start": 42.705,
+"end": 42.812
+},
+{
+"text": "dry",
+"start": 42.899,
+"end": 43.199
+},
+{
+"text": "sand,",
+"start": 43.329,
+"end": 43.694
+},
+{
+"text": "over",
+"start": 43.726,
+"end": 43.941
+},
+{
+"text": "nothing",
+"start": 44.103,
+"end": 44.5
+},
+{
+"text": "at",
+"start": 44.554,
+"end": 44.608
+},
+{
+"text": "all.",
+"start": 44.64,
+"end": 45.113
+},
+{
+"text": "You",
+"start": 45.256,
+"end": 45.385
+},
+{
+"text": "see,",
+"start": 45.449,
+"end": 45.643
+},
+{
+"text": "the",
+"start": 45.697,
+"end": 45.772
+},
+{
+"text": "new",
+"start": 45.825,
+"end": 45.923
+},
+{
+"text": "bridge",
+"start": 45.987,
+"end": 46.235
+},
+{
+"text": "is",
+"start": 46.256,
+"end": 46.321
+},
+{
+"text": "concrete",
+"start": 46.385,
+"end": 46.869
+},
+{
+"text": "inside.",
+"start": 46.901,
+"end": 47.563
+},
+{
+"text": "The",
+"start": 47.643,
+"end": 47.761
+},
+{
+"text": "old",
+"start": 47.837,
+"end": 48.03
+},
+{
+"text": "stones",
+"start": 48.084,
+"end": 48.439
+},
+{
+"text": "are",
+"start": 48.471,
+"end": 48.589
+},
+{
+"text": "only",
+"start": 48.642,
+"end": 48.901
+},
+{
+"text": "its",
+"start": 48.976,
+"end": 49.105
+},
+{
+"text": "skin,",
+"start": 49.137,
+"end": 49.727
+},
+{
+"text": "hung",
+"start": 49.79,
+"end": 50.015
+},
+{
+"text": "back",
+"start": 50.09,
+"end": 50.315
+},
+{
+"text": "on",
+"start": 50.38,
+"end": 50.499
+},
+{
+"text": "one",
+"start": 50.595,
+"end": 50.821
+},
+{
+"text": "number",
+"start": 50.886,
+"end": 51.176
+},
+{
+"text": "at",
+"start": 51.24,
+"end": 51.315
+},
+{
+"text": "a",
+"start": 51.369,
+"end": 51.39
+},
+{
+"text": "time.",
+"start": 51.455,
+"end": 52.068
+},
+{
+"text": "Then",
+"start": 52.242,
+"end": 52.522
+},
+{
+"text": "diggers",
+"start": 52.608,
+"end": 52.951
+},
+{
+"text": "cut",
+"start": 53.005,
+"end": 53.134
+},
+{
+"text": "a",
+"start": 53.166,
+"end": 53.188
+},
+{
+"text": "mile-long",
+"start": 53.285,
+"end": 53.833
+},
+{
+"text": "channel",
+"start": 53.898,
+"end": 54.306
+},
+{
+"text": "under",
+"start": 54.371,
+"end": 54.553
+},
+{
+"text": "the",
+"start": 54.607,
+"end": 54.672
+},
+{
+"text": "arches",
+"start": 54.747,
+"end": 55.123
+},
+{
+"text": "and",
+"start": 55.155,
+"end": 55.22
+},
+{
+"text": "let",
+"start": 55.273,
+"end": 55.381
+},
+{
+"text": "the",
+"start": 55.402,
+"end": 55.467
+},
+{
+"text": "lake",
+"start": 55.531,
+"end": 55.768
+},
+{
+"text": "rush",
+"start": 55.822,
+"end": 56.08
+},
+{
+"text": "in.",
+"start": 56.144,
+"end": 56.561
+},
+{
+"text": "In",
+"start": 56.705,
+"end": 56.856
+},
+{
+"text": "1971,",
+"start": 56.91,
+"end": 57.951
+},
+{
+"text": "London's",
+"start": 58.006,
+"end": 58.436
+},
+{
+"text": "Lord",
+"start": 58.511,
+"end": 58.79
+},
+{
+"text": "Mayor",
+"start": 58.865,
+"end": 59.135
+},
+{
+"text": "came",
+"start": 59.199,
+"end": 59.403
+},
+{
+"text": "to",
+"start": 59.436,
+"end": 59.478
+},
+{
+"text": "open",
+"start": 59.553,
+"end": 59.79
+},
+{
+"text": "it.",
+"start": 59.844,
+"end": 59.963
+},
+{
+"text": "The",
+"start": 60.472,
+"end": 60.612
+},
+{
+"text": "bridge",
+"start": 60.665,
+"end": 60.923
+},
+{
+"text": "came",
+"start": 60.955,
+"end": 61.202
+},
+{
+"text": "first.",
+"start": 61.267,
+"end": 61.633
+},
+{
+"text": "The",
+"start": 61.929,
+"end": 62.004
+},
+{
+"text": "water",
+"start": 62.069,
+"end": 62.349
+},
+{
+"text": "came",
+"start": 62.413,
+"end": 62.628
+},
+{
+"text": "second.",
+"start": 62.66,
+"end": 63.466
+}
+]
+}
