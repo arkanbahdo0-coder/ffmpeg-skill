@@ -439,6 +439,14 @@ Blender 4.2.23 LTS läuft headless (Installation in tools/setup_workspace.sh). T
 ### Freigabe aller Hilfsmittel (Nutzer, 14.12.2026)
 Der Nutzer erlaubt ab jetzt fremde Geräusche, Musik, Modelle, Texturen und Bibliotheken und überlässt Claude alle Arbeitsregeln, solange die Videos besser werden. Claudes Auslegung: Lizenz muss kommerzielle YouTube-Nutzung erlauben (CC0 bevorzugt, CC-BY mit Nennung), keine geschützte Musik (Content ID), CREDITS.json pro Film, Hauptfigur und benannte Figuren bleiben eigene Entwürfe, keine echten Marken. Unverändert bleiben die Sicherheitsregeln (nie selbst hochladen, E-Mail privat, keine Dateien > 100 MB, main nicht anfassen) und die Ehrlichkeitsregeln.
 
+### Referenz „How Do You Weigh an Elephant“ (Study with Figaro, youtube.com/shorts/XcJhN8CZ4EE, 14.12.2026) – ERREICHBARSTES ZIEL
+Nur Titel + 4 Vorschaubilder (Download blockiert). Titelbild: Luma 0,38, kräftig 43 %, Farbigkeit 51, Schwarz 10,8 %, Kanten 3,8 %.
+- Aufbau fast wie unsere Engine: flache 2D-Figuren (runde Körper, Strichbeine, dicke Kontur, leichter Glanz auf dem Körper, Kostüme und Hüte je Figur) in einer EINFACHEN 3D-Welt mit echtem Licht: Ziegelmauern, rote Holzbalken, Steinplatten, blauer Himmel mit weichen Wolken, Low-Poly-Bäume, Sonnenlicht mit weichen Schatten. Keine fotorealistischen Texturen nötig, kein Comicfilter auf der Welt.
+- Große 2D-Requisiten/Tiere als Billboard (Elefant mit Decke und Kopfschmuck) aus Froschperspektive → Größe und Staunen.
+- Figuren groß, Dreier-Gruppe in Halbtotale, sehr klare Mimik (Brauen, Grinsen); Gold-/Requisitenstapel gut lesbar.
+- Story-Typ: kluge Lösung eines Rätsels („How do you …?“) – Titel als Frage, Mechanismus Bild für Bild. Passt genau zu unserer Formel. Geschichte selbst (Cao Chong) nicht übernehmen.
+- Folgerung: Für diesen Look reichen three.js + Blender-gebackenes Licht + Sky.js + saubere Texturen (Poly Haven) + 2D-Figuren nach hero_target.jpg. Das ist realistischer erreichbar als der fotorealistische leapy-Look.
+
 ## 6. Werkzeuge (Kurzreferenz)
 
 | Werkzeug | Zweck |
