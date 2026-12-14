@@ -409,7 +409,7 @@ Erkenntnisse zum Weltaufbau (Beobachtung, nicht gemessen):
 - Trend ist „Spielzeugwelt“: sehr einfache Formen mit glaubwürdigen, kontrastarmen Materialien (Holzmaserung, Pflaster, Mauerwerk), weiches echtes Licht, blauer Himmel mit Wolken und Bergen, keine Konturen. Unser Blob passt schon dazu, unsere Sets (Radierungs-Look) nicht – Stilbruch zwischen Figur und Welt.
 - Ein Ort pro Akt mit klarem Mittelpunkt (z. B. Holzbühne auf dem Marktplatz); zuerst Übersicht von schräg oben, dann nah auf denselben Ort; das Requisit im Nahbild riesig, die Welt bleibt dahinter sichtbar.
 - Bevölkert (15–20 Komparsen, meist von hinten) und bewohnt (Autos, Laternen, Bäume, Beete, Fahnen, Stände, Häuserzeilen bis zum Horizont).
-- Zahlen als 3D-Text in der Welt über Figuren statt Papier-Insert.
+- Die schwebenden Zahlen über den Köpfen („610,000 h“) gehören zur Story jenes Kanals (Lebenszeit als Währung) und sind KEIN Stilmittel für uns (Nutzer-Hinweis, eigene Fehldeutung korrigiert).
 
 Entscheidung Nutzer (14.12.2026): Look „Spielzeugwelt“ und namenlose Komparsen-Blobs ohne Requisit (zusätzlich zu höchstens 3–4 benannten Figuren) sind erlaubt – umzusetzen ab dem nächsten Video, Havasu bleibt wie es ist.
 Ziele neuer Look (`tools/ref_look.py`): kräftig ≥ 25 %, Farbigkeit ≥ 45, Schwarz ≤ 5 % (Bild ohne Untertitel messen), Kanten 3–7 %.

@@ -19,7 +19,7 @@ FIGUREN (verbindlich)
 NEUER LOOK „SPIELZEUGWELT“ (Pflicht ab diesem Video, Grundlage: PLAYBOOK „Stilvergleich mit erfolgreichen Shorts“)
 - Vor Schritt D zuerst die Engine umstellen und am Einzelbild testen: neues Grade-/Look-Preset (Sättigung ca. 1,1 statt .85, Tuschekanten ink 0, keine Körnung, keine S-Kurve, weiche farbige Schatten), Himmel mit Wolken und Horizont (Berge/Baumreihe), Set-Texturen ohne Punkte/Ringe/Striche, stattdessen feine kontrastarme Materialmuster (Holz, Pflaster, Ziegel) und abgerundete Kanten. Alter Tusche-Look bleibt als Option erhalten.
 - Komparsen-Generator (Menge aus 10–20 Blobs mit leichtem Wippen) und Deko-Bausatz für bewohnte Orte (Laternenreihen, Bäume, Autos, Fahnen, Stände, Beete, Häuserzeilen bis zum Horizont).
-- Weltaufbau: pro Akt ein Ort mit klarem Mittelpunkt; erst Übersicht von schräg oben, dann nah auf denselben Ort; Requisit im Nahbild groß, Welt dahinter sichtbar; Zahlen als 3D-Text in der Szene statt Papier-Insert.
+- Weltaufbau: pro Akt ein Ort mit klarem Mittelpunkt; erst Übersicht von schräg oben, dann nah auf denselben Ort; Requisit im Nahbild groß, Welt dahinter sichtbar. (Die Zahlen über den Köpfen in den Referenz-Shorts gehören zu deren Story und werden NICHT übernommen.)
 - Messung mit `python3 tools/ref_look.py <bilder|mp4>`: kräftig ≥ 25 %, Farbigkeit ≥ 45, Schwarz ≤ 5 % (Bild ohne Untertitel), Kanten 3–7 %. Das alte Ziel „Kanten ~15 %“ gilt NICHT mehr.
 - Erst 3 Testbilder im neuen Look (Hauptfigur, Übersicht mit Komparsen, Nahbild mit Requisit) messen und mir zeigen, dann ohne Rückfrage weiter.
 
