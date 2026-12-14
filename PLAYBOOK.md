@@ -414,6 +414,14 @@ Erkenntnisse zum Weltaufbau (Beobachtung, nicht gemessen):
 Entscheidung Nutzer (14.12.2026): Look „Spielzeugwelt“ und namenlose Komparsen-Blobs ohne Requisit (zusätzlich zu höchstens 3–4 benannten Figuren) sind erlaubt – umzusetzen ab dem nächsten Video, Havasu bleibt wie es ist.
 Ziele neuer Look (`tools/ref_look.py`): kräftig ≥ 25 %, Farbigkeit ≥ 45, Schwarz ≤ 5 % (Bild ohne Untertitel messen), Kanten 3–7 %.
 
+### Kanal-Statistik (YouTube Studio, letzte 28 Tage bis 14.12.2026, Nutzer-Screenshots)
+
+- 11 Abonnenten, 10.353 Aufrufe, 71,4 h Wiedergabezeit, also im Schnitt ca. 25 s pro Aufruf bei Shorts von 61–65 s (grob 40 % angesehen).
+- Angesehen 64,0 %, weggewischt 36,0 %. Quelle 96,7 % Shorts-Feed, Suche 1,1 %. Neue Zuschauer 99,8 %, regelmäßige < 0,1 %.
+- Aufrufe pro Short: Arthur Stace „One word kept appearing on Sydney's…“ 3.967; alle anderen eng zusammen bei 1.183–1.355 (Ruler/Smoot 1.355, Cheval 1.350, Great Seal 1.278, Jack 1.232, Havasu 1.301 nach 5 h, Spiers 1.183 nach 19 h).
+- Deutung (Hypothese, nicht bewiesen): Jeder Short bekommt eine erste Testgruppe von ca. 1.000–1.300 Zuschauern und danach keine zweite Welle. Engpass ist eher die Bindung (ca. 25 s von über 60 s) als die Reichweite. Nur Stace hat die zweite Welle geschafft; er ist der einzige Titel mit Rätsel statt Auflösung („One word kept appearing…“ statt „He Bought London Bridge“). Bei n = 1 nur als Test für die nächsten Titel verwenden.
+- Nächste Messung: pro Short „Angesehen/Weggewischt“, durchschnittliche Wiedergabedauer und Bindungskurve (Studio, Inhalte, Video, Analytics), vor allem Stace gegen Havasu.
+
 ## 6. Werkzeuge (Kurzreferenz)
 
 | Werkzeug | Zweck |
