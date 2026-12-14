@@ -26,6 +26,8 @@ NEUER LOOK „SPIELZEUGWELT / FILMISCHE WELT“ (Pflicht ab diesem Video, Grundl
 
 REICHWEITE (PLAYBOOK „Kanal-Statistik“): Fast alle Shorts bleiben bei ca. 1.200 Aufrufen stehen, im Schnitt werden nur ca. 25 s gesehen, 36 % wischen weg. Deshalb: Titel und erster Satz als Rätsel statt Auflösung (wie Stace, 3.967 Aufrufe), erstes Bild mit Bewegung und offener Frage, nach etwa 20–25 s eine zweite Wendung, damit die Mitte hält. Gemessen: Stace (bester Short) verliert nur in den ersten 30 s und ist danach fast flach. Die ersten 30 s sind also die wichtigste Stelle des Skripts. Falls ich neue Studio-Zahlen pro Short schicke, zuerst auswerten.
 
+ANIMATIONS-REGELN (aus ClaudeAnimationBase/ANIMATION_GUIDE.md, siehe REPOS.md): pro Shot die „Reads“ auflisten (was muss der Zuschauer verstehen, eins nach dem anderen, mit Zeit zum Landen); Ursache und Reaktion nacheinander; Gefühlswechsel mit Vorwegnahme und Take statt hartem Umschalten (Augen und Brauen führen); Arme, Figuren und Komparsen nie synchron; in jedem Bild bewegt sich etwas; das Ende reimt auf den Anfang.
+
 ABLAUF (jeder Schritt mit gemessenem Check)
 A. Story: 5 wahre, belegbare Kandidaten „klingt unmöglich, ist aber echt“ mit Mechanismus, der sich Bild für Bild erklären lässt; Prüfung auf ähnliche animierte Shorts; stärkste wählen und begründen. Bereits verwendet: Onoda, Arthur Stace, Ferdinand Cheval, Wilhelm Voigt, Great Seal Bug, Jack the Signalman, Oliver Smoot, Reg Spiers, London Bridge/Lake Havasu.
 B. Skript: ca. 170 bis 185 Wörter, 8-Beat-Formel, Beat-Tabelle, Quellen, jeder Satz filmbar, Schlusssatz beantwortet den Hook, höchstens 6 bis 8 Sets.

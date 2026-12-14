@@ -60,3 +60,9 @@ blender-skills, three-scope-map-skill (Lizenz verbietet Weiterverwendung), skill
   - `export_asset --preset web`: GLB 768 KB mit meshopt-Kompression (three.js braucht MeshoptDecoder). Die gebackene Textur steckt NICHT automatisch im GLB (images 0) – in three.js separat laden oder Material vorher auf die Textur umstellen.
 - Ergebnis Look: technisch sauber, aber Standard-Material (grau-weiß mit Schnee) und dunstiger Himmel – für den Canyon-Look aus hero_target.jpg müssen Farben/Material eigens gesetzt werden. Nicht getestet: toon_setup, scatter, environment kits, weather_fx, camera_frame.
 - Vergleich: arjun988/blender-skills = nur Anleitungen; EL4CTEO = Werkzeuge. Für uns EL4CTEO als Werkzeug, arjun988 nur als Checkliste.
+
+### JohnHeibel/ClaudeAnimationBase (Kurztest 14.12.2026) – nur die Regeln übernehmen
+- MIT; p5.js + p5.brush, flache 2D-Aquarell-Animation der Figur „Clawd“ (Maskottchen einer echten Firma → Figur NICHT verwenden, Regel „nur eigene Figuren“). 16:9-Demo, 9–16 s pro Bild ohne Grafikkarte (`--soft-gl`), Kontaktbogen funktioniert.
+- Look (Aquarell auf Papier, flache Hügel) passt nicht zur neuen Richtung „filmische Welt“; Engine nicht übernehmen.
+- Wertvoll ist ANIMATION_GUIDE.md (Regeln, kein Code nötig): „Reads“ (pro Shot auflisten, was der Zuschauer verstehen muss, eins nach dem anderen, jedes mit Zeit zum Landen), Ursache → Reaktion nacheinander, Gefühlswechsel mit Vorwegnahme/Blinzeln/Take statt Umschalten, kein Zwilling-Bewegen (Arme, Figuren, Komparsen phasenversetzt), Figur groß (Halbtotale ≈ 20–28 % Bildbreite pro Figurenbreite), nichts steht je still, jede Naht mit passendem Übergang, Ende reimt auf den Anfang, Liste typischer Fehler.
+- 31 Emotionen als Datensatz (Augen, Mund, Farbe, eigene Idle-Bewegung, Take-Größe) – Vorbild für unser Gesichtssystem mit Augenbrauen nach hero_target.jpg.
