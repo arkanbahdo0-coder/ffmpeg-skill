@@ -19,6 +19,7 @@ FIGUREN (verbindlich)
 - Blob-Figuren laut Blob-SPEC (body "blob"). Hauptfigur: türkiser Blob #2fb5a6 mit gelbem Schal, in jedem Video gleich, ab dem ersten Bild zu sehen.
 - Nebenfiguren: eigene Farbe und je ein festes Requisit, höchstens 3 bis 4 benannte Figuren pro Short. Nur eigene Figuren.
 - NEUES FIGUREN-DESIGN (Pflicht): Hauptfigur und alle Blobs nach `styles/blob-world/hero_target.jpg` umbauen (SPEC-Abschnitt „Zielbild Hauptfigur“): flache 2D-Figuren, schlankere Eiform statt „fett“, dünnere Kontur, große Augen mit schrägen Brauen, Schal mit hängendem Ende. Zuerst 3 Testbilder neben dem Zielbild zeigen.
+- FIGUREN ALS 3D-TOON-BLOB (Pflicht): nicht mehr als flaches Billboard, sondern echter 3D-Körper mit Cartoon-Schattierung, Kontur und Gesicht als Textur (Prototyp engine-ink/tests/hybrid/blob3d.html, SPEC „3D-Toon-Blob“), damit Figuren auf die Kamera zu und weg laufen und sich drehen können. Schwächen des Prototyps zuerst beheben (Farbe, Gesichtsschärfe, Arme, Himmel).
 - Komparsen erlaubt: namenlose, vereinfachte Blobs in gedeckten Farben, ohne Requisit, meist von hinten, als Publikum/Menge in Totalen (10–20 Stück).
 
 NEUER LOOK „SPIELZEUGWELT / FILMISCHE WELT“ (Pflicht ab diesem Video, Grundlage: PLAYBOOK „Stilvergleich mit erfolgreichen Shorts“)

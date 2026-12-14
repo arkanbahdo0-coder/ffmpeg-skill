@@ -37,3 +37,12 @@ Referenz: `styles/blob-world/hero_target.jpg` (vom Nutzer, „wenn sie so ausseh
 - Schal gelb mit Knoten und einem hängenden Ende; Arme/Beine schwarze Striche, Hände als Kugeln, Füße als runde schwarze Schuhe; Pose mit Hand in der Hüfte möglich.
 - Nebenfiguren und Komparsen im selben Bauprinzip, andere Farben/Requisiten.
 - Test vor der Produktion: Hauptfigur in 3 Posen neben hero_target.jpg rendern, mir zeigen, Seitenverhältnis Körper und Konturstärke notieren.
+
+## 3D-Toon-Blob statt flachem Billboard (Nutzer-Beobachtung + Prototyp 14.12.2026)
+Nutzer: In den Vorbild-Shorts wirken die Figuren 2D, werden aber 3D, sobald sie auf die Kamera zu oder von ihr weg laufen. Ein flaches Billboard kann sich nicht drehen; deshalb Figuren als echte 3D-Körper, die wie 2D aussehen.
+Prototyp `engine-ink/tests/hybrid/blob3d.html` (Aufruf: `cd engine-ink/tests/hybrid && ln -sfn ../../node_modules nm && node shot_blob3d.mjs`), getestet in Vorder-, 3/4- und Rückansicht:
+- Körper: LatheGeometry-Eiform (oben schmaler), MeshToonMaterial mit 3-stufigem Gradient (harte Cartoon-Schattierung), Kontur als „inverted hull“ (Kopie, BackSide, Faktor 1,035, Tintenfarbe).
+- Gesicht: Canvas-Textur (Augen, schräge Brauen, Mund) auf einem Zylinderausschnitt vor dem Körper → dreht sich mit dem Körper, in 3/4 läuft das Auge über die Silhouette wie im Cartoon; Rückansicht ohne Gesicht.
+- Schal als Torus + hängendes Ende, Strich-Arme/-Beine als dünne Zylinder, Hände Kugeln, Schuhe abgeflachte Kugeln; echte weiche Schatten (PCFSoft).
+- Schwächen (offen): Körperfarbe nach Tonemapping dunkler als #2fb5a6 (kompensieren oder toneMapped=false prüfen), Gesichtsdecal am Rand leicht unscharf, Arme in Rückansicht steif, Himmel noch weiß (Sky-Werte einstellen), Kontur am Schal fehlt.
+Entscheidung: Ab dem nächsten Video Haupt- und Nebenfiguren als 3D-Toon-Blob nach diesem Prototyp und hero_target.jpg; flache Billboards nur noch für ferne Komparsen.
