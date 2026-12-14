@@ -365,6 +365,18 @@ SHP(beat, 'LOC', {k:'name', L:'LICHT', fov, a:[x,y,z], l0:[...], b:[...], l:[...
 - **Tone.js** (MIT): `node tests/tone_render.mjs films/<slug>/audio/score_tone.js out.wav` rendert eine Partitur offline in Chromium (UMD-Build laden; das ESM-Build braucht weitere Pakete). Spiers in 43 s: Wiederholung 0,4 %, tonal sauberer als die Python-Synths, aber dunkler (Schwerpunkt 686 Hz). Mit matchering an die Ukulele angeglichen: `MUSIC=tone python3 mix.py`. Hörprobe `review/spiers_preview_tonejs.mp4`, im MP4 per Korrelation nachgewiesen (0,97). **Vom Nutzer gewählt (13.12.): Tone.js + matchering ist ab jetzt Standard-Musik.** Spiers ist damit neu abgemischt (−14,3 LUFS, −1,9 dBTP, mit `--tp -3` normalisiert, weil AAC die Spitzen um ~2 dB hebt).
 - **three-good-godrays** (Zlib): nicht lauffähig in unserer Kette. Schon der Umweg „unser Bild + neu gerenderte Tiefe in einen pmndrs-Composer“ legte einen hellen Schleier über das Bild (auch ganz ohne Strahlen), Ursache nicht gefunden. Wieder ausgebaut. Für Strahlen müsste die ganze Nachbearbeitung auf pmndrs umziehen.
 
+### Havasu-Erkenntnisse (14.12.2026)
+- **Auto-Aim in build_film.py:** Nach dem Setzen der Kameras führt ein Durchlauf den Blickpunkt (`look`, `lookTo`, `snap.look`) so nach, dass das Gesicht der ersten Figur (oder `aimAt`) im Bereich x 0,2–0,8 / y 0,2–0,56 liegt; der Kamerapfad bleibt. Schalter je Shot: `noAim`, `aimSkipFrom`. Kadrier-Warnungen 23 → 0. Der Check sieht aber keine Verdeckung: Im ersten Kontaktbogen standen 8 von 20 Figuren hinter Stühlen, Balustraden, Bussen oder Paletten. Kontaktbogen bleibt Pflicht; Figuren nie in Möbel- oder Paletten-Bereiche stellen (Konstanten der Sets nachsehen).
+- **Requisiten vor dem Gesicht:** Pose `read` und `give` mit `paper` halten das Blatt vor das Gesicht. Für „liest Zeitung“ lieber die Zeitung auf dem Tisch lassen.
+- **Hafenbecken/Schleuse:** Schiffe in einer Schleuse sind unter der Mauerkrone unsichtbar. Wasserstand anheben (`water`) und Kamera hoch und schräg (3/4) statt seitlich; ein 14-m-Schiff passt im Hochformat nicht seitlich ins Bild.
+- **Shader-Strings:** Negative Zahlen in Template-Strings klammern (`row-(${v})`), sonst entsteht `row--6.0` (GLSL-Syntaxfehler).
+- **Sand:** 8-m-Kachel mit Kieseln und Riffeln statt einer großen Rauschtextur (sah wie Holzmaserung aus).
+- **Steinweise Verkleidung:** `onBeforeCompile` mit `discard` je Stein (Reihenfolge reihenweise von unten, zufällig in der Reihe) zeigt „Haut über Betonkern“ Stein für Stein; Aufbau (`build`) über lokale Clipping-Planes (`renderer.localClippingEnabled=true`).
+- **tighten_short.py, 6. Argument `idx:min_pause,...`:** fügt digitale Stille nach Wort idx ein, wenn die Pause kürzer ist. Für Schlusssätze mit Pointe (Havasu: 0,55 s / 0,32 s, mit silencedetect nachgemessen).
+- **Scribe im Free-Tarif „busy“:** nicht sofort wiederholen; mit send_later ein paar Minuten später erneut, kostet nichts.
+- **freesound:** Zahlen in spec.json mit führender Null (`0.3`, nicht `.3`), sonst JSON-Fehler. Treffertitel prüfen: „cartoon laugh“ brachte einen Schrei, „knock concrete“ ein Metallrohr.
+- **Render-Zeit:** 4 Worker auf 4 Kernen mit SwiftShader ≈ 15 Bilder/min für Außen-Sets mit vielen Instanzen (Brücke, Kakteen), also ≈ 2 h für 64 s. Testbilder vorher (1 Worker) 2–3 s/Bild.
+
 ## 6. Werkzeuge (Kurzreferenz)
 
 | Werkzeug | Zweck |
