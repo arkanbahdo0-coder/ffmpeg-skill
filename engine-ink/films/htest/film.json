@@ -1,0 +1,319 @@
+{
+ "slug": "htest",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration": 4,
+ "words": [],
+ "cast": {
+  "mcc": {
+   "name": "Robert McCulloch (hero)",
+   "body": "blob",
+   "color": "#2fb5a6",
+   "tuft": true,
+   "extras": {
+    "scarf": "#f2c230"
+   }
+  },
+  "luckin": {
+   "name": "Ivan Luckin, councilman (bowler, umbrella)",
+   "body": "blob",
+   "color": "#b388eb",
+   "blobH": 1.04,
+   "hat": {
+    "type": "bowler",
+    "color": "#231a17",
+    "band": "#5a3a7a"
+   },
+   "extras": {
+    "mustache": "#3a2a22"
+   },
+   "scale": 1.05
+  },
+  "worker": {
+   "name": "Stonemason (flat cap, paint brush)",
+   "body": "blob",
+   "color": "#ff8a50",
+   "blobH": 0.96,
+   "hat": {
+    "type": "cap",
+    "color": "#5a4a3a",
+    "band": "#3a2a20"
+   },
+   "extras": {
+    "vest": "#f2c230"
+   },
+   "scale": 1.0
+  },
+  "mayor": {
+   "name": "Lord Mayor of London (chain of office)",
+   "body": "blob",
+   "color": "#f48fb1",
+   "blobH": 1.0,
+   "hat": {
+    "type": "tophat",
+    "color": "#231a17",
+    "band": "#c9342b"
+   },
+   "extras": {
+    "chain": true
+   },
+   "scale": 1.02
+  }
+ },
+ "sets": [
+  {
+   "id": "hav",
+   "type": "havasu",
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "th",
+   "type": "thames",
+   "origin": [
+    300,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "co",
+   "type": "council",
+   "origin": [
+    0,
+    0,
+    300
+   ]
+  },
+  {
+   "id": "ty",
+   "type": "tycoon",
+   "origin": [
+    300,
+    0,
+    300
+   ]
+  }
+ ],
+ "grade": {
+  "exposure": 1.0,
+  "sat": 0.85,
+  "charSat": 0.95,
+  "contrast": 1.1,
+  "scurve": 0.6,
+  "ink": 0.7,
+  "gamma": 1.0
+ },
+ "smaa": true,
+ "shots": [
+  {
+   "id": "a",
+   "t0": 0,
+   "t1": 1,
+   "set": "co",
+   "lighting": "day-interior-window",
+   "size": "wide",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     0.2,
+     1.45,
+     2.6
+    ],
+    "look": [
+     1.0,
+     1.15,
+     -1.0
+    ],
+    "fov": 46
+   },
+   "state": {
+    "poster": 1,
+    "cost": true
+   },
+   "actors": [
+    {
+     "id": "luckin",
+     "pos": [
+      0.7,
+      0,
+      -0.6
+     ],
+     "pose": "point",
+     "prop": "umbrella",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "grin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "t0": 1,
+   "t1": 2,
+   "set": "ty",
+   "lighting": "day-interior-window",
+   "size": "wide",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     0.4,
+     1.4,
+     2.2
+    ],
+    "look": [
+     0.8,
+     1.15,
+     -1.0
+    ],
+    "fov": 46
+   },
+   "state": {
+    "price": 4,
+    "paper": true,
+    "check": true
+   },
+   "actors": [
+    {
+     "id": "mcc",
+     "pos": [
+      0.5,
+      0,
+      -0.4
+     ],
+     "pose": "holdUp",
+     "prop": "check",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "smirk"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "t0": 2,
+   "t1": 3,
+   "set": "th",
+   "lighting": "fog-day",
+   "size": "wide",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     22.4,
+     2.35,
+     6.6
+    ],
+    "look": [
+     22.0,
+     2.2,
+     4.4
+    ],
+    "fov": 44
+   },
+   "state": {
+    "pallets": true,
+    "skin": 0.6,
+    "numbers": true,
+    "crane": true
+   },
+   "actors": [
+    {
+     "id": "worker",
+     "pos": [
+      22.0,
+      1.6,
+      4.6
+     ],
+     "floorY": 1.6,
+     "pose": "holdUp",
+     "prop": "stone",
+     "note": "3\u00b712\u00b707",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "grin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d",
+   "t0": 3,
+   "t1": 4,
+   "set": "hav",
+   "lighting": "golden-hour",
+   "size": "wide",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     2.6,
+     5.3,
+     3.2
+    ],
+    "look": [
+     1.4,
+     4.95,
+     0
+    ],
+    "fov": 46
+   },
+   "state": {
+    "ceremony": true,
+    "lampsOn": true,
+    "site": false,
+    "dig": 1,
+    "water": 1
+   },
+   "actors": [
+    {
+     "id": "mayor",
+     "pos": [
+      1.4,
+      4.06,
+      0.2
+     ],
+     "floorY": 4.06,
+     "pose": "wave",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "grin"
+      }
+     ]
+    },
+    {
+     "id": "mcc",
+     "pos": [
+      0.5,
+      4.06,
+      -0.4
+     ],
+     "floorY": 4.06,
+     "pose": "raise",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "o"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "mcc": {"name": "Robert McCulloch (hero)", "body": "blob", "color": "#2fb5a6", "tuft": true, "extras": {"scarf": "#f2c230"}},
+ "luckin": {"name": "Ivan Luckin, councilman (bowler, umbrella)", "body": "blob", "color": "#b388eb", "blobH": 1.04, "hat": {"type": "bowler", "color": "#231a17", "band": "#5a3a7a"}, "extras": {"mustache": "#3a2a22"}, "scale": 1.05},
+ "worker": {"name": "Stonemason (flat cap, paint brush)", "body": "blob", "color": "#ff8a50", "blobH": 0.96, "hat": {"type": "cap", "color": "#5a4a3a", "band": "#3a2a20"}, "extras": {"vest": "#f2c230"}, "scale": 1.0},
+ "mayor": {"name": "Lord Mayor of London (chain of office)", "body": "blob", "color": "#f48fb1", "blobH": 1.0, "hat": {"type": "tophat", "color": "#231a17", "band": "#c9342b"}, "extras": {"chain": true}, "scale": 1.02}
+}

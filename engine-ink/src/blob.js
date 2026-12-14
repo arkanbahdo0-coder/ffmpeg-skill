@@ -94,6 +94,8 @@ export function drawBlob(x,s,c,K){
     x.lineWidth=7;for(let i=0;i<5;i++){const fx2=-24+i*17;x.beginPath();x.moveTo(fx2,212);x.lineTo(fx2+2,250);x.stroke()}
     x.lineWidth=6;x.beginPath();x.moveTo(-36,150);x.lineTo(44,148);x.stroke();x.restore();
     x.fillStyle=ex.scarf;x.lineWidth=9;x.beginPath();x.ellipse(ex0,ey0,BW*.047,BW*.038,0,0,7);x.fill();x.stroke()}
+  if(ex.chain){const cy0=top+BH*.5,k=BW/850;x.save();x.strokeStyle='#e6b94a';x.lineWidth=14*k;x.setLineDash([22*k,10*k]);x.beginPath();x.moveTo(FX-w2*.62,cy0);x.quadraticCurveTo(FX,cy0+BH*.32,FX+w2*.62,cy0);x.stroke();x.setLineDash([]);
+    x.fillStyle='#e6b94a';x.strokeStyle=INK;x.lineWidth=7;x.beginPath();x.arc(FX,cy0+BH*.18,34*k,0,7);x.fill();x.stroke();x.fillStyle='#c9342b';x.beginPath();x.arc(FX,cy0+BH*.18,14*k,0,7);x.fill();x.restore()}
   if(ex.bowtie){const by=top+BH*.6,k=BW/850;x.save();x.translate(FX,by);x.scale(k,k);x.fillStyle=ex.bowtie;x.strokeStyle=INK;x.lineWidth=9;x.lineJoin='round';
     for(const sd of [-1,1]){x.beginPath();x.moveTo(0,0);x.lineTo(sd*120,-58);x.quadraticCurveTo(sd*140,0,sd*120,58);x.closePath();x.fill();x.stroke()}
     x.beginPath();x.roundRect(-28,-30,56,60,14);x.fill();x.stroke();x.fillStyle='rgba(255,255,255,.3)';x.fillRect(-90,-34,40,10);x.restore()}

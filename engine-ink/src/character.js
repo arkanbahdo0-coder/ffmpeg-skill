@@ -208,6 +208,13 @@ export function drawProp(x,p,hl,hr,rot,s){x.save();x.strokeStyle=INK;x.lineWidth
   if(p==='paper'||p==='secret'){x.translate(mid[0],mid[1]-40);x.rotate(rot);x.fillStyle='#fbf8ef';x.fillRect(-120,-150,240,300);x.strokeRect(-120,-150,240,300);
     x.fillStyle=INK;for(let i=0;i<7;i++)x.fillRect(-92,-60+i*30,150-(i*37%60),8);
     if(p==='secret'){x.save();x.rotate(-.18);x.strokeStyle='#c9342b';x.lineWidth=8;x.strokeRect(-95,-128,190,58);x.fillStyle='#c9342b';x.font='800 44px Poppins';x.textAlign='center';x.textBaseline='middle';x.fillText('SECRET',0,-97);x.restore()}}
+  else if(p==='stone'){x.translate(mid[0],mid[1]-30);x.rotate(rot);const rr=[.92,.98,1.04];x.fillStyle='#c2b6a2';x.lineWidth=8;x.beginPath();x.roundRect(-150,-80,300,160,10);x.fill();x.stroke();
+    x.fillStyle='rgba(255,255,255,.3)';x.fillRect(-140,-72,280,12);x.fillStyle='rgba(40,30,25,.3)';for(let k=0;k<60;k++){x.fillRect(-140+((k*53)%280),-70+((k*37)%140),4,4)}
+    x.font='900 74px Poppins';x.textAlign='center';x.textBaseline='middle';x.lineWidth=10;x.strokeStyle='rgba(30,22,18,.7)';x.strokeText(s&&s.note||'3·12·07',0,4);x.fillStyle='#fbf6e6';x.fillText(s&&s.note||'3·12·07',0,4)}
+  else if(p==='umbrella'){x.translate(hr[0],hr[1]);x.rotate(rot);x.fillStyle='#231a17';x.beginPath();x.moveTo(-22,-40);x.lineTo(22,-40);x.lineTo(8,-300);x.lineTo(-8,-300);x.closePath();x.fill();
+    x.strokeStyle='#231a17';x.lineWidth=10;x.beginPath();x.moveTo(0,-30);x.lineTo(0,60);x.arc(-26,60,26,0,Math.PI);x.stroke();x.fillStyle='#e0b04a';x.beginPath();x.arc(0,-305,9,0,7);x.fill()}
+  else if(p==='check'){x.translate(mid[0],mid[1]-40);x.rotate(rot);x.fillStyle='#e6f2e0';x.fillRect(-170,-75,340,150);x.strokeStyle='#2f6a48';x.lineWidth=8;x.strokeRect(-170,-75,340,150);
+    x.fillStyle='#1d5a3a';x.font='900 58px Poppins';x.textAlign='center';x.textBaseline='middle';x.fillText('$2,460,000',0,-8);x.fillStyle='#231a17';x.fillRect(20,42,130,4);x.font='italic 600 26px Poppins';x.fillText('R. McC.',85,28)}
   else if(p==='hammer'){x.translate(hr[0],hr[1]);x.rotate(rot);x.fillStyle='#a46b3c';x.fillRect(-12,-200,24,230);x.strokeRect(-12,-200,24,230);
     x.fillStyle='#6d717a';x.fillRect(-70,-250,140,62);x.strokeRect(-70,-250,140,62);x.fillStyle='rgba(255,255,255,.3)';x.fillRect(-62,-244,124,10)}
   else if(p==='detector'){x.translate(hr[0],hr[1]);x.rotate(rot);x.fillStyle='#3b3f47';x.fillRect(-10,-40,20,60);x.strokeRect(-10,-40,20,60);
