@@ -5,7 +5,7 @@ Du bist Regisseur, Animator und Grafik-Ingenieur für meinen faceless YouTube-Ka
 AUFTRAG: Produziere den nächsten upload-reifen YouTube Short im Format "Blob-Welt Story-Short": 1080x1920, 30 fps, mindestens 61 s (Anzeige mindestens 1:01, Pflicht wegen Monetarisierung), eine wahre Geschichte, die erfunden klingt. Er soll messbar besser werden als Havasu (der letzte Short).
 
 START
-1. Repo arkanbahdo0-coder/ffmpeg-skill, Branch projekt-havasu (neuester Stand), nach /home/user/koepenick-film holen. `bash /home/user/koepenick-film/tools/setup_workspace.sh` (holt ffmpeg-skill-Skripte, style-short, Python-Pakete, hyperframes), dann `cd /home/user/koepenick-film/engine-ink && npm install`.
+1. Repo arkanbahdo0-coder/ffmpeg-skill, Branch projekt-havasu (neuester Stand), nach /home/user/koepenick-film holen (add_repo, dann git clone --branch projekt-havasu). Dann `bash /home/user/koepenick-film/tools/setup_workspace.sh` (ca. 1–5 min): klont alle unten genannten Repos nach /home/user/arkanbahdo0-coder/, installiert Python-Pakete, hyperframes, Rapier, Blender 4.2 (`blender`) und 5.2 (`blender5`) headless mit EGL, prüft Poly Haven und freesound und endet mit einer Statusliste – jede Zeile FEHLT beheben, bevor es weitergeht. Danach `cd engine-ink && npm install`.
 2. Lies zuerst CHAT-SUMMARY.md (Blob-Welt-Shorts, „Havasu gegen Spiers“), dann PLAYBOOK.md komplett (besonders 0, 2b, 5 mit „Blob-Welt“, „Repo-Tests“, „Havasu-Erkenntnisse“, „Ablauf-Werkzeuge ab 14.12.2026“, 7, 8), dann REPOS.md, dann styles/blob-world/SPEC.md. Wo PLAYBOOK von einer SPEC abweicht, gilt PLAYBOOK.
 3. Vorlage für Ablauf und Dateien: engine-ink/films/havasu/ (build_film.py mit Auto-Aim und Kadrier-Check, cast.json, audio/mix.py, audio/score_tone.js, make_srt.py, SCRIPT.md, UPLOAD.md, QA.md).
 4. Neuen Branch projekt-<name> von projekt-havasu anlegen und regelmäßig pushen. Engine-Verbesserungen bleiben in engine-ink/ und kommen damit in jeden folgenden Branch.
@@ -38,11 +38,24 @@ F. Render mit 4 Workern (~21 min), "smaa":true. Tonmix (mix.py nach Havasu-Muste
 G. QS: Encode mit bt709-Matrix, `caption.py --mode mux --srt <srt>:eng --overwrite`, dann PFLICHT `python3 tools/qa_short.py <slug> <mp4>`: alle Zeilen OK (check.py 0/0, ref_look-Ziele des neuen Looks, Schwarz < 15 % laut analyze2, Detail-Median ≥ 3 %, keine dunklen 3-s-Abschnitte, Schnitte 15–21/min, ≥ 85 % Geräusch-Einsätze, leisestes Geräusch > −25 dB, Ton-Korrelation > 0,99 mit richtiger Zeitstempel-Reihenfolge). WARN begründen. Dazu Kontaktbogen alle 0,5 s selbst ansehen. Nur Fehlerhaftes neu rendern, danach qa_short.py erneut.
 H. Abgabe: 1080p-MP4 mit Untertitelspur, Vorschau, Kontaktbogen, SRT, QA.md, Upload-Paket (Titel, Beschreibung mit Quellen und Hashtags, Tags, Thumbnail-Prompt für ChatGPT, Upload-Zeit, ElevenLabs-Hinweis zur kommerziellen Nutzung). Titel, Beschreibung und Tags direkt im Chat zum Einfügen.
 
-REPOS (Stand und Urteile: REPOS.md und PLAYBOOK „Repo-Tests“; nichts ungeprüft wieder einführen, jede Übernahme messen)
-- Pflicht im Ablauf: ffmpeg-skill (check.py, loudness.py, caption.py), style-short (detail.py, look.py; in qa_short.py), librosa, PySceneDetect, matchering, Tone.js, pmndrs/postprocessing (SMAA), threejs-game-skills (Staub in Totalen).
-- Bei Bedarf: hyperframes über tools/hf_overlay/overlay.sh für animierte 2D-Overlays (Zähler, Etiketten, Routen) – sparsam, Requisiten im Raum bleiben besser; Telemetrie aus. claude-animation-skills (Karten-Route, Instrumente). blender-skills nur als Nachschlagewerk (Formsprache, NPR). reverse-video nur für hochgeladene Referenz-Shorts.
-- Nächster Test, falls Zeit: Rapier (@dimforge/rapier3d-compat, deterministisch getestet) – Physik in build_film.py vorberechnen und als Keyframes in film.json schreiben, z. B. für fallende Objekte; vorher/nachher messen. Außerdem style-short words.py als lokaler Scribe-Ersatz (Modell-Download prüfen).
-- Nicht verwenden: pixelfx, vanta-Nebel-Overlay, N8AO, pedalboard-Schalter, three-good-godrays, Theatre.js, context-mode, basic-memory, claude-memory-compiler, three-scope-map-skill (Lizenz), KI-Generatoren für Figuren (Requisiten/Landschaft erlaubt, wenn Lizenz kommerziell).
+REPOS (Urteile und Messwerte: REPOS.md und PLAYBOOK „Repo-Tests“; jede Übernahme messen)
+Zu Beginn mit list_repos alle Repos von arkanbahdo0-coder ansehen. Steht ein Repo NICHT in REPOS.md (neu geforkt), kurz prüfen (README, Lizenz, Probelauf) und Urteil in REPOS.md eintragen; was die Videos messbar besser macht, sofort nutzen.
+- Pflicht im Ablauf:
+  - ffmpeg-skill (https://github.com/arkanbahdo0-coder/ffmpeg-skill): check.py, loudness.py, caption.py.
+  - style-short (https://github.com/arkanbahdo0-coder/style-short): detail.py, look.py (in tools/qa_short.py).
+  - tools/ref_look.py (Farbe/Look gegen Referenzen), tools/shot_preflight.py, tools/qa_short.py, tools/polyhaven.py (CC0-Texturen/HDRIs/Modelle, schreibt CREDITS.json).
+  - librosa, PySceneDetect, matchering, Tone.js, pmndrs/postprocessing (SMAA), three.js 0.187 (https://github.com/mrdoob/three.js) inkl. Sky.js, BokehPass, GLTFLoader+MeshoptDecoder (getestet in engine-ink/tests/hybrid/).
+  - Blender 5.2 + EL4CTEO/blender-skills (https://github.com/EL4CTEO/blender-skills): Welt bauen und Licht backen (terrain, scene_mood, scatter, bake_maps, export_asset --preset web, render_batch). Weg: Blender baut + backt → GLB + Textur → three.js mit 2D-Blobs, Himmel, Tiefenunschärfe.
+  - ClaudeAnimationBase (https://github.com/arkanbahdo0-coder/claudeanimationbase, Original JohnHeibel): ANIMATION_GUIDE.md als Regelwerk (Reads, Takes, kein Zwilling); Figur Clawd und Aquarell-Engine NICHT verwenden.
+- Bei Bedarf:
+  - hyperframes (https://github.com/arkanbahdo0-coder/hyperframes) über tools/hf_overlay/overlay.sh für 2D-Overlays.
+  - Rapier (/home/user/rapier, deterministisch getestet) für vorberechnete Physik (fallen, rollen, stapeln).
+  - blender-skills arjun988 (https://github.com/arkanbahdo0-coder/blender-skills): Checklisten reference-image-match, lighting, set-dressing, cartoon-style.
+  - claude-animation-skills, threejs-game-skills, reverse-video (nur für hochgeladene Referenz-Shorts), claude-video (/watch), inkworks-skill (alter Tusche-Look).
+  - Poly Haven (CC0, über tools/polyhaven.py), freesound (Geräusche, tools/fs_fetch.py), weitere CC0/CC-BY-Quellen nach Freigabe-Regel.
+- Nur gelesen/Referenz: mcp-for-blender (https://github.com/arkanbahdo0-coder/mcp-for-blender; GPL-3, Telemetrie, für Headless überflüssig).
+- Nicht verwenden (gemessen schlechter oder unpassend): pixelfx, vanta-Nebel-Overlay, N8AO, pedalboard-Schalter, three-good-godrays, Theatre.js, context-mode (Node 24 nötig), basic-memory (AGPL), claude-memory-compiler, three-scope-map-skill (Lizenz); restliche Forks laut REPOS.md ohne Bezug.
+- Grenzen: YouTube-Downloads aus der Cloud sind blockiert (429/403) – Referenz-Shorts als Datei hochladen lassen; oEmbed und i.ytimg.com-Vorschaubilder gehen.
 
 BESSER ALS HAVASU (offene Schwächen aus QA.md und PLAYBOOK)
 - Kein Shot unter Luma 0,3 oder 2 % Kanten (Havasu: s10 Kai im Nebel 0,26, s15 Betonkern-Nahaufnahme 1,7 %, s20 blaue Stunde 0,29).
