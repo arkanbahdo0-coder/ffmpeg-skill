@@ -34,7 +34,7 @@ OLD=F(rise=0,fill=0,front=0,works=False,crowd=True)
 # ===== 1 HOOK (0–10.8): Rätsel an der Treppe =====
 shot('s01',0,'chi',DAY,'medium',camera=cam([2.9,1.05,-1.6],[2.3,1.1,-2.3],[.7,1.0,-4.6],fov=44,fovTo=40),state=dict(OLD,rise=.25),
      anim=[F(key='rise',**{'from':.25,'to':.32},T0=8,T1=10,ease='ios')],
-     actors=[F(id='guest',pos=[.8,WALK,-4.5],floorY=WALK,walk=F(**{'from':[1.7,WALK,-4.3],'to':[.8,WALK,-4.5]},t=[0,'T6'],ease='ios'),yaw=-30,
+     actors=[F(id='guest',pos=[.8,WALK,-4.5],floorY=WALK,walk=F(**{'from':[-.2,WALK,-5.0],'to':[.8,WALK,-4.5]},t=[0,'T6'],ease='ios'),yaw=-30,
        poses=[F(at=0,pose='walk'),F(T=7,pose='stand',frames=4),F(T=8,pose='think',frames=5)],faces=[FC('dot','smile'),FC('squint','line',T=8,brows='raised')],pops=['T8'])])
 shot('s02',11,'chi',DAY,'medium',camera=cam([3.6,1.0,-2.0],[3.2,1.0,-2.3],[.4,.8,-5.3],fov=46),state=dict(OLD,rise=.32),
      stateKeys=[F(T=13,set=F(rise=.44)),F(T=15,set=F(rise=.56)),F(T=18,set=F(rise=.68))],
