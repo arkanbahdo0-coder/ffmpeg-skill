@@ -3,6 +3,7 @@
 // Lippenbewegung, Ink-Boil, Untertitel aus Wortzeiten, Tinten-Kreis am Ende.
 import * as THREE from 'three';
 import {makeCharacter,POSES,drawPOV} from './character.js';
+import {makeToon} from './toon.js';
 import {makePost} from './post.js';
 import {makeLighting} from './lights.js';
 import {boilUpdate,blob,rng} from './common.js';
@@ -12,7 +13,7 @@ const BUILDERS={study:buildStudy};
 try{const m=await import('./sets/hall.js');BUILDERS.hall=m.buildHall}catch(e){}
 try{const m=await import('./sets/street.js');BUILDERS.street=m.buildStreet}catch(e){}
 try{const m=await import('./sets/listen.js');BUILDERS.listen=m.buildListen}catch(e){}
-for(const [k,f,fn] of [['rail','rail','buildRail'],['cabin','cabin','buildCabin'],['market','market','buildMarket'],['office','office','buildOffice'],['bridge','bridge','buildBridge'],['frat','frat','buildFrat'],['flat','flat','buildFlat'],['apron','apron','buildApron'],['hold','hold','buildHold'],['shed','shed','buildShed'],['road','road','buildRoad'],['home','home','buildHome'],['map','map','buildMap'],['thames','thames','buildThames'],['havasu','havasu','buildHavasu'],['council','council','buildCouncil'],['tycoon','tycoon','buildTycoon'],['canal','canal','buildCanal']]){try{const m=await import(`./sets/${f}.js`);BUILDERS[k]=m[fn]}catch(e){if(!String(e).includes('Failed to fetch'))console.error('set '+k+': '+e)}}
+for(const [k,f,fn] of [['rail','rail','buildRail'],['cabin','cabin','buildCabin'],['market','market','buildMarket'],['office','office','buildOffice'],['bridge','bridge','buildBridge'],['frat','frat','buildFrat'],['flat','flat','buildFlat'],['apron','apron','buildApron'],['hold','hold','buildHold'],['shed','shed','buildShed'],['road','road','buildRoad'],['home','home','buildHome'],['map','map','buildMap'],['thames','thames','buildThames'],['havasu','havasu','buildHavasu'],['council','council','buildCouncil'],['tycoon','tycoon','buildTycoon'],['canal','canal','buildCanal'],['chicago','chicago','buildChicago'],['tremont','tremont','buildTremont']]){try{const m=await import(`./sets/${f}.js`);BUILDERS[k]=m[fn]}catch(e){if(!String(e).includes('Failed to fetch'))console.error('set '+k+': '+e)}}
 
 const q=new URLSearchParams(location.search);const slug=q.get('film')||'great-seal';
 const FILM=await (await fetch(`films/${slug}/film.json`)).json();
@@ -20,7 +21,7 @@ const W=FILM.width||1080,H=FILM.height||1920,FPS=FILM.fps||30;
 const WORDS=FILM.words||(await (await fetch(`films/${slug}/${FILM.wordsFile}`)).json()).words;
 await document.fonts.load('800 74px Poppins');await document.fonts.load('700 30px Poppins');await document.fonts.load('800 150px Poppins');await document.fonts.ready;
 const renderer=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});renderer.setPixelRatio(1);renderer.setSize(W,H);
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
+const TOY=FILM.look==='toy';renderer.toneMapping=TOY?THREE.NeutralToneMapping:THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.shadowMap.enabled=true;renderer.localClippingEnabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
 document.getElementById('stage').prepend(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x101018);
@@ -32,6 +33,8 @@ FILM.sets.forEach((sd,i)=>{const o=new THREE.Vector3(...(sd.origin||[i*60,0,0]))
   for(const [pr,lo] of Object.entries(s.lighting)){LIGHTS[sd.id+'|'+pr]=makeLighting(scene,pr,{origin:o,...lo})}});
 // ---- Figuren-Pool ----
 const POOL=[];for(let i=0;i<6;i++){const c=makeCharacter(scene,{name:'a'+i});const b=blob(.7,.28,.5);scene.add(b);c.blob=b;c.show(false);b.visible=false;POOL.push(c)}
+const HAS_TOON=Object.values(FILM.cast).some(c=>c.body==='toon');const TPOOL=[];if(HAS_TOON)for(let i=0;i<6;i++){const c=makeToon(scene,{name:'t'+i});c.blob=POOL[i].blob;c.show(false);TPOOL.push(c)}
+const chFor=(a,i)=>FILM.cast[a.id].body==='toon'?TPOOL[i]:POOL[i];
 // POV-Ebene (an der Kamera)
 scene.add(camera);const povC=document.createElement('canvas');povC.width=W;povC.height=H;const povX=povC.getContext('2d');const povT=new THREE.CanvasTexture(povC);povT.colorSpace=THREE.SRGBColorSpace;
 const povM=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:povT,transparent:true,alphaTest:.5,depthTest:false,depthWrite:false}));povM.renderOrder=999;povM.userData.noAO=true;povM.visible=false;camera.add(povM);
@@ -68,14 +71,15 @@ function camFor(s,t){const c=s.camera,lt=t-s.t0,D=s.t1-s.t0;const u=lt/D;const e
 
 // ---- Figuren je Shot ----
 function lightSide(toL){const right=new THREE.Vector3(1,0,0).applyQuaternion(camera.quaternion);return clamp(right.dot(toL)*1.4,-.9,.9)||.6}
-function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=false});
-  const lt=t-s.t0;(s.actors||[]).forEach((a,i)=>{const ch=POOL[i];const cast=FILM.cast[a.id];const sc=(a.scale||cast.scale||1)*1.15;
-    let pos=V3(a.pos);let walk=null;let wdist=0;
+function toonGain(lig){if(lig._tg!=null)return lig._tg;let Ih=0;lig.G.traverse(o=>{if(o.isHemisphereLight)Ih+=o.intensity});const I=lig.key.intensity;const E=(lig.P.exposure)*((FILM.grade||{}).exposure||1);lig._tg=Math.PI/((I+Ih*.8)*E)*((FILM.grade||{}).toonGain||1);return lig._tg}
+function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=false});TPOOL.forEach(c=>c.show(false));
+  const lt=t-s.t0;(s.actors||[]).forEach((a,i)=>{const ch=chFor(a,i);const cast=FILM.cast[a.id];const sc=(a.scale||cast.scale||1)*1.15;
+    let pos=V3(a.pos);let walk=null;let wdist=0;let walkYaw=null;
     if(a.walk){const [w0,w1]=a.walk.t;const k=clamp((lt-w0)/(w1-w0));const ek=a.walk.ease?E[a.walk.ease](k):k;pos=V3(a.walk.from).lerp(V3(a.walk.to),ek);
       const dist=V3(a.walk.from).distanceTo(V3(a.walk.to))*ek;wdist=dist;const moving=lt>w0&&lt<w1;
       if((moving||a.walk.always)&&!a.walk.ride){const sp=V3(a.walk.to).sub(V3(a.walk.from));const pr=sp.clone().project(camera).x-new THREE.Vector3().project(camera).x;
         const cr=new THREE.Vector3(1,0,0).applyQuaternion(camera.quaternion);const sdir=clamp(cr.dot(sp.clone().normalize())*1.6,-1,1);
-        walk={phase:dist/(.55*sc)*Math.PI,dir:Math.abs(sdir)>.35?sdir:0,amp:1}}}
+        walk={phase:dist/(.55*sc)*Math.PI,dir:Math.abs(sdir)>.35?sdir:0,amp:1};walkYaw=Math.atan2(sp.x,sp.z)}}
     const wp=pos.clone().add(set.origin);
     // Pose (Snap über 4 Frames mit easeOutBack)
     const pk=a.poses||[{at:0,pose:a.pose||'stand'}];let pi=-1;for(let k=0;k<pk.length;k++)if(lt>=pk[k].at)pi=k;pi=Math.max(0,pi);
@@ -92,13 +96,14 @@ function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=
     for(const h of a.hits||[]){const f=(lt-h)*FPS;if(f>=0&&f<2)sq=.86;else if(f>=2&&f<6)sq=lerp(1.08,sq,(f-2)/4)}
     for(const h of a.pops||[]){const f=(lt-h)*FPS;if(f>=0&&f<3)sq=lerp(1,1.14,f/3);else if(f>=3&&f<8)sq=lerp(1.14,sq,E.oback((f-3)/5))}
     const prk=keyAt(a.props,lt);
-    ch.show(true);ch.place(wp,camera,lig.preset==='stage-spot'?lig.key.position.clone().sub(wp).normalize():lig.toLight,sc);
-    const P=lig.P;const isB=cast.body==='blob';if(ch.mat.toneMapped===isB){ch.mat.toneMapped=!isB;ch.mat.needsUpdate=true}
-    ch.mat.color.setRGB(...P.tint.map(v=>v*(isB?(P.blobTint??.62):1)));
+    ch.show(true);let yaw=a.yaw||0;if(a.turn){yaw=a.turn[0].yaw;for(let k=1;k<a.turn.length;k++){const q=a.turn[k];if(lt>=q.at)yaw=lerp(a.turn[k-1].yaw,q.yaw,E.ios(clamp((lt-q.at)/((q.frames||8)/FPS))))}}
+    ch.place(wp,camera,lig.preset==='stage-spot'?lig.key.position.clone().sub(wp).normalize():lig.toLight,sc,{yaw,abs:a.abs,walkYaw:a.faceWalk===false?null:walkYaw});
+    const P=lig.P;const isB=cast.body==='blob';if(!ch.isToon){if(ch.mat.toneMapped===isB){ch.mat.toneMapped=!isB;ch.mat.needsUpdate=true}
+    ch.mat.color.setRGB(...P.tint.map(v=>v*(isB?(P.blobTint??.62):1)))}
     let lie=0;if(a.lie!=null){if(typeof a.lie==='number')lie=a.lie;else{let v=0;for(const k of a.lie){if(lt<k.at)break;const fr=(k.frames||8)/FPS;const u=clamp((lt-k.at)/fr);v=lerp(k.from??v,k.v,E.ios?E.ios(u):u);if(u<1){break}}lie=v}}
     ch.draw({cast,sq,lie,lieDir:a.lieDir,halo:a.halo??set.halo??null,trolley:a.trolley?{dir:a.trolley.dir||1,handle:a.trolley.handle??-1,wheel:wdist/.07}:null,tilt:a.tilt||0,pose,face,walk,sit:a.sit,light:lightSide(lig.toLight),rim:a.rim===false?null:P.rim,
       prop:prk?prk.prop:a.prop,propDir:a.propDir,paintCol:a.paintCol,note:a.note,nope:a.nope&&lt>=a.nope,sitDir:a.sitDir,propRot:prk?prk.rot||0:a.propRot||0,propBehind:a.propBehind,
-      sweat:a.sweat!=null&&lt>=a.sweat?(lt-a.sweat)*FPS:null,sig:a.sig?clamp((lt-a.sig)*3):0,t,thumb:a.thumb&&lt>=a.thumb});
+      sweat:a.sweat!=null&&lt>=a.sweat?(lt-a.sweat)*FPS:null,sig:a.sig?clamp((lt-a.sig)*3):0,t,thumb:a.thumb&&lt>=a.thumb,lean:a.lean||0,armFwd:a.armFwd||0});if(ch.isToon)ch.setGain(toonGain(lig));
     ch.blob.visible=a.blob!==false;ch.blob.position.set(wp.x,set.origin.y+(a.floorY||0)+.006,wp.z);ch.blob.scale.setScalar(sc)})}
 
 // ---- Zustand des Sets zum Zeitpunkt (state + anim) ----
@@ -120,7 +125,7 @@ function renderShot(s,t,extra={}){const set=SETS[s.set];const lig=LIGHTS[s.set+'
   const P=lig.P;const FG=FILM.grade||{};renderer.toneMappingExposure=(s.exposure||P.exposure)*(FG.exposure||1);scene.background=new THREE.Color(P.bg);
   post.bloom.strength=s.bloom??P.bloom;const gu=post.grade.uniforms;const g=P.grade;
   gu.lift.value.set(...g.lift);gu.gain.value.set(...g.gain);gu.sat.value=g.sat*(FG.sat||1);gu.contrast.value=FG.contrast||1;gu.scurve.value=FG.scurve||0;gu.charSat.value=FG.charSat!=null?g.sat*FG.charSat:-1;gu.gamma.value.setScalar(FG.gamma||1);post.ink.uniforms.amt.value=FG.ink||0;gu.warm.value.set(...g.warm);gu.cool.value.set(...g.cool);gu.vig.value=g.vig;
-  post.render();}
+  if(TOY){gu.grain.value=0}post.render();}
 
 // Shot + Übergänge + Bewegungsunschärfe in die 2D-Akkumulation
 function blurPass(fn,n){for(let k=0;k<n;k++){fn(k/n);ac.globalAlpha=1/(k+1);ac.drawImage(renderer.domElement,0,0)}ac.globalAlpha=1}
@@ -173,8 +178,8 @@ window.qa=function(i){const t=i/FPS;const s=shotAt(t);renderShot(s,t);const set=
   const vis=o=>{for(let q=o;q;q=q.parent)if(!q.visible)return false;return true};
   const solid=h=>{const o=h.object,m=o.material;if(!o.isMesh||o.userData.noAO||!vis(o))return false;const ms=Array.isArray(m)?m:[m];return ms.some(x=>x&&!(x.transparent&&x.opacity<.6)&&x.blending!==THREE.AdditiveBlending&&!x.isShaderMaterial)};
   const rc=new THREE.Raycaster();rc.camera=camera;
-  const actors=(s.actors||[]).map((a,k)=>{const ch=POOL[k];const y=ch.mesh.position.y-set.origin.y;
-    const hd=ch.mesh.position.clone().add(new THREE.Vector3(0,(FILM.cast[a.id].body==='blob'?.86*(FILM.cast[a.id].blobH||1)**.5:1.145)*ch.mesh.scale.y,0));const dir=hd.clone().sub(camera.position);const dist=dir.length();rc.set(camera.position,dir.normalize());rc.near=camera.near;rc.far=dist-.25;
+  const actors=(s.actors||[]).map((a,k)=>{const ch=chFor(a,k);const y=ch.mesh.position.y-set.origin.y;
+    const hd=ch.mesh.position.clone().add(new THREE.Vector3(0,(FILM.cast[a.id].body==='blob'||FILM.cast[a.id].body==='toon'?.86*(FILM.cast[a.id].blobH||1)**.5:1.145)*ch.mesh.scale.y,0));const dir=hd.clone().sub(camera.position);const dist=dir.length();rc.set(camera.position,dir.normalize());rc.near=camera.near;rc.far=dist-.25;
     const hit=rc.intersectObject(set.G,true).find(solid);
     return {id:a.id,y:+y.toFixed(3),floor:a.floorY||0,vis:ch.mesh.visible,occluder:hit?(hit.object.name||hit.object.geometry.type)+'@'+hit.distance.toFixed(2):null}});
   // leere Welt: Mittelstrahl muss etwas treffen (außen: Himmel zählt)

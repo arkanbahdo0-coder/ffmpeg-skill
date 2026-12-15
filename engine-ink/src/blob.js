@@ -125,7 +125,7 @@ export function drawBlob(x,s,c,K){
   if(s.thumb){x.lineWidth=13;x.strokeStyle=INK;x.beginPath();x.moveTo(aR[2][0],aR[2][1]);x.lineTo(aR[2][0],aR[2][1]-46);x.stroke()}
 }
 
-function drawBlobFace(x,f,cx,cy,BW,c,K){
+export function drawBlobFace(x,f,cx,cy,BW,c,K){
   const r=BW*.112, ex=BW*.152, look=f.look||0, e=f.eyes||'dot', b=f.brows||'flat';
   const lid=c.lid||c.color;
   // Schnauze (Pavian) unter den Augen

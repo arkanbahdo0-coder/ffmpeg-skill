@@ -1,0 +1,940 @@
+{
+"tempo": 1.05,
+"words": [
+{
+"text": "In",
+"start": 0.0,
+"end": 0.155
+},
+{
+"text": "1861,",
+"start": 0.254,
+"end": 1.61
+},
+{
+"text": "a",
+"start": 1.632,
+"end": 1.72
+},
+{
+"text": "guest",
+"start": 1.819,
+"end": 2.152
+},
+{
+"text": "at",
+"start": 2.207,
+"end": 2.262
+},
+{
+"text": "a",
+"start": 2.296,
+"end": 2.328
+},
+{
+"text": "Chicago",
+"start": 2.361,
+"end": 2.948
+},
+{
+"text": "hotel",
+"start": 3.036,
+"end": 3.544
+},
+{
+"text": "noticed",
+"start": 3.702,
+"end": 4.09
+},
+{
+"text": "something",
+"start": 4.157,
+"end": 4.555
+},
+{
+"text": "odd.",
+"start": 4.655,
+"end": 5.24
+},
+{
+"text": "Every",
+"start": 5.462,
+"end": 5.716
+},
+{
+"text": "morning,",
+"start": 5.783,
+"end": 6.136
+},
+{
+"text": "the",
+"start": 6.158,
+"end": 6.236
+},
+{
+"text": "front",
+"start": 6.302,
+"end": 6.534
+},
+{
+"text": "steps",
+"start": 6.589,
+"end": 6.866
+},
+{
+"text": "were",
+"start": 6.889,
+"end": 6.999
+},
+{
+"text": "a",
+"start": 7.032,
+"end": 7.054
+},
+{
+"text": "little",
+"start": 7.088,
+"end": 7.275
+},
+{
+"text": "steeper.",
+"start": 7.297,
+"end": 7.884
+},
+{
+"text": "When",
+"start": 7.957,
+"end": 8.156
+},
+{
+"text": "he",
+"start": 8.212,
+"end": 8.268
+},
+{
+"text": "checked",
+"start": 8.334,
+"end": 8.665
+},
+{
+"text": "out,",
+"start": 8.721,
+"end": 8.942
+},
+{
+"text": "the",
+"start": 8.975,
+"end": 9.053
+},
+{
+"text": "windows",
+"start": 9.13,
+"end": 9.55
+},
+{
+"text": "were",
+"start": 9.583,
+"end": 9.705
+},
+{
+"text": "above",
+"start": 9.738,
+"end": 9.97
+},
+{
+"text": "his",
+"start": 9.993,
+"end": 10.081
+},
+{
+"text": "head.",
+"start": 10.136,
+"end": 10.567
+},
+{
+"text": "Nobody",
+"start": 10.841,
+"end": 11.305
+},
+{
+"text": "had",
+"start": 11.339,
+"end": 11.427
+},
+{
+"text": "touched",
+"start": 11.461,
+"end": 11.692
+},
+{
+"text": "the",
+"start": 11.715,
+"end": 11.781
+},
+{
+"text": "stairs.",
+"start": 11.803,
+"end": 12.367
+},
+{
+"text": "The",
+"start": 12.555,
+"end": 12.721
+},
+{
+"text": "whole",
+"start": 12.798,
+"end": 13.163
+},
+{
+"text": "hotel",
+"start": 13.229,
+"end": 13.716
+},
+{
+"text": "was",
+"start": 13.794,
+"end": 13.926
+},
+{
+"text": "rising,",
+"start": 14.059,
+"end": 14.589
+},
+{
+"text": "with",
+"start": 14.612,
+"end": 14.766
+},
+{
+"text": "him",
+"start": 14.833,
+"end": 15.021
+},
+{
+"text": "inside.",
+"start": 15.076,
+"end": 15.806
+},
+{
+"text": "Chicago",
+"start": 15.997,
+"end": 16.626
+},
+{
+"text": "was",
+"start": 16.693,
+"end": 16.814
+},
+{
+"text": "built",
+"start": 16.892,
+"end": 17.146
+},
+{
+"text": "on",
+"start": 17.201,
+"end": 17.267
+},
+{
+"text": "a",
+"start": 17.323,
+"end": 17.345
+},
+{
+"text": "swamp.",
+"start": 17.434,
+"end": 18.124
+},
+{
+"text": "The",
+"start": 18.158,
+"end": 18.302
+},
+{
+"text": "streets",
+"start": 18.357,
+"end": 18.755
+},
+{
+"text": "were",
+"start": 18.787,
+"end": 18.931
+},
+{
+"text": "rivers",
+"start": 19.064,
+"end": 19.429
+},
+{
+"text": "of",
+"start": 19.484,
+"end": 19.54
+},
+{
+"text": "mud,",
+"start": 19.639,
+"end": 20.039
+},
+{
+"text": "and",
+"start": 20.039,
+"end": 20.185
+},
+{
+"text": "cholera",
+"start": 20.264,
+"end": 20.816
+},
+{
+"text": "killed",
+"start": 20.883,
+"end": 21.192
+},
+{
+"text": "six",
+"start": 21.281,
+"end": 21.612
+},
+{
+"text": "in",
+"start": 21.689,
+"end": 21.767
+},
+{
+"text": "every",
+"start": 21.805,
+"end": 22.159
+},
+{
+"text": "hundred",
+"start": 22.236,
+"end": 22.579
+},
+{
+"text": "people.",
+"start": 22.634,
+"end": 23.238
+},
+{
+"text": "So",
+"start": 23.397,
+"end": 23.541
+},
+{
+"text": "the",
+"start": 23.596,
+"end": 23.662
+},
+{
+"text": "city",
+"start": 23.695,
+"end": 23.894
+},
+{
+"text": "decided",
+"start": 23.949,
+"end": 24.337
+},
+{
+"text": "to",
+"start": 24.37,
+"end": 24.414
+},
+{
+"text": "lift",
+"start": 24.546,
+"end": 24.778
+},
+{
+"text": "itself",
+"start": 24.833,
+"end": 25.199
+},
+{
+"text": "out",
+"start": 25.276,
+"end": 25.442
+},
+{
+"text": "of",
+"start": 25.464,
+"end": 25.508
+},
+{
+"text": "the",
+"start": 25.53,
+"end": 25.597
+},
+{
+"text": "mud.",
+"start": 25.629,
+"end": 26.102
+},
+{
+"text": "Sewers",
+"start": 26.321,
+"end": 26.829
+},
+{
+"text": "were",
+"start": 26.863,
+"end": 26.995
+},
+{
+"text": "laid",
+"start": 27.05,
+"end": 27.272
+},
+{
+"text": "on",
+"start": 27.306,
+"end": 27.361
+},
+{
+"text": "the",
+"start": 27.393,
+"end": 27.46
+},
+{
+"text": "streets,",
+"start": 27.493,
+"end": 27.99
+},
+{
+"text": "then",
+"start": 28.013,
+"end": 28.168
+},
+{
+"text": "buried",
+"start": 28.245,
+"end": 28.621
+},
+{
+"text": "in",
+"start": 28.654,
+"end": 28.709
+},
+{
+"text": "fresh",
+"start": 28.842,
+"end": 29.207
+},
+{
+"text": "dirt.",
+"start": 29.285,
+"end": 29.768
+},
+{
+"text": "Now",
+"start": 29.873,
+"end": 30.083
+},
+{
+"text": "the",
+"start": 30.149,
+"end": 30.216
+},
+{
+"text": "buildings",
+"start": 30.271,
+"end": 30.657
+},
+{
+"text": "sat",
+"start": 30.724,
+"end": 31.012
+},
+{
+"text": "below",
+"start": 31.078,
+"end": 31.321
+},
+{
+"text": "the",
+"start": 31.388,
+"end": 31.454
+},
+{
+"text": "road.",
+"start": 31.52,
+"end": 32.04
+},
+{
+"text": "The",
+"start": 32.171,
+"end": 32.304
+},
+{
+"text": "Tremont",
+"start": 32.359,
+"end": 32.724
+},
+{
+"text": "House",
+"start": 32.779,
+"end": 33.011
+},
+{
+"text": "was",
+"start": 33.045,
+"end": 33.166
+},
+{
+"text": "six",
+"start": 33.232,
+"end": 33.453
+},
+{
+"text": "floors",
+"start": 33.52,
+"end": 33.841
+},
+{
+"text": "of",
+"start": 33.896,
+"end": 33.951
+},
+{
+"text": "solid",
+"start": 34.029,
+"end": 34.427
+},
+{
+"text": "brick.",
+"start": 34.482,
+"end": 34.948
+},
+{
+"text": "George",
+"start": 35.071,
+"end": 35.392
+},
+{
+"text": "Pullman",
+"start": 35.426,
+"end": 35.791
+},
+{
+"text": "promised",
+"start": 35.856,
+"end": 36.222
+},
+{
+"text": "to",
+"start": 36.244,
+"end": 36.299
+},
+{
+"text": "lift",
+"start": 36.388,
+"end": 36.631
+},
+{
+"text": "it",
+"start": 36.697,
+"end": 36.763
+},
+{
+"text": "without",
+"start": 36.819,
+"end": 37.117
+},
+{
+"text": "breaking",
+"start": 37.172,
+"end": 37.582
+},
+{
+"text": "a",
+"start": 37.659,
+"end": 37.692
+},
+{
+"text": "single",
+"start": 37.825,
+"end": 38.3
+},
+{
+"text": "pane",
+"start": 38.339,
+"end": 38.629
+},
+{
+"text": "of",
+"start": 38.662,
+"end": 38.706
+},
+{
+"text": "glass.",
+"start": 38.784,
+"end": 39.492
+},
+{
+"text": "You",
+"start": 39.718,
+"end": 39.829
+},
+{
+"text": "see,",
+"start": 39.884,
+"end": 40.028
+},
+{
+"text": "he",
+"start": 40.051,
+"end": 40.095
+},
+{
+"text": "didn't",
+"start": 40.128,
+"end": 40.315
+},
+{
+"text": "use",
+"start": 40.371,
+"end": 40.57
+},
+{
+"text": "one",
+"start": 40.648,
+"end": 41.013
+},
+{
+"text": "giant",
+"start": 41.101,
+"end": 41.476
+},
+{
+"text": "machine.",
+"start": 41.532,
+"end": 42.227
+},
+{
+"text": "He",
+"start": 42.547,
+"end": 42.669
+},
+{
+"text": "used",
+"start": 42.736,
+"end": 42.957
+},
+{
+"text": "five",
+"start": 43.022,
+"end": 43.355
+},
+{
+"text": "hundred",
+"start": 43.377,
+"end": 43.664
+},
+{
+"text": "men",
+"start": 43.719,
+"end": 43.962
+},
+{
+"text": "and",
+"start": 44.017,
+"end": 44.096
+},
+{
+"text": "a",
+"start": 44.151,
+"end": 44.173
+},
+{
+"text": "forest",
+"start": 44.272,
+"end": 44.715
+},
+{
+"text": "of",
+"start": 44.77,
+"end": 44.825
+},
+{
+"text": "jackscrews.",
+"start": 44.902,
+"end": 45.876
+},
+{
+"text": "On",
+"start": 46.401,
+"end": 46.555
+},
+{
+"text": "a",
+"start": 46.588,
+"end": 46.61
+},
+{
+"text": "signal,",
+"start": 46.666,
+"end": 47.096
+},
+{
+"text": "every",
+"start": 47.12,
+"end": 47.407
+},
+{
+"text": "man",
+"start": 47.473,
+"end": 47.662
+},
+{
+"text": "gave",
+"start": 47.727,
+"end": 47.927
+},
+{
+"text": "his",
+"start": 47.96,
+"end": 48.048
+},
+{
+"text": "screws",
+"start": 48.082,
+"end": 48.49
+},
+{
+"text": "a",
+"start": 48.557,
+"end": 48.59
+},
+{
+"text": "half",
+"start": 48.679,
+"end": 48.911
+},
+{
+"text": "turn.",
+"start": 48.977,
+"end": 49.49
+},
+{
+"text": "The",
+"start": 49.523,
+"end": 49.655
+},
+{
+"text": "hotel",
+"start": 49.722,
+"end": 50.153
+},
+{
+"text": "rose",
+"start": 50.286,
+"end": 50.551
+},
+{
+"text": "a",
+"start": 50.585,
+"end": 50.617
+},
+{
+"text": "hair.",
+"start": 50.684,
+"end": 51.159
+},
+{
+"text": "Then",
+"start": 51.58,
+"end": 51.802
+},
+{
+"text": "again.",
+"start": 51.857,
+"end": 52.432
+},
+{
+"text": "And",
+"start": 52.824,
+"end": 53.023
+},
+{
+"text": "again.",
+"start": 53.09,
+"end": 53.709
+},
+{
+"text": "Upstairs,",
+"start": 53.913,
+"end": 54.41
+},
+{
+"text": "guests",
+"start": 54.465,
+"end": 54.808
+},
+{
+"text": "ate",
+"start": 54.863,
+"end": 55.041
+},
+{
+"text": "breakfast",
+"start": 55.074,
+"end": 55.479
+},
+{
+"text": "and",
+"start": 55.534,
+"end": 55.601
+},
+{
+"text": "paid",
+"start": 55.656,
+"end": 55.822
+},
+{
+"text": "their",
+"start": 55.855,
+"end": 55.965
+},
+{
+"text": "bills.",
+"start": 55.999,
+"end": 56.485
+},
+{
+"text": "Days",
+"start": 56.542,
+"end": 56.807
+},
+{
+"text": "later,",
+"start": 56.862,
+"end": 57.128
+},
+{
+"text": "the",
+"start": 57.15,
+"end": 57.216
+},
+{
+"text": "hotel",
+"start": 57.282,
+"end": 57.614
+},
+{
+"text": "stood",
+"start": 57.67,
+"end": 57.902
+},
+{
+"text": "six",
+"start": 57.968,
+"end": 58.189
+},
+{
+"text": "feet",
+"start": 58.255,
+"end": 58.444
+},
+{
+"text": "higher,",
+"start": 58.499,
+"end": 58.853
+},
+{
+"text": "level",
+"start": 58.908,
+"end": 59.185
+},
+{
+"text": "with",
+"start": 59.218,
+"end": 59.329
+},
+{
+"text": "the",
+"start": 59.351,
+"end": 59.417
+},
+{
+"text": "new",
+"start": 59.45,
+"end": 59.55
+},
+{
+"text": "street.",
+"start": 59.615,
+"end": 60.157
+},
+{
+"text": "The",
+"start": 60.7,
+"end": 60.833
+},
+{
+"text": "guest",
+"start": 60.899,
+"end": 61.165
+},
+{
+"text": "was",
+"start": 61.199,
+"end": 61.319
+},
+{
+"text": "right",
+"start": 61.453,
+"end": 61.652
+},
+{
+"text": "about",
+"start": 61.684,
+"end": 61.851
+},
+{
+"text": "the",
+"start": 61.873,
+"end": 61.939
+},
+{
+"text": "steps.",
+"start": 61.961,
+"end": 62.514
+},
+{
+"text": "He",
+"start": 62.61,
+"end": 62.699
+},
+{
+"text": "just",
+"start": 62.764,
+"end": 62.898
+},
+{
+"text": "never",
+"start": 62.986,
+"end": 63.229
+},
+{
+"text": "felt",
+"start": 63.296,
+"end": 63.487
+},
+{
+"text": "the",
+"start": 63.519,
+"end": 63.585
+},
+{
+"text": "hotel",
+"start": 63.64,
+"end": 63.972
+},
+{
+"text": "move.",
+"start": 64.049,
+"end": 64.37
+}
+]
+}
