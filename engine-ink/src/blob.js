@@ -84,7 +84,7 @@ export function drawBlob(x,s,c,K){
   if(s.lie){x.save();x.translate(fx,cy);x.rotate(-(s.lieDir||-1)*s.lie*Math.PI/2*.8);x.translate(-fx,-cy)}
   drawBlobFace(x,s.face||{},fx,cy+(T?-BH*.07:0),BW,c,K);if(s.lie)x.restore();
   // ---- Schal (Hauptfigur, immer sichtbar) ----
-  if(ex.scarf&&T){const y0=top+BH*.445,th=BW*.15;const a0=hw(y0)+14,a1=hw(y0+th)+14;const k=BW/850;
+  if(ex.scarf&&T){const y0=top+BH*.49,th=BW*.17;const a0=hw(y0)+14,a1=hw(y0+th)+14;const k=BW/850;
     const sp=new Path2D();sp.moveTo(FX-a0,y0);sp.quadraticCurveTo(FX,y0+BH*.09,FX+a0,y0-BH*.01);sp.lineTo(FX+a1,y0+th);sp.quadraticCurveTo(FX,y0+th+BH*.1,FX-a1,y0+th*.8);sp.closePath();
     x.fillStyle=ex.scarf;x.fill(sp);x.save();x.clip(sp);x.fillStyle='rgba(150,80,0,.16)';x.fillRect(FX-a1-10,y0+th*.7,a1*2+20,BH*.2);x.restore();x.lineWidth=8;x.strokeStyle=INK;x.stroke(sp);
     // hinterer kurzer Zipfel + ein breites hängendes Ende mit Fransen (rechts)
@@ -182,7 +182,7 @@ export function drawBlobFace(x,f,cx,cy,BW,c,K){
 
 // Gesicht im Zielbild-Stil: immer runde Augen mit großen schwarzen Pupillen (nach oben), dicke schräge Balken-Brauen, kleiner dünner Mund.
 function drawTargetFace(x,f,cx,cy,BW,c,K){
-  const rx=BW*.148,ry=BW*.138,ex=BW*.168,e=f.eyes||'dot';let b=f.brows||'flat';const look=f.look||0;
+  const rx=BW*.17,ry=BW*.158,ex=BW*.19,e=f.eyes||'dot';let b=f.brows||'flat';const look=f.look||0;
   const map={flat:'det',raised:'raised',worried:'worried',angry:'angry',oneup:'oneup'};b=map[b]||'det';if(e==='happy'&&b==='det')b='raised';
   const k=BW/850;
   for(const sd of [-1,1]){const ox=cx+sd*ex,oy=cy+(sd<0?BW*.012:0);const big=e==='wide'?1.12:1;const sq=e==='squint'?.62:1;
@@ -203,7 +203,7 @@ function drawTargetFace(x,f,cx,cy,BW,c,K){
     else if(b==='oneup'){if(sd>0){x.moveTo(bx-l,by-ry*.35);x.quadraticCurveTo(bx,by-ry*.7,bx+l,by-ry*.4)}else{x.moveTo(bx-l,by+ry*.2);x.lineTo(bx+l,by+ry*.05)}}
     x.stroke()}
   // Mund: klein, dünn
-  const my=cy+ry*1.3;const mo=f.mouth||'line';
+  const my=cy+ry*1.22;const mo=f.mouth||'line';
   x.save();x.translate(cx+BW*.02,my);x.scale(BW/720,BW/720);
   if(mo==='line'){x.lineWidth=8;x.strokeStyle=INK;x.lineCap='round';x.beginPath();x.moveTo(-34,10);x.quadraticCurveTo(0,-14,34,10);x.stroke()}
   else K.drawMouth(x,mo,0);x.restore();

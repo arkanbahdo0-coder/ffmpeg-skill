@@ -155,7 +155,7 @@ const EXTRA_COLS=['#7f9a8c','#a08a74','#8c86a6','#b09070','#6f8fa8','#a6787a','#
 // die sich pro Bild zur Kamera drehen. Gleiche Schnittstelle wie die 3D-Menge (g, body, legs, update).
 const FLAT_CACHE=new Map();
 function flatTex(key,cast,pose){if(FLAT_CACHE.has(key))return FLAT_CACHE.get(key);
-  const big=document.createElement('canvas');big.width=CW;big.height=CH;drawChar(big.getContext('2d'),{cast,pose:POSES[pose]||POSES.stand,t:0,light:.6,face:{}});
+  const big=document.createElement('canvas');big.width=CW;big.height=CH;drawChar(big.getContext('2d'),{cast,pose:POSES[pose]||POSES.stand,t:0,light:.6,face:cast.face||{}});
   const c=document.createElement('canvas');c.width=CW/2;c.height=CH/2;c.getContext('2d').drawImage(big,0,0,c.width,c.height);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;FLAT_CACHE.set(key,t);return t}
 const FLAT_COLS=['#e07a5f','#8c7fd0','#5fa8d3','#e8b04b','#7fb069','#d4848f','#6c8ea0','#c98c5a','#9a7fb0','#5fb3a0'];
@@ -165,8 +165,9 @@ function crowdFlat(G,spots,{seed=31,hats=.35,scale=1}={}){const r=rng(seed);cons
   const POSE=['stand','stand','hip','talk','stand','think'];
   for(const sp of spots){const [x,z,ry=null,opt={}]=sp;const ci=Math.floor(r()*FLAT_COLS.length);const col=opt.col||FLAT_COLS[ci];const s=(opt.s||1)*scale*(.9+r()*.2);
     const hi=r()<hats&&!opt.noHat?Math.floor(r()*HATS.length):-1;const pi=Math.floor(r()*POSE.length);const bh=.86+r()*.18;
-    const cast={body:'blob',style:'target',color:col,legs:.79,blobW:.9,blobH:bh,tuft:hi<0&&r()<.5,hat:hi<0?null:HATS[hi]};
-    const key=[col,hi,POSE[pi],bh.toFixed(2),cast.tuft].join('|');
+    const FACES=[{brows:'raised',mouth:'smile'},{brows:'raised',mouth:'line'},{brows:'flat',mouth:'line'},{brows:'raised',mouth:'grin'}];const fi=Math.floor(r()*FACES.length);
+    const cast={body:'blob',style:'target',color:col,legs:.79,blobW:.9,blobH:bh,tuft:hi<0&&r()<.5,hat:hi<0?null:HATS[hi],face:FACES[fi]};
+    const key=[col,hi,POSE[pi],bh.toFixed(2),cast.tuft,fi].join('|');
     const m=new THREE.MeshBasicMaterial({map:flatTex(key,cast,POSE[pi]),alphaTest:.5,toneMapped:false});m.userData.blobToneMap=true;
     const g=new THREE.Group();g.position.set(x,opt.y||0,z);g.scale.setScalar(s*.92);G.add(g);
     const body=new THREE.Group();body.position.y=.34;g.add(body);
