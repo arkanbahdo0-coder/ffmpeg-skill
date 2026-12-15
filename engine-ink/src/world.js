@@ -53,10 +53,10 @@ export function brickMat({base='#b4563d',mortar='#c99d82',seed=3,tile=1.6,cols=8
     for(let j=0;j<rows;j++)for(let i=-1;i<=cols;i++){const ox=(j%2)*bw/2;x.fillStyle=vary(base,r,soft);const X=i*bw+ox+g/2,Y=j*bh+g/2;x.beginPath();x.roundRect(X,Y,bw-g,bh-g,g*.6);x.fill();
       x.fillStyle='rgba(255,255,255,.05)';x.fillRect(X+2,Y+1,bw-g-4,(bh-g)*.3)}},{repeat:[w,h]});
   return MC[k]=std(t)}
-export function plankMat({base='#a7744a',seed=4,tile=1.6,planks=8,vertical=false}={}){const w=1/tile,h=1/tile;const k='pl'+[base,seed,tile,planks,vertical].join();if(MC[k])return MC[k];const r=rng(seed);
+export function plankMat({base='#a7744a',seed=4,tile=1.6,planks=8,vertical=false,seam=.72,seamW=3}={}){const w=1/tile,h=1/tile;const k='pl'+[base,seed,tile,planks,vertical,seam,seamW].join();if(MC[k])return MC[k];const r=rng(seed);
   const t=tex(1024,1024,(x,W,H)=>{const pw=W/planks;for(let i=0;i<planks;i++){const c=vary(base,r,.08);x.fillStyle=c;x.fillRect(i*pw,0,pw,H);
       x.strokeStyle=hex(c,.88);x.globalAlpha=.35;x.lineWidth=2;for(let g=0;g<5;g++){const gx=i*pw+pw*(.15+r()*.7);x.beginPath();x.moveTo(gx,0);for(let y=0;y<=H;y+=64)x.lineTo(gx+Math.sin(y*.01+g)*4,y);x.stroke()}x.globalAlpha=1;
-      x.fillStyle=hex(c,.72);x.fillRect(i*pw,0,3,H);const cut=r()*H;x.fillRect(i*pw,cut,pw,3)}},{repeat:[w,h]});
+      x.fillStyle=hex(c,seam);x.fillRect(i*pw,0,seamW,H);const cut=r()*H;x.fillRect(i*pw,cut,pw,seamW)}},{repeat:[w,h]});
   if(vertical){t.rotation=0}else{t.rotation=Math.PI/2}
   return MC[k]=std(t,{rough:.8})}
 export function earthMat({base='#8b6a48',wet='#6e5238',seed=6,tile=8,puddles=.0,ruts=false}={}){const w=1/tile,h=1/tile;const k='ea'+[base,wet,seed,tile,puddles,ruts].join();if(MC[k])return MC[k];const r=rng(seed);
@@ -122,11 +122,11 @@ export function flag(G,x,y,z,{col='#e2574c',col2='#f4efe6',h=1.6}={}){const g=ne
 
 // ---------- Häuserzeile (bis zum Horizont) ----------
 // Fassaden mit Fensterreihen, Gesimsen, Dächern; Farben aus Palette; Läden mit Schildern im Erdgeschoss.
-export function houseRow(G,{x0,x1,z,face=1,y=0,seed=21,depth=6,minF=2,maxF=4,floorH=2.1,signs=[],pal=['#b4563d','#c46a4a','#9c4a38','#d8c3a0','#8f9aa6','#c89a5c']}={}){
+export function houseRow(G,{x0,x1,z,face=1,y=0,seed=21,depth=6,minF=2,maxF=4,floorH=2.1,signs=[],pal=['#b4563d','#c46a4a','#9c4a38','#d8c3a0','#8f9aa6','#c89a5c'],plankOpt={}}={}){
   const r=rng(seed);let x=x0;const out=[];let si=0;
   while(x<x1){const w=3+r()*3.5;const fl=minF+Math.floor(r()*(maxF-minF+1));const H=fl*floorH+.6;const col=pal[Math.floor(r()*pal.length)];
     const g=new THREE.Group();g.position.set(x+w/2,y,z);g.rotation.y=face>0?0:Math.PI;G.add(g);
-    const isBrick=!['#d8c3a0','#8f9aa6'].includes(col);const wall=isBrick?brickMat({base:col,mortar:hex(col,1.18),seed:Math.floor(r()*99)}):plankMat({base:col,seed:Math.floor(r()*99),planks:10,vertical:false,tile:2});
+    const isBrick=!['#d8c3a0','#8f9aa6'].includes(col);const wall=isBrick?brickMat({base:col,mortar:hex(col,1.18),seed:Math.floor(r()*99)}):plankMat({base:col,seed:Math.floor(r()*99),planks:10,vertical:false,tile:2,...plankOpt});
     put(g,rbox(w-.06,H,depth,wall,.02),0,H/2,-depth/2);
     const trim=flat('#efe6d6',{rough:.8});put(g,rbox(w,.18,.2,trim,.02),0,H-.1,.05);put(g,rbox(w,.12,.12,trim,.02),0,floorH+.05,.03);
     // Fenster

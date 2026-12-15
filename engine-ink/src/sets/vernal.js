@@ -69,22 +69,23 @@ export function buildVernal(scene,origin,opts={}){
   mountains(G,{R:150,seed:3,n:11,arc:[Math.PI*.55,Math.PI*1.45],h:[26,48]});
   mountains(G,{R:175,seed:4,n:8,arc:[-Math.PI*.35,Math.PI*.35],h:[16,28],col:'#93a3b8',snow:false});
   const ground=new THREE.Mesh(boxUV(new THREE.PlaneGeometry(260,260).rotateX(-Math.PI/2)),earthMat({base:'#a8b06e',wet:'#97a060',seed:3,tile:10}));ground.position.y=-.06;ground.receiveShadow=true;G.add(ground);
-  const town=new THREE.Mesh(boxUV(new THREE.PlaneGeometry(110,40).rotateX(-Math.PI/2)),earthMat({base:'#c4a77c',wet:'#b0936a',seed:4,tile:8}));town.position.y=-.03;town.receiveShadow=true;G.add(town);
-  const road=new THREE.Mesh(boxUV(new THREE.PlaneGeometry(110,8).rotateX(-Math.PI/2)),earthMat({base:'#c09c6c',wet:'#a8885e',seed:5,tile:6,ruts:true}));road.position.y=.005;road.receiveShadow=true;G.add(road);
-  const walkM=plankMat({base:'#b08456',seed:10,planks:10,tile:2.5});
+  const town=new THREE.Mesh(boxUV(new THREE.PlaneGeometry(110,40).rotateX(-Math.PI/2)),earthMat({base:'#c4a77c',wet:'#b0936a',seed:4,tile:4}));town.position.y=-.03;town.receiveShadow=true;G.add(town);
+  const road=new THREE.Mesh(boxUV(new THREE.PlaneGeometry(110,8).rotateX(-Math.PI/2)),earthMat({base:'#c09c6c',wet:'#a8885e',seed:5,tile:3.5,ruts:true}));road.position.y=.005;road.receiveShadow=true;G.add(road);
+  const walkM=plankMat({base:'#b08456',seed:10,planks:10,tile:1.6,seam:.55,seamW:6});
   put(G,rbox(110,.12,2.2,walkM,.01),0,.06,-5.1);put(G,rbox(110,.12,2.2,walkM,.01),0,.06,5.1);
   const PAL=['#c9a06a','#a6744a','#d8c3a0','#8fa0a6','#b98a5a','#c46a4a','#9c5a3a'];
-  houseRow(G,{x0:-55,x1:-5.2,z:-6.2,face:1,seed:31,minF:1,maxF:2,floorH:2.6,pal:PAL,signs:['GENERAL STORE','HARDWARE','HOTEL','DRUGS','BARBER','LIVERY','FEED','SADDLES','BAKERY','DRY GOODS','LAND OFFICE','TINSMITH']});
-  houseRow(G,{x0:5.2,x1:55,z:-6.2,face:1,seed:32,minF:1,maxF:2,floorH:2.6,pal:PAL,signs:['NEWS','BOOTS','GROCER','CAFE','TAILOR','LUMBER','HATS','SEEDS','WAGONS','DENTIST','CLOCKS']});
-  houseRow(G,{x0:-55,x1:-4.2,z:6.2,face:-1,seed:33,minF:1,maxF:2,floorH:2.6,pal:PAL,signs:['TELEGRAPH','MEAT MARKET','JAIL','COURT HOUSE','SCHOOL','BLACKSMITH','CANDY','PHOTOS','INN','SHOES','COFFEE','PAINT']});
-  houseRow(G,{x0:4.2,x1:55,z:6.2,face:-1,seed:34,minF:1,maxF:2,floorH:2.6,pal:PAL,signs:['BOOKS','CHEMIST','QUILTS','FURS','LAMPS','CHINA','TOOLS','HARNESS','POTTERY','SOAP','MAPS']});
+  houseRow(G,{x0:-55,x1:-5.2,z:-6.2,face:1,seed:31,minF:1,maxF:2,floorH:2.6,pal:PAL,plankOpt:{planks:14,tile:1.4,seam:.5,seamW:7},signs:['GENERAL STORE','HARDWARE','HOTEL','DRUGS','BARBER','LIVERY','FEED','SADDLES','BAKERY','DRY GOODS','LAND OFFICE','TINSMITH']});
+  houseRow(G,{x0:5.2,x1:55,z:-6.2,face:1,seed:32,minF:1,maxF:2,floorH:2.6,pal:PAL,plankOpt:{planks:14,tile:1.4,seam:.5,seamW:7},signs:['NEWS','BOOTS','GROCER','CAFE','TAILOR','LUMBER','HATS','SEEDS','WAGONS','DENTIST','CLOCKS']});
+  houseRow(G,{x0:-55,x1:-4.2,z:6.2,face:-1,seed:33,minF:1,maxF:2,floorH:2.6,pal:PAL,plankOpt:{planks:14,tile:1.4,seam:.5,seamW:7},signs:['TELEGRAPH','MEAT MARKET','JAIL','COURT HOUSE','SCHOOL','BLACKSMITH','CANDY','PHOTOS','INN','SHOES','COFFEE','PAINT']});
+  houseRow(G,{x0:4.2,x1:55,z:6.2,face:-1,seed:34,minF:1,maxF:2,floorH:2.6,pal:PAL,plankOpt:{planks:14,tile:1.4,seam:.5,seamW:7},signs:['BOOKS','CHEMIST','QUILTS','FURS','LAMPS','CHINA','TOOLS','HARNESS','POTTERY','SOAP','MAPS']});
   for(const [z,sd] of [[16,1],[-18,-1],[26,1],[-28,-1]]){const rr=rng(z+77);for(let x=-50;x<50;x+=4+rr()*5){if(rr()<.35){pine(G,x,z+(rr()-.5)*4,{s:1.2+rr()*.8,seed:Math.floor(rr()*99)});continue}const h=2.5+rr()*3;put(G,rbox(3+rr()*2,h,4,plankMat({base:PAL[Math.floor(rr()*PAL.length)],seed:Math.floor(rr()*40),planks:8,tile:2}),.03),x,h/2,z)}}
+  houseRow(G,{x0:-7,x1:7,z:-17,face:1,seed:36,minF:1,maxF:2,floorH:2.6,pal:PAL,plankOpt:{planks:14,tile:1.4,seam:.5,seamW:7},signs:['STABLES','SCHOOL','MILL']});   // Hinterhof hinter dem Bauplatz
   for(let x=-50;x<=50;x+=8){if(Math.abs(x)>5){lamp(G,x,-3.9);lamp(G,x+4,3.9)}}
   for(const x of [-26,-14,18,30])tree(G,x,-8.5+(x%3),{seed:x+50,s:1.2,col:'#7aa652'});
   barrel(G,-6,-4.4);barrel(G,-6.5,-4.6,{ry:1});crate(G,7,4.5,{s:.5});barrel(G,9,4.6);
   // ---- Bank of Vernal ----
   const {BZ,BW,BH}=VE;const B=new THREE.Group();G.add(B);
-  const wood=plankMat({base:'#c9a06a',seed:41,planks:10,tile:2});const frame=new THREE.Group();B.add(frame);
+  const wood=plankMat({base:'#c9a06a',seed:41,planks:14,tile:1.6,seam:.55,seamW:6});const frame=new THREE.Group();B.add(frame);
   put(frame,rbox(BW,BH,9,wood,.02),0,BH/2,BZ-4.6);put(frame,rbox(BW+.5,.4,9.6,flat('#8a6a50'),.03),0,BH+.2,BZ-4.6);
   const found=rbox(BW+.4,.3,.5,stoneMat({base:'#cfc2ad',seed:42}),.02);put(B,found,0,.15,BZ+.1);
   // Ziegelfront als Instanzen (Reihe für Reihe), Öffnungen für Tür und Fenster
@@ -104,13 +105,18 @@ export function buildVernal(scene,origin,opts={}){
   const lumber=new THREE.Group();LOT.add(lumber);for(let k=0;k<6;k++)put(lumber,rbox(3,.12,.2,plankMat({base:'#c9a06a',seed:k}),.01),-1.5,.06+k*.12,-8+(k%2)*.22);
   // ---- Post Office (Süd, Blick nach -z) ----
   const PO=new THREE.Group();G.add(PO);const PZ=VE.PZ;const poW=7;
-  put(PO,rbox(poW,3.4,6,plankMat({base:'#d8c3a0',seed:51,planks:12,tile:2}),.02),0,1.7,PZ+3);
-  put(PO,rbox(poW+.3,1.0,.3,plankMat({base:'#d8c3a0',seed:52,planks:6,tile:2}),.02),0,3.9,PZ+.1);   // falsche Front
-  put(PO,rbox(poW+.6,.12,2.2,plankMat({base:'#9a6a40',seed:53,planks:8,tile:2}),.02),0,.24,PZ-1.0);  // Veranda
+  put(PO,rbox(poW,3.4,6,plankMat({base:'#d8c3a0',seed:51,planks:16,tile:1.4,seam:.5,seamW:7}),.02),0,1.7,PZ+3);
+  put(PO,rbox(poW+.3,1.0,.3,plankMat({base:'#d8c3a0',seed:52,planks:8,tile:1.4,seam:.5,seamW:7}),.02),0,3.9,PZ+.1);   // falsche Front
+  put(PO,rbox(poW+.6,.12,2.2,plankMat({base:'#9a6a40',seed:53,planks:12,tile:1.4,seam:.5,seamW:7}),.02),0,.24,PZ-1.0);  // Veranda
   const proof=put(PO,rbox(poW+.8,.1,2.4,flat('#7a4a2c'),.02),0,3.0,PZ-1.0);proof.castShadow=false;for(const x of [-3.6,3.6])put(PO,cylm(.06,.06,2.8,flat('#efe6d3'),8),x,1.6,PZ-2.05);
   const poSign=signPlane([['POST OFFICE',.6,.55]],{w:4,h:.62,bg:'#8b1e1e',fg:'#f6e7c8',border:'#f6e7c8'});poSign.position.set(0,3.75,PZ-.07);poSign.rotation.y=Math.PI;PO.add(poSign);
   const pwin=new THREE.Group();pwin.position.set(-2.2,1.6,PZ-.02);pwin.rotation.y=Math.PI;PO.add(pwin);window3(pwin,0,0,0,{w:1.4,h:1.3,seed:61,shop:true});
   const door=rbox(1.0,2.1,.08,flat('#5b2f22'),.02);put(PO,door,.9,1.35,PZ-.03);
+  const trimM=flat('#f1e9d8',{rough:.8});for(const x of [-3.45,3.45])put(PO,rbox(.16,3.4,.08,trimM,.01),x,1.7,PZ-.04);put(PO,rbox(poW,.14,.08,trimM,.01),0,.95,PZ-.045);put(PO,rbox(poW,.12,.08,trimM,.01),0,3.3,PZ-.045);
+  for(const [a,b] of [[.38,1.42]])put(PO,rbox(b-a+.16,.1,.1,trimM,.01),(a+b)/2,2.45,PZ-.05);
+  const lampW=new THREE.Group();lampW.position.set(1.65,2.35,PZ-.12);PO.add(lampW);put(lampW,rbox(.06,.3,.1,flat('#2f2a26'),.01),0,0,.05);put(lampW,rbox(.2,.28,.2,flat('#f6d98a',{emissive:'#f6c86a',ei:.4}),.02),0,-.05,-.12);put(lampW,rbox(.26,.05,.26,flat('#2f2a26'),.01),0,.12,-.12);
+  const slot=signPlane([['LETTERS',.14,.55]],{w:.55,h:.22,bg:'#3a3f48',fg:'#e9c46a',border:'#e9c46a'});slot.position.set(-.15,1.25,PZ-.06);slot.rotation.y=Math.PI;PO.add(slot);
+  const sackM=flat('#cdbb92',{rough:.95});for(const [x,z,s2] of [[-3.15,PZ-.45,1],[-2.85,PZ-.35,.8],[3.15,PZ-.4,.9]]){const sk=new THREE.Mesh(new THREE.SphereGeometry(.28*s2,12,10),sackM);sk.scale.set(1,1.35,.8);sk.position.set(x,.3+.34*s2,z);sk.castShadow=true;PO.add(sk);put(PO,cylm(.05*s2,.09*s2,.12,flat('#8a6a46'),8),x,.3+.78*s2,z)}
   // Aushangbrett links neben dem Fenster
   const board=rbox(1.1,1.4,.06,plankMat({base:'#8a5a36',seed:55,planks:4,tile:1}),.02);put(PO,board,2.4,1.7,PZ-.06);
   const posterM={parcel:new THREE.MeshStandardMaterial({map:noticeTex('parcel'),roughness:.8,emissive:0xffffff,emissiveIntensity:.1}),rule:new THREE.MeshStandardMaterial({map:noticeTex('rule'),roughness:.8,emissive:0xffffff,emissiveIntensity:.1})};
@@ -147,16 +153,22 @@ export function buildBrickyard(scene,origin,opts={}){
   const G=new THREE.Group();G.position.copy(origin);scene.add(G);const r=rng(1915);
   skyDome(G,{seed:21,clouds:13,sun:[.4,.2]});horizon(G,{R:120,seed:23,hills:true});
   mountains(G,{R:140,seed:11,n:12,arc:[Math.PI*.5,Math.PI*1.5],h:[30,55]});
-  const ground=new THREE.Mesh(boxUV(new THREE.PlaneGeometry(260,260).rotateX(-Math.PI/2)),earthMat({base:'#c8a676',wet:'#b8946a',seed:24,tile:8}));ground.position.y=-.03;ground.receiveShadow=true;G.add(ground);
-  const yard=new THREE.Mesh(boxUV(new THREE.PlaneGeometry(40,30).rotateX(-Math.PI/2)),earthMat({base:'#b97a58',wet:'#a86c4c',seed:25,tile:5}));yard.position.y=-.01;yard.receiveShadow=true;G.add(yard);
+  const ground=new THREE.Mesh(boxUV(new THREE.PlaneGeometry(260,260).rotateX(-Math.PI/2)),earthMat({base:'#c8a676',wet:'#b8946a',seed:24,tile:4}));ground.position.y=-.03;ground.receiveShadow=true;G.add(ground);
+  const yard=new THREE.Mesh(boxUV(new THREE.PlaneGeometry(40,30).rotateX(-Math.PI/2)),earthMat({base:'#b97a58',wet:'#a86c4c',seed:25,tile:2.5}));yard.position.y=-.01;yard.receiveShadow=true;G.add(yard);
   // Brennofen: Kuppel aus Ziegel + Schornstein mit Rauch
   const kilnM=brickMat({base:'#b55a40',mortar:'#d6a088',seed:26,tile:1.2});const kiln=new THREE.Mesh(boxUV(new THREE.SphereGeometry(3.2,32,16,0,Math.PI*2,0,Math.PI/2)),kilnM);kiln.position.set(-6,0,-9);kiln.castShadow=kiln.receiveShadow=true;G.add(kiln);
   put(G,rbox(1.4,2.0,.5,flat('#3a2a22'),.05),-6,1.0,-5.9);const chim=rbox(1,10,1,kilnM,.05);put(G,chim,-2.4,5,-10.5);const SM=smoke(G,[-2.4,10.2,-10.5],{n:9,s:1.6,rise:6});
   // Ziegelstapel
   const brickStack=(x,z,w=1.6,h=1.2,d=1.0,ry=0)=>put(G,rbox(w,h,d,brickMat({base:'#c0604a',mortar:'#b85a44',seed:Math.floor(x*7+z),tile:.8,cols:6,rows:14}),.02),x,h/2,z,ry);
   for(let i=0;i<8;i++)brickStack(4+(i%4)*1.9,-6.5-Math.floor(i/4)*1.6,1.6,.9+r()*.6,1.0);for(let i=0;i<5;i++)brickStack(-11+i*1.8,-2.8,1.5,1+r()*.5,1);
+  for(let i=0;i<4;i++)brickStack(-1.6+i*1.75,-4.7,1.5,.7+r()*.5,.9);
+  // lose Ziegel und Bruchstücke im Hof (nicht vor Bank, Wagen, Kistenberg)
+  {const lr=rng(4242);const LB=new THREE.InstancedMesh(new THREE.BoxGeometry(.22,.07,.11),new THREE.MeshStandardMaterial({roughness:.9}),160);const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),P=new THREE.Vector3(),S=new THREE.Vector3(1,1,1),C=new THREE.Color();let n=0;
+   for(let k=0;k<600&&n<160;k++){const x=(lr()-.5)*26,z=-9+lr()*15;if(Math.abs(x)<2.2&&z>-3&&z<.8)continue;if(x>-9.5&&x<-2.8&&z>-.5&&z<3.8)continue;if(x>2&&x<9&&z>-1.5&&z<4.5)continue;if(x>-3.4&&x<-1.4&&z>-1.6&&z<-.6)continue;
+     const f=lr()<.4?.55:1;S.set(f,1,f);E.set(0,lr()*6.3,lr()<.2?.3:0);Q.setFromEuler(E);P.set(x,.035,z);M.compose(P,Q,S);LB.setMatrixAt(n,M);C.set(['#b9583e','#a94f38','#c2644a','#8f3f2e'][Math.floor(lr()*4)]);LB.setColorAt(n,C);n++}
+   LB.count=n;LB.castShadow=true;LB.receiveShadow=true;G.add(LB)}
   // Schuppen mit Schild
-  put(G,rbox(8,3.4,4,plankMat({base:'#a6744a',seed:27,planks:12,tile:2}),.02),10,1.7,-14);put(G,rbox(8.6,.25,4.6,flat('#6e4a32'),.03),10,3.5,-14);
+  put(G,rbox(8,3.4,4,plankMat({base:'#a6744a',seed:27,planks:16,tile:1.4,seam:.5,seamW:7}),.02),10,1.7,-14);put(G,rbox(8.6,.25,4.6,flat('#6e4a32'),.03),10,3.5,-14);
   const ys=signPlane([['SALT LAKE BRICKYARD',.42,.55]],{w:5,h:.7,bg:'#5a2e2a',fg:'#f6e7c8',border:'#e9c46a'});ys.position.set(10,2.8,-11.95);G.add(ys);
   // Werkbank mit offener Kiste (packed 0..10) und Papierrolle; Stapel eingewickelter Ziegel (wrapped)
   const bench=new THREE.Group();bench.position.set(0,0,-1.4);G.add(bench);put(bench,rbox(2.6,.08,1.0,plankMat({base:'#9a6a40',seed:28}),.02),0,.52,0);for(const [a,b] of [[-1.2,-.42],[1.2,-.42],[-1.2,.42],[1.2,.42]])put(bench,rbox(.1,.52,.1,flat('#6e4428'),.01),a,.26,b);
@@ -210,6 +222,13 @@ export function buildRoute(scene,origin,opts={}){
   const pr=rng(77);for(let i=0;i<90;i++){const x=(pr()-.5)*120,z=-6-pr()*40;if(Math.abs(z+11)<4&&x>-32&&x<30)continue;pine(G,x,z,{y:H(x,z)-.05,s:1.2+pr()*1.2,seed:i})}
   for(let i=0;i<40;i++){const x=(pr()-.5)*120,z=8+pr()*30;pine(G,x,z,{y:H(x,z)-.05,s:1.2+pr(),seed:i+200})}
   for(let i=0;i<20;i++){const x=(pr()-.5)*60,z=-4-pr()*6;const rk=new THREE.Mesh(new THREE.DodecahedronGeometry(.4+pr()*.6,0),flat('#a49a8e',{rough:1}));rk.position.set(x,H(x,z)+.1,z);rk.castShadow=true;rk.receiveShadow=true;G.add(rk)}
+  {const gr=rng(515);const tuftG=new THREE.ConeGeometry(.12,.32,5);tuftG.translate(0,.16,0);const TU=new THREE.InstancedMesh(tuftG,new THREE.MeshStandardMaterial({roughness:1}),2200);
+   const flG=new THREE.SphereGeometry(.07,6,5);const FL=new THREE.InstancedMesh(flG,new THREE.MeshStandardMaterial({roughness:.8}),700);const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),P=new THREE.Vector3(),S=new THREE.Vector3(),C=new THREE.Color();
+   const onRoad=(x,z)=>{for(let u=0;u<=1;u+=.01){const q=curve.getPointAt(u);if(Math.hypot(q.x-x,q.z-z)<2.1)return true}return false};let nt=0,nf=0;
+   for(let k=0;k<9000&&(nt<2200||nf<700);k++){const x=(gr()-.5)*70,z=-16+gr()*26;if(Math.abs(z)<1.1)continue;if(z<-3.5&&z>-20&&onRoad(x,z))continue;const y=H(x,z);
+     if(nt<2200&&gr()<.78){const sc=.7+gr()*.9;S.set(sc,sc*(.8+gr()*.6),sc);E.set((gr()-.5)*.3,gr()*6,(gr()-.5)*.3);Q.setFromEuler(E);P.set(x,y-.02,z);M.compose(P,Q,S);TU.setMatrixAt(nt,M);C.set(['#5f8f3e','#6e9d45','#4f7f37','#7fae52'][Math.floor(gr()*4)]);TU.setColorAt(nt,C);nt++}
+     else if(nf<700){S.set(1,1,1);Q.identity();P.set(x,y+.1,z);M.compose(P,Q,S);FL.setMatrixAt(nf,M);C.set(['#f2d64b','#f4f1e8','#e98ab0','#b49ae0'][Math.floor(gr()*4)]);FL.setColorAt(nf,C);nf++}}
+   TU.count=nt;FL.count=nf;TU.receiveShadow=true;G.add(TU);G.add(FL)}
   // Telegrafenmasten entlang der Bahn
   for(let x=-60;x<=60;x+=10){if(x===-10||x===-20)continue;put(G,cylm(.06,.08,4,flat('#7a5636'),6),x,2,-2.4);put(G,rbox(.9,.08,.08,flat('#7a5636'),.01),x,3.7,-2.4)}
   G.traverse(o=>{if(o.isMesh&&!o.material.userData?.sky&&o.castShadow===undefined)o.castShadow=true});

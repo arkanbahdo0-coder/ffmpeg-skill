@@ -7,7 +7,7 @@ WORDS=json.load(open(f'{D_}/vo/vo_words.json'))['words']
 CAST=json.load(open(f'{D_}/cast.json'))
 LEAD=2/30;ASPECT=9/16
 def w(i):return WORDS[i]['start']
-END=round(WORDS[-1]['end']+1.3,3)
+END=round(WORDS[-1]['end']+1.13,3)   # < 66 s: Schwarzblende nicht in eigenem 3-s-Fenster (look.py)
 def sc(id):return CAST[id].get('scale',1)*1.15
 def face(id):c=CAST[id];return ((c.get('legs',1)*300-22)+.665*c.get('blobH',1)*640)/820*sc(id)
 def head(id,x,z,fl=0.0):return [x,fl+face(id),z]
@@ -65,7 +65,7 @@ shot('s10',79,V,DAYPO,'close',camera=med(head('hero',2.05,5.35,PORCH),180,3.0,fo
      actors=[F(id='hero',pos=[2.05,PORCH,5.35],floorY=PORCH,poses=[F(at=0,pose='think'),F(T=83,pose='raise',frames=4)],faces=[FC('squint','line'),FC('wide','o',T=81,brows='raised'),FC('happy','grin',T=83)],pops=['T83'])])
 
 # ===== 4 AKTION (30.4–36.5): einpacken, verschicken =====
-shot('s11',87,B,DAY,'medium',camera=med(head('hero',.0,-2.25),-10,3.2,fov=44,camDY=.5),state=F(packed=0,wrapped=0,pile=0,freight=False),
+shot('s11',87,B,DAY,'medium',camera=med(head('hero',.0,-2.25),22,3.4,fov=46,camDY=.75),state=F(packed=0,wrapped=0,pile=0,freight=False),
      anim=[F(key='packed',**{'from':0,'to':10},T0=91,T1=96,ease='lin')],
      actors=[F(id='hero',pos=[.0,0,-2.25],poses=[F(at=0,pose='give'),F(T=93,pose='hold',frames=3),F(T=95,pose='give',frames=3)],props=[F(at=0,prop='brick')],faces=[FC('squint','line',brows='angry'),FC('happy','grin',T=97)],hits=['T92','T94','T96'])])
 shot('s12',99,B,DAY,'reveal',camera=cam([2.6,1.3,5.2],[-.5,5.2,13],[4.6,.9,1.4],[5.2,1.4,.2],fov=46,fovTo=50),noAim=True,state=F(packed=10,wrapped=0,pile=.35,freight=False),
@@ -195,7 +195,7 @@ film=dict(slug='vernal',fps=30,width=1080,height=1920,duration=END,wordsFile='vo
   sets=[dict(id='ver',type='vernal',origin=[0,0,0]),dict(id='brk',type='brickyard',origin=[0,0,400]),dict(id='rte',type='route',origin=[0,0,800])],
   grade=dict(exposure=1.0,sat=1.0,charSat=1.0,contrast=1.0,scurve=0,ink=0,gamma=1.0,toonGain=1.1),
   captions=dict(y=1344,emph=[18,23,193]),
-  iris=dict(t0=round(WORDS[-1]['end']+0.3,3),dur=0.75,target=[0,2.6,-6.3]),
+  iris=dict(t0=round(WORDS[-1]['end']+0.2,3),dur=0.75,target=[0,2.6,-6.3]),
   shots=S)
 json.dump(film,open(f'{D_}/film.json','w'),indent=1)
 lens=[s['t1']-s['t0'] for s in S]

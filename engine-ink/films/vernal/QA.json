@@ -1,0 +1,219 @@
+{
+ "check": {
+  "fails": 0,
+  "warns": 0,
+  "lufs": -14.4,
+  "tp": -2.7
+ },
+ "analyze2": "vernal.mp4             Bewegung Median  1.3 | stehend  16% | Hell 138 S\u00e4tt 139 | Kontrast 46.8 | Kanten  8.8% | Schwarz 1.9% | Schnitte 21",
+ "detail": "/home/user/koepenick-film/engine-ink/films/vernal/out/vernal.mp4: edge pixels median 2.18% (p10 1.29, p90 3.72), laplacian median 221 (p10 110, p90 359), 67 frames",
+ "look": "0- 3s luma 0.333 black 0.085 white 0.637  dark 0/12\n 3- 6s luma 0.467 black 0.113 white 0.811  dark 0/12\n 6- 9s luma 0.446 black 0.097 white 0.698  dark 0/12\n 9-12s luma 0.525 black 0.288 white 0.848  dark 0/12\n12-15s luma 0.520 black 0.289 white 0.857  dark 0/12\n15-18s luma 0.481 black 0.172 white 0.782  dark 0/12\n18-21s luma 0.404 black 0.092 white 0.821  dark 0/12\n21-24s luma 0.449 black 0.082 white 0.830  dark 0/12\n24-27s luma 0.554 black 0.139 white 0.832  dark 0/12\n27-30s luma 0.511 black 0.116 white 0.813  dark 0/12\n30-33s luma 0.372 black 0.080 white 0.636  dark 0/12\n33-36s luma 0.379 black 0.134 white 0.649  dark 0/12\n36-39s luma 0.438 black 0.096 white 0.726  dark 0/12\n39-42s luma 0.468 black 0.115 white 0.761  dark 0/12\n42-45s luma 0.432 black 0.120 white 0.600  dark 0/12\n45-48s luma 0.390 black 0.102 white 0.742  dark 0/12\n48-51s luma 0.404 black 0.033 white 0.904  dark 0/12\n51-54s luma 0.370 black 0.118 white 0.624  dark 0/12\n54-57s luma 0.467 black 0.103 white 0.777  dark 0/12\n57-60s luma 0.388 black 0.103 white 0.716  dark 0/12\n60-63s luma 0.504 black 0.168 white 0.774  dark 0/12\n63-66s luma 0.318 black 0.097 white 0.663  dark 2/12\n66-69s luma 0.035 black 0.032 white 0.032  dark 1/1\nALL brightness 0.436 black 0.107 white 0.777 dark 1.1% light 0.0%",
+ "shots": [
+  {
+   "shot": "s01",
+   "set": "brk",
+   "luma": 0.33,
+   "edges": 4.08
+  },
+  {
+   "shot": "s02",
+   "set": "ver",
+   "luma": 0.42,
+   "edges": 2.34
+  },
+  {
+   "shot": "s03",
+   "set": "ver",
+   "luma": 0.5,
+   "edges": 1.74
+  },
+  {
+   "shot": "s04",
+   "set": "ver",
+   "luma": 0.43,
+   "edges": 2.19
+  },
+  {
+   "shot": "s05",
+   "set": "ver",
+   "luma": 0.53,
+   "edges": 2.31
+  },
+  {
+   "shot": "s06",
+   "set": "ver",
+   "luma": 0.5,
+   "edges": 1.7
+  },
+  {
+   "shot": "s07",
+   "set": "brk",
+   "luma": 0.39,
+   "edges": 3.57
+  },
+  {
+   "shot": "s08",
+   "set": "brk",
+   "luma": 0.41,
+   "edges": 2.76
+  },
+  {
+   "shot": "s09",
+   "set": "ver",
+   "luma": 0.55,
+   "edges": 1.42
+  },
+  {
+   "shot": "s10",
+   "set": "ver",
+   "luma": 0.47,
+   "edges": 2.24
+  },
+  {
+   "shot": "s11",
+   "set": "brk",
+   "luma": 0.35,
+   "edges": 1.29
+  },
+  {
+   "shot": "s12",
+   "set": "brk",
+   "luma": 0.38,
+   "edges": 1.3
+  },
+  {
+   "shot": "s13",
+   "set": "ver",
+   "luma": 0.45,
+   "edges": 1.92
+  },
+  {
+   "shot": "s14",
+   "set": "rte",
+   "luma": 0.44,
+   "edges": 1.77
+  },
+  {
+   "shot": "s15",
+   "set": "rte",
+   "luma": 0.44,
+   "edges": 1.36
+  },
+  {
+   "shot": "s16",
+   "set": "ver",
+   "luma": 0.4,
+   "edges": 1.99
+  },
+  {
+   "shot": "s17",
+   "set": "ver",
+   "luma": 0.4,
+   "edges": 2.15
+  },
+  {
+   "shot": "s18",
+   "set": "ver",
+   "luma": 0.36,
+   "edges": 3.42
+  },
+  {
+   "shot": "s19",
+   "set": "ver",
+   "luma": 0.48,
+   "edges": 2.3
+  },
+  {
+   "shot": "s20",
+   "set": "ver",
+   "luma": 0.42,
+   "edges": 3.83
+  },
+  {
+   "shot": "s21",
+   "set": "ver",
+   "luma": 0.46,
+   "edges": 2.25
+  },
+  {
+   "shot": "s22",
+   "set": "ver",
+   "luma": 0.29,
+   "edges": 4.63
+  }
+ ],
+ "cuts": {
+  "detected": 21,
+  "per_min": 19.1,
+  "planned_per_min": 19.1
+ },
+ "sfx": {
+  "hits": 30,
+  "found": 23,
+  "missing": [
+   [
+    7.16,
+    "pop"
+   ],
+   [
+    8.55,
+    "whoosh"
+   ],
+   [
+    19.46,
+    "paper"
+   ],
+   [
+    31.91,
+    "bricks"
+   ],
+   [
+    32.53,
+    "crate"
+   ],
+   [
+    47.59,
+    "paper"
+   ],
+   [
+    57.74,
+    "bricks"
+   ]
+  ],
+  "quietest": [
+   [
+    -31.4,
+    14.01,
+    "paper"
+   ],
+   [
+    -30.9,
+    62.98,
+    "paper"
+   ],
+   [
+    -30.7,
+    23.77,
+    "paper"
+   ],
+   [
+    -24.5,
+    27.7,
+    "pop"
+   ],
+   [
+    -23.9,
+    62.47,
+    "pop"
+   ]
+  ]
+ },
+ "audio_proof": {
+  "corr": 0.9995,
+  "order_ok": true,
+  "mix_raw": "22:31:05",
+  "mix": "22:31:19",
+  "mp4": "22:55:38"
+ },
+ "geo": []
+}
