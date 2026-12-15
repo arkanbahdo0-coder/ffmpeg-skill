@@ -1,4 +1,4 @@
-# Zusammenfassung des bisherigen Chats (Stand 13.12.2026)
+# Zusammenfassung des bisherigen Chats (Stand 15.12.2026)
 
 **Projekt:** faceless Cartoon-Videos mit wahren Geschichten für YouTube und TikTok. Claude ist Regisseur, Animator und Ingenieur. Mit dem Nutzer wird Deutsch gesprochen; alle Inhalte (Skript, Stimme, Untertitel, Titel) sind Englisch.
 
@@ -66,6 +66,7 @@ Format „Blob-Welt Story-Short“: 9:16, mindestens 61 s, Blob-Figuren (`body: 
 | „The Human Ruler“ (Oliver Smoot, MIT 1958) | `projekt-smoot` | 69,4 s | fertig, Upload-Paket geliefert |
 | „The Man Who Posted Himself“ (Reg Spiers, 1964) | `projekt-spiers` | 63,5 s | fertig, Upload-Paket geliefert (MP4 nicht im Repo, 95 MB) |
 | „The Bridge That Moved to the Desert“ (London Bridge, Lake Havasu, 1968–71) | `projekt-havasu` | 64,7 s | fertig, v2 nach qa_short.py geliefert (Ratssaal heller, Ticken hörbar; MP4 nicht im Repo) |
+| „The Hotel That Climbed Out of the Mud“ (Raising of Chicago, Tremont House 1861) | `projekt-chicago` | 65,7 s | erster Film im Look „Spielzeugwelt“; Figuren nach Nutzer-Zielbild 1:1 als 2D (MP4 nicht im Repo) |
 
 Vorlage für den nächsten Short: `engine-ink/films/havasu/` auf `projekt-havasu` (mit Auto-Aim im build_film.py, Tone.js-Partitur, Belichtung je Set) (build_film.py, cast.json, audio/mix.py, make_srt.py, SCRIPT.md, UPLOAD.md).
 
@@ -85,7 +86,7 @@ Vorlage für den nächsten Short: `engine-ink/films/havasu/` auf `projekt-havasu
 
 **Hinweis ElevenLabs:** Bisher wurde im Free-Tarif generiert. Vor der Monetarisierung beim Nutzer prüfen lassen.
 
-**Bereits verwendete Geschichten:** Onoda, Arthur Stace, Ferdinand Cheval, Wilhelm Voigt, Great Seal Bug, Jack the Signalman, Oliver Smoot, Reg Spiers, London Bridge/Lake Havasu.
+**Bereits verwendete Geschichten:** Onoda, Arthur Stace, Ferdinand Cheval, Wilhelm Voigt, Great Seal Bug, Jack the Signalman, Oliver Smoot, Reg Spiers, London Bridge/Lake Havasu, Raising of Chicago (Tremont House).
 
 **Repos des Nutzers (Dezember 2026):** 18 Repos liegen in der Sitzung unter `/home/user/arkanbahdo0-coder/`. Genutzt für Spiers: vanta (Wolken-Shader, MIT, umgebaut), claude-animation-skills/map-route (Idee für den Karten-Insert, MIT), librosa (Geräusch-QS). pixelfx verworfen (Pixel-Look passt nicht). Seit 13.12. 30 Repos gerankt; Top 10: style-short, inkworks-skill, claude-animation-skills, ffmpeg-skill, threejs-game-skills, reverse-video, librosa, vanta, claude-video, pixelfx. Alle Top 10 sind getestet, dazu 5 neue Empfehlungen (webgl-outlines, pmndrs/postprocessing, theatre, PySceneDetect, pedalboard), lokal geklont unter `/home/user/arkanbahdo0-coder/`. Runde 4 (n8ao, three-good-godrays, meshline, Tone.js, matchering) ebenfalls geklont und getestet. Übernommen: SMAA (Schalter), Staub-Effekt, caption.py mux, PySceneDetect, dicke Kanten für Nebel-Totalen, Musik: Tone.js + matchering, vom Nutzer gewählt, Standard ab jetzt; Spiers damit neu abgemischt. Ergebnisse in PLAYBOOK 5 „Repo-Tests“.
 
@@ -99,3 +100,10 @@ Vergleich mit erfolgreichen Roblox-Story-Shorts (Nutzer-Screenshots, PLAYBOOK �
 
 ### Freigabe 14.12.2026
 Nutzer: „Du darfst ab jetzt alles verwenden, ob Sounds, Musik oder Modelle; verändere alle Regeln nach Belieben, solange die Videos besser werden.“ Umsetzung und Grenzen (Lizenzen, Content ID, CREDITS.json, eigene Hauptfigur) in NEXT-CHAT-PROMPT „FESTE REGELN“ und PLAYBOOK.
+
+### Chicago (15.12.2026)
+- Geschichte: Chicago hebt 1861 das sechsstöckige Tremont House mit Wagenhebern um ca. 6 Fuß, während das Hotel geöffnet bleibt (Pullman, Signal-Pfiff, halbe Drehung je Mann). Skript, Quellen und Vereinfachungen in `engine-ink/films/chicago/SCRIPT.md`.
+- Neuer Look „toy“ (`src/world.js`), neue Sets `chicago` und `tremont`.
+- Erst mit 3D-Toon-Blob (`src/toon.js`) gebaut. Dann hat der Nutzer ein Zielbild der Figur geschickt und verlangt: alle Figuren 1:1 so, als 2D. Umgesetzt als `style:"target"` (src/blob.js) und 2D-Komparsen (`crowd(...,{flat:true})`). Das ist ab jetzt der Standard für alle Figuren.
+- Ton: ElevenLabs-Stimme, 62 CC0-Geräusche, Tone.js-Partitur + matchering, Mix −14 LUFS.
+- Vorlage für den nächsten Short: `engine-ink/films/chicago/` auf `projekt-chicago`.
