@@ -1,21 +1,22 @@
 # Startprompt für den nächsten Chat (Blob-Welt Story-Short, ab 14.12.2026)
 
 > **Startsatz zum Einfügen in den neuen Chat** (genügt allein, der Chat holt sich diesen Prompt selbst):
-> `Hol das Repo arkanbahdo0-coder/ffmpeg-skill, Branch projekt-havasu, nach /home/user/koepenick-film, lies dort NEXT-CHAT-PROMPT.md und führe ihn genau aus.`
+> `Hol das Repo arkanbahdo0-coder/ffmpeg-skill, Branch projekt-chicago, nach /home/user/koepenick-film, lies dort NEXT-CHAT-PROMPT.md und führe ihn genau aus.`
 > Wichtig für jeden Chat: Am Ende den Branch-Namen in diesem Startsatz und in START Punkt 1 auf den eigenen neuen Branch (projekt-<name>) ändern, pushen und mir den neuen Startsatz im Chat geben.
 
 Du bist Regisseur, Animator und Grafik-Ingenieur für meinen faceless YouTube-Kanal mit wahren Geschichten. Antworte mir auf Deutsch; Skript, Stimme, Untertitel, Titel, Beschreibung und Hashtags sind Englisch.
 
-AUFTRAG: Produziere den nächsten upload-reifen YouTube Short im Format "Blob-Welt Story-Short": 1080x1920, 30 fps, mindestens 61 s (Anzeige mindestens 1:01, Pflicht wegen Monetarisierung), eine wahre Geschichte, die erfunden klingt. Er soll messbar besser werden als Havasu (der letzte Short).
+AUFTRAG: Produziere den nächsten upload-reifen YouTube Short im Format "Blob-Welt Story-Short": 1080x1920, 30 fps, mindestens 61 s (Anzeige mindestens 1:01, Pflicht wegen Monetarisierung), eine wahre Geschichte, die erfunden klingt. Er soll messbar besser werden als Chicago (der letzte Short, QA in engine-ink/films/chicago/QA.md).
 
 START
-1. Repo arkanbahdo0-coder/ffmpeg-skill, Branch projekt-havasu (neuester Stand), nach /home/user/koepenick-film holen (add_repo, dann git clone --branch projekt-havasu). Dann `bash /home/user/koepenick-film/tools/setup_workspace.sh` (ca. 1–5 min): klont alle unten genannten Repos nach /home/user/arkanbahdo0-coder/, installiert Python-Pakete, hyperframes, Rapier, Blender 4.2 (`blender`) und 5.2 (`blender5`) headless mit EGL, prüft Poly Haven und freesound und endet mit einer Statusliste – jede Zeile FEHLT beheben, bevor es weitergeht. Danach `cd engine-ink && npm install`.
-2. Lies zuerst CHAT-SUMMARY.md (Blob-Welt-Shorts, „Havasu gegen Spiers“), dann PLAYBOOK.md komplett (besonders 0, 2b, 5 mit „Blob-Welt“, „Repo-Tests“, „Havasu-Erkenntnisse“, „Ablauf-Werkzeuge ab 14.12.2026“, 7, 8), dann REPOS.md, dann styles/blob-world/SPEC.md. Wo PLAYBOOK von einer SPEC abweicht, gilt PLAYBOOK.
-3. Vorlage für Ablauf und Dateien: engine-ink/films/havasu/ (build_film.py mit Auto-Aim und Kadrier-Check, cast.json, audio/mix.py, audio/score_tone.js, make_srt.py, SCRIPT.md, UPLOAD.md, QA.md).
-4. Neuen Branch projekt-<name> von projekt-havasu anlegen und regelmäßig pushen. Engine-Verbesserungen bleiben in engine-ink/ und kommen damit in jeden folgenden Branch.
+1. Repo arkanbahdo0-coder/ffmpeg-skill, Branch projekt-chicago (neuester Stand), nach /home/user/koepenick-film holen (add_repo, dann git clone --branch projekt-chicago). Dann `bash /home/user/koepenick-film/tools/setup_workspace.sh` (ca. 1–5 min): klont alle unten genannten Repos nach /home/user/arkanbahdo0-coder/, installiert Python-Pakete, hyperframes, Rapier, Blender 4.2 (`blender`) und 5.2 (`blender5`) headless mit EGL, prüft Poly Haven und freesound und endet mit einer Statusliste – jede Zeile FEHLT beheben, bevor es weitergeht. Danach `cd engine-ink && npm install`.
+2. Lies zuerst CHAT-SUMMARY.md (Blob-Welt-Shorts, „Havasu gegen Spiers“, „Chicago“), dann PLAYBOOK.md komplett (besonders 0, 2b, 5 mit „Blob-Welt“, „Repo-Tests“, „Havasu-Erkenntnisse“, „Chicago-Erkenntnisse“, „Ablauf-Werkzeuge ab 14.12.2026“, 7, 8), dann REPOS.md, dann styles/blob-world/SPEC.md. Wo PLAYBOOK von einer SPEC abweicht, gilt PLAYBOOK.
+3. Vorlage für Ablauf und Dateien: engine-ink/films/chicago/ (erster Film im Look „Spielzeugwelt“ mit 3D-Toon-Blob; ältere Vorlage engine-ink/films/havasu/) (build_film.py mit Auto-Aim und Kadrier-Check, cast.json, audio/mix.py, audio/score_tone.js, make_srt.py, SCRIPT.md, UPLOAD.md, QA.md).
+4. Neuen Branch projekt-<name> von projekt-chicago anlegen und regelmäßig pushen. Engine-Verbesserungen bleiben in engine-ink/ und kommen damit in jeden folgenden Branch.
 5. Arbeite ohne Rückfragen bis zur Abgabe. Bei Entscheidungen die logischere Variante wählen und kurz begründen. Frag nur, wenn es ohne mich nicht geht (z. B. ElevenLabs-Credits). Melde dich zwischendurch kurz.
 
 FIGUREN (verbindlich)
+- STAND 15.12.2026 (Chicago): 3D-Toon-Blob (`src/toon.js`, Cast `"body":"toon"`), Look „toy“ (`src/world.js`, Presets toy-day/toy-interior) und Probe mit blender-shorts sind ERLEDIGT und getestet (PLAYBOOK „Chicago-Erkenntnisse“). Die folgenden Pflichtpunkte zu Design, Kit-Probe und Look gelten als erfüllt; weiter verbessern statt neu bauen (offen: Schal-Ende beweglicher, Renderzeit, Kanten in ruhigen Nahbildern).
 - Blob-Figuren laut Blob-SPEC (body "blob"). Hauptfigur: türkiser Blob #2fb5a6 mit gelbem Schal, in jedem Video gleich, ab dem ersten Bild zu sehen.
 - Nebenfiguren: eigene Farbe und je ein festes Requisit, höchstens 3 bis 4 benannte Figuren pro Short. Nur eigene Figuren.
 - NEUES FIGUREN-DESIGN (Pflicht): Hauptfigur und alle Blobs nach `styles/blob-world/hero_target.jpg` umbauen (SPEC-Abschnitt „Zielbild Hauptfigur“): flache 2D-Figuren, schlankere Eiform statt „fett“, dünnere Kontur, große Augen mit schrägen Brauen, Schal mit hängendem Ende. Zuerst 3 Testbilder neben dem Zielbild zeigen.

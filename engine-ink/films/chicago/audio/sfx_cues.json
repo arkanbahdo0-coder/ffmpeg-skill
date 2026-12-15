@@ -1,0 +1,498 @@
+[
+ {
+  "t": 0.0,
+  "file": "birds",
+  "db": -35,
+  "dur": 12.49,
+  "event": "Stadt-V\u00f6gel leise (1. Auftritt)",
+  "kind": "bed"
+ },
+ {
+  "t": 0.1,
+  "file": "steps",
+  "db": -24,
+  "dur": 2.36,
+  "event": "Schritte auf Holz",
+  "kind": "bed"
+ },
+ {
+  "t": 3.7,
+  "file": "pop",
+  "db": -19,
+  "dur": 0.3,
+  "event": "Stutzen",
+  "kind": "hit"
+ },
+ {
+  "t": 3.9,
+  "file": "creak",
+  "db": -25,
+  "dur": 1.2,
+  "event": "Stufe w\u00e4chst",
+  "kind": "hit"
+ },
+ {
+  "t": 6.16,
+  "file": "thud",
+  "db": -20,
+  "dur": 0.4,
+  "event": "Stufe 1",
+  "kind": "hit"
+ },
+ {
+  "t": 6.59,
+  "file": "thud",
+  "db": -19,
+  "dur": 0.4,
+  "event": "Stufe 2",
+  "kind": "hit"
+ },
+ {
+  "t": 7.09,
+  "file": "thud",
+  "db": -18,
+  "dur": 0.4,
+  "event": "Stufe 3",
+  "kind": "hit"
+ },
+ {
+  "t": 7.14,
+  "file": "pop",
+  "db": -19,
+  "dur": 0.3,
+  "event": "Schreck",
+  "kind": "hit"
+ },
+ {
+  "t": 8.04,
+  "file": "cloth",
+  "db": -21,
+  "dur": 0.6,
+  "event": "Koffer",
+  "kind": "hit"
+ },
+ {
+  "t": 9.13,
+  "file": "pop",
+  "db": -17,
+  "dur": 0.3,
+  "event": "Fenster \u00fcber dem Kopf",
+  "kind": "hit"
+ },
+ {
+  "t": 11.46,
+  "file": "pop",
+  "db": -20,
+  "dur": 0.3,
+  "event": "Schulterzucken",
+  "kind": "hit"
+ },
+ {
+  "t": 12.49,
+  "file": "crowd",
+  "db": -33,
+  "dur": 3.44,
+  "event": "Schaulustige (1. Auftritt)",
+  "kind": "bed"
+ },
+ {
+  "t": 12.49,
+  "file": "whoosh",
+  "db": -22,
+  "dur": 0.5,
+  "event": "Kamera hoch",
+  "kind": "hit"
+ },
+ {
+  "t": 12.8,
+  "file": "ratchet",
+  "db": -20,
+  "dur": 1.0,
+  "event": "Winden",
+  "kind": "hit"
+ },
+ {
+  "t": 14.06,
+  "file": "ratchet",
+  "db": -20,
+  "dur": 1.0,
+  "event": "Winden",
+  "kind": "hit"
+ },
+ {
+  "t": 14.83,
+  "file": "ratchet",
+  "db": -19,
+  "dur": 1.0,
+  "event": "Winden",
+  "kind": "hit"
+ },
+ {
+  "t": 13.23,
+  "file": "creak",
+  "db": -23,
+  "dur": 2.0,
+  "event": "Hotel knarzt",
+  "kind": "hit"
+ },
+ {
+  "t": 15.93,
+  "file": "frogs",
+  "db": -30,
+  "dur": 2.16,
+  "event": "Fr\u00f6sche im Sumpf",
+  "kind": "bed"
+ },
+ {
+  "t": 18.09,
+  "file": "mud",
+  "db": -26,
+  "dur": 1.88,
+  "event": "Schlamm",
+  "kind": "bed"
+ },
+ {
+  "t": 19.06,
+  "file": "pop",
+  "db": -20,
+  "dur": 0.3,
+  "event": "Schwei\u00dftropfen",
+  "kind": "hit"
+ },
+ {
+  "t": 19.64,
+  "file": "pop",
+  "db": -17,
+  "dur": 0.3,
+  "event": "Schreck",
+  "kind": "hit"
+ },
+ {
+  "t": 20.07,
+  "file": "paper",
+  "db": -19,
+  "dur": 0.6,
+  "event": "Aushang",
+  "kind": "hit"
+ },
+ {
+  "t": 21.28,
+  "file": "thud",
+  "db": -20,
+  "dur": 0.4,
+  "event": "sechs von hundert",
+  "kind": "hit"
+ },
+ {
+  "t": 23.33,
+  "file": "crowd",
+  "db": -34,
+  "dur": 2.92,
+  "event": "Menge, leiser",
+  "kind": "bed"
+ },
+ {
+  "t": 23.33,
+  "file": "whoosh",
+  "db": -23,
+  "dur": 0.6,
+  "event": "Kamera steigt",
+  "kind": "hit"
+ },
+ {
+  "t": 24.55,
+  "file": "pop",
+  "db": -16,
+  "dur": 0.3,
+  "event": "Arme hoch",
+  "kind": "hit"
+ },
+ {
+  "t": 26.32,
+  "file": "thud",
+  "db": -18,
+  "dur": 0.5,
+  "event": "Rohr",
+  "kind": "hit"
+ },
+ {
+  "t": 27.05,
+  "file": "thud",
+  "db": -18,
+  "dur": 0.5,
+  "event": "Rohr",
+  "kind": "hit"
+ },
+ {
+  "t": 27.39,
+  "file": "thud",
+  "db": -18,
+  "dur": 0.5,
+  "event": "Rohr",
+  "kind": "hit"
+ },
+ {
+  "t": 26.25,
+  "file": "steps_dirt",
+  "db": -30,
+  "dur": 1.69,
+  "event": "Arbeiter auf Erde",
+  "kind": "bed"
+ },
+ {
+  "t": 27.95,
+  "file": "shovel",
+  "db": -23,
+  "dur": 1.86,
+  "event": "Erde wird aufgesch\u00fcttet",
+  "kind": "bed"
+ },
+ {
+  "t": 28.65,
+  "file": "thud",
+  "db": -16,
+  "dur": 0.6,
+  "event": "Staub 1",
+  "kind": "hit"
+ },
+ {
+  "t": 29.29,
+  "file": "thud",
+  "db": -16,
+  "dur": 0.6,
+  "event": "Staub 2",
+  "kind": "hit"
+ },
+ {
+  "t": 31.08,
+  "file": "pop",
+  "db": -19,
+  "dur": 0.3,
+  "event": "Zeigen",
+  "kind": "hit"
+ },
+ {
+  "t": 32.1,
+  "file": "wind",
+  "db": -37,
+  "dur": 2.9,
+  "event": "Wind am Hotel",
+  "kind": "bed"
+ },
+ {
+  "t": 32.1,
+  "file": "whoosh",
+  "db": -24,
+  "dur": 0.6,
+  "event": "Schwenk hoch",
+  "kind": "hit"
+ },
+ {
+  "t": 36.82,
+  "file": "pop",
+  "db": -17,
+  "dur": 0.3,
+  "event": "Scheibe hoch",
+  "kind": "hit"
+ },
+ {
+  "t": 38.34,
+  "file": "ding",
+  "db": -20,
+  "dur": 0.8,
+  "event": "Glas",
+  "kind": "hit"
+ },
+ {
+  "t": 40.13,
+  "file": "pop",
+  "db": -19,
+  "dur": 0.3,
+  "event": "Kopfsch\u00fctteln",
+  "kind": "hit"
+ },
+ {
+  "t": 42.48,
+  "file": "crowd",
+  "db": -37,
+  "dur": 3.85,
+  "event": "Menge fern",
+  "kind": "bed"
+ },
+ {
+  "t": 43.02,
+  "file": "ratchet",
+  "db": -21,
+  "dur": 1.0,
+  "event": "Winden",
+  "kind": "hit"
+ },
+ {
+  "t": 44.02,
+  "file": "ratchet",
+  "db": -21,
+  "dur": 1.0,
+  "event": "Winden",
+  "kind": "hit"
+ },
+ {
+  "t": 44.77,
+  "file": "ratchet",
+  "db": -20,
+  "dur": 1.0,
+  "event": "Winden",
+  "kind": "hit"
+ },
+ {
+  "t": 46.67,
+  "file": "whistle",
+  "db": -17,
+  "dur": 0.9,
+  "event": "Pfiff",
+  "kind": "hit"
+ },
+ {
+  "t": 48.68,
+  "file": "ratchet",
+  "db": -15,
+  "dur": 1.0,
+  "event": "Halbdrehung nah",
+  "kind": "hit"
+ },
+ {
+  "t": 48.78,
+  "file": "creak",
+  "db": -22,
+  "dur": 1.5,
+  "event": "Holz knarzt",
+  "kind": "hit"
+ },
+ {
+  "t": 49.52,
+  "file": "ratchet",
+  "db": -18,
+  "dur": 1.0,
+  "event": "Halbdrehung",
+  "kind": "hit"
+ },
+ {
+  "t": 50.29,
+  "file": "tick",
+  "db": -13,
+  "dur": 0.3,
+  "event": "ein Haar",
+  "kind": "hit"
+ },
+ {
+  "t": 51.58,
+  "file": "ratchet",
+  "db": -18,
+  "dur": 1.0,
+  "event": "Halbdrehung",
+  "kind": "hit"
+ },
+ {
+  "t": 51.98,
+  "file": "tick",
+  "db": -13,
+  "dur": 0.3,
+  "event": "noch eins",
+  "kind": "hit"
+ },
+ {
+  "t": 52.82,
+  "file": "ratchet",
+  "db": -18,
+  "dur": 1.0,
+  "event": "Halbdrehung",
+  "kind": "hit"
+ },
+ {
+  "t": 53.39,
+  "file": "tick",
+  "db": -13,
+  "dur": 0.3,
+  "event": "und noch eins",
+  "kind": "hit"
+ },
+ {
+  "t": 53.85,
+  "file": "dining",
+  "db": -30,
+  "dur": 2.63,
+  "event": "Speisesaal",
+  "kind": "bed"
+ },
+ {
+  "t": 54.86,
+  "file": "clink",
+  "db": -18,
+  "dur": 0.8,
+  "event": "Tasse",
+  "kind": "hit"
+ },
+ {
+  "t": 55.66,
+  "file": "bell",
+  "db": -22,
+  "dur": 1.0,
+  "event": "Rezeptionsklingel",
+  "kind": "hit"
+ },
+ {
+  "t": 56.48,
+  "file": "crowd",
+  "db": -31,
+  "dur": 4.16,
+  "event": "Jubel, sauber einsetzend",
+  "kind": "bed"
+ },
+ {
+  "t": 58.91,
+  "file": "shovel",
+  "db": -29,
+  "dur": 2.5,
+  "event": "Gehweg aufgesch\u00fcttet",
+  "kind": "bed"
+ },
+ {
+  "t": 59.62,
+  "file": "ding",
+  "db": -20,
+  "dur": 0.8,
+  "event": "auf Stra\u00dfenh\u00f6he",
+  "kind": "hit"
+ },
+ {
+  "t": 60.63,
+  "file": "birds",
+  "db": -37,
+  "dur": 5.04,
+  "event": "Stadt-V\u00f6gel leise",
+  "kind": "bed"
+ },
+ {
+  "t": 61.45,
+  "file": "pop",
+  "db": -18,
+  "dur": 0.3,
+  "event": "Grinsen",
+  "kind": "hit"
+ },
+ {
+  "t": 63.3,
+  "file": "clink",
+  "db": -21,
+  "dur": 0.8,
+  "event": "Tasse",
+  "kind": "hit"
+ },
+ {
+  "t": 64.67,
+  "file": "hit",
+  "db": -18,
+  "dur": 1.0,
+  "event": "Kreisblende",
+  "kind": "hit"
+ }
+]

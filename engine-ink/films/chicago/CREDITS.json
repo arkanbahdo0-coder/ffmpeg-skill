@@ -1,0 +1,178 @@
+{
+ "film": "chicago",
+ "voice": {
+  "provider": "ElevenLabs",
+  "voice_id": "UgBBYS2sOqTuMpoF3BR0",
+  "model": "eleven_multilingual_v2",
+  "note": "Kommerzielle Nutzung nur mit bezahltem ElevenLabs-Abo erlaubt (Free-Tier: nicht kommerziell, Namensnennung nötig)."
+ },
+ "music": {
+  "source": "eigene Partitur (audio/score_tone.js, Tone.js MIT), klanglich angeglichen mit matchering (GPL-3, nur Werkzeug) an „A Ukulele Tune“ (freesound #830500, shaunhillyard, CC0); von der Aufnahme selbst ist nichts im Mix"
+ },
+ "sounds": [
+  {
+   "file": "ratchet.mp3",
+   "title": "ratchet socket wrench tool",
+   "author": "AlaskaRobotics",
+   "url": "https://freesound.org/s/551497/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "creak.mp3",
+   "title": "Door Open Close Heavy Wooden Hard Loud Creak Seal Theatre",
+   "author": "LampEight",
+   "url": "https://freesound.org/s/402465/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "clink.mp3",
+   "title": "TeaCup44.wav",
+   "author": "ahill86",
+   "url": "https://freesound.org/s/206171/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "shovel.mp3",
+   "title": "Shovel_dirt.wav",
+   "author": "dr19",
+   "url": "https://freesound.org/s/353907/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "bell.mp3",
+   "title": "Ringing bell - happy.wav",
+   "author": "domrodrig",
+   "url": "https://freesound.org/s/116779/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "dining.mp3",
+   "title": "Dinner Atmo.wav",
+   "author": "burkay",
+   "url": "https://freesound.org/s/325558/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "frogs.mp3",
+   "title": "Frogs croaking & crickets at night in jungle swamp Africa",
+   "author": "mycompasstv",
+   "url": "https://freesound.org/s/462889/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "whistle.mp3",
+   "title": "Referee whistle blow, gymnasium.wav",
+   "author": "SpliceSound",
+   "url": "https://freesound.org/s/218318/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "mud.mp3",
+   "title": "Stirring Mud in Bucket by Hand - Foley.wav",
+   "author": "tothrec2",
+   "url": "https://freesound.org/s/596549/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "steps_dirt.mp3",
+   "title": "Footsteps Dirt 01",
+   "author": "aglinder",
+   "url": "https://freesound.org/s/264469/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "crowd.mp3",
+   "title": "smallcrowd.wav",
+   "author": "moxobna",
+   "url": "https://freesound.org/s/32260/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "cloth.mp3",
+   "title": "Clothes_1.wav",
+   "author": "drewsimko",
+   "url": "https://freesound.org/s/682871/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "birds.mp3",
+   "title": "Looping Gentle Wind Ambience on an Open Desert Plain.wav",
+   "author": "dhallcomposer",
+   "url": "https://freesound.org/s/697217/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "tick.mp3",
+   "title": "Ticking Stopwatch (dry)",
+   "author": "DavidJGurney",
+   "url": "https://freesound.org/s/275802/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "whoosh.mp3",
+   "title": "whip03.wav",
+   "author": "snowflakes",
+   "url": "https://freesound.org/s/72191/",
+   "license": "CC0 1.0",
+   "via": "projekt-smoot:smoot/audio/sources_reused.json"
+  },
+  {
+   "file": "pop.mp3",
+   "title": "Cartoon Pop (Distorted)",
+   "author": "unfa",
+   "url": "https://freesound.org/s/245646/",
+   "license": "CC0 1.0",
+   "via": "projekt-smoot:smoot/audio/sources_reused.json"
+  },
+  {
+   "file": "hit.mp3",
+   "title": "Bright sfx hit",
+   "author": "xkeril",
+   "url": "https://freesound.org/s/736849/",
+   "license": "CC0 1.0",
+   "via": "projekt-smoot:smoot/audio/sources_reused.json"
+  },
+  {
+   "file": "thud.mp3",
+   "title": "Knocking on Wood Door (1)",
+   "author": "Flem0527",
+   "url": "https://freesound.org/s/629987/",
+   "license": "CC0 1.0",
+   "via": "projekt-smoot:smoot/audio/sources_reused.json"
+  },
+  {
+   "file": "ding.mp3",
+   "title": "bell ding 1.wav",
+   "author": "5ro4",
+   "url": "https://freesound.org/s/611113/",
+   "license": "CC0 1.0",
+   "via": "projekt-smoot:smoot/audio/sources_reused.json"
+  },
+  {
+   "file": "paper.mp3",
+   "title": "Paper Rustle",
+   "author": "BenjaminNelan",
+   "url": "https://freesound.org/s/353125/",
+   "license": "CC0 1.0",
+   "via": "projekt-smoot:smoot/audio/sources_reused.json"
+  },
+  {
+   "file": "steps.mp3",
+   "title": "Footsteps on Wooden Floor.aif",
+   "author": "ftpalad",
+   "url": "https://freesound.org/s/119914/",
+   "license": "CC0 1.0",
+   "via": "projekt-smoot:smoot/audio/sources_reused.json"
+  },
+  {
+   "file": "wind.mp3",
+   "title": "Strong Wind",
+   "author": "florianreichelt",
+   "url": "https://freesound.org/s/459981/",
+   "license": "CC0 1.0",
+   "via": "projekt-smoot:smoot/audio/sources_reused.json"
+  }
+ ],
+ "visuals": "Alle Figuren, Sets und Texturen eigen (three.js-Code in engine-ink/src). Keine fremden Modelle, keine Marken.",
+ "fonts": "Poppins (SIL OFL 1.1)"
+}

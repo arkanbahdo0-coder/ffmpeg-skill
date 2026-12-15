@@ -93,3 +93,17 @@ blender-skills, three-scope-map-skill (Lizenz verbietet Weiterverwendung), skill
 - Plan: Look, Licht, Kamera und Szenenaufbau dieses Kits übernehmen; Figuren durch unseren Blob (hero_target.jpg / 3D-Toon-Blob) ersetzen; unsere Kette behalten (Stimme, tighten_short, mix.py, qa_short.py, Untertitel-Mux). Erst Probe-Szene mit Blob, messen, dann entscheiden.
 
 - Ablage blender-shorts.zip: privat im Google Drive des Nutzers, Datei-ID 1xSvITpLesEGNHSohLR92DsJZG5fv5kJ-, sha256 af0a6c84db41294a04ef3125b2049c05e6a30edc7239fec1d5a2205a9cf7e70f (Upload und Rückdownload am 14.12.2026 geprüft). Nicht ins Repo kopieren.
+- Probe-Szene mit unserem Blob (15.12.2026, Chicago): Browser 3,0 s/Bild, mit Blender-Licht 2,2 min/Bild (eigene Engine 2,8 s/Bild). ref_look gleich (Farbigkeit 87, Schwarz 1 %), Blender nur etwas weichere Kontaktschatten. Figuren im Kit sind 2D-Ausschnitte nur von vorn → **Entscheidung: eigener Motor (3D-Toon-Blob, `src/toon.js`) für den ganzen Film**, Kit nur als Vorbild für Kamera-Regeln.
+
+## Neue Forks (Prüfung 15.12.2026, flach geklont, nur gelesen)
+| Repo | Lizenz | Inhalt | Urteil |
+|---|---|---|---|
+| free-claude-code | AGPL-3 | Proxy, um Claude Code mit fremden Modellen zu nutzen | irrelevant |
+| HelloGitHub | Liste | chinesische Projektliste | irrelevant |
+| Egregoria | GPL-3 | Städtebau-Spiel in Rust | irrelevant (keine Assets übernehmbar) |
+| the-book-of-secret-knowledge | MIT (Liste) | Admin-/Sicherheits-Linkliste | irrelevant |
+| SMALify | MIT | Forschung: Tier-Formen aus Bildern rekonstruieren | irrelevant |
+| 3D-Models-Animals | CC-BY („creative attribution“) | Jaguar-FBX | nur mit Namensnennung als Requisit; derzeit kein Bedarf |
+| Animal_Models | CC0 | Minetest-Tiere (Auerochse, Mufflon, Dschungelhuhn), b3d/blend | **brauchbar als CC0-Requisiten** (Tiere im Hintergrund), noch nicht eingesetzt |
+| Awesome-Design-Tools | MIT (Liste) | Linkliste Design-Werkzeuge | irrelevant |
+| three.js (Fork) | MIT | unsere Engine-Basis | bereits im Einsatz (npm 0.187) |

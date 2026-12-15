@@ -1,0 +1,11 @@
+[{"name":"whistle","q":"referee whistle short","dmin":0.3,"dmax":3},
+ {"name":"ratchet","q":"ratchet wrench","dmin":0.5,"dmax":4},
+ {"name":"creak","q":"wood creak heavy","dmin":1,"dmax":6},
+ {"name":"mud","q":"mud squelch footsteps","dmin":1,"dmax":10},
+ {"name":"clink","q":"teacup saucer clink","dmin":0.3,"dmax":4},
+ {"name":"shovel","q":"shovel dirt digging","dmin":1,"dmax":12},
+ {"name":"horse","q":"horse cart wagon wheels","dmin":3,"dmax":30},
+ {"name":"bell","q":"hotel desk bell","dmin":0.3,"dmax":3},
+ {"name":"town","q":"old town street ambience horses","dmin":10,"dmax":120},
+ {"name":"dining","q":"restaurant cutlery ambience","dmin":8,"dmax":90},
+ {"name":"frogs","q":"frogs swamp night","dmin":5,"dmax":60}]

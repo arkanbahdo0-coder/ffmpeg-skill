@@ -455,6 +455,16 @@ Gleicher 9-s-Cartoon zweimal: Mac M5 1 h mit Blender, 28 s ohne. Die drei Dinge,
 Blender bringt vor allem nasse Straßen und Spiegelungen; ohne Blender gibt es dafür einen „Pfützen-Trick“. Immer erst ein Testbild (≈ 13 s) statt eine Stunde zu rendern. Vorbild-Kanal: „Ricks Clips“.
 Für uns: Konturfarbe der Blobs dunkelbraun (z. B. #2b1d16) statt Schwarz testen; jede Einstellung mit leichtem Dauer-Zoom; Idle-Bewegung für jede Figur in jedem Bild.
 
+### Chicago-Erkenntnisse: Look „Spielzeugwelt“ + 3D-Toon-Blob (15.12.2026)
+- **Neuer Standard-Look** (`"look":"toy"` in film.json, Licht-Presets `toy-day`/`toy-interior`, `src/world.js`): Himmelskuppel mit gemalten Wolken, Horizont-Baumreihe, Materialien Ziegel/Holz/Erde/Stein ohne Tusche an der Welt; grade sat 1,0, ink 0, scurve 0, kein Korn. **Regeländerung:** NeutralToneMapping statt ACES im Look „toy“ (ACES verschob Türkis/Gelb sichtbar; mit Neutral bleibt #2fb5a6 erkennbar). Messung 3 Testbilder: kräftig 64–70 %, Farbigkeit 60–78, Schwarz 1,2–3,8 %, Kanten 2,4/5,8/3,0 % (Ziele ≥25 / ≥45 / ≤5 / 3–7).
+- **3D-Toon-Blob** (`src/toon.js`, Cast `"body":"toon"`): Lathe-Ei, MeshToonMaterial mit weichem 4-Stufen-Verlauf, Kontur als invertierte Hülle (onBeforeCompile `transformed += normalize(normal)*w`; `objectNormal` gibt es in MeshBasicMaterial nicht → Shader-Fehler), Gesicht als Canvas auf einem Lathe-Teilstück (drawBlobFace), Schal mit Knoten und hängendem Ende, 3D-Hüte/Requisiten, Röhren-Gliedmaßen mit Knie-IK. Helligkeit: `toonGain = π/((I_key+0,8·I_hemi)·Belichtung)·grade.toonGain` (1,1 im Film) → Körperfarbe trifft die Zielfarbe.
+- **Texturen in Metern**: `boxUV()` projiziert UVs nach Normalenrichtung, Materialien nehmen `tile` (Kachelgröße in m). Vorher waren Ziegel auf großen Flächen riesig und auf kleinen winzig.
+- **Kamera nie hinter Häuserzeilen**: houseRow hat 6 m Tiefe; Kameras für Übersichten in die Straße (z zwischen den Zeilen) oder hoch über die Dächer. Kontaktbogen hat zwei Kameras in Häusern gefunden.
+- **Aufschüttung**: Alles, was auf der Straße steht (Menge, Wagen), muss mit `fill` mitgehoben werden, sonst steckt es im Boden.
+- **blender-shorts-Probe**: Browser 3,0 s/Bild, Blender-Licht 2,2 min/Bild, Bildwerte fast gleich → eigener Motor für den ganzen Film (siehe REPOS.md).
+- **Preflight Chicago**: Kanten-Median 3,6 % (Havasu 3,9), Luma-Median 0,37; zwei ruhige Bilder (Messlatte s19, Frühstück s20) bleiben bei 1,5–1,6 % Kanten. Schattenseite der Südzeile wird dunkel (Luma 0,27) → Shot-`exposure` 1,3 hilft (0,31).
+- **Render-Zeit** im Look „toy“ mit 4096er-Schatten und SMAA: ~16 s pro Bild und Worker (4 Worker ≈ 15 Bilder/min, 1.970 Bilder ≈ 2 h). Havasu war ~2× schneller. Nächstes Mal Schattenkarte 2048 testen.
+
 ## 6. Werkzeuge (Kurzreferenz)
 
 | Werkzeug | Zweck |
@@ -533,3 +543,4 @@ Für uns: Konturfarbe der Blobs dunkelbraun (z. B. #2b1d16) statt Schwarz testen
 | „The Great Seal Bug“ (`engine-ink/films/great-seal`, Branch `projekt-great-seal`) | Short 58 s | erster Ink-Film, siehe Abgabe-Nachricht |
 | „The Human Ruler“ (`engine-ink/films/smoot`, Branch `projekt-smoot`) | Short 69,4 s, Blob-Welt | Sets bridge, frat, hall×2; Liegen, Halo, Figuren-Sättigung |
 | „Jack the Signalman“ (`engine-ink/films/jack`, Branch `projekt-jack`) | Short 67,5 s, Blob-Welt | erster Blob-Film. Sets rail, cabin, market, office |
+| „The Hotel That Climbed Out of the Mud“ (`engine-ink/films/chicago`, Branch `projekt-chicago`) | Short 65,7 s, Look „Spielzeugwelt“ | erster Film mit 3D-Toon-Blob; Sets chicago, tremont |
