@@ -1,0 +1,354 @@
+[
+ {
+  "t": 0.0,
+  "file": "tape",
+  "db": -22,
+  "dur": 2.8,
+  "event": "Packpapier",
+  "kind": "bed"
+ },
+ {
+  "t": 2.9,
+  "file": "crowd",
+  "db": -34,
+  "dur": 3.55,
+  "event": "Stadt h\u00f6rt zu (1. Auftritt)",
+  "kind": "bed"
+ },
+ {
+  "t": 4.26,
+  "file": "pop",
+  "db": -19,
+  "dur": 0.3,
+  "event": "Behauptung",
+  "kind": "hit"
+ },
+ {
+  "t": 6.52,
+  "file": "laugh2",
+  "db": -21,
+  "dur": 2.39,
+  "event": "Gel\u00e4chter",
+  "kind": "bed"
+ },
+ {
+  "t": 7.16,
+  "file": "pop",
+  "db": -19,
+  "dur": 0.3,
+  "event": "Lachen platzt",
+  "kind": "hit"
+ },
+ {
+  "t": 8.55,
+  "file": "whoosh",
+  "db": -22,
+  "dur": 0.5,
+  "event": "Schnitt in die Totale",
+  "kind": "hit"
+ },
+ {
+  "t": 8.55,
+  "file": "birds",
+  "db": -34,
+  "dur": 5.26,
+  "event": "Wind \u00fcber der Ebene (1. Auftritt)",
+  "kind": "bed"
+ },
+ {
+  "t": 14.01,
+  "file": "paper",
+  "db": -20,
+  "dur": 0.6,
+  "event": "Bauplan",
+  "kind": "hit"
+ },
+ {
+  "t": 16.49,
+  "file": "pop",
+  "db": -18,
+  "dur": 0.3,
+  "event": "Ziegel",
+  "kind": "hit"
+ },
+ {
+  "t": 17.41,
+  "file": "wind",
+  "db": -37,
+  "dur": 1.75,
+  "event": "Wind an der Ziegelei",
+  "kind": "bed"
+ },
+ {
+  "t": 17.68,
+  "file": "bricks",
+  "db": -25,
+  "dur": 1.2,
+  "event": "Ziegelstapel",
+  "kind": "hit"
+ },
+ {
+  "t": 19.16,
+  "file": "horses",
+  "db": -31,
+  "dur": 3.52,
+  "event": "Frachtwagen",
+  "kind": "bed"
+ },
+ {
+  "t": 19.46,
+  "file": "paper",
+  "db": -21,
+  "dur": 0.5,
+  "event": "Schild",
+  "kind": "hit"
+ },
+ {
+  "t": 20.62,
+  "file": "pop",
+  "db": -17,
+  "dur": 0.3,
+  "event": "Schreck: vierfach",
+  "kind": "hit"
+ },
+ {
+  "t": 23.77,
+  "file": "paper",
+  "db": -20,
+  "dur": 0.6,
+  "event": "Aushang",
+  "kind": "hit"
+ },
+ {
+  "t": 26.55,
+  "file": "pop",
+  "db": -18,
+  "dur": 0.3,
+  "event": "f\u00fcnfzig",
+  "kind": "hit"
+ },
+ {
+  "t": 27.7,
+  "file": "pop",
+  "db": -19,
+  "dur": 0.3,
+  "event": "Grinsen",
+  "kind": "hit"
+ },
+ {
+  "t": 30.34,
+  "file": "tape",
+  "db": -24,
+  "dur": 3.39,
+  "event": "Einpacken",
+  "kind": "bed"
+ },
+ {
+  "t": 31.91,
+  "file": "bricks",
+  "db": -23,
+  "dur": 0.8,
+  "event": "zehn Ziegel",
+  "kind": "hit"
+ },
+ {
+  "t": 32.53,
+  "file": "crate",
+  "db": -19,
+  "dur": 0.5,
+  "event": "Kiste zu",
+  "kind": "hit"
+ },
+ {
+  "t": 33.73,
+  "file": "whoosh",
+  "db": -22,
+  "dur": 0.5,
+  "event": "Reveal",
+  "kind": "hit"
+ },
+ {
+  "t": 33.9,
+  "file": "stamp",
+  "db": -17,
+  "dur": 0.6,
+  "event": "Stempel",
+  "kind": "hit"
+ },
+ {
+  "t": 34.8,
+  "file": "stamp",
+  "db": -18,
+  "dur": 0.6,
+  "event": "Stempel",
+  "kind": "hit"
+ },
+ {
+  "t": 35.27,
+  "file": "stamp",
+  "db": -17,
+  "dur": 0.6,
+  "event": "Stempel",
+  "kind": "hit"
+ },
+ {
+  "t": 36.43,
+  "file": "crowd",
+  "db": -37,
+  "dur": 3.39,
+  "event": "Post, leise",
+  "kind": "bed"
+ },
+ {
+  "t": 37.89,
+  "file": "crate",
+  "db": -18,
+  "dur": 0.5,
+  "event": "Kiste abgestellt",
+  "kind": "hit"
+ },
+ {
+  "t": 37.23,
+  "file": "pop",
+  "db": -19,
+  "dur": 0.3,
+  "event": "Schwei\u00df",
+  "kind": "hit"
+ },
+ {
+  "t": 39.82,
+  "file": "train",
+  "db": -24,
+  "dur": 3.42,
+  "event": "Schmalspurbahn",
+  "kind": "bed"
+ },
+ {
+  "t": 43.23,
+  "file": "horses",
+  "db": -26,
+  "dur": 2.16,
+  "event": "Postwagen am Berg",
+  "kind": "bed"
+ },
+ {
+  "t": 45.8,
+  "file": "telegraph",
+  "db": -21,
+  "dur": 2.0,
+  "event": "Telegramm",
+  "kind": "bed"
+ },
+ {
+  "t": 47.59,
+  "file": "paper",
+  "db": -18,
+  "dur": 0.5,
+  "event": "Telegramm hochgehalten",
+  "kind": "hit"
+ },
+ {
+  "t": 48.32,
+  "file": "thud",
+  "db": -17,
+  "dur": 0.4,
+  "event": "zweihundert",
+  "kind": "hit"
+ },
+ {
+  "t": 51.09,
+  "file": "crowd",
+  "db": -33,
+  "dur": 2.53,
+  "event": "Schlange",
+  "kind": "bed"
+ },
+ {
+  "t": 52.82,
+  "file": "crate",
+  "db": -20,
+  "dur": 0.5,
+  "event": "Anteil",
+  "kind": "hit"
+ },
+ {
+  "t": 54.69,
+  "file": "pen",
+  "db": -18,
+  "dur": 1.2,
+  "event": "Unterschrift",
+  "kind": "hit"
+ },
+ {
+  "t": 55.14,
+  "file": "stamp",
+  "db": -18,
+  "dur": 0.6,
+  "event": "Stempel",
+  "kind": "hit"
+ },
+ {
+  "t": 56.66,
+  "file": "cheer",
+  "db": -27,
+  "dur": 4.89,
+  "event": "Jubel, sauber einsetzend",
+  "kind": "bed"
+ },
+ {
+  "t": 57.74,
+  "file": "bricks",
+  "db": -25,
+  "dur": 0.6,
+  "event": "Ziegel",
+  "kind": "hit"
+ },
+ {
+  "t": 58.61,
+  "file": "bricks",
+  "db": -24,
+  "dur": 0.6,
+  "event": "Ziegel",
+  "kind": "hit"
+ },
+ {
+  "t": 62.47,
+  "file": "pop",
+  "db": -19,
+  "dur": 0.3,
+  "event": "Postmeister",
+  "kind": "hit"
+ },
+ {
+  "t": 62.98,
+  "file": "paper",
+  "db": -20,
+  "dur": 0.5,
+  "event": "neue Regel",
+  "kind": "hit"
+ },
+ {
+  "t": 63.62,
+  "file": "birds",
+  "db": -37,
+  "dur": 2.5,
+  "event": "Wind leise",
+  "kind": "bed"
+ },
+ {
+  "t": 64.49,
+  "file": "pop",
+  "db": -18,
+  "dur": 0.3,
+  "event": "Grinsen",
+  "kind": "hit"
+ },
+ {
+  "t": 65.12,
+  "file": "hit",
+  "db": -18,
+  "dur": 1.0,
+  "event": "Kreisblende",
+  "kind": "hit"
+ }
+]
