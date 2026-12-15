@@ -8,8 +8,8 @@
   "extras": {
    "scarf": "#f2b134"
   },
-  "legs": 0.62,
-  "blobW": 0.92,
+  "legs": 0.79,
+  "blobW": 0.9,
   "blobH": 0.92
  },
  "pullman": {
@@ -17,9 +17,9 @@
   "body": "blob",
   "style": "target",
   "color": "#9b7fd4",
-  "blobW": 0.92,
+  "blobW": 0.9,
   "blobH": 1.04,
-  "legs": 0.62,
+  "legs": 0.79,
   "hat": {
    "type": "tophat",
    "color": "#4a3c5e",

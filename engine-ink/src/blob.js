@@ -19,13 +19,13 @@ export function drawBlob(x,s,c,K){
   const {FX,FY,POSES,drawProp,dot,bez,drawMouth}=K;const T=c.style==='target';INK=T?'#0b0806':'#231a17';
   const ex=c.extras||{};const L=s.light||0.6;
   const BH=(c.blobH||1)*640, BW=(c.blobW||.86)*BH, w2=BW/2;
-  const legLen=(c.legs||1)*300, LIMB=T?17:11;
+  const legLen=(c.legs||1)*300, LIMB=T?27:11;
   const wk=s.walk;const tro=s.trolley;
   let drop=0;if(wk)drop=(1-Math.abs(Math.cos(wk.phase)))*16*(wk.amp||1);
   let hipY=FY-legLen+drop;if(tro)hipY=FY-250;if(s.sit&&!tro)hipY=FY-legLen*.62;
   const bottom=hipY+22, top=bottom-BH;
   const jig=wk?Math.sin(wk.phase*2)*10:0;           // Wackeln beim Auftreten
-  const hw=y=>{const u=(y-top)/BH;const m=T?.68:.62;const k=u<m?(u-m)/m:(u-m)/(1-m);return w2*Math.sqrt(Math.max(0,1-k*k))};
+  const hw=y=>{const u=(y-top)/BH;const m=T?.63:.62;const k=u<m?(u-m)/m:(u-m)/(1-m);return w2*Math.sqrt(Math.max(0,1-k*k))};
   // ---- Trolley (Rollbrett) unter der Figur ----
   if(tro){const py=FY-150,pw=BW*.62;x.fillStyle='#a8743f';x.strokeStyle=INK;x.lineWidth=9;x.beginPath();x.roundRect(FX-pw,py,pw*2,46,10);x.fill();x.stroke();
     x.fillStyle='rgba(60,30,10,.35)';for(let i=1;i<6;i++)x.fillRect(FX-pw+i*pw/3,py+6,4,34);
@@ -41,7 +41,7 @@ export function drawBlob(x,s,c,K){
   // ---- Beine ----
   const pegs=!!ex.pegs;const L1=(legLen+24)/2*1.06;
   const legs=[];
-  for(const sd of [-1,1]){const side=wk&&Math.abs(wk.dir)>.35;const h=[FX+sd*BW*(side?.05:.17),hipY-10];let f=[FX+sd*BW*.23,FY-14],bend=sd*.6,foot=sd;
+  for(const sd of [-1,1]){const side=wk&&Math.abs(wk.dir)>.35;const h=[FX+sd*BW*(side?.05:(T?.2:.17)),hipY-10];let f=[FX+sd*BW*(T?.2:.23),FY-14],bend=sd*(T?.08:.6),foot=sd;
     if(wk){const p=wk.phase+(sd>0?Math.PI:0),a=wk.amp||1,dir=wk.dir;
       if(Math.abs(dir)>.35){const sg=Math.sign(dir);f=[FX+sd*BW*.03+Math.sin(p)*140*sg*a,FY-14-Math.max(0,Math.cos(p))*115*a];bend=sg*(.5+Math.max(0,Math.cos(p))*.9);foot=sg}
       else{f=[FX+sd*BW*.21,FY-14-Math.max(0,Math.cos(p))*95*a];bend=sd*(.6+Math.max(0,Math.cos(p))*1.2)}}
@@ -52,18 +52,18 @@ export function drawBlob(x,s,c,K){
     if(pegs){const k=knee(g.h,g.f,L1,L1,g.bend*.15);x.lineCap='round';x.strokeStyle=INK;x.lineWidth=34;x.beginPath();x.moveTo(...g.h);x.lineTo(...k);x.lineTo(...g.f);x.stroke();
       x.strokeStyle='#c08a52';x.lineWidth=20;x.stroke();x.fillStyle=INK;x.beginPath();x.arc(g.f[0],g.f[1],14,0,7);x.fill();continue}
     const k=knee(g.h,g.f,L1,L1,g.bend);if(s.halo){limb(x,g.h,k,g.f,LIMB+15,s.halo);x.fillStyle=s.halo;x.beginPath();x.ellipse(g.f[0]+g.foot*24,g.f[1]+2,50,25,0,0,7);x.fill()}limb(x,g.h,k,g.f,LIMB+1);
-    x.fillStyle=INK;x.beginPath();if(T)x.ellipse(g.f[0]+g.foot*18,g.f[1]-4,62,26,0,0,7);else x.ellipse(g.f[0]+g.foot*24,g.f[1]+2,42,17,0,0,7);x.fill();
-    x.fillStyle=T?'rgba(255,255,255,.12)':'rgba(255,255,255,.35)';x.beginPath();x.ellipse(g.f[0]+g.foot*30,g.f[1]-12,16,4,0,0,7);x.fill()}
+    x.fillStyle=INK;x.beginPath();if(T){const sw=BW*.14,sh=BW*.06,cx0=g.f[0]+g.foot*BW*.05,by=g.f[1]+10;x.moveTo(cx0-sw,by);x.bezierCurveTo(cx0-sw,by-sh*1.9,cx0+sw,by-sh*1.9,cx0+sw,by);x.closePath()}else x.ellipse(g.f[0]+g.foot*24,g.f[1]+2,42,17,0,0,7);x.fill();
+    if(!T){x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.ellipse(g.f[0]+g.foot*30,g.f[1]-12,16,4,0,0,7);x.fill()}}
   // ---- Ohren (Pavian) ----
   if(c.ears){for(const sd of [-1,1]){const ey=top+BH*.3;const exx=FX+sd*(hw(ey)-6);x.fillStyle=c.ears;x.strokeStyle=INK;x.lineWidth=11;x.beginPath();x.arc(exx,ey,BW*.055,0,7);x.fill();x.stroke();
     x.fillStyle=shade(c.ears,.75);x.beginPath();x.arc(exx+sd*4,ey,BW*.026,0,7);x.fill()}}
   // ---- Haarbüschel (oben, hinter dem Körperrand) ----
-  if(c.tuft&&!c.hat){const tc=c.tuft===true?c.color:c.tuft;x.fillStyle=tc;x.strokeStyle=INK;x.lineWidth=11;
-    const k=BW/850;for(const [dx,ang,len] of (T?[[-58,-.55,135],[0,.08,175],[60,.75,125]]:[[-34,-.55,120],[0,-.05,150],[36,.5,115]])){x.save();x.translate(FX+dx*k+jig,top+30*k);x.scale(k,k);x.rotate(ang);x.beginPath();
-      if(T){x.moveTo(-34,10);x.bezierCurveTo(-62,-len*.55,-40,-len*1.02,0,-len);x.bezierCurveTo(40,-len*1.02,62,-len*.55,34,10)}else{x.moveTo(-26,0);x.quadraticCurveTo(-40,-len*.6,0,-len);x.quadraticCurveTo(40,-len*.6,26,0)}x.closePath();x.fill();x.stroke();x.restore()}}
+  if(c.tuft&&!c.hat){const tc=c.tuft===true?c.color:c.tuft;x.fillStyle=tc;x.strokeStyle=INK;x.lineWidth=T?8:11;
+    const k=BW/850;for(const [dx,ang,len] of (T?[[0,-.25,185],[55,.45,160],[100,1.05,120]]:[[-34,-.55,120],[0,-.05,150],[36,.5,115]])){x.save();x.translate(FX+dx*k+jig,top+30*k);x.scale(k,k);x.rotate(ang);x.beginPath();
+      if(T){x.moveTo(-46,10);x.bezierCurveTo(-80,-len*.55,-50,-len*1.02,0,-len);x.bezierCurveTo(50,-len*1.02,80,-len*.55,46,10)}else{x.moveTo(-26,0);x.quadraticCurveTo(-40,-len*.6,0,-len);x.quadraticCurveTo(40,-len*.6,26,0)}x.closePath();x.fill();x.stroke();x.restore()}}
   // ---- Körper ----
   const bp=new Path2D();const tx=FX+jig;
-  const q1=T?.56:.64,q2=T?.4:.3,q3=T?.68:.62,q4=T?.98:.9,q5=T?.88:.72;
+  const q1=T?.6:.64,q2=T?.26:.3,q3=T?.62:.62,q4=T?.9:.9,q5=T?.7:.72;
   bp.moveTo(tx,top);bp.bezierCurveTo(tx+w2*q1,top,FX+w2,top+BH*q2,FX+w2,top+BH*q3);
   bp.bezierCurveTo(FX+w2,top+BH*q4,FX+w2*q5,bottom,FX,bottom);bp.bezierCurveTo(FX-w2*q5,bottom,FX-w2,top+BH*q4,FX-w2,top+BH*q3);
   bp.bezierCurveTo(FX-w2,top+BH*q2,tx-w2*q1,top,tx,top);
@@ -76,26 +76,24 @@ export function drawBlob(x,s,c,K){
   x.fillStyle=hl;x.fillRect(FX-w2,top,BW,BH*.5);
   if(c.belly){x.fillStyle=c.belly;x.beginPath();x.ellipse(FX,top+BH*.76,w2*.55,BH*.2,0,0,7);x.fill()}
   x.restore();
-  x.lineWidth=13;x.strokeStyle=INK;x.stroke(bp);
+  x.lineWidth=T?8:13;x.strokeStyle=INK;x.stroke(bp);
   if(s.rim&&!T){x.save();x.clip(bp);x.strokeStyle=s.rim;x.lineWidth=10;x.globalAlpha=.9;x.beginPath();
     x.ellipse(FX+(L>0?8:-8),top+BH*.55,w2-6,BH*.5,0,L>0?-1.2:1.9,L>0?1.2:4.3);x.stroke();x.restore()}
   // ---- Gesicht ----
   const cy=top+BH*.335+(s.headDY||0), fx=FX+(s.headDX||0)+jig*.5;
   if(s.lie){x.save();x.translate(fx,cy);x.rotate(-(s.lieDir||-1)*s.lie*Math.PI/2*.8);x.translate(-fx,-cy)}
-  drawBlobFace(x,s.face||{},fx,cy+(T?-BH*.03:0),BW,c,K);if(s.lie)x.restore();
+  drawBlobFace(x,s.face||{},fx,cy+(T?-BH*.07:0),BW,c,K);if(s.lie)x.restore();
   // ---- Schal (Hauptfigur, immer sichtbar) ----
-  if(ex.scarf&&T){const y0=top+BH*.565,th=BW*.105;const a0=hw(y0)+12,a1=hw(y0+th)+12;const k=BW/850;
-    const sp=new Path2D();sp.moveTo(FX-a0,y0);sp.quadraticCurveTo(FX,y0+40,FX+a0,y0);sp.lineTo(FX+a1,y0+th);sp.quadraticCurveTo(FX,y0+th+44,FX-a1,y0+th);sp.closePath();
-    x.fillStyle=ex.scarf;x.fill(sp);x.save();x.clip(sp);x.fillStyle='rgba(150,80,0,.18)';x.fillRect(FX-a1-10,y0+th*.66,a1*2+20,80);x.restore();x.lineWidth=12;x.strokeStyle=INK;x.stroke(sp);
-    // zwei hängende Enden mit Fransen, Knoten rechts vorn
-    const kx=FX+w2*.6,ky=y0+th*.55,sw=Math.sin((s.t||0)*2.2)*.035+(wk?Math.sin(wk.phase)*.07:0);
-    for(const [dx,rot,len,wd] of [[-14,.05,250,92],[34,-.07,225,88]]){x.save();x.translate(kx+dx*k,ky);x.rotate(rot+sw);x.scale(k,k);
-      const ep=new Path2D();ep.moveTo(-wd/2,0);ep.lineTo(wd/2,0);ep.lineTo(wd/2+6,len);ep.lineTo(-wd/2+4,len+4);ep.closePath();
-      x.fillStyle=ex.scarf;x.fill(ep);x.save();x.clip(ep);x.fillStyle='rgba(150,80,0,.2)';x.fillRect(wd*.15,0,wd,len+10);x.restore();
-      x.lineWidth=11;x.strokeStyle=INK;x.stroke(ep);x.lineWidth=8;x.beginPath();x.moveTo(-wd/2+2,len-36);x.lineTo(wd/2+4,len-38);x.stroke();
-      x.lineCap='round';x.lineWidth=9;for(let i=0;i<5;i++){const fx2=-wd/2+10+i*(wd-14)/4;x.beginPath();x.moveTo(fx2,len+2);x.lineTo(fx2+2,len+40);x.stroke()}x.restore()}
-    x.fillStyle=ex.scarf;x.lineWidth=11;x.beginPath();x.ellipse(kx+8*k,ky,BW*.07,BW*.06,0,0,7);x.fill();x.stroke();
-    x.fillStyle='rgba(150,80,0,.18)';x.beginPath();x.ellipse(kx+20*k,ky+12*k,BW*.04,BW*.03,0,0,7);x.fill()}
+  if(ex.scarf&&T){const y0=top+BH*.445,th=BW*.15;const a0=hw(y0)+14,a1=hw(y0+th)+14;const k=BW/850;
+    const sp=new Path2D();sp.moveTo(FX-a0,y0);sp.quadraticCurveTo(FX,y0+BH*.09,FX+a0,y0-BH*.01);sp.lineTo(FX+a1,y0+th);sp.quadraticCurveTo(FX,y0+th+BH*.1,FX-a1,y0+th*.8);sp.closePath();
+    x.fillStyle=ex.scarf;x.fill(sp);x.save();x.clip(sp);x.fillStyle='rgba(150,80,0,.16)';x.fillRect(FX-a1-10,y0+th*.7,a1*2+20,BH*.2);x.restore();x.lineWidth=8;x.strokeStyle=INK;x.stroke(sp);
+    // hinterer kurzer Zipfel + ein breites hängendes Ende mit Fransen (rechts)
+    const kx=FX+w2*.7,ky=y0+th*.45,sw=Math.sin((s.t||0)*2.2)*.03+(wk?Math.sin(wk.phase)*.06:0);
+    for(const [dx,rot,len,wd] of [[95,-.05,150,80],[0,.0,285,150]]){x.save();x.translate(kx+dx*k,ky);x.rotate(rot+sw);x.scale(k,k);
+      const ep=new Path2D();ep.moveTo(-wd/2,0);ep.lineTo(wd/2,0);ep.lineTo(wd/2+8,len);ep.lineTo(-wd/2-2,len);ep.closePath();
+      x.fillStyle=ex.scarf;x.fill(ep);x.save();x.clip(ep);x.fillStyle='rgba(150,80,0,.18)';x.fillRect(wd*.2,0,wd,len+10);x.restore();
+      x.lineWidth=10;x.strokeStyle=INK;x.stroke(ep);x.lineWidth=9;x.beginPath();x.moveTo(-wd/2+6,len*.62);x.lineTo(wd/2+4,len*.62);x.stroke();
+      x.lineCap='round';x.lineWidth=9;const nf=wd>100?5:3;for(let i=0;i<nf;i++){const fx2=-wd/2+16+i*(wd-26)/(nf-1);x.beginPath();x.moveTo(fx2,len*.62);x.lineTo(fx2,len+4);x.stroke()}x.restore()}}
   else if(ex.scarf){const y0=top+BH*.585,th=BW*.1;const a0=hw(y0)+10,a1=hw(y0+th)+10;
     const sp=new Path2D();sp.moveTo(FX-a0,y0);sp.quadraticCurveTo(FX,y0+44,FX+a0,y0);sp.lineTo(FX+a1,y0+th);sp.quadraticCurveTo(FX,y0+th+46,FX-a1,y0+th);sp.closePath();
     x.fillStyle=ex.scarf;x.fill(sp);x.save();x.clip(sp);x.fillStyle='rgba(120,70,0,.22)';x.fillRect(FX-a1-10,y0+th*.62,a1*2+20,60);
@@ -123,8 +121,8 @@ export function drawBlob(x,s,c,K){
   if(s.sweat!=null){const sx2=FX+w2*.62,sy=top+BH*.15+Math.min(s.sweat,40)*4;x.fillStyle='#8fd3ff';x.strokeStyle=INK;x.lineWidth=6;
     x.beginPath();x.moveTo(sx2,sy-40);x.quadraticCurveTo(sx2+28,sy+4,sx2,sy+16);x.quadraticCurveTo(sx2-28,sy+4,sx2,sy-40);x.fill();x.stroke();x.fillStyle='#fff';x.beginPath();x.arc(sx2-7,sy+2,5,0,7);x.fill()}
   // ---- Arme + Requisit ----
-  const ay=top+BH*.66;const shL=[FX-hw(ay)+14,ay],shR=[FX+hw(ay)-14,ay];
-  const P=s.pose||POSES.stand;const AS=(c.armScale||1)*1.22;
+  const ay=top+BH*(T?.5:.66);const shL=[FX-hw(ay)+(T?6:14),ay],shR=[FX+hw(ay)-(T?6:14),ay];
+  let P=s.pose||POSES.stand;if(T&&P===POSES.stand)P={armL:POSES.hip.armL,armR:POSES.stand.armR};const AS=(c.armScale||1)*1.22;
   const aL=P.armL.map(p=>[shL[0]+p[0]*AS,shL[1]+p[1]*AS]),aR=P.armR.map(p=>[shR[0]+p[0]*AS,shR[1]+p[1]*AS]);
   const PS=c.propScale||1.3;
   const prop=()=>{if(!s.prop)return;x.save();const m=[(aL[2][0]+aR[2][0])/2,(aL[2][1]+aR[2][1])/2];const piv=['paper','secret','receiver','eagle','letter'].includes(s.prop)?m:aR[2];
@@ -132,13 +130,14 @@ export function drawBlob(x,s,c,K){
   if(s.propBehind)prop();
   if(s.halo){x.strokeStyle=s.halo;x.lineWidth=LIMB+14;x.lineCap='round';for(const a of [aL,aR]){x.beginPath();x.moveTo(...a[0]);x.quadraticCurveTo(...a[1],...a[2]);x.stroke()}
     x.fillStyle=s.halo;for(const a of [aL,aR]){x.beginPath();x.arc(a[2][0],a[2][1],31,0,7);x.fill()}}
-  bez(x,aL[0],aL[1],aL[2],LIMB);bez(x,aR[0],aR[1],aR[2],LIMB);
+  const AW=T?13:LIMB;bez(x,aL[0],aL[1],aL[2],AW);bez(x,aR[0],aR[1],aR[2],AW);
   if(!s.propBehind)prop();
-  dot(x,aL[2],T?27:24);dot(x,aR[2],T?27:24);
+  if(T){for(const [a,sd] of [[aL,-1],[aR,1]]){const h=a[2];x.fillStyle=INK;x.beginPath();x.ellipse(h[0],h[1]+4,BW*.05,BW*.055,0,0,7);x.fill();x.beginPath();x.ellipse(h[0]-sd*BW*.04,h[1]-BW*.01,BW*.022,BW*.03,-sd*.5,0,7);x.fill()}}else{dot(x,aL[2],24);dot(x,aR[2],24)}
   if(s.thumb){x.lineWidth=13;x.strokeStyle=INK;x.beginPath();x.moveTo(aR[2][0],aR[2][1]);x.lineTo(aR[2][0],aR[2][1]-46);x.stroke()}
 }
 
 export function drawBlobFace(x,f,cx,cy,BW,c,K){
+  if(c.style==='target')return drawTargetFace(x,f,cx,cy,BW,c,K);
   const T=c.style==='target';const r=BW*(T?.128:.112), ex=BW*(T?.158:.152), look=f.look||0, e=f.eyes||'dot', b=f.brows||'flat';
   const lid=c.lid||c.color;
   // Schnauze (Pavian) unter den Augen
@@ -178,6 +177,37 @@ export function drawBlobFace(x,f,cx,cy,BW,c,K){
     x.beginPath();x.moveTo(cx-ex+r*1.22,cy-6);x.quadraticCurveTo(cx,cy-24,cx+ex-r*1.22,cy-6);x.stroke();
     x.fillStyle='rgba(200,230,255,.16)';for(const sd of [-1,1]){x.beginPath();x.arc(cx+sd*ex,cy,r*1.18,0,7);x.fill()}}
   if((c.extras||{}).mustache){x.fillStyle=c.extras.mustache;x.strokeStyle=INK;x.lineWidth=7;const yy=my-r*.55;x.save();x.translate(cx,yy);x.scale(BW/850,BW/850);x.translate(-cx,-yy);x.beginPath();x.moveTo(cx,yy);x.bezierCurveTo(cx+50,yy-14,cx+120,yy-4,cx+130,yy+24);x.bezierCurveTo(cx+80,yy+22,cx+40,yy+20,cx,yy+14);
+    x.bezierCurveTo(cx-40,yy+20,cx-80,yy+22,cx-130,yy+24);x.bezierCurveTo(cx-120,yy-4,cx-50,yy-14,cx,yy);x.fill();x.stroke();x.restore()}
+}
+
+// Gesicht im Zielbild-Stil: immer runde Augen mit großen schwarzen Pupillen (nach oben), dicke schräge Balken-Brauen, kleiner dünner Mund.
+function drawTargetFace(x,f,cx,cy,BW,c,K){
+  const rx=BW*.148,ry=BW*.138,ex=BW*.168,e=f.eyes||'dot';let b=f.brows||'flat';const look=f.look||0;
+  const map={flat:'det',raised:'raised',worried:'worried',angry:'angry',oneup:'oneup'};b=map[b]||'det';if(e==='happy'&&b==='det')b='raised';
+  const k=BW/850;
+  for(const sd of [-1,1]){const ox=cx+sd*ex,oy=cy+(sd<0?BW*.012:0);const big=e==='wide'?1.12:1;const sq=e==='squint'?.62:1;
+    const ep=new Path2D();ep.ellipse(ox,oy,rx*big,ry*big*sq,sd*.08,0,7);x.fillStyle='#fbf6ec';x.fill(ep);
+    x.save();x.clip(ep);x.fillStyle='rgba(120,110,90,.18)';x.beginPath();x.ellipse(ox,oy+ry*.9,rx*1.2,ry*.5,0,0,7);x.fill();
+    let px=ox+rx*(.22+look*.3),py=oy-ry*.18;if(e==='side')px=ox+(f.sideDir||1)*rx*.45;
+    const pw=rx*(e==='wide'?.26:.33),ph=ry*(e==='wide'?.36:.45);x.fillStyle=INK;x.beginPath();x.ellipse(px,py,pw,ph,0,0,7);x.fill();
+    if(e==='smug'||e==='sleep'){x.fillStyle=c.color;x.fillRect(ox-rx*1.3,oy-ry*1.3,rx*2.6,ry*(e==='sleep'?2.2:1.25))}
+    x.restore();x.strokeStyle=INK;x.lineWidth=7;x.stroke(ep);
+    if(e==='smug'||e==='sleep'){x.lineWidth=8;x.beginPath();x.moveTo(ox-rx,oy+ry*(e==='sleep'?.9:-.05));x.lineTo(ox+rx,oy+ry*(e==='sleep'?.9:-.05));x.stroke()}}
+  // Brauen: dicke Balken, die ins Auge ragen
+  x.strokeStyle=INK;x.lineCap='round';x.lineWidth=BW*.052;
+  for(const sd of [-1,1]){const bx=cx+sd*(ex+rx*.08),by=cy-ry*.92,l=rx*.95;x.beginPath();
+    if(b==='det'){x.moveTo(bx-l*sd*.9,by+ry*.38);x.lineTo(bx+l*sd,by-ry*.18)}
+    else if(b==='angry'){x.moveTo(bx-l*sd*.95,by+ry*.5);x.lineTo(bx+l*sd,by-ry*.2)}
+    else if(b==='raised'){x.moveTo(bx-l,by-ry*.25);x.quadraticCurveTo(bx,by-ry*.6,bx+l,by-ry*.25)}
+    else if(b==='worried'){x.moveTo(bx-l*sd,by-ry*.4);x.lineTo(bx+l*sd,by+ry*.1)}
+    else if(b==='oneup'){if(sd>0){x.moveTo(bx-l,by-ry*.35);x.quadraticCurveTo(bx,by-ry*.7,bx+l,by-ry*.4)}else{x.moveTo(bx-l,by+ry*.2);x.lineTo(bx+l,by+ry*.05)}}
+    x.stroke()}
+  // Mund: klein, dünn
+  const my=cy+ry*1.3;const mo=f.mouth||'line';
+  x.save();x.translate(cx+BW*.02,my);x.scale(BW/720,BW/720);
+  if(mo==='line'){x.lineWidth=8;x.strokeStyle=INK;x.lineCap='round';x.beginPath();x.moveTo(-34,10);x.quadraticCurveTo(0,-14,34,10);x.stroke()}
+  else K.drawMouth(x,mo,0);x.restore();
+  if((c.extras||{}).mustache){x.fillStyle=c.extras.mustache;x.strokeStyle=INK;x.lineWidth=6;const yy=my-ry*.55;x.save();x.translate(cx,yy);x.scale(k,k);x.translate(-cx,-yy);x.beginPath();x.moveTo(cx,yy);x.bezierCurveTo(cx+50,yy-14,cx+120,yy-4,cx+130,yy+24);x.bezierCurveTo(cx+80,yy+22,cx+40,yy+20,cx,yy+14);
     x.bezierCurveTo(cx-40,yy+20,cx-80,yy+22,cx-130,yy+24);x.bezierCurveTo(cx-120,yy-4,cx-50,yy-14,cx,yy);x.fill();x.stroke();x.restore()}
 }
 

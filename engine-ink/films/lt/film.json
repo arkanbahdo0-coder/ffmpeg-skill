@@ -23,8 +23,8 @@
     "scarf": "#f2b134"
    },
    "style": "target",
-   "legs": 0.62,
-   "blobW": 0.92,
+   "legs": 0.79,
+   "blobW": 0.9,
    "blobH": 0.92
   },
   "pullman": {
@@ -41,8 +41,8 @@
     "mustache": "#3a2a22"
    },
    "style": "target",
-   "legs": 0.62,
-   "blobW": 0.92
+   "legs": 0.79,
+   "blobW": 0.9
   }
  },
  "sets": [
@@ -106,14 +106,14 @@
       0.12,
       -3.6
      ],
-     "pose": "hip",
+     "pose": "stand",
      "yaw": -15,
      "faces": [
       {
        "at": 0,
        "eyes": "dot",
-       "brows": "angry",
-       "mouth": "frown"
+       "brows": "flat",
+       "mouth": "line"
       }
      ]
     }

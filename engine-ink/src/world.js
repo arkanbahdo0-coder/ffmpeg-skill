@@ -165,7 +165,7 @@ function crowdFlat(G,spots,{seed=31,hats=.35,scale=1}={}){const r=rng(seed);cons
   const POSE=['stand','stand','hip','talk','stand','think'];
   for(const sp of spots){const [x,z,ry=null,opt={}]=sp;const ci=Math.floor(r()*FLAT_COLS.length);const col=opt.col||FLAT_COLS[ci];const s=(opt.s||1)*scale*(.9+r()*.2);
     const hi=r()<hats&&!opt.noHat?Math.floor(r()*HATS.length):-1;const pi=Math.floor(r()*POSE.length);const bh=.86+r()*.18;
-    const cast={body:'blob',style:'target',color:col,legs:.62,blobW:.92,blobH:bh,tuft:hi<0&&r()<.5,hat:hi<0?null:HATS[hi]};
+    const cast={body:'blob',style:'target',color:col,legs:.79,blobW:.9,blobH:bh,tuft:hi<0&&r()<.5,hat:hi<0?null:HATS[hi]};
     const key=[col,hi,POSE[pi],bh.toFixed(2),cast.tuft].join('|');
     const m=new THREE.MeshBasicMaterial({map:flatTex(key,cast,POSE[pi]),alphaTest:.5,toneMapped:false});m.userData.blobToneMap=true;
     const g=new THREE.Group();g.position.set(x,opt.y||0,z);g.scale.setScalar(s*.92);G.add(g);
