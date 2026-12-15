@@ -22,7 +22,7 @@
    "sprite": "hero"
   },
   "pullman": {
-   "name": "George Pullman, contractor (top hat, whistle, pane of glass)",
+   "name": "George Pullman, contractor (top hat, bow tie, whistle, pane of glass)",
    "body": "blob",
    "style": "target",
    "color": "#9b7fd4",
@@ -35,10 +35,11 @@
     "band": "#c9342b"
    },
    "extras": {
-    "mustache": "#3a2a22"
+    "mustache": "#3a2a22",
+    "bowtie": "#7a2a2e"
    },
    "scale": 1.05,
-   "sprite": "pullman"
+   "sprite": "pullman_n"
   }
  },
  "smaa": true,
@@ -563,16 +564,16 @@
      4.6
     ],
     "look": [
-     -15.0,
+     -14.815,
      0.9,
-     1.6
+     2.664
     ],
     "fov": 46,
     "ease": "ios",
     "lookTo": [
-     -15.0,
-     0.9,
-     1.6
+     -14.812,
+     0.866,
+     2.666
     ]
    },
    "state": {
@@ -587,20 +588,20 @@
     {
      "id": "guest",
      "pos": [
-      -14.2,
+      -13.9,
       0,
-      2.3
+      3.0
      ],
      "walk": {
       "from": [
-       -15.6,
+       -15.0,
        0,
-       1.5
+       3.2
       ],
       "to": [
-       -14.2,
+       -13.9,
        0,
-       2.3
+       3.0
       ],
       "t": [
        0,
@@ -1394,14 +1395,14 @@
    "transitionIn": "cut",
    "camera": {
     "from": [
-     12.6,
-     1.6,
-     -3.2
+     13.3,
+     1.7,
+     -2.3
     ],
     "to": [
-     12.3,
-     1.6,
-     -3.6
+     13.0,
+     1.7,
+     -2.7
     ],
     "look": [
      10.2,
@@ -1467,26 +1468,26 @@
    "transitionIn": "cut",
    "camera": {
     "from": [
-     2.502,
+     1.417,
      1.353,
-     -0.319
+     0.303
     ],
     "to": [
-     2.31,
+     1.347,
      1.308,
-     -0.594
+     -0.026
     ],
     "look": [
      0.8,
      0.95,
-     -2.75
+     -2.6
     ],
     "fov": 50,
     "ease": "ios",
     "lookTo": [
      0.8,
      0.95,
-     -2.75
+     -2.6
     ]
    },
    "state": {
@@ -1510,7 +1511,7 @@
      "pos": [
       0.8,
       0.23,
-      -2.75
+      -2.6
      ],
      "floorY": 0.23,
      "sit": true,

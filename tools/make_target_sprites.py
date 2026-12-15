@@ -72,12 +72,68 @@ _ES=ort.InferenceSession(os.path.expanduser('~/.cache/esrgan/anime6b.onnx'))   #
 def up(img):  # KI-Hochskalierung x4 für Zeichentrick (saubere Linien statt weicher Kanten)
     x=(cv2.cvtColor(img,cv2.COLOR_BGR2RGB).astype(np.float32)/255).transpose(2,0,1)[None]
     y=_ES.run(None,{'input':x})[0][0].transpose(1,2,0);return cv2.cvtColor((np.clip(y,0,1)*255).round().astype(np.uint8),cv2.COLOR_RGB2BGR)
-SilU=cv2.resize(Sil.astype(np.uint8)*255,None,fx=SC,fy=SC,interpolation=cv2.INTER_LINEAR)>127
-SilU=cv2.GaussianBlur(SilU.astype(np.float32),(0,0),7)>.5
-dU=ndimage.distance_transform_edt(SilU)
-outline=dU<=13   # ca. 2,75 px Original
-alphaU=np.clip(dU/1.5,0,1)
+def silup(S):
+    U=cv2.resize(S.astype(np.uint8)*255,None,fx=SC,fy=SC,interpolation=cv2.INTER_LINEAR)>127
+    U=cv2.GaussianBlur(U.astype(np.float32),(0,0),7)>.5
+    d=ndimage.distance_transform_edt(U);return d<=13,np.clip(d/1.5,0,1),U   # Kontur ca. 2,75 px Original
+def smoothsil(S,y0):  # Umriss zeilenweise glätten (Median+Gauss der Kanten): keine Spitzen/Dellen von Bein-/Handresten
+    S=S.copy();rows=[y for y in range(int(y0),S.shape[0]) if S[y].any()]
+    if len(rows)<40:return S
+    E=np.array([[np.nonzero(S[y])[0].min(),np.nonzero(S[y])[0].max()] for y in rows],float)
+    for k in (0,1):E[:,k]=ndimage.gaussian_filter1d(ndimage.median_filter(E[:,k],31,mode='nearest'),4,mode='nearest')
+    for y,(l,r) in zip(rows,E):S[y]=False;S[y,int(round(l)):int(round(r))+1]=True
+    return S
+Sil=smoothsil(Sil,ytop+60)
+outline,alphaU,SilU=silup(Sil)
 yA,xA=np.nonzero(SilU);CY0,CY1,CX0,CX1=max(0,yA.min()-6),yA.max()+7,max(0,xA.min()-6),xA.max()+7
+# Variante ohne Schal: Schal (mit Tuschelinien) entfernen, Körper spaltenweise von oben nach unten interpolieren
+yelAll=cv2.dilate((yel&Sil).astype(np.uint8),disk(2))>0
+l3,n3=ndimage.label(yelAll);s3=ndimage.sum(yelAll,l3,range(1,n3+1));yelAll=np.isin(l3,np.nonzero(s3>60)[0]+1)
+# Schal entfernen: Maske = Schal + Tuschelinien + Schlagschatten daneben
+M=cv2.dilate(yelAll.astype(np.uint8),disk(8))>0
+# Umriss: linke/rechte Kante in betroffenen Zeilen durch Parabel aus den Nachbarzeilen ersetzen
+SilN=Sil.copy();H_,W_=Sil.shape
+ed=np.full((H_,2),-1.0)
+for yq in range(H_):
+    xs4=np.nonzero(Sil[yq])[0]
+    if len(xs4):ed[yq]=[xs4.min(),xs4.max()]
+for side in (0,1):
+    hit=[yq for yq in range(H_) if ed[yq,0]>=0 and M[yq,max(0,min(W_-1,int(ed[yq,side])+(-8 if side else 8)))]]
+    if not hit:continue
+    a0,a1=min(hit)-4,max(hit)+4
+    ref=[yq for yq in list(range(a0-60,a0))+list(range(a1+1,a1+61)) if 0<=yq<H_ and ed[yq,0]>=0]
+    cf=np.polyfit(ref,ed[ref,side],2)
+    for yq in range(a0,a1+1):
+        xe=int(round(np.polyval(cf,yq)))
+        if side==0:SilN[yq,:max(0,xe)]=False;SilN[yq,xe:int(ed[yq,1])+1]=True
+        else:SilN[yq,xe+1:]=False;SilN[yq,int(ed[yq,0]):xe+1]=True
+SilN=ndimage.binary_fill_holes(big(SilN))
+SilN0=SilN
+dk=(V<125)&SilN0&(ndimage.distance_transform_edt(SilN0)>2)&(cv2.dilate(M.astype(np.uint8),disk(26))>0)
+M=(M|(cv2.dilate(dk.astype(np.uint8),disk(3))>0))&SilN
+# Körper ohne Schal: Schattierung als glatte Fläche (Polynom 5. Grades in LAB), angepasst an die sichtbaren Körperpixel des Originals.
+# Keine Flecken, Nähte oder Reste vom herausgerechneten Schal; das Büschel bleibt aus dem Original.
+labC=cv2.cvtColor(clean,cv2.COLOR_BGR2LAB).astype(np.float64)
+Hh,Ww=Sil.shape;YY,XX=np.mgrid[0:Hh,0:Ww];yc,xc=(YY-Hh/2)/(Hh/2),(XX-Ww/2)/(Ww/2)
+def feats(xv,yv,deg=5):return np.stack([xv**i*yv**j for i in range(deg+1) for j in range(deg+1-i)],-1)
+dS=ndimage.distance_transform_edt(Sil)
+fitm=Sil&(dS>5)&~(cv2.dilate(yelAll.astype(np.uint8),disk(10))>0)&~face&(YY>ytop+60)&tealB
+dSN=ndimage.distance_transform_edt(SilN)
+def feats2(xv,yv,dv):  # Polynom + Randterme (Lichtkante links, Schattenbogen unten hängen vom Randabstand ab)
+    P=feats(xv,yv,5);E=[np.exp(-dv/s_) for s_ in (6.,14.,30.)];Q=feats(xv,yv,3)
+    return np.concatenate([P]+[Q*e[...,None] for e in E],-1)
+F_=feats(xc[fitm],yc[fitm]);Fall=feats(xc,yc)
+smooth=np.zeros_like(labC)
+for ch in range(3):
+    cf,*_=np.linalg.lstsq(F_,labC[...,ch][fitm],rcond=None);smooth[...,ch]=Fall@cf
+# Büschel (oben) aus dem Original, weich übergeblendet
+# nur im Schalbereich (plus neuer Randstreifen und Schlagschatten) die glatte Fläche einsetzen, weich überblendet
+repl=(M|(SilN&~Sil)|(cv2.dilate(yelAll.astype(np.uint8),disk(12))>0))&SilN
+wm=np.clip(cv2.GaussianBlur(repl.astype(np.float32),(0,0),5)*1.6,0,1)[...,None]
+labN=labC*(1-wm)+smooth*wm
+cleanN=cv2.cvtColor(np.clip(labN,0,255).astype(np.uint8),cv2.COLOR_LAB2BGR)
+SilN=smoothsil(SilN,ytop+60)
+outlineN,alphaN,_=silup(SilN)
 # Farbmasken (für Umfärben) im Original
 labO=cv2.cvtColor(clean,cv2.COLOR_BGR2LAB).astype(np.float32)
 tb=labO[tealB&(dist>5)].mean(0);yb=labO[yelB&(dist>5)].mean(0)
@@ -86,10 +142,11 @@ def wmask(base,rad):
 wT=wmask(tb,14);wY=wmask(yb,16)
 def tolab(hexc):
     t=np.uint8([[[int(hexc[5:7],16),int(hexc[3:5],16),int(hexc[1:3],16)]]]);return cv2.cvtColor(t,cv2.COLOR_BGR2LAB).astype(np.float32)[0,0]
-HERO_UP=up(clean)
-labU=cv2.cvtColor(HERO_UP,cv2.COLOR_BGR2LAB).astype(np.float32)
-wTU=cv2.resize(wT,(labU.shape[1],labU.shape[0]),interpolation=cv2.INTER_CUBIC);wYU=cv2.resize(wY,(labU.shape[1],labU.shape[0]),interpolation=cv2.INTER_CUBIC)
-def make(name,body=None,scarf=None):
+bil=lambda im:cv2.bilateralFilter(cv2.bilateralFilter(im,9,18,9),9,14,9)  # Flecken/Rauschen weg, Kanten bleiben
+labS=cv2.cvtColor(up(bil(clean)),cv2.COLOR_BGR2LAB).astype(np.float32)
+labN=cv2.cvtColor(up(bil(cleanN)),cv2.COLOR_BGR2LAB).astype(np.float32)
+def make(name,body=None,scarf=None,noscarf=False):
+    labU=labN if noscarf else labS;outline_,alpha_=(outlineN,alphaN) if noscarf else (outline,alphaU)
     # Umfärben über Farbton-Drehung in LAB: Pixel im Farbton-Fenster von Körper bzw. Schal (auch Kantenpixel) bekommen Zielfarbton,
     # Buntheit und Helligkeit werden relativ skaliert -> keine farbigen Ränder
     o=labU.copy();A_=labU[...,1]-128;B_=labU[...,2]-128;C=np.hypot(A_,B_);h=np.arctan2(B_,A_)
@@ -102,14 +159,16 @@ def make(name,body=None,scarf=None):
         na=np.cos(nh)*nC;nb=np.sin(nh)*nC;nL=labU[...,0]+(t[0]-base[0])*k
         o[...,1]=o[...,1]*(1-w)+(na+128)*w;o[...,2]=o[...,2]*(1-w)+(nb+128)*w;o[...,0]=o[...,0]*(1-w)+nL*w
     u=cv2.cvtColor(np.clip(o,0,255).astype(np.uint8),cv2.COLOR_LAB2BGR).astype(np.float32)
-    u[outline]=(16,13,11)
-    rgba=np.dstack([u.astype(np.uint8),(alphaU*255).astype(np.uint8)])[CY0:CY1,CX0:CX1]
+    u[outline_]=(16,13,11)
+    rgba=np.dstack([u.astype(np.uint8),(alpha_*255).astype(np.uint8)])[CY0:CY1,CX0:CX1]
     cv2.imwrite(f'{OUT}/{name}.webp',rgba,[cv2.IMWRITE_WEBP_QUALITY,95])
 make('hero')
 V=[('pullman','#9b7fd4','#7a2a2e'),('e0','#e07a5f','#4a6fa5'),('e1','#8c7fd0','#d9a441'),('e2','#5fa8d3','#c0504d'),('e3','#e8b04b','#3f7f5f'),('e4','#7fb069','#8a4f7d'),
    ('e5','#d4848f','#4a5a8a'),('e6','#6c8ea0','#c97b3a'),('e7','#c98c5a','#2f6f73'),('e8','#9a7fb0','#e0c060'),('e9','#5fb3a0','#b03a48')]
 for n,bc,sc in V:make(n,bc,sc)
+VN=[('pullman_n','#9b7fd4')]+[(f'n{i}',c) for i,c in enumerate(['#f0924a','#8c7fd0','#5fa8d3','#e8b04b','#7fb069','#d4848f','#6c8ea0','#c98c5a','#9a7fb0','#5fb3a0'])]
+for n,bc in VN:make(n,bc,noscarf=True)
 meta={'size':[int(CX1-CX0),int(CY1-CY0)],'box':[float(x0*SC-CX0),float(top*SC-CY0),float(x1*SC-CX0),float(ybot*SC-CY0)],
  'eyes':[[nx(e[0]),ny(e[1]),e[2]/BW,e[3]/BW] for e in eyes],'mouth':[nx(mx_.mean()),ny(my_.mean())] if len(my_) else None,'scarfTop':ny(scarf_top),
- 'variants':{n:{'body':bc,'scarf':sc} for n,bc,sc in V}}
+ 'variants':{**{n:{'body':bc,'scarf':sc} for n,bc,sc in V},**{n:{'body':bc,'scarf':None} for n,bc in VN}}}
 json.dump(meta,open(f'{OUT}/sprites.json','w'),indent=1);print(json.dumps(meta)[:400])

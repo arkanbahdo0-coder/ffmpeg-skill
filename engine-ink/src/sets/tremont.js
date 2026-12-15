@@ -79,7 +79,7 @@ export function buildTremont(scene,origin,opts={}){
   const spots=[];for(let i=0;i<10;i++)spots.push([-8+i*1.7+r()*.5,BZ-6-r()*2.5,r()*6,{}]);const PASS=crowd(street,spots,{seed:63,hats:.6,flat:true});
   // Gäste an den Tischen (namenlos, gedämpft, sitzend = Körper tiefer)
   const dSpots=[[3.2+.0,-1.6-.75,0,{y:.25}],[3.2-.75,-1.6,Math.PI/2,{y:.25}],[-1.4,-1.3-.75,0,{y:.25}],[-1.4+.75,-1.3,-Math.PI/2,{y:.25}],[2.0+.75,.4,-Math.PI/2,{y:.25}],[2.0,.4+.75,Math.PI,{y:.25}]];
-  const DIN=crowd(G,dSpots,{seed:64,hats:.3,face:0,flat:true});const dinG=new THREE.Group();G.add(dinG);DIN.list.forEach(e=>dinG.attach(e.g));DIN.list.forEach(e=>e.legs.forEach(l=>l.visible=false));
+  const DIN=crowd(G,dSpots,{seed:64,hats:.3,face:0,flat:true,kind:'guests'});const dinG=new THREE.Group();G.add(dinG);DIN.list.forEach(e=>dinG.attach(e.g));DIN.list.forEach(e=>e.legs.forEach(l=>l.visible=false));
   G.traverse(o=>{if(o.isMesh&&!o.material.userData?.sky&&o.castShadow===undefined)o.castShadow=true});
   const lighting={'toy-interior':{toLight:[.25,.75,-1],center:[0.5,1,-1.2],extent:6,fillPos:[1.0,2.8,2.4],fillI:3.2,fillD:12,ambI:1.25,
       practicals:[{pos:[.8,H-.85,-1.0],color:'#ffd9a0',intensity:2.2,distance:6}]}};

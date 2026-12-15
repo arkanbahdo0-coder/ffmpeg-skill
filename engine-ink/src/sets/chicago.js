@@ -73,7 +73,7 @@ export function buildChicago(scene,origin,opts={}){
   const darkGap=new THREE.Mesh(new THREE.BoxGeometry(HW-.1,1,HD-.5),flat('#7a5a40',{rough:1}));darkGap.position.set(0,.5,CH.FZ-HD/2);darkGap.receiveShadow=true;WK.add(darkGap);
   // Arbeiter im Graben (Köpfe auf Straßenhöhe), schauen zum Hotel
   const workerSpots=[];for(let i=0;i<17;i++){const x=-CH.HX+.6+i*(HW-1.2)/16;if(Math.abs(x)<1.6)continue;workerSpots.push([x,CH.FZ+.95+(i%2)*.25,Math.PI,{y:.12,col:['#8a7a66','#7f8a96','#9a8064','#6f7f6a'][i%4],amp:.6}])}
-  const WORK=crowd(WK,workerSpots,{seed:44,hats:.8,scale:1.05,flat:true,zoff:.45});
+  const WORK=crowd(WK,workerSpots,{seed:44,hats:.8,scale:1.05,flat:true,zoff:.45,kind:'workers'});
   // Planken-Brücke über den Graben zur Treppe
   // ---- Gegenüber: Ladenzeile, weitere Häuser ----
   houseRow(G,{x0:-60,x1:60,z:6.5,face:-1,seed:23,minF:2,maxF:4,signs:['DRY GOODS','BAKERY','HARDWARE','PRINTER','BOOTS','GROCER','TAILOR','HATS','LUMBER','FEED STORE','DRUGS','BOOKS','COFFEE','SADDLERY','TIN SHOP','BANK','CLOCKS','SEEDS','POST','SOAP','CANDLES','LAMPS','FURS','CHINA']});

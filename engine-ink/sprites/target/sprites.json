@@ -1,6 +1,6 @@
 {
  "size": [
-  1084,
+  1076,
   1292
  ],
  "box": [
@@ -72,6 +72,50 @@
   "e9": {
    "body": "#5fb3a0",
    "scarf": "#b03a48"
+  },
+  "pullman_n": {
+   "body": "#9b7fd4",
+   "scarf": null
+  },
+  "n0": {
+   "body": "#f0924a",
+   "scarf": null
+  },
+  "n1": {
+   "body": "#8c7fd0",
+   "scarf": null
+  },
+  "n2": {
+   "body": "#5fa8d3",
+   "scarf": null
+  },
+  "n3": {
+   "body": "#e8b04b",
+   "scarf": null
+  },
+  "n4": {
+   "body": "#7fb069",
+   "scarf": null
+  },
+  "n5": {
+   "body": "#d4848f",
+   "scarf": null
+  },
+  "n6": {
+   "body": "#6c8ea0",
+   "scarf": null
+  },
+  "n7": {
+   "body": "#c98c5a",
+   "scarf": null
+  },
+  "n8": {
+   "body": "#9a7fb0",
+   "scarf": null
+  },
+  "n9": {
+   "body": "#5fb3a0",
+   "scarf": null
   }
  }
 }

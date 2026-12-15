@@ -158,20 +158,29 @@ function flatTex(key,cast,pose){if(FLAT_CACHE.has(key))return FLAT_CACHE.get(key
   const big=document.createElement('canvas');big.width=CW;big.height=CH;drawChar(big.getContext('2d'),{cast,pose:POSES[pose]||POSES.stand,t:0,light:.6,face:cast.face||{}});
   const c=document.createElement('canvas');c.width=CW/2;c.height=CH/2;c.getContext('2d').drawImage(big,0,0,c.width,c.height);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;FLAT_CACHE.set(key,t);return t}
+const NECK=['#b03a2e','#2f4f7f','#7a5a2e','#3f6f4f','#8a2f5f'];
+const OUT_TOWN=[{w:3,hat:{type:'bowler',color:'#3a2f28'},ex:{bowtie:'#2b2b33'}},{w:2,hat:{type:'tophat',color:'#2f2f38',band:'#7a5a40'},ex:{bowtie:'#8b2d24'}},
+  {w:2,hat:{type:'flower',color:'#e9d8b0',band:'#7d4fc9',flower:'#ff6f91'}},{w:1,hat:{type:'bow',color:'#d9485f'}},{w:2,ex:{neckerchief:'#b03a2e'}},{w:2,hat:{type:'flatcap',color:'#5a5248'},ex:{neckerchief:'#2f4f7f'}},{w:2,scarf:true}];
+const OUT_WORK=[{w:5,hat:{type:'flatcap',color:'#4f473e'},ex:{neckerchief:'#b03a2e'}},{w:3,hat:{type:'flatcap',color:'#3d4650'},ex:{neckerchief:'#7a5a2e'}},{w:2,hat:{type:'bowler',color:'#3a2f28'},ex:{neckerchief:'#2f4f7f'}}];
+const OUT_GUEST=[{w:3,ex:{bowtie:'#2b2b33'}},{w:2,ex:{bowtie:'#8b2d24'}},{w:2,hat:{type:'flower',color:'#e9d8b0',band:'#7d4fc9',flower:'#ff6f91'}},{w:2,hat:{type:'bow',color:'#d9485f'}},{w:1,scarf:true}];
 const FLAT_COLS=['#e07a5f','#8c7fd0','#5fa8d3','#e8b04b','#7fb069','#d4848f','#6c8ea0','#c98c5a','#9a7fb0','#5fb3a0'];
-function crowdFlat(G,spots,{seed=31,hats=.35,scale=1,zoff=0}={}){const r=rng(seed);const list=[];
+function crowdFlat(G,spots,{seed=31,hats=.35,scale=1,zoff=0,kind='town'}={}){const r=rng(seed);const list=[];
   const FY=1860,w=CW/PPM,h=CH/PPM;const geo=new THREE.PlaneGeometry(w,h);geo.translate(0,h/2-(CH-FY)/PPM,0);
   const HATS=[{type:'tophat',color:'#3b3f47',band:'#7a5a40'},{type:'bowler',color:'#5a4a3a'},{type:'tophat',color:'#4a3a50',band:'#c9342b'},{type:'bowler',color:'#2f3a2f'}];
   const POSE=['stand','stand','hip','talk','stand','think'];
   for(const sp of spots){const [x,z,ry=null,opt={}]=sp;const ci=Math.floor(r()*FLAT_COLS.length);const col=opt.col||FLAT_COLS[ci];const s=(opt.s||1)*scale*(.9+r()*.2);
     const hi=r()<hats&&!opt.noHat?Math.floor(r()*HATS.length):-1;const pi=Math.floor(r()*POSE.length);const bh=.86+r()*.18;
     const FACES=[{brows:'raised',mouth:'smile'},{brows:'raised',mouth:'line'},{brows:'flat',mouth:'line'},{brows:'raised',mouth:'grin'}];const fi=Math.floor(r()*FACES.length);
-    const cast={body:'blob',style:'target',sprite:(window.FILM&&window.FILM.spriteCrowd)?'e'+ci:undefined,color:col,legs:.79,blobW:.9,blobH:bh,tuft:hi<0&&r()<.5,hat:hi<0?null:HATS[hi],face:FACES[fi]};
-    const key=[col,hi,POSE[pi],bh.toFixed(2),cast.tuft,fi].join('|');
+    let cast={body:'blob',style:'target',sprite:(window.FILM&&window.FILM.spriteCrowd)?'e'+ci:undefined,color:col,legs:.79,blobW:.9,blobH:bh,tuft:hi<0&&r()<.5,hat:hi<0?null:HATS[hi],face:FACES[fi]};
+    let oi=-1;if(window.FILM&&window.FILM.spriteCrowd){ // Kleidung passend zur Zeit (Chicago 1861): nicht jeder trägt Schal
+      const O=kind==='workers'?OUT_WORK:kind==='guests'?OUT_GUEST:OUT_TOWN;const tot=O.reduce((a,o)=>a+o.w,0);let q=r()*tot;oi=0;while(q>O[oi].w){q-=O[oi].w;oi++}const o=O[oi];
+      cast={...cast,sprite:(o.scarf?'e':'n')+ci,hat:o.hat||null,tuft:!o.hat,extras:o.ex||{}}}
+    const key=[col,hi,POSE[pi],bh.toFixed(2),cast.tuft,fi,kind,oi,ci].join('|');
     const m=new THREE.MeshBasicMaterial({map:flatTex(key,cast,POSE[pi]),alphaTest:.5,toneMapped:false});m.userData.blobToneMap=true;
     const g=new THREE.Group();g.position.set(x,opt.y||0,z);g.scale.setScalar(s*.92);G.add(g);
     const body=new THREE.Group();body.position.y=.34;g.add(body);
-    const mesh=new THREE.Mesh(geo,m);mesh.position.y=-.34;mesh.position.z=zoff;mesh.userData.noAO=true;body.add(mesh);
+    const mesh=new THREE.Mesh(geo,m);mesh.position.y=-.34;mesh.position.z=zoff;body.add(mesh); // bewusst ohne noAO: sonst rechnet die AO die Kulisse dahinter und sie scheint durch die Figur
+    {const mk=new THREE.Mesh(geo,new THREE.ShaderMaterial({uniforms:{map:{value:m.map}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D map;varying vec2 vUv;void main(){if(texture2D(map,vUv).a<.5)discard;gl_FragColor=vec4(1.);}'}));mk.layers.set(2);mk.userData.noAO=true;mesh.add(mk)} // AO-Maske wie bei den Hauptfiguren: sonst scheint die AO von Dingen dahinter durch
     const shm=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:m.map,alphaTest:.5,colorWrite:false,depthWrite:false}));shm.castShadow=true;shm.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:m.map,alphaTest:.5});shm.position.y=-.34;shm.userData.noAO=true;body.add(shm);
     const face=(o,cam)=>{const wp=new THREE.Vector3();g.getWorldPosition(wp);const cp=new THREE.Vector3();cam.getWorldPosition(cp);const pq=new THREE.Quaternion();g.parent.getWorldQuaternion(pq);
       const yaw=Math.atan2(cp.x-wp.x,cp.z-wp.z)-new THREE.Euler().setFromQuaternion(pq,'YXZ').y;g.rotation.set(0,yaw,0);g.updateMatrixWorld(true)};
@@ -179,7 +188,7 @@ function crowdFlat(G,spots,{seed=31,hats=.35,scale=1,zoff=0}={}){const r=rng(see
     list.push({g,body,legs:[],ph:r()*Math.PI*2,sp:1.6+r()*1.4,amp:opt.amp??1,cheer:opt.cheer||0})}
   return {list,update(t,{cheer=0}={}){for(const e of list){const k=Math.sin(t*e.sp+e.ph);const ch=cheer||e.cheer;e.body.position.y=.34+Math.abs(k)*.012*e.amp+(ch?Math.max(0,Math.sin(t*7+e.ph))*.06:0);e.body.rotation.z=k*.03*e.amp+(ch?Math.sin(t*5+e.ph)*.08:0);const q=1+.015*Math.sin(t*e.sp*1.3+e.ph)+(ch?.05*Math.sin(t*7+e.ph):0);e.body.scale.set(1/Math.sqrt(q),q,1)}}}
 }
-export function crowd(G,spots,{seed=31,ink=0x2b1d16,face=0.0,hats=.35,scale=1,flat=false}={}){if(flat)return crowdFlat(G,spots,{seed,hats,scale,zoff:arguments[2].zoff||0});const r=rng(seed);const list=[];
+export function crowd(G,spots,{seed=31,ink=0x2b1d16,face=0.0,hats=.35,scale=1,flat=false}={}){if(flat)return crowdFlat(G,spots,{seed,hats,scale,zoff:arguments[2].zoff||0,kind:arguments[2].kind||'town'});const r=rng(seed);const list=[];
   const gm=(()=>{const d=new Uint8Array([120,120,120,255,132,132,132,255,236,236,236,255,255,255,255,255]);const t=new THREE.DataTexture(d,4,1);t.minFilter=t.magFilter=THREE.LinearFilter;t.needsUpdate=true;return t})();
   const prof=[];const BH=.74,w2=BH*.38;for(let i=0;i<=20;i++){const u=i/20,y=BH*u;const k=(1-u)<.62?((1-u)-.62)/.62:((1-u)-.62)/.38;prof.push(new THREE.Vector2(Math.max(.001,w2*Math.sqrt(Math.max(0,1-k*k))),y))}
   const bg=new THREE.LatheGeometry(prof,24);bg.scale(1,1,.86);

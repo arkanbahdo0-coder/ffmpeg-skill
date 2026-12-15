@@ -50,8 +50,8 @@ shot('s05',35,'chi',DAY,'reveal',camera=cam([5.0,1.6,1.0],[9.5,5.6,7.5],[0,2.2,-
 
 # ===== 3 SETUP (15.9–26.2): Sumpf, Schlamm, Cholera, Entschluss =====
 shot('s06',43,'chi',DAY,'wide',camera=cam([-17,15,5],[-14,13.5,4],[2,0,-4],[3,0,-5],fov=50),noAim=True,state=dict(OLD,mud=1,crowd=False))
-shot('s07',49,'chi',DAY,'halbtotale',camera=cam([-11.6,1.35,4.9],[-12.0,1.3,4.6],[-15.0,.9,1.6],fov=46),state=dict(OLD,mud=1),
-     actors=[F(id='guest',pos=[-14.2,0,2.3],walk=F(**{'from':[-15.6,0,1.5],'to':[-14.2,0,2.3]},t=[0,'T53'],ease='ios'),poses=[F(at=0,pose='walk'),F(T=54,pose='shock',frames=4)],
+shot('s07',49,'chi',DAY,'halbtotale',camera=cam([-11.6,1.35,4.9],[-12.0,1.3,4.6],[-14.6,.9,2.4],fov=46),state=dict(OLD,mud=1),
+     actors=[F(id='guest',pos=[-13.9,0,3.0],walk=F(**{'from':[-15.0,0,3.2],'to':[-13.9,0,3.0]},t=[0,'T53'],ease='ios'),poses=[F(at=0,pose='walk'),F(T=54,pose='shock',frames=4)],
        faces=[FC('squint','frown'),FC('wide','o',T=54)],sweat='T52')])
 shot('s08',55,'chi',DAY,'medium',camera=cam([-16.8,1.6,1.6],[-16.75,1.6,1.9],[-16.7,1.32,5.6],fov=56),noAim=True,exposure=1.3,state=dict(OLD,mud=1,cholera=True),
      actors=[F(id='guest',pos=[-16.2,WALK,4.9],floorY=WALK,yaw=40,pose='stand',faces=[FC('side','line',sideDir=1),FC('wide','frown',T=58,brows='raised')],sweat='T57',hits=['T58'])])
@@ -80,13 +80,13 @@ shot('s17',132,'chi',DAY,'close',camera=med(head('pullman',-2.4,-5.0,WALK),-15,2
      actors=[F(id='pullman',pos=[-2.4,WALK,-5.0],floorY=WALK,poses=[F(at=0,pose='stand'),F(T=134,pose='holdUp',frames=3)],props=[F(at=0,prop=None),F(T=134,prop='whistle')],faces=[FC('dot','line'),FC('squint','o',T=134)],hits=['T134'])])
 shot('s18',137,'chi',DAY,'close',camera=cam([-5.6,1.25,-3.9],[-5.4,1.2,-4.05],[-4.2,.45,-6.1],fov=54),noAim=True,state=dict(OLD,fill=1,pipes=1,works=True,rise=.4,crankT=['T141']),
      anim=[F(key='rise',**{'from':.4,'to':.42},T0=141,T1=142,ease='ios')])
-shot('s19',143,'chi',DAY,'medium',camera=cam([12.6,1.6,-3.2],[12.3,1.6,-3.6],[10.2,1.3,-6.3],[10.2,1.45,-6.3],fov=50),noAim=True,state=dict(OLD,fill=1,pipes=1,works=True,rise=.42,crankT=['T143','T148','T150']),
+shot('s19',143,'chi',DAY,'medium',camera=cam([13.3,1.7,-2.3],[13.0,1.7,-2.7],[10.2,1.3,-6.3],[10.2,1.45,-6.3],fov=50),noAim=True,state=dict(OLD,fill=1,pipes=1,works=True,rise=.42,crankT=['T143','T148','T150']),
      anim=[F(key='rise',**{'from':.42,'to':.47},T0=144,T1=146,ease='ios'),F(key='rise',**{'from':.47,'to':.52},T0=148,T1=149,ease='ios'),F(key='rise',**{'from':.52,'to':.57},T0=150,T1=151,ease='ios')])
 
 # ===== 7 DRINNEN (53.9–56.5) =====
-shot('s20',152,'tre',INT,'medium',camera=med(head('guest',.8,-2.75,.23),35,2.8,fov=50,camDY=.25,f=.45),state=F(sink=.4,jiggle=True,diners=True),
+shot('s20',152,'tre',INT,'medium',camera=med(head('guest',.8,-2.6,.23),12,2.8,fov=50,camDY=.25,f=.45),state=F(sink=.4,jiggle=True,diners=True),
      anim=[F(key='sink',**{'from':.4,'to':.55},T0=152,T1=160,ease='lin')],
-     actors=[F(id='guest',pos=[.8,.23,-2.75],floorY=.23,sit=True,abs=0,poses=[F(at=0,pose='holdUp'),F(T=157,pose='give',frames=4)],props=[F(at=0,prop='cup'),F(T=157,prop='key')],
+     actors=[F(id='guest',pos=[.8,.23,-2.6],floorY=.23,sit=True,abs=0,poses=[F(at=0,pose='holdUp'),F(T=157,pose='give',frames=4)],props=[F(at=0,prop='cup'),F(T=157,prop='key')],
        faces=[FC('happy','smile'),FC('dot','smile',T=157)],pops=['T157'])])
 
 # ===== 8 AUFLÖSUNG (56.5–60.6) =====
