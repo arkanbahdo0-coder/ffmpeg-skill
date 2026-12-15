@@ -93,7 +93,7 @@ shot('s18',150,V,DAY,'halbtotale',camera=cam([-3.2,2.0,-.6],[-4.6,2.3,-.2],[-6.5
 shot('s19',159,V,DAYPO,'medium',camera=cam([-.6,1.3,2.0],[-.75,1.3,2.4],[-.85,1.0,5.3],fov=46),exposure=1.3,aimAt='farmer',state=dict(LOT,pile=.7),
      actors=[F(id='farmer',pos=[-1.35,PORCH,5.6],floorY=PORCH,poses=[F(at=0,pose='give')],props=[F(at=0,prop='pen')],faces=[FC('squint','line'),FC('happy','smile',T=164)],hits=['T162']),
              F(id='postmaster',pos=[-.62,PORCH,5.3],floorY=PORCH,poses=[F(at=0,pose='hold')],prop='crate',faces=[FC('dot','smile')])])
-shot('s20',169,V,DAY,'reveal',camera=cam([2.6,1.5,-.6],[9,6.5,9.5],[0,2.0,-6.2],[0,2.8,-7],fov=48,fovTo=54),noAim=True,state=dict(LOT,bank=.03,crowd=True,cheer=True,pile=.3),
+shot('s20',169,V,DAY,'reveal',camera=cam([2.6,1.5,-.6],[5.5,6.0,4.4],[0,2.0,-6.2],[0,2.8,-7],fov=48,fovTo=54),noAim=True,state=dict(LOT,bank=.03,crowd=True,cheer=True,pile=.3),
      anim=[F(key='bank',**{'from':.03,'to':1.0},T0=169,T1=176,ease='lin')])
 
 # ===== 8 SCHLUSS (61.6–Ende): Regel gegen Bank, reimt auf den Hook =====
