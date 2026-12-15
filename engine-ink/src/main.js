@@ -17,6 +17,8 @@ for(const [k,f,fn] of [['rail','rail','buildRail'],['cabin','cabin','buildCabin'
 
 const q=new URLSearchParams(location.search);const slug=q.get('film')||'great-seal';
 const FILM=await (await fetch(`films/${slug}/film.json`)).json();
+window.FILM=FILM;
+if(JSON.stringify(FILM.cast||{}).includes('"sprite"')||FILM.spriteCrowd){const {loadSprites}=await import('./character.js');await loadSprites()}
 const W=FILM.width||1080,H=FILM.height||1920,FPS=FILM.fps||30;
 const WORDS=FILM.words||(await (await fetch(`films/${slug}/${FILM.wordsFile}`)).json()).words;
 await document.fonts.load('800 74px Poppins');await document.fonts.load('700 30px Poppins');await document.fonts.load('800 150px Poppins');await document.fonts.ready;

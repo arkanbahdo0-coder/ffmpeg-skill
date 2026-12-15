@@ -25,7 +25,8 @@
    "style": "target",
    "legs": 0.79,
    "blobW": 0.9,
-   "blobH": 0.92
+   "blobH": 0.92,
+   "sprite": "hero"
   },
   "pullman": {
    "name": "Pullman",
@@ -42,7 +43,8 @@
    },
    "style": "target",
    "legs": 0.79,
-   "blobW": 0.9
+   "blobW": 0.9,
+   "sprite": "pullman"
   }
  },
  "sets": [
@@ -119,5 +121,6 @@
     }
    ]
   }
- ]
+ ],
+ "spriteCrowd": true
 }

@@ -31,6 +31,10 @@ export const POSES={
   holdUp:{armL:A.down,armR:m(A.hold)},phone:{armL:A.down,armR:m(A.ear)},hang:{armL:A.up,armR:m(A.up)},
   sweep:{armL:A.chest,armR:m(A.out)},sit:{armL:A.fwd,armR:m(A.fwd)},walk:{armL:A.down,armR:m(A.down)}};
 
+// Figuren aus dem Zielbild des Nutzers (tools/make_target_sprites.py): Körper+Büschel+Schal als Bild, Gesicht/Arme/Beine zeichnet die Engine
+export const SPR={meta:null,img:{}};
+export async function loadSprites(set='target'){const m=await (await fetch(`sprites/${set}/sprites.json`)).json();SPR.meta=m;
+  await Promise.all(['hero',...Object.keys(m.variants)].map(n=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res();i.onerror=rej;i.src=`sprites/${set}/${n}.webp`;SPR.img[n]=i})))}
 let BOIL=null;
 function boilCanvas(){if(BOIL)return BOIL;BOIL=document.createElement('canvas');BOIL.width=CW;BOIL.height=CH;
   const NS='http://www.w3.org/2000/svg';const svg=document.createElementNS(NS,'svg');svg.setAttribute('width','0');svg.setAttribute('height','0');svg.style.position='absolute';
@@ -45,7 +49,7 @@ export function drawChar(x,s){
     x.translate(FX,qy+(FY-bw-8-qy)*u);x.rotate(d*u*Math.PI/2);x.translate(-FX,-qy)}
   if(c.body==='blob'&&c.style==='target'&&typeof document!=='undefined'){// Zeichentrick-Zittern: Linien wackeln leicht, neues Muster alle 3 Bilder (wie handgezeichnete Einzelbilder)
     const off=boilCanvas();const o=off.getContext('2d');o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,CW,CH);o.setTransform(x.getTransform());
-    drawBlob(o,s,c,{FX,FY,POSES,drawProp,dot,bez,drawMouth});x.restore();
+    drawBlob(o,s,c,{FX,FY,POSES,drawProp,dot,bez,drawMouth,SPR});x.restore();
     const k=Math.floor(((s.t||0)*30)/3)%3;x.save();x.setTransform(1,0,0,1,0,0);x.filter='url(#inkboil'+k+')';x.drawImage(off,0,0);x.filter='none';x.restore();return}
   if(c.body==='blob'){drawBlob(x,s,c,{FX,FY,POSES,drawProp,dot,bez,drawMouth});x.restore();return}
   const bodyH=(c.bodyH||1.05)*H, bodyW=(c.bodyW||.95)*H;

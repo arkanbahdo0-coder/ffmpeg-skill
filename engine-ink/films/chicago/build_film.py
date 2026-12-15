@@ -188,7 +188,7 @@ CAPI={}
 cw=json.load(open(f'{D_}/vo/vo_words.json'))
 for i,x in enumerate(cw['words']):x['text']=CAPI.get(i,x['text'])
 json.dump(cw,open(f'{D_}/vo/cap_words.json','w'),indent=0)
-film=dict(slug='chicago',fps=30,width=1080,height=1920,duration=END,wordsFile='vo/cap_words.json',vo='vo/vo.flac',cast=CAST,smaa=True,look='toy',
+film=dict(slug='chicago',fps=30,width=1080,height=1920,duration=END,wordsFile='vo/cap_words.json',vo='vo/vo.flac',cast=CAST,smaa=True,look='toy',spriteCrowd=True,
   sets=[dict(id='chi',type='chicago',origin=[0,0,0]),dict(id='tre',type='tremont',origin=[0,0,400])],
   grade=dict(exposure=1.0,sat=1.0,charSat=1.0,contrast=1.0,scurve=0,ink=0,gamma=1.0,toonGain=1.1),
   captions=dict(y=1344,emph=[39,68,142,186]),

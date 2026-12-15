@@ -174,5 +174,6 @@
   }
  ],
  "visuals": "Alle Figuren, Sets und Texturen eigen (three.js-Code in engine-ink/src). Keine fremden Modelle, keine Marken.",
- "fonts": "Poppins (SIL OFL 1.1)"
+ "fonts": "Poppins (SIL OFL 1.1)",
+ "characters": "Figuren-Körper (Held, Pullman, Komparsen als Umfärbungen) aus dem Zielbild des Nutzers (eigenes Design des Nutzers, IMG_2971), freigestellt mit rembg/isnet-general-use (MIT) via tools/make_target_sprites.py; Gesicht, Arme, Beine zeichnet die Engine."
 }

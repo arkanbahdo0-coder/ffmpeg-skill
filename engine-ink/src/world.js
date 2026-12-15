@@ -166,7 +166,7 @@ function crowdFlat(G,spots,{seed=31,hats=.35,scale=1}={}){const r=rng(seed);cons
   for(const sp of spots){const [x,z,ry=null,opt={}]=sp;const ci=Math.floor(r()*FLAT_COLS.length);const col=opt.col||FLAT_COLS[ci];const s=(opt.s||1)*scale*(.9+r()*.2);
     const hi=r()<hats&&!opt.noHat?Math.floor(r()*HATS.length):-1;const pi=Math.floor(r()*POSE.length);const bh=.86+r()*.18;
     const FACES=[{brows:'raised',mouth:'smile'},{brows:'raised',mouth:'line'},{brows:'flat',mouth:'line'},{brows:'raised',mouth:'grin'}];const fi=Math.floor(r()*FACES.length);
-    const cast={body:'blob',style:'target',color:col,legs:.79,blobW:.9,blobH:bh,tuft:hi<0&&r()<.5,hat:hi<0?null:HATS[hi],face:FACES[fi]};
+    const cast={body:'blob',style:'target',sprite:(window.FILM&&window.FILM.spriteCrowd)?'e'+ci:undefined,color:col,legs:.79,blobW:.9,blobH:bh,tuft:hi<0&&r()<.5,hat:hi<0?null:HATS[hi],face:FACES[fi]};
     const key=[col,hi,POSE[pi],bh.toFixed(2),cast.tuft,fi].join('|');
     const m=new THREE.MeshBasicMaterial({map:flatTex(key,cast,POSE[pi]),alphaTest:.5,toneMapped:false});m.userData.blobToneMap=true;
     const g=new THREE.Group();g.position.set(x,opt.y||0,z);g.scale.setScalar(s*.92);G.add(g);

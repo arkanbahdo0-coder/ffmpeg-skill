@@ -10,7 +10,8 @@
   },
   "legs": 0.79,
   "blobW": 0.9,
-  "blobH": 0.92
+  "blobH": 0.92,
+  "sprite": "hero"
  },
  "pullman": {
   "name": "George Pullman, contractor (top hat, whistle, pane of glass)",
@@ -28,6 +29,7 @@
   "extras": {
    "mustache": "#3a2a22"
   },
-  "scale": 1.05
+  "scale": 1.05,
+  "sprite": "pullman"
  }
 }
