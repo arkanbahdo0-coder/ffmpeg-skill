@@ -445,6 +445,14 @@ Muster (Nutzer: „Die meisten fangen so an“):
 Tempo V2: ca. 3,3 Wörter/s, Schnitt alle ca. 1–1,5 s in den ersten 8 s (Totale → nah auf Tat → Zuhörer → Held nah → Lacher → Totale). Untertitel 1–2 Wörter, weiß mit schwarzer Kontur.
 Anwendung ab „Vernal“: „He wrapped fifteen thousand bricks in brown paper and told the whole town, ‚The mailman will deliver my bank.‘ They all burst out laughing. You see, back in 1916 …“ Der Schlusssatz löst die Behauptung ein („Vernal got its bank.“). Wörtliche Rede und Lachen sind erzählerische Zuspitzung (in SCRIPT.md unter Vereinfachungen vermerkt).
 
+### Vernal-Erkenntnisse (16.12.2026)
+- **Ganz brauner/einfarbiger Shot im Preflight (Kanten 0 %)** = Kamera steckt in einem Objekt. In s15 fuhr die Kamera durch einen Telegrafenmast. Prüfen: Debug-Still mit hoher Übersichtskamera (`tests/stills.mjs`), dann Kamerapfad gegen Requisiten-Raster (Masten alle 10 m) prüfen.
+- **Licht-Alias** `preset@name` (z. B. `toy-day@po`): gleiche Look-Einstellungen, aber eigene Lichtrichtung pro Set (lights.js schneidet `@…` ab, Nebel fällt auf den Basis-Namen zurück). Damit liegt eine Fassade, die zur Kamera zeigt, nicht im Schatten.
+- **Requisiten vor dem Gesicht:** Papier-Requisiten (telegram, plan, sign4x, notice) klein auf Brusthöhe zeichnen; nur im Insert `bigProp:True` (groß, verdeckt das Gesicht bewusst). Tisch-/Bankhöhe ≤ .52, sonst verdeckt die Möbelkante das Gesicht.
+- **Veranda-Pfosten / Masten** nur an den Rändern (±3,6), sonst stehen sie in jeder nahen Kamera.
+- **Hook-Take nachsprechen statt ganzen Take:** Hook neu erzeugen (239 Credits) und vor den alten Take setzen (12-ms-Überblendung, Pegel angleichen). Klang weicht leicht ab (Schwerpunkt +280 Hz); nur wenn Credits knapp sind.
+- **Musik nach Nutzer-Vorgabe:** geschützten Song nie einbauen; Tempo/Helligkeit mit librosa messen und eigenen Beat bauen (`films/vernal/audio/score_tone.js`: Kick/Snare/Hats/Sub/Keys/Pluck, Abschnitte mit Stopps auf Pointen). matchering nur mit passender CC0-Referenz.
+
 ### Blender in der Cloud (getestet 14.12.2026)
 Blender 4.2.23 LTS läuft headless (Installation in tools/setup_workspace.sh). Testszene (Ebene, Kugel, Sonne, Himmel) in 1080x1920: Cycles CPU 32 Samples mit Denoiser 27,5 s, EEVEE über Mesa-Software 66 s (inkl. Shader-Kompilierung). Ganze Filme (ca. 1.900 Bilder) damit zu rendern dauert geschätzt 15–50 h und ist zu langsam. Sinnvoll (nur Theorie, ungetestet): Licht/Schatten in Blender in Texturen backen und in three.js verwenden, Hintergrund-Plates oder Himmel/HDRI in Blender rendern, Modelle als glTF exportieren.
 

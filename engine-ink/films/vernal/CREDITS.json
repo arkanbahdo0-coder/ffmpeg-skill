@@ -1,0 +1,148 @@
+{
+ "film": "vernal",
+ "voice": {
+  "provider": "ElevenLabs",
+  "voice_id": "UgBBYS2sOqTuMpoF3BR0",
+  "model": "eleven_multilingual_v2",
+  "note": "Kommerzielle Nutzung nur mit bezahltem ElevenLabs-Abo erlaubt (Free-Tier: nicht kommerziell, Namensnennung nötig)."
+ },
+ "music": {
+  "source": "eigener Beat (audio/score_tone.js, Tone.js MIT), ohne fremde Aufnahmen und ohne matchering; nur Tempo/Gefühl an eine Nutzer-Vorgabe angelehnt, keine Melodie, kein Sample übernommen"
+ },
+ "sounds": [
+  {
+   "file": "birds.mp3",
+   "title": "Looping Gentle Wind Ambience on an Open Desert Plain.wav",
+   "author": "dhallcomposer",
+   "url": "https://freesound.org/s/697217/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "bricks.mp3",
+   "title": "Bricks/Stones/Rocks/Gravel Falling",
+   "author": "iwanPlays",
+   "url": "https://freesound.org/s/567249/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "cheer.mp3",
+   "title": "Crowd Cheering",
+   "author": "SoundsExciting",
+   "url": "https://freesound.org/s/365132/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "crate.mp3",
+   "title": "open-cardboard-box-compartment.wav",
+   "author": "newagesoup",
+   "url": "https://freesound.org/s/364740/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "crowd.mp3",
+   "title": "smallcrowd.wav",
+   "author": "moxobna",
+   "url": "https://freesound.org/s/32260/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "hit.mp3",
+   "title": "Bright sfx hit",
+   "author": "xkeril",
+   "url": "https://freesound.org/s/736849/",
+   "license": "CC0 1.0",
+   "via": "projekt-smoot:smoot/audio/sources_reused.json"
+  },
+  {
+   "file": "horses.mp3",
+   "title": "G52-20-Milk Wagon.wav",
+   "author": "craigsmith",
+   "url": "https://freesound.org/s/437092/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "laugh2.mp3",
+   "title": "Female crowd laughing",
+   "author": "kikorurelas",
+   "url": "https://freesound.org/s/767470/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "paper.mp3",
+   "title": "Paper Rustle",
+   "author": "BenjaminNelan",
+   "url": "https://freesound.org/s/353125/",
+   "license": "CC0 1.0",
+   "via": "projekt-smoot:smoot/audio/sources_reused.json"
+  },
+  {
+   "file": "pen.mp3",
+   "title": "PEN SIGNATURE SIGNING 2.wav",
+   "author": "ListenTonyBoy",
+   "url": "https://freesound.org/s/326961/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "pop.mp3",
+   "title": "Cartoon Pop (Distorted)",
+   "author": "unfa",
+   "url": "https://freesound.org/s/245646/",
+   "license": "CC0 1.0",
+   "via": "projekt-smoot:smoot/audio/sources_reused.json"
+  },
+  {
+   "file": "stamp.mp3",
+   "title": "traditional stamp.wav",
+   "author": "I.fekry",
+   "url": "https://freesound.org/s/470710/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "tape.mp3",
+   "title": "R04-33-Wrapping Paper.wav",
+   "author": "craigsmith",
+   "url": "https://freesound.org/s/481820/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "telegraph.mp3",
+   "title": "Morse_Code_Success_SS_HQ.wav",
+   "author": "SkibkaMusic",
+   "url": "https://freesound.org/s/478947/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "thud.mp3",
+   "title": "Knocking on Wood Door (1)",
+   "author": "Flem0527",
+   "url": "https://freesound.org/s/629987/",
+   "license": "CC0 1.0",
+   "via": "projekt-smoot:smoot/audio/sources_reused.json"
+  },
+  {
+   "file": "train.mp3",
+   "title": "steam-train-whistle.wav",
+   "author": "gadzooks",
+   "url": "https://freesound.org/s/188240/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "whoosh.mp3",
+   "title": "whip03.wav",
+   "author": "snowflakes",
+   "url": "https://freesound.org/s/72191/",
+   "license": "CC0 1.0",
+   "via": "projekt-smoot:smoot/audio/sources_reused.json"
+  },
+  {
+   "file": "wind.mp3",
+   "title": "Strong Wind",
+   "author": "florianreichelt",
+   "url": "https://freesound.org/s/459981/",
+   "license": "CC0 1.0",
+   "via": "projekt-smoot:smoot/audio/sources_reused.json"
+  }
+ ],
+ "figures": "eigene Entwürfe (sprites/target, Blob-Welt)",
+ "fonts": "Poppins (SIL OFL)"
+}

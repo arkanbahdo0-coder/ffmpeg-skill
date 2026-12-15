@@ -86,7 +86,7 @@ Vorlage für den nächsten Short: `engine-ink/films/havasu/` auf `projekt-havasu
 
 **Hinweis ElevenLabs:** Bisher wurde im Free-Tarif generiert. Vor der Monetarisierung beim Nutzer prüfen lassen.
 
-**Bereits verwendete Geschichten:** Onoda, Arthur Stace, Ferdinand Cheval, Wilhelm Voigt, Great Seal Bug, Jack the Signalman, Oliver Smoot, Reg Spiers, London Bridge/Lake Havasu, Raising of Chicago (Tremont House).
+**Bereits verwendete Geschichten:** Onoda, Arthur Stace, Ferdinand Cheval, Wilhelm Voigt, Great Seal Bug, Jack the Signalman, Oliver Smoot, Reg Spiers, London Bridge/Lake Havasu, Raising of Chicago (Tremont House), Parcel Post Bank Vernal.
 
 **Repos des Nutzers (Dezember 2026):** 18 Repos liegen in der Sitzung unter `/home/user/arkanbahdo0-coder/`. Genutzt für Spiers: vanta (Wolken-Shader, MIT, umgebaut), claude-animation-skills/map-route (Idee für den Karten-Insert, MIT), librosa (Geräusch-QS). pixelfx verworfen (Pixel-Look passt nicht). Seit 13.12. 30 Repos gerankt; Top 10: style-short, inkworks-skill, claude-animation-skills, ffmpeg-skill, threejs-game-skills, reverse-video, librosa, vanta, claude-video, pixelfx. Alle Top 10 sind getestet, dazu 5 neue Empfehlungen (webgl-outlines, pmndrs/postprocessing, theatre, PySceneDetect, pedalboard), lokal geklont unter `/home/user/arkanbahdo0-coder/`. Runde 4 (n8ao, three-good-godrays, meshline, Tone.js, matchering) ebenfalls geklont und getestet. Übernommen: SMAA (Schalter), Staub-Effekt, caption.py mux, PySceneDetect, dicke Kanten für Nebel-Totalen, Musik: Tone.js + matchering, vom Nutzer gewählt, Standard ab jetzt; Spiers damit neu abgemischt. Ergebnisse in PLAYBOOK 5 „Repo-Tests“.
 
@@ -108,3 +108,9 @@ Nutzer: „Du darfst ab jetzt alles verwenden, ob Sounds, Musik oder Modelle; ve
 - Ton: ElevenLabs-Stimme, 62 CC0-Geräusche, Tone.js-Partitur + matchering, Mix −14 LUFS.
 - Vorlage für den nächsten Short: `engine-ink/films/chicago/` auf `projekt-chicago`.
 - Danach (Nutzer: „nicht ähnlich genug“, „sieht modelliert aus“, „nimm die Figur vom Vorbild“, „soll sich bücken und beim Tanzen den Körper bewegen, Farbe heller und näher am Original“): Körper sind jetzt Sprites aus dem Zielbild (rembg, Real-ESRGAN ×4, LAB-Umfärbung), in Streifen verformt (Atmen, Gehen, Tanz, Bücken), Farbe mit Canvas-Filter auf das Original abgeglichen (gemessen). Details im PLAYBOOK.
+
+### Vernal (16.12.2026)
+- Geschichte: William H. Coltharp lässt 1916 die Ziegel der Bank of Vernal (Utah) per Paketpost schicken, weil die Fracht das Vierfache kostete; danach neue Post-Regel 200 lbs pro Tag und Empfänger. Skript, Quellen, Dramatisierungen in `engine-ink/films/vernal/SCRIPT.md`.
+- Hook nach Nutzer-Vorgabe (zwei Referenz-Shorts): „He wrapped fifteen thousand bricks … and told the whole town, ‚The mailman will deliver my bank.‘ They all burst out laughing. You see, back in 1916 …“. Nur der Hook wurde mit einem zweiten Take neu gesprochen und vor den alten Take gesetzt (Credits sparen).
+- Neue Sets `vernal` (Main Street, Bank wächst Reihe für Reihe, Postamt mit Veranda), `brickyard`, `route` (Gelände, Schmalspurbahn, Bergstraße mit Postwagen) in `src/sets/vernal.js`; neue Requisiten parcel, brick, crate, stamp, telegram, plan, sign4x, notice, pen; Licht-Alias `toy-day@po`; `bigProp` für Insert-Requisiten.
+- Musik: Nutzer schickte einen geschützten Song (50 Cent) als Vorgabe → nicht verwendet; eigener Hip-Hop-Beat (96 BPM, Tone.js). 44 Geräusch-Einsätze (18 CC0-Dateien), Mix −14,3 LUFS.

@@ -107,3 +107,7 @@ blender-skills, three-scope-map-skill (Lizenz verbietet Weiterverwendung), skill
 | Animal_Models | CC0 | Minetest-Tiere (Auerochse, Mufflon, Dschungelhuhn), b3d/blend | **brauchbar als CC0-Requisiten** (Tiere im Hintergrund), noch nicht eingesetzt |
 | Awesome-Design-Tools | MIT (Liste) | Linkliste Design-Werkzeuge | irrelevant |
 | three.js (Fork) | MIT | unsere Engine-Basis | bereits im Einsatz (npm 0.187) |
+
+
+### Prüfung 16.12.2026 (Vernal)
+`list_repos`: 43 Repos des Nutzers, alle schon oben verzeichnet, keine neuen. blender-shorts-Kit nicht erneut geprüft (für Chicago schon getestet, Browser-Weg war besser; Vernal bleibt beim Browser-Weg).
