@@ -1,0 +1,212 @@
+{
+ "check": {
+  "fails": 0,
+  "warns": 0,
+  "lufs": -14.3,
+  "tp": -1.1
+ },
+ "analyze2": "chicago.mp4            Bewegung Median  1.5 | stehend  10% | Hell 120 S\u00e4tt 146 | Kontrast 47.3 | Kanten 14.1% | Schwarz 2.0% | Schnitte 28",
+ "detail": "/home/user/koepenick-film/engine-ink/films/chicago/out/chicago.mp4: edge pixels median 3.81% (p10 2.05, p90 10.65), laplacian median 251 (p10 154, p90 628), 66 frames",
+ "look": "0- 3s luma 0.369 black 0.100 white 0.704  dark 0/12\n 3- 6s luma 0.383 black 0.081 white 0.703  dark 0/12\n 6- 9s luma 0.372 black 0.087 white 0.700  dark 0/12\n 9-12s luma 0.426 black 0.062 white 0.706  dark 0/12\n12-15s luma 0.389 black 0.110 white 0.689  dark 0/12\n15-18s luma 0.342 black 0.131 white 0.665  dark 0/12\n18-21s luma 0.317 black 0.059 white 0.666  dark 0/12\n21-24s luma 0.311 black 0.089 white 0.679  dark 0/12\n24-27s luma 0.324 black 0.093 white 0.674  dark 0/12\n27-30s luma 0.358 black 0.098 white 0.624  dark 0/12\n30-33s luma 0.347 black 0.098 white 0.720  dark 0/12\n33-36s luma 0.420 black 0.120 white 0.831  dark 0/12\n36-39s luma 0.413 black 0.045 white 0.831  dark 0/12\n39-42s luma 0.369 black 0.089 white 0.714  dark 0/12\n42-45s luma 0.375 black 0.088 white 0.804  dark 0/12\n45-48s luma 0.369 black 0.051 white 0.765  dark 0/12\n48-51s luma 0.402 black 0.066 white 0.710  dark 0/12\n51-54s luma 0.386 black 0.106 white 0.691  dark 0/12\n54-57s luma 0.361 black 0.101 white 0.837  dark 0/12\n57-60s luma 0.323 black 0.101 white 0.654  dark 2/12\n60-63s luma 0.327 black 0.071 white 0.719  dark 3/12\n63-66s luma 0.296 black 0.087 white 0.701  dark 2/11\nALL brightness 0.363 black 0.094 white 0.702 dark 2.7% light 0.0%",
+ "shots": [
+  {
+   "shot": "s01",
+   "set": "chi",
+   "luma": 0.38,
+   "edges": 2.55
+  },
+  {
+   "shot": "s02",
+   "set": "chi",
+   "luma": 0.37,
+   "edges": 3.08
+  },
+  {
+   "shot": "s03",
+   "set": "chi",
+   "luma": 0.38,
+   "edges": 4.0
+  },
+  {
+   "shot": "s04",
+   "set": "chi",
+   "luma": 0.51,
+   "edges": 2.71
+  },
+  {
+   "shot": "s05",
+   "set": "chi",
+   "luma": 0.36,
+   "edges": 11.09
+  },
+  {
+   "shot": "s06",
+   "set": "chi",
+   "luma": 0.33,
+   "edges": 10.37
+  },
+  {
+   "shot": "s07",
+   "set": "chi",
+   "luma": 0.32,
+   "edges": 5.08
+  },
+  {
+   "shot": "s08",
+   "set": "chi",
+   "luma": 0.31,
+   "edges": 2.07
+  },
+  {
+   "shot": "s09",
+   "set": "chi",
+   "luma": 0.31,
+   "edges": 5.27
+  },
+  {
+   "shot": "s10",
+   "set": "chi",
+   "luma": 0.39,
+   "edges": 5.54
+  },
+  {
+   "shot": "s11",
+   "set": "chi",
+   "luma": 0.34,
+   "edges": 6.26
+  },
+  {
+   "shot": "s12",
+   "set": "chi",
+   "luma": 0.34,
+   "edges": 2.79
+  },
+  {
+   "shot": "s13",
+   "set": "chi",
+   "luma": 0.4,
+   "edges": 10.96
+  },
+  {
+   "shot": "s14",
+   "set": "chi",
+   "luma": 0.41,
+   "edges": 4.1
+  },
+  {
+   "shot": "s15",
+   "set": "chi",
+   "luma": 0.36,
+   "edges": 3.78
+  },
+  {
+   "shot": "s16",
+   "set": "chi",
+   "luma": 0.38,
+   "edges": 6.28
+  },
+  {
+   "shot": "s17",
+   "set": "chi",
+   "luma": 0.34,
+   "edges": 2.9
+  },
+  {
+   "shot": "s18",
+   "set": "chi",
+   "luma": 0.42,
+   "edges": 2.83
+  },
+  {
+   "shot": "s19",
+   "set": "chi",
+   "luma": 0.38,
+   "edges": 2.57
+  },
+  {
+   "shot": "s20",
+   "set": "tre",
+   "luma": 0.36,
+   "edges": 1.69
+  },
+  {
+   "shot": "s21",
+   "set": "chi",
+   "luma": 0.3,
+   "edges": 7.81
+  },
+  {
+   "shot": "s22",
+   "set": "chi",
+   "luma": 0.37,
+   "edges": 2.75
+  },
+  {
+   "shot": "s23",
+   "set": "chi",
+   "luma": 0.36,
+   "edges": 6.07
+  }
+ ],
+ "cuts": {
+  "detected": 25,
+  "per_min": 22.8,
+  "planned_per_min": 20.1
+ },
+ "sfx": {
+  "hits": 47,
+  "found": 44,
+  "missing": [
+   [
+    14.83,
+    "ratchet"
+   ],
+   [
+    54.86,
+    "clink"
+   ],
+   [
+    55.66,
+    "bell"
+   ]
+  ],
+  "quietest": [
+   [
+    -32.4,
+    50.29,
+    "tick"
+   ],
+   [
+    -28.4,
+    20.07,
+    "paper"
+   ],
+   [
+    -23.3,
+    63.3,
+    "clink"
+   ],
+   [
+    -22.5,
+    40.13,
+    "pop"
+   ],
+   [
+    -21.1,
+    8.04,
+    "cloth"
+   ]
+  ]
+ },
+ "audio_proof": {
+  "corr": 0.9995,
+  "order_ok": true,
+  "mix_raw": "11:39:31",
+  "mix": "11:39:44",
+  "mp4": "15:01:13"
+ },
+ "geo": [
+  "s14 pullman Kopf verdeckt von PlaneGeometry: 9\u00d7 (Frames 1065\u20131185)",
+  "s20 Kamera in Wand/au\u00dferhalb: 5\u00d7 (Frames 1620\u20131680)"
+ ]
+}
