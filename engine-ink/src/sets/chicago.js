@@ -19,7 +19,7 @@ export function buildChicago(scene,origin,opts={}){
   const town=new THREE.Mesh(boxUV(new THREE.PlaneGeometry(126,60).rotateX(-Math.PI/2)),earthMat({base:'#b89a74',wet:'#a08460',seed:4,tile:8}));town.position.set(0,-.03,0);town.receiveShadow=true;G.add(town);
   // Straße (Schlamm, Spurrinnen) – trocken und nass
   const W=CH.STREET[1]-CH.STREET[0];
-  const roadDry=earthMat({base:'#ad8e66',wet:'#987a58',seed:5,tile:6,ruts:true});const roadWet=earthMat({base:'#7c5e40',wet:'#5e452e',seed:6,tile:6,ruts:true,puddles:1.2});
+  const roadDry=earthMat({base:'#ad8e66',wet:'#987a58',seed:5,tile:6,ruts:true});const roadWet=earthMat({base:'#7c5e40',wet:'#5e452e',seed:6,tile:6,ruts:true,puddles:.55});
   const road=new THREE.Mesh(boxUV(new THREE.PlaneGeometry(126,W).rotateX(-Math.PI/2)),roadDry);road.position.set(0,.005,0);road.receiveShadow=true;G.add(road);
   // Aufschüttung (Kasten, wächst nach oben), Oberfläche frische Erde, Seiten mit Holzbohlen
   const fillTop=earthMat({base:'#b08a5e',wet:'#9a7650',seed:7,tile:6});const fillSide=plankMat({base:'#8f6a46',seed:8,planks:6,tile:1.5});
@@ -63,14 +63,14 @@ export function buildChicago(scene,origin,opts={}){
   const WK=new THREE.Group();G.add(WK);
   const trenchM=earthMat({base:'#8a6c4c',wet:'#76593c',seed:16,tile:4});
   const screwT=tex(64,256,(x,w,h)=>{x.fillStyle='#8a8f96';x.fillRect(0,0,w,h);x.strokeStyle='#5d6168';x.lineWidth=6;for(let y=0;y<h;y+=18){x.beginPath();x.moveTo(0,y);x.lineTo(w,y+9);x.stroke()}},{repeat:[2,4]});
-  const JACKS=[];const screwM=new THREE.MeshStandardMaterial({map:screwT,roughness:.45,metalness:.5});const jackBase=flat('#4a4e55',{rough:.5,metal:.5});const timber=plankMat({base:'#a07a50',seed:18,planks:4,tile:.8});
+  const JACKS=[];const screwM=new THREE.MeshStandardMaterial({map:screwT,roughness:.45,metalness:.5});const jackBase=flat('#6d727b',{rough:.5,metal:.3});const timber=plankMat({base:'#a07a50',seed:18,planks:4,tile:.8});
   for(let i=0;i<34;i++){const x=-CH.HX+.3+i*(HW-.6)/33;if(Math.abs(x)<1.5)continue;const g=new THREE.Group();g.position.set(x,.12-.5,CH.FZ+.3);WK.add(g);
     put(g,cylm(.11,.14,.5,jackBase,12),0,.25,0);const sc=cylm(.055,.055,1,screwM,12);g.add(sc);const head=cylm(.1,.1,.08,jackBase,10);g.add(head);
     const bar=cylm(.018,.018,.7,flat('#6b6f78',{rough:.4,metal:.5}),6);bar.rotation.z=Math.PI/2;bar.position.x=.3;const barG=new THREE.Group();barG.add(bar);g.add(barG);
     JACKS.push({g,sc,head,barG,ph:r()*Math.PI*2})}
   // Holzstapel (Krippen) unter dem Hotel, wachsen mit
   const CRIBS=[];for(let i=0;i<9;i++){const x=-CH.HX+1.1+i*(HW-2.2)/8;const g=new THREE.Group();g.position.set(x,-.05,CH.FZ-1.2);WK.add(g);const lay=[];for(let k=0;k<12;k++){const b=rbox(1.1,.11,.18,timber,.01);b.rotation.y=k%2?Math.PI/2:0;b.position.set(0,k*.12+.06,k%2?0:(k%4?-.3:.3));g.add(b);lay.push(b)}CRIBS.push(lay)}
-  const darkGap=new THREE.Mesh(new THREE.BoxGeometry(HW-.1,1,HD-.5),flat('#3b2b22',{rough:1}));darkGap.position.set(0,.5,CH.FZ-HD/2);darkGap.receiveShadow=true;WK.add(darkGap);
+  const darkGap=new THREE.Mesh(new THREE.BoxGeometry(HW-.1,1,HD-.5),flat('#7a5a40',{rough:1}));darkGap.position.set(0,.5,CH.FZ-HD/2);darkGap.receiveShadow=true;WK.add(darkGap);
   // Arbeiter im Graben (Köpfe auf Straßenhöhe), schauen zum Hotel
   const workerSpots=[];for(let i=0;i<17;i++){const x=-CH.HX+.6+i*(HW-1.2)/16;if(Math.abs(x)<1.6)continue;workerSpots.push([x,CH.FZ+.95+(i%2)*.25,Math.PI,{y:.12,col:['#8a7a66','#7f8a96','#9a8064','#6f7f6a'][i%4],amp:.6}])}
   const WORK=crowd(WK,workerSpots,{seed:44,hats:.8,scale:1.05});
@@ -91,7 +91,7 @@ export function buildChicago(scene,origin,opts={}){
   const PIPES=[];const pipeM=flat('#b57a55',{rough:.75});const ringM=flat('#9a6446',{rough:.8});
   for(let i=0;i<40;i++){const x=-60+i*3;const p=cylm(.42,.42,2.9,pipeM,20);p.rotation.z=Math.PI/2;p.position.set(x+1.5,.42,0);const rg=cylm(.47,.47,.25,ringM,20);rg.rotation.z=Math.PI/2;rg.position.set(x+.1,.42,0);G.add(p,rg);PIPES.push([p,rg])}
   // Cholera-Aushang
-  const notice=signPlane([['CHOLERA',.3,.3,'#8b1e1e'],['BOIL ALL WATER',.16,.62],['- BOARD OF HEALTH -',.1,.84]],{w:.9,h:1.1,bg:'#f2e8d0',fg:'#2b1d16',border:'#8b1e1e'});notice.position.set(-17.2,1.55,6.43);notice.rotation.y=Math.PI;G.add(notice);
+  const notice=signPlane([['CHOLERA',.17,.3,'#8b1e1e'],['BOIL ALL WATER',.085,.6],['- BOARD OF HEALTH -',.055,.82]],{w:.9,h:1.1,bg:'#f2e8d0',fg:'#2b1d16',border:'#8b1e1e'});notice.position.set(-17.0,1.45,5.92);notice.rotation.y=Math.PI;G.add(notice);const nb=rbox(1.1,1.35,.06,plankMat({base:'#8a5a36',seed:41,planks:4,tile:1}),.02);put(G,nb,-17.0,1.45,5.99);const nposts=[-1,1].map(sd=>put(G,cylm(.04,.04,1.6,flat('#6e4428')),-17.0+sd*.5,.8,6.0));
   // Schaulustige gegenüber (Blick zum Hotel = -z), einige am Rand, Kinder kleiner
   const spots=[];const cr=rng(77);for(let i=0;i<20;i++){const x=-9+i*.95+(cr()-.5)*.4;spots.push([x,1.6+(i%3)*.55+cr()*.25,Math.PI+(cr()-.5)*.5,{s:i%7===3?.75:1}])}
   for(let i=0;i<6;i++)spots.push([-18+i*1.4,-3.2+(i%2)*.3,null,{}]);
@@ -121,7 +121,7 @@ export function buildChicago(scene,origin,opts={}){
         WORK.list.forEach((e,i)=>{let push=0;for(const c of cr){const k=((lt??0)-c-(i%5)*.03)/.45;if(k>0&&k<1)push=Math.sin(k*Math.PI)}e.body.rotation.x=-.25*push+Math.sin(t*1.3+e.ph)*.03;e.body.position.z=push*.08})}
       // Rohre
       const pp=o.pipes??0;PIPES.forEach(([p,rg],i)=>{const v=i<pp*PIPES.length;p.visible=rg.visible=v});pipeWag.visible=pp>0&&pp<1;
-      crowdG.visible=o.crowd!==false;CROWD.update(t,{cheer:o.cheer?1:0});notice.visible=!!o.cholera;
+      crowdG.visible=o.crowd!==false;crowdG.position.y=fill*R;WAG.forEach(w=>w.position.y=fill*R);pipeWag.position.y=fill*R;CROWD.update(t,{cheer:o.cheer?1:0});notice.visible=nb.visible=!!o.cholera;nposts.forEach(p=>p.visible=!!o.cholera);
       roofFlags.forEach(f=>f.userData.wave(t));
     }};
 }

@@ -1,0 +1,4 @@
+{
+ "guest": {"name": "The hotel guest (hero, yellow scarf)", "body": "toon", "color": "#2fb5a6", "tuft": true, "extras": {"scarf": "#f2c230"}},
+ "pullman": {"name": "George Pullman, contractor (top hat, whistle, pane of glass)", "body": "toon", "color": "#9b7fd4", "blobH": 1.04, "hat": {"type": "tophat", "color": "#4a3c5e", "band": "#c9342b"}, "extras": {"mustache": "#3a2a22"}, "scale": 1.05}
+}

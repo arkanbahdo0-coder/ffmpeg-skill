@@ -105,7 +105,10 @@ export function makeToon(scene,{name='toon'}={}){
     else if(kind==='whistle'){const m=toonMat(new THREE.Color('#d9b54a'));const c=addMesh(g,new THREE.CylinderGeometry(.035,.035,.16,14),m,o);c.rotation.z=Math.PI/2;const b=addMesh(g,new THREE.SphereGeometry(.06,14,10),m,o);b.position.x=.1;const rg=addMesh(g,new THREE.TorusGeometry(.03,.009,6,12),m,o);rg.position.x=-.1}
     else if(kind==='bar'){const m=toonMat(new THREE.Color('#6b6f78'));const c=addMesh(g,new THREE.CylinderGeometry(.012,.012,.55,10),m,o);c.rotation.z=Math.PI/2;c.position.x=-.18}
     else if(kind==='paper'){const m=toonMat(new THREE.Color('#f3ead6'),{side:THREE.DoubleSide});const p=addMesh(g,new THREE.PlaneGeometry(.18,.24),m,o);p.position.set(0,.06,.02)}
-    else if(kind==='key'){const m=toonMat(new THREE.Color('#d9b54a'));const r=addMesh(g,new THREE.TorusGeometry(.02,.006,8,14),m,o);const s=addMesh(g,new THREE.BoxGeometry(.008,.06,.006),m,o);s.position.y=-.045}
+    else if(kind==='key'){const m=toonMat(new THREE.Color('#d9b54a'));const r=addMesh(g,new THREE.TorusGeometry(.04,.012,8,14),m,o);const s=addMesh(g,new THREE.BoxGeometry(.016,.12,.012),m,o);s.position.y=-.09;const t=addMesh(g,new THREE.BoxGeometry(.04,.016,.012),m,o);t.position.set(.02,-.14,0);const tag=addMesh(g,new THREE.BoxGeometry(.06,.09,.01),toonMat(new THREE.Color('#c9342b')),o);tag.position.set(-.05,-.05,0)}
+    else if(kind==='pane'){const f=toonMat(new THREE.Color('#f4efe6'));for(const [w,h,x,y] of [[.34,.025,0,.22],[.34,.025,0,-.22],[.025,.46,-.16,0],[.025,.46,.16,0]]){const m=addMesh(g,new THREE.BoxGeometry(w,h,.025),f,o);m.position.set(x,y+.05,.03)}
+      const gl=new THREE.Mesh(new THREE.PlaneGeometry(.31,.42),new THREE.MeshBasicMaterial({color:'#cfeaff',transparent:true,opacity:.45,side:THREE.DoubleSide,depthWrite:false}));gl.position.set(0,.05,.03);g.add(gl);
+      const gs=new THREE.Mesh(new THREE.PlaneGeometry(.04,.3),new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.8,side:THREE.DoubleSide,depthWrite:false}));gs.position.set(-.05,.08,.035);gs.rotation.z=-.6;g.add(gs)}
     else if(kind==='pen'){const m=toonMat(new THREE.Color('#2a2a33'));const c=addMesh(g,new THREE.CylinderGeometry(.006,.006,.12,8),m,o);c.rotation.z=.6}
     return g}
 
