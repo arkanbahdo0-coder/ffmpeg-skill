@@ -34,7 +34,7 @@
  {
   "t": 7.16,
   "file": "pop",
-  "db": -19,
+  "db": -15,
   "dur": 0.3,
   "event": "Lachen platzt",
   "kind": "hit"
@@ -42,7 +42,7 @@
  {
   "t": 8.55,
   "file": "whoosh",
-  "db": -22,
+  "db": -17,
   "dur": 0.5,
   "event": "Schnitt in die Totale",
   "kind": "hit"
@@ -58,7 +58,7 @@
  {
   "t": 14.01,
   "file": "paper",
-  "db": -20,
+  "db": -11,
   "dur": 0.6,
   "event": "Bauplan",
   "kind": "hit"
@@ -82,7 +82,7 @@
  {
   "t": 17.68,
   "file": "bricks",
-  "db": -25,
+  "db": -18,
   "dur": 1.2,
   "event": "Ziegelstapel",
   "kind": "hit"
@@ -98,7 +98,7 @@
  {
   "t": 19.46,
   "file": "paper",
-  "db": -21,
+  "db": -11,
   "dur": 0.5,
   "event": "Schild",
   "kind": "hit"
@@ -114,7 +114,7 @@
  {
   "t": 23.77,
   "file": "paper",
-  "db": -20,
+  "db": -11,
   "dur": 0.6,
   "event": "Aushang",
   "kind": "hit"
@@ -138,7 +138,7 @@
  {
   "t": 30.34,
   "file": "tape",
-  "db": -24,
+  "db": -28,
   "dur": 3.39,
   "event": "Einpacken",
   "kind": "bed"
@@ -146,7 +146,7 @@
  {
   "t": 31.91,
   "file": "bricks",
-  "db": -23,
+  "db": -18,
   "dur": 0.8,
   "event": "zehn Ziegel",
   "kind": "hit"
@@ -154,7 +154,7 @@
  {
   "t": 32.53,
   "file": "crate",
-  "db": -19,
+  "db": -16,
   "dur": 0.5,
   "event": "Kiste zu",
   "kind": "hit"
@@ -202,7 +202,7 @@
  {
   "t": 37.89,
   "file": "crate",
-  "db": -18,
+  "db": -16,
   "dur": 0.5,
   "event": "Kiste abgestellt",
   "kind": "hit"
@@ -242,7 +242,7 @@
  {
   "t": 47.59,
   "file": "paper",
-  "db": -18,
+  "db": -11,
   "dur": 0.5,
   "event": "Telegramm hochgehalten",
   "kind": "hit"
@@ -266,7 +266,7 @@
  {
   "t": 52.82,
   "file": "crate",
-  "db": -20,
+  "db": -16,
   "dur": 0.5,
   "event": "Anteil",
   "kind": "hit"
@@ -298,7 +298,7 @@
  {
   "t": 57.74,
   "file": "bricks",
-  "db": -25,
+  "db": -18,
   "dur": 0.6,
   "event": "Ziegel",
   "kind": "hit"
@@ -306,7 +306,7 @@
  {
   "t": 58.61,
   "file": "bricks",
-  "db": -24,
+  "db": -18,
   "dur": 0.6,
   "event": "Ziegel",
   "kind": "hit"
@@ -322,7 +322,7 @@
  {
   "t": 62.98,
   "file": "paper",
-  "db": -20,
+  "db": -11,
   "dur": 0.5,
   "event": "neue Regel",
   "kind": "hit"
@@ -331,7 +331,7 @@
   "t": 63.62,
   "file": "birds",
   "db": -37,
-  "dur": 2.5,
+  "dur": 2.33,
   "event": "Wind leise",
   "kind": "bed"
  },
@@ -344,7 +344,7 @@
   "kind": "hit"
  },
  {
-  "t": 65.12,
+  "t": 65.02,
   "file": "hit",
   "db": -18,
   "dur": 1.0,

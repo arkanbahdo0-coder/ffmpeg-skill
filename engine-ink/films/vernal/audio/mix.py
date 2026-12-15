@@ -30,26 +30,26 @@ IR=FILM['iris']['t0']
 SFX=[
  # 1 Hook: Packen, Behauptung, Gelächter
  (0.0,'tape',-22,sh['s02']-.1,'Packpapier'),(sh['s02'],'crowd',-34,seg('s02','s03'),'Stadt hört zu (1. Auftritt)'),(w(13),'pop',-19,.3,'Behauptung'),
- (w(19),'laugh2',-21,seg('s04','s04')+.3,'Gelächter'),(w(21),'pop',-19,.3,'Lachen platzt'),
+ (w(19),'laugh2',-21,seg('s04','s04')+.3,'Gelächter'),(w(21),'pop',-15,.3,'Lachen platzt'),
  # 2 Rückblende 1916
- (sh['s05'],'whoosh',-22,.5,'Schnitt in die Totale'),(sh['s05'],'birds',-34,L('s05'),'Wind über der Ebene (1. Auftritt)'),
- (sh['s06']+.2,'paper',-20,.6,'Bauplan'),(w(45),'pop',-18,.3,'Ziegel'),
- (sh['s07'],'wind',-37,L('s07'),'Wind an der Ziegelei'),(w(48),'bricks',-25,1.2,'Ziegelstapel'),
- (sh['s08'],'horses',-31,L('s08'),'Frachtwagen'),(sh['s08']+.3,'paper',-21,.5,'Schild'),(w(59),'pop',-17,.3,'Schreck: vierfach'),
+ (sh['s05'],'whoosh',-17,.5,'Schnitt in die Totale'),(sh['s05'],'birds',-34,L('s05'),'Wind über der Ebene (1. Auftritt)'),
+ (sh['s06']+.2,'paper',-11,.6,'Bauplan'),(w(45),'pop',-18,.3,'Ziegel'),
+ (sh['s07'],'wind',-37,L('s07'),'Wind an der Ziegelei'),(w(48),'bricks',-18,1.2,'Ziegelstapel'),
+ (sh['s08'],'horses',-31,L('s08'),'Frachtwagen'),(sh['s08']+.3,'paper',-11,.5,'Schild'),(w(59),'pop',-17,.3,'Schreck: vierfach'),
  # 3 Paketpost
- (w(70),'paper',-20,.6,'Aushang'),(w(77),'pop',-18,.3,'fünfzig'),(w(79),'pop',-19,.3,'Grinsen'),
- (sh['s11'],'tape',-24,L('s11'),'Einpacken'),(w(92),'bricks',-23,.8,'zehn Ziegel'),(w(95),'crate',-19,.5,'Kiste zu'),
+ (w(70),'paper',-11,.6,'Aushang'),(w(77),'pop',-18,.3,'fünfzig'),(w(79),'pop',-19,.3,'Grinsen'),
+ (sh['s11'],'tape',-28,L('s11'),'Einpacken'),(w(92),'bricks',-18,.8,'zehn Ziegel'),(w(95),'crate',-16,.5,'Kiste zu'),
  (sh['s12'],'whoosh',-22,.5,'Reveal'),(w(99)+.1,'stamp',-17,.6,'Stempel'),(w(101),'stamp',-18,.6,'Stempel'),(w(103),'stamp',-17,.6,'Stempel'),
- (sh['s13'],'crowd',-37,L('s13'),'Post, leise'),(w(113),'crate',-18,.5,'Kiste abgestellt'),(w(110),'pop',-19,.3,'Schweiß'),
+ (sh['s13'],'crowd',-37,L('s13'),'Post, leise'),(w(113),'crate',-16,.5,'Kiste abgestellt'),(w(110),'pop',-19,.3,'Schweiß'),
  # 4 Reise
  (sh['s14'],'train',-24,L('s14'),'Schmalspurbahn'),(sh['s15'],'horses',-26,L('s15'),'Postwagen am Berg'),
  # 5 Telegramm
- (w(135),'telegraph',-21,2.0,'Telegramm'),(sh['s17'],'paper',-18,.5,'Telegramm hochgehalten'),(w(142),'thud',-17,.4,'zweihundert'),
+ (w(135),'telegraph',-21,2.0,'Telegramm'),(sh['s17'],'paper',-11,.5,'Telegramm hochgehalten'),(w(142),'thud',-17,.4,'zweihundert'),
  # 6 Nachbarn
- (sh['s18'],'crowd',-33,L('s18'),'Schlange'),(w(156),'crate',-20,.5,'Anteil'),(w(162),'pen',-18,1.2,'Unterschrift'),(w(164),'stamp',-18,.6,'Stempel'),
+ (sh['s18'],'crowd',-33,L('s18'),'Schlange'),(w(156),'crate',-16,.5,'Anteil'),(w(162),'pen',-18,1.2,'Unterschrift'),(w(164),'stamp',-18,.6,'Stempel'),
  # 7 Bank + Schluss
- (sh['s20'],'cheer',-27,L('s20'),'Jubel, sauber einsetzend'),(w(172),'bricks',-25,.6,'Ziegel'),(w(175),'bricks',-24,.6,'Ziegel'),
- (w(186),'pop',-19,.3,'Postmeister'),(w(189),'paper',-20,.5,'neue Regel'),
+ (sh['s20'],'cheer',-27,L('s20'),'Jubel, sauber einsetzend'),(w(172),'bricks',-18,.6,'Ziegel'),(w(175),'bricks',-18,.6,'Ziegel'),
+ (w(186),'pop',-19,.3,'Postmeister'),(w(189),'paper',-11,.5,'neue Regel'),
  (sh['s22'],'birds',-37,END-sh['s22'],'Wind leise'),(w(193),'pop',-18,.3,'Grinsen'),(IR,'hit',-18,1.0,'Kreisblende')]
 S=np.zeros((N,2));cache={};HITS=[];AMBS=np.zeros((N,2))
 AMB={'birds','crowd','wind','horses','train','tape','laugh2','cheer','telegraph'}  # tick nach Spitze pegeln (Crest 31 dB)
