@@ -11,12 +11,19 @@ const mix=(a,b,t)=>{const c=new THREE.Color(a).lerp(new THREE.Color(b),t);return
 function knee(h,f,L1,L2,bend){const dx=f[0]-h[0],dy=f[1]-h[1];let d=Math.hypot(dx,dy);const dd=Math.min(d,L1+L2-1);
   const a=(L1*L1-L2*L2+dd*dd)/(2*dd),hh=Math.sqrt(Math.max(0,L1*L1-a*a));const ux=dx/d,uy=dy/d;
   return [h[0]+ux*a-uy*hh*bend*-1,h[1]+uy*a+ux*hh*bend*-1]}
-function limb(x,a,k,b,w,col=INK){x.lineCap='round';x.lineJoin='round';x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(...a);
+function limb(x,a,k,b,w,col=INK){if(TT){const m=[(k[0]+b[0])/2,(k[1]+b[1])/2],c2=[b[0]+(k[0]-b[0])*.15,b[1]+(k[1]-b[1])*.15];brush(x,qpts(a,k,m).concat(qpts(m,c2,b).slice(1)),u=>w*(1.18-.36*u),col);return}x.lineCap='round';x.lineJoin='round';x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(...a);
   // leicht gummiartig: Knie als weiche Kurve
   x.quadraticCurveTo(k[0],k[1],(k[0]+b[0])/2,(k[1]+b[1])/2);x.quadraticCurveTo(b[0]+(k[0]-b[0])*.15,b[1]+(k[1]-b[1])*.15,b[0],b[1]);x.stroke()}
 
+// Zeichentrick-Pinsel: Linie als gefüllte Form mit veränderlicher Breite wf(u), u=0..1 entlang der Punkte
+let TT=false;
+const qpts=(a,c,b,n=14)=>Array.from({length:n+1},(_,i)=>{const t=i/n,m=1-t;return [m*m*a[0]+2*m*t*c[0]+t*t*b[0],m*m*a[1]+2*m*t*c[1]+t*t*b[1]]});
+function brush(x,pts,wf,col=INK){const L=[],Rr=[],n=pts.length;
+  for(let i=0;i<n;i++){const p=pts[i],q=pts[Math.min(i+1,n-1)],o=pts[Math.max(i-1,0)];let dx=q[0]-o[0],dy=q[1]-o[1];const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;const w=wf(i/(n-1))/2;L.push([p[0]-dy*w,p[1]+dx*w]);Rr.push([p[0]+dy*w,p[1]-dx*w])}
+  x.fillStyle=col;x.beginPath();x.moveTo(...L[0]);for(let i=1;i<n;i++)x.lineTo(...L[i]);for(let i=n-1;i>=0;i--)x.lineTo(...Rr[i]);x.closePath();x.fill();
+  for(const [p,w] of [[pts[0],wf(0)],[pts[n-1],wf(1)]]){x.beginPath();x.arc(p[0],p[1],w/2,0,7);x.fill()}}
 export function drawBlob(x,s,c,K){
-  const {FX,FY,POSES,drawProp,dot,bez,drawMouth}=K;const T=c.style==='target';INK=T?'#0b0806':'#231a17';
+  const {FX,FY,POSES,drawProp,dot,bez,drawMouth}=K;const T=c.style==='target';TT=T;INK=T?'#0b0806':'#231a17';
   const ex=c.extras||{};const L=s.light||0.6;
   const BH=(c.blobH||1)*640, BW=(c.blobW||.86)*BH, w2=BW/2;
   const legLen=(c.legs||1)*300, LIMB=T?27:11;
@@ -67,6 +74,13 @@ export function drawBlob(x,s,c,K){
   bp.moveTo(tx,top);bp.bezierCurveTo(tx+w2*q1,top,FX+w2,top+BH*q2,FX+w2,top+BH*q3);
   bp.bezierCurveTo(FX+w2,top+BH*q4,FX+w2*q5,bottom,FX,bottom);bp.bezierCurveTo(FX-w2*q5,bottom,FX-w2,top+BH*q4,FX-w2,top+BH*q3);
   bp.bezierCurveTo(FX-w2,top+BH*q2,tx-w2*q1,top,tx,top);
+  if(T){// Zeichentrick: dicke Pinselkontur auf der Schattenseite (versetzte Tuscheform), flache Farbe, harte Schattenfläche, harter Glanzstrich
+    x.save();x.translate(BW*.014,BH*.016);x.fillStyle=INK;x.fill(bp);x.restore();x.fillStyle=INK;x.fill(bp);
+    x.save();x.clip(bp);x.fillStyle=shade(c.color,.8);x.fill(bp);x.fillStyle=c.color;x.beginPath();x.ellipse(FX-w2*.2,top+BH*.43,w2*1.0,BH*.5,-.12,0,7);x.fill();
+    x.strokeStyle=mix(c.color,'#ffffff',.5);x.lineCap='round';x.lineWidth=BW*.032;x.beginPath();x.arc(FX,top+BH*.42,w2*.74,Math.PI*1.13,Math.PI*1.33);x.stroke();
+    x.restore();
+    x.save();x.clip(bp);x.translate(-BW*.006,-BH*.006);x.restore();x.lineWidth=5;x.strokeStyle=INK;x.stroke(bp);
+  }else{
   const g=x.createLinearGradient(0,top,0,bottom);g.addColorStop(0,mix(c.color,'#ffffff',T?.16:.08));g.addColorStop(.6,c.color);g.addColorStop(1,shade(c.color,T?.7:.8));x.fillStyle=g;x.fill(bp);
   x.save();x.clip(bp);
   // Schattensichel auf der lichtabgewandten Seite + Glanzlicht
@@ -76,7 +90,7 @@ export function drawBlob(x,s,c,K){
   x.fillStyle=hl;x.fillRect(FX-w2,top,BW,BH*.5);
   if(c.belly){x.fillStyle=c.belly;x.beginPath();x.ellipse(FX,top+BH*.76,w2*.55,BH*.2,0,0,7);x.fill()}
   x.restore();
-  x.lineWidth=T?8:13;x.strokeStyle=INK;x.stroke(bp);
+  x.lineWidth=13;x.strokeStyle=INK;x.stroke(bp);}
   if(s.rim&&!T){x.save();x.clip(bp);x.strokeStyle=s.rim;x.lineWidth=10;x.globalAlpha=.9;x.beginPath();
     x.ellipse(FX+(L>0?8:-8),top+BH*.55,w2-6,BH*.5,0,L>0?-1.2:1.9,L>0?1.2:4.3);x.stroke();x.restore()}
   // ---- Gesicht ----
@@ -130,7 +144,7 @@ export function drawBlob(x,s,c,K){
   if(s.propBehind)prop();
   if(s.halo){x.strokeStyle=s.halo;x.lineWidth=LIMB+14;x.lineCap='round';for(const a of [aL,aR]){x.beginPath();x.moveTo(...a[0]);x.quadraticCurveTo(...a[1],...a[2]);x.stroke()}
     x.fillStyle=s.halo;for(const a of [aL,aR]){x.beginPath();x.arc(a[2][0],a[2][1],31,0,7);x.fill()}}
-  const AW=T?13:LIMB;bez(x,aL[0],aL[1],aL[2],AW);bez(x,aR[0],aR[1],aR[2],AW);
+  const AW=T?13:LIMB;if(T){for(const a of [aL,aR])brush(x,qpts(a[0],a[1],a[2]),u=>AW*(1.35-.6*u))}else{bez(x,aL[0],aL[1],aL[2],AW);bez(x,aR[0],aR[1],aR[2],AW)}
   if(!s.propBehind)prop();
   if(T){for(const [a,sd] of [[aL,-1],[aR,1]]){const h=a[2];x.fillStyle=INK;x.beginPath();x.ellipse(h[0],h[1]+4,BW*.05,BW*.055,0,0,7);x.fill();x.beginPath();x.ellipse(h[0]-sd*BW*.04,h[1]-BW*.01,BW*.022,BW*.03,-sd*.5,0,7);x.fill()}}else{dot(x,aL[2],24);dot(x,aR[2],24)}
   if(s.thumb){x.lineWidth=13;x.strokeStyle=INK;x.beginPath();x.moveTo(aR[2][0],aR[2][1]);x.lineTo(aR[2][0],aR[2][1]-46);x.stroke()}
@@ -186,22 +200,23 @@ function drawTargetFace(x,f,cx,cy,BW,c,K){
   const map={flat:'det',raised:'raised',worried:'worried',angry:'angry',oneup:'oneup'};b=map[b]||'det';if(e==='happy'&&b==='det')b='raised';
   const k=BW/850;
   for(const sd of [-1,1]){const ox=cx+sd*ex,oy=cy+(sd<0?BW*.012:0);const big=e==='wide'?1.12:1;const sq=e==='squint'?.62:1;
-    const ep=new Path2D();ep.ellipse(ox,oy,rx*big,ry*big*sq,sd*.08,0,7);x.fillStyle='#fbf6ec';x.fill(ep);
+    const ep=new Path2D();ep.ellipse(ox,oy,rx*big,ry*big*sq,sd*.08,0,7);x.save();x.translate(BW*.004,BW*.008);x.fillStyle=INK;x.fill(ep);x.restore();x.save();x.translate(-1.5,-1.5);x.lineWidth=6;x.strokeStyle=INK;x.stroke(ep);x.restore();x.fillStyle='#fbf6ec';x.fill(ep);
     x.save();x.clip(ep);x.fillStyle='rgba(120,110,90,.18)';x.beginPath();x.ellipse(ox,oy+ry*.9,rx*1.2,ry*.5,0,0,7);x.fill();
     let px=ox+rx*(.22+look*.3),py=oy-ry*.18;if(e==='side')px=ox+(f.sideDir||1)*rx*.45;
     const pw=rx*(e==='wide'?.26:.33),ph=ry*(e==='wide'?.36:.45);x.fillStyle=INK;x.beginPath();x.ellipse(px,py,pw,ph,0,0,7);x.fill();
     if(e==='smug'||e==='sleep'){x.fillStyle=c.color;x.fillRect(ox-rx*1.3,oy-ry*1.3,rx*2.6,ry*(e==='sleep'?2.2:1.25))}
-    x.restore();x.strokeStyle=INK;x.lineWidth=7;x.stroke(ep);
+    x.restore();x.strokeStyle=INK;x.lineWidth=4;x.stroke(ep);
     if(e==='smug'||e==='sleep'){x.lineWidth=8;x.beginPath();x.moveTo(ox-rx,oy+ry*(e==='sleep'?.9:-.05));x.lineTo(ox+rx,oy+ry*(e==='sleep'?.9:-.05));x.stroke()}}
-  // Brauen: dicke Balken, die ins Auge ragen
-  x.strokeStyle=INK;x.lineCap='round';x.lineWidth=BW*.052;
-  for(const sd of [-1,1]){const bx=cx+sd*(ex+rx*.08),by=cy-ry*.92,l=rx*.95;x.beginPath();
-    if(b==='det'){x.moveTo(bx-l*sd*.9,by+ry*.38);x.lineTo(bx+l*sd,by-ry*.18)}
-    else if(b==='angry'){x.moveTo(bx-l*sd*.95,by+ry*.5);x.lineTo(bx+l*sd,by-ry*.2)}
-    else if(b==='raised'){x.moveTo(bx-l,by-ry*.25);x.quadraticCurveTo(bx,by-ry*.6,bx+l,by-ry*.25)}
-    else if(b==='worried'){x.moveTo(bx-l*sd,by-ry*.4);x.lineTo(bx+l*sd,by+ry*.1)}
-    else if(b==='oneup'){if(sd>0){x.moveTo(bx-l,by-ry*.35);x.quadraticCurveTo(bx,by-ry*.7,bx+l,by-ry*.4)}else{x.moveTo(bx-l,by+ry*.2);x.lineTo(bx+l,by+ry*.05)}}
-    x.stroke()}
+  // Brauen: dicke Pinselstriche (Mitte dick, Enden spitz zulaufend)
+  const BWd=BW*.058;
+  for(const sd of [-1,1]){const bx=cx+sd*(ex+rx*.08),by=cy-ry*.92,l=rx*.95;let p0,p1,pc;
+    if(b==='det'){p0=[bx-l*sd*.9,by+ry*.38];p1=[bx+l*sd,by-ry*.18]}
+    else if(b==='angry'){p0=[bx-l*sd*.95,by+ry*.5];p1=[bx+l*sd,by-ry*.2]}
+    else if(b==='raised'){p0=[bx-l,by-ry*.25];p1=[bx+l,by-ry*.25];pc=[bx,by-ry*.75]}
+    else if(b==='worried'){p0=[bx-l*sd,by-ry*.4];p1=[bx+l*sd,by+ry*.1]}
+    else if(b==='oneup'){if(sd>0){p0=[bx-l,by-ry*.35];p1=[bx+l,by-ry*.4];pc=[bx,by-ry*.85]}else{p0=[bx-l,by+ry*.2];p1=[bx+l,by+ry*.05]}}
+    pc=pc||[(p0[0]+p1[0])/2,(p0[1]+p1[1])/2-ry*.06];
+    brush(x,qpts(p0,pc,p1),u=>BWd*(.45+.75*Math.sin(Math.PI*Math.min(1,.15+u*.85))))}
   // Mund: klein, dünn
   const my=cy+ry*1.22;const mo=f.mouth||'line';
   x.save();x.translate(cx+BW*.02,my);x.scale(BW/720,BW/720);

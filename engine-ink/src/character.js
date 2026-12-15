@@ -31,6 +31,11 @@ export const POSES={
   holdUp:{armL:A.down,armR:m(A.hold)},phone:{armL:A.down,armR:m(A.ear)},hang:{armL:A.up,armR:m(A.up)},
   sweep:{armL:A.chest,armR:m(A.out)},sit:{armL:A.fwd,armR:m(A.fwd)},walk:{armL:A.down,armR:m(A.down)}};
 
+let BOIL=null;
+function boilCanvas(){if(BOIL)return BOIL;BOIL=document.createElement('canvas');BOIL.width=CW;BOIL.height=CH;
+  const NS='http://www.w3.org/2000/svg';const svg=document.createElementNS(NS,'svg');svg.setAttribute('width','0');svg.setAttribute('height','0');svg.style.position='absolute';
+  svg.innerHTML=[0,1,2].map(i=>`<filter id="inkboil${i}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="${7+i*13}"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>`).join('');
+  document.body.appendChild(svg);return BOIL}
 export function drawChar(x,s){
   x.clearRect(0,0,CW,CH);x.save();
   const c=s.cast||{color:s.outfit||'#2fb5a6',hair:s.hair?{style:'side',color:s.hair}:null,extras:{tag:s.tag}}, sq=s.sq||1, sx=1/Math.sqrt(sq);
@@ -38,6 +43,10 @@ export function drawChar(x,s){
   // Liegen: lie=0..1 (Übergang Stehen→Liegen), lieDir=-1 Kopf nach links / +1 nach rechts. Drehpunkt = Körpermitte (FY-459), liegt danach auf dem Boden.
   if(s.lie){const u=s.lie,d=s.lieDir||-1,bw=((c.blobW||.86)*(c.blobH||1)*640)/2;const qy=FY-459*(c.blobH||1)**.5;
     x.translate(FX,qy+(FY-bw-8-qy)*u);x.rotate(d*u*Math.PI/2);x.translate(-FX,-qy)}
+  if(c.body==='blob'&&c.style==='target'&&typeof document!=='undefined'){// Zeichentrick-Zittern: Linien wackeln leicht, neues Muster alle 3 Bilder (wie handgezeichnete Einzelbilder)
+    const off=boilCanvas();const o=off.getContext('2d');o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,CW,CH);o.setTransform(x.getTransform());
+    drawBlob(o,s,c,{FX,FY,POSES,drawProp,dot,bez,drawMouth});x.restore();
+    const k=Math.floor(((s.t||0)*30)/3)%3;x.save();x.setTransform(1,0,0,1,0,0);x.filter='url(#inkboil'+k+')';x.drawImage(off,0,0);x.filter='none';x.restore();return}
   if(c.body==='blob'){drawBlob(x,s,c,{FX,FY,POSES,drawProp,dot,bez,drawMouth});x.restore();return}
   const bodyH=(c.bodyH||1.05)*H, bodyW=(c.bodyW||.95)*H;
   const L=s.light||0.6;
