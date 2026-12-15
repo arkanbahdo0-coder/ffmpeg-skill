@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {rng,tex} from './painted.js';
+import {drawChar,POSES,CW,CH,PPM} from './character.js';
 const C=new THREE.Color();
 export function hex(c,f=1){C.set(c).multiplyScalar(f);return '#'+C.getHexString()}
 function vary(c,r,a=.06){C.set(c);const h={};C.getHSL(h);C.setHSL(h.h+(r()-.5)*a*.15,Math.min(1,Math.max(0,h.s+(r()-.5)*a)),Math.min(1,Math.max(0,h.l+(r()-.5)*a)));return '#'+C.getHexString()}
@@ -150,7 +151,34 @@ export function window3(g,x,y,z,{w=.6,h=1,seed=1,shop=false,lit=0}={}){const r=r
 // Leichte 3D-Blobs mit dunkelbrauner Kontur, Strichbeinen; Wippen phasenversetzt (nie synchron). Gesicht nur als zwei Punktaugen,
 // meist von hinten gesehen. update(t) im apply() des Sets aufrufen.
 const EXTRA_COLS=['#7f9a8c','#a08a74','#8c86a6','#b09070','#6f8fa8','#a6787a','#8aa07a','#9a9a8a','#b0a080','#7a8aa0'];
-export function crowd(G,spots,{seed=31,ink=0x2b1d16,face=0.0,hats=.35,scale=1}={}){const r=rng(seed);const list=[];
+// 2D-Komparsen im Zielbild-Stil (gleiche Zeichnung wie die Hauptfiguren, style 'target'): vorgerenderte Varianten als Billboards,
+// die sich pro Bild zur Kamera drehen. Gleiche Schnittstelle wie die 3D-Menge (g, body, legs, update).
+const FLAT_CACHE=new Map();
+function flatTex(key,cast,pose){if(FLAT_CACHE.has(key))return FLAT_CACHE.get(key);
+  const big=document.createElement('canvas');big.width=CW;big.height=CH;drawChar(big.getContext('2d'),{cast,pose:POSES[pose]||POSES.stand,t:0,light:.6,face:{}});
+  const c=document.createElement('canvas');c.width=CW/2;c.height=CH/2;c.getContext('2d').drawImage(big,0,0,c.width,c.height);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;FLAT_CACHE.set(key,t);return t}
+const FLAT_COLS=['#e07a5f','#8c7fd0','#5fa8d3','#e8b04b','#7fb069','#d4848f','#6c8ea0','#c98c5a','#9a7fb0','#5fb3a0'];
+function crowdFlat(G,spots,{seed=31,hats=.35,scale=1}={}){const r=rng(seed);const list=[];
+  const FY=1860,w=CW/PPM,h=CH/PPM;const geo=new THREE.PlaneGeometry(w,h);geo.translate(0,h/2-(CH-FY)/PPM,0);
+  const HATS=[{type:'tophat',color:'#3b3f47',band:'#7a5a40'},{type:'bowler',color:'#5a4a3a'},{type:'tophat',color:'#4a3a50',band:'#c9342b'},{type:'bowler',color:'#2f3a2f'}];
+  const POSE=['stand','stand','hip','talk','stand','think'];
+  for(const sp of spots){const [x,z,ry=null,opt={}]=sp;const ci=Math.floor(r()*FLAT_COLS.length);const col=opt.col||FLAT_COLS[ci];const s=(opt.s||1)*scale*(.9+r()*.2);
+    const hi=r()<hats&&!opt.noHat?Math.floor(r()*HATS.length):-1;const pi=Math.floor(r()*POSE.length);const bh=.86+r()*.18;
+    const cast={body:'blob',style:'target',color:col,legs:.62,blobW:.92,blobH:bh,tuft:hi<0&&r()<.5,hat:hi<0?null:HATS[hi]};
+    const key=[col,hi,POSE[pi],bh.toFixed(2),cast.tuft].join('|');
+    const m=new THREE.MeshBasicMaterial({map:flatTex(key,cast,POSE[pi]),alphaTest:.5,toneMapped:false});m.userData.blobToneMap=true;
+    const g=new THREE.Group();g.position.set(x,opt.y||0,z);g.scale.setScalar(s*.92);G.add(g);
+    const body=new THREE.Group();body.position.y=.34;g.add(body);
+    const mesh=new THREE.Mesh(geo,m);mesh.position.y=-.34;mesh.userData.noAO=true;body.add(mesh);
+    const shm=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:m.map,alphaTest:.5,colorWrite:false,depthWrite:false}));shm.castShadow=true;shm.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:m.map,alphaTest:.5});shm.position.y=-.34;shm.userData.noAO=true;body.add(shm);
+    const face=(o,cam)=>{const wp=new THREE.Vector3();g.getWorldPosition(wp);const cp=new THREE.Vector3();cam.getWorldPosition(cp);const pq=new THREE.Quaternion();g.parent.getWorldQuaternion(pq);
+      const yaw=Math.atan2(cp.x-wp.x,cp.z-wp.z)-new THREE.Euler().setFromQuaternion(pq,'YXZ').y;g.rotation.set(0,yaw,0);g.updateMatrixWorld(true)};
+    mesh.onBeforeRender=(rd,sc,cam)=>{if(!cam.isOrthographicCamera)face(mesh,cam)};
+    list.push({g,body,legs:[],ph:r()*Math.PI*2,sp:1.6+r()*1.4,amp:opt.amp??1,cheer:opt.cheer||0})}
+  return {list,update(t,{cheer=0}={}){for(const e of list){const k=Math.sin(t*e.sp+e.ph);e.body.position.y=.34+Math.abs(k)*.012*e.amp+(cheer||e.cheer?Math.max(0,Math.sin(t*7+e.ph))*.06:0);e.body.rotation.z=k*.03*e.amp}}}
+}
+export function crowd(G,spots,{seed=31,ink=0x2b1d16,face=0.0,hats=.35,scale=1,flat=false}={}){if(flat)return crowdFlat(G,spots,{seed,hats,scale});const r=rng(seed);const list=[];
   const gm=(()=>{const d=new Uint8Array([120,120,120,255,132,132,132,255,236,236,236,255,255,255,255,255]);const t=new THREE.DataTexture(d,4,1);t.minFilter=t.magFilter=THREE.LinearFilter;t.needsUpdate=true;return t})();
   const prof=[];const BH=.74,w2=BH*.38;for(let i=0;i<=20;i++){const u=i/20,y=BH*u;const k=(1-u)<.62?((1-u)-.62)/.62:((1-u)-.62)/.38;prof.push(new THREE.Vector2(Math.max(.001,w2*Math.sqrt(Math.max(0,1-k*k))),y))}
   const bg=new THREE.LatheGeometry(prof,24);bg.scale(1,1,.86);

@@ -39,7 +39,7 @@ shot('s01',0,'chi',DAY,'medium',camera=cam([2.9,1.05,-1.6],[2.3,1.1,-2.3],[.7,1.
 shot('s02',11,'chi',DAY,'medium',camera=cam([3.6,1.0,-2.0],[3.2,1.0,-2.3],[.4,.8,-5.3],fov=46),state=dict(OLD,rise=.32),
      stateKeys=[F(T=13,set=F(rise=.44)),F(T=15,set=F(rise=.56)),F(T=18,set=F(rise=.68))],
      actors=[F(id='guest',pos=[1.4,WALK,-4.3],floorY=WALK,yaw=-55,poses=[F(at=0,pose='hip')],faces=[FC('dot','line'),FC('squint','frown',T=15),FC('wide','o',T=18,brows='raised')],hits=['T13','T15','T18'])])
-shot('s03',20,'chi',DAY,'medium',camera=cam([-1.0,.55,-2.3],[-1.2,.5,-2.6],[-2.2,1.6,-5.6],[-2.2,1.9,-5.8],fov=50),noAim=True,state=dict(OLD,rise=1.0),
+shot('s03',20,'chi',DAY,'medium',camera=cam([-1.0,.55,-2.3],[-1.2,.5,-2.6],[-2.5,1.35,-5.6],[-2.6,1.6,-5.8],fov=50),noAim=True,state=dict(OLD,rise=1.0),
      actors=[F(id='guest',pos=[-2.2,WALK,-4.55],floorY=WALK,pose='stand',prop='suitcase',yaw=0,faces=[FC('dot','line'),FC('wide','o',T=25,brows='raised')],pops=['T25'])])
 shot('s04',30,'chi',DAY,'close',camera=med(head('guest',.9,-4.4,WALK),-25,2.5,fov=40),state=dict(OLD,rise=.8),
      actors=[F(id='guest',pos=[.9,WALK,-4.4],floorY=WALK,poses=[F(at=0,pose='shrug')],faces=[FC('side','frown',sideDir=-1),FC('squint','line',T=33)],hits=['T32'])])
@@ -53,7 +53,7 @@ shot('s06',43,'chi',DAY,'wide',camera=cam([-17,15,5],[-14,13.5,4],[2,0,-4],[3,0,
 shot('s07',49,'chi',DAY,'halbtotale',camera=cam([-11.6,1.35,4.9],[-12.0,1.3,4.6],[-15.0,.9,1.6],fov=46),state=dict(OLD,mud=1),
      actors=[F(id='guest',pos=[-14.2,0,2.3],walk=F(**{'from':[-15.6,0,1.5],'to':[-14.2,0,2.3]},t=[0,'T53'],ease='ios'),poses=[F(at=0,pose='walk'),F(T=54,pose='shock',frames=4)],
        faces=[FC('squint','frown'),FC('wide','o',T=54)],sweat='T52')])
-shot('s08',55,'chi',DAY,'medium',camera=cam([-16.8,1.6,1.6],[-16.75,1.6,1.9],[-16.7,1.4,5.6],fov=56),noAim=True,exposure=1.3,state=dict(OLD,mud=1,cholera=True),
+shot('s08',55,'chi',DAY,'medium',camera=cam([-16.8,1.6,1.6],[-16.75,1.6,1.9],[-16.7,1.32,5.6],fov=56),noAim=True,exposure=1.3,state=dict(OLD,mud=1,cholera=True),
      actors=[F(id='guest',pos=[-16.2,WALK,4.9],floorY=WALK,yaw=40,pose='stand',faces=[FC('side','line',sideDir=1),FC('wide','frown',T=58,brows='raised')],sweat='T57',hits=['T58'])])
 shot('s09',63,'chi',DAY,'reveal',camera=cam([-3.6,.5,2.2],[-7.5,6.5,9.0],[-1.0,1.0,-1.5],[0,2.6,-5.0],fov=46,fovTo=50),state=dict(OLD,mud=1,cheer=True),
      actors=[F(id='guest',pos=[-1.8,0,.9],poses=[F(at=0,pose='point'),F(T=68,pose='raise',frames=5)],faces=[FC('dot','smile'),FC('happy','grin',T=68)],pops=['T68'])])

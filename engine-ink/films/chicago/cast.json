@@ -1,4 +1,33 @@
 {
- "guest": {"name": "The hotel guest (hero, yellow scarf)", "body": "toon", "color": "#2fb5a6", "tuft": true, "extras": {"scarf": "#f2c230"}},
- "pullman": {"name": "George Pullman, contractor (top hat, whistle, pane of glass)", "body": "toon", "color": "#9b7fd4", "blobH": 1.04, "hat": {"type": "tophat", "color": "#4a3c5e", "band": "#c9342b"}, "extras": {"mustache": "#3a2a22"}, "scale": 1.05}
+ "guest": {
+  "name": "The hotel guest (hero, yellow scarf)",
+  "body": "blob",
+  "style": "target",
+  "color": "#52b49c",
+  "tuft": true,
+  "extras": {
+   "scarf": "#f2b134"
+  },
+  "legs": 0.62,
+  "blobW": 0.92,
+  "blobH": 0.92
+ },
+ "pullman": {
+  "name": "George Pullman, contractor (top hat, whistle, pane of glass)",
+  "body": "blob",
+  "style": "target",
+  "color": "#9b7fd4",
+  "blobW": 0.92,
+  "blobH": 1.04,
+  "legs": 0.62,
+  "hat": {
+   "type": "tophat",
+   "color": "#4a3c5e",
+   "band": "#c9342b"
+  },
+  "extras": {
+   "mustache": "#3a2a22"
+  },
+  "scale": 1.05
+ }
 }
