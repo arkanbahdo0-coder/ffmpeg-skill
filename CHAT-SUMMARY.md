@@ -66,7 +66,7 @@ Format „Blob-Welt Story-Short“: 9:16, mindestens 61 s, Blob-Figuren (`body: 
 | „The Human Ruler“ (Oliver Smoot, MIT 1958) | `projekt-smoot` | 69,4 s | fertig, Upload-Paket geliefert |
 | „The Man Who Posted Himself“ (Reg Spiers, 1964) | `projekt-spiers` | 63,5 s | fertig, Upload-Paket geliefert (MP4 nicht im Repo, 95 MB) |
 | „The Bridge That Moved to the Desert“ (London Bridge, Lake Havasu, 1968–71) | `projekt-havasu` | 64,7 s | fertig, v2 nach qa_short.py geliefert (Ratssaal heller, Ticken hörbar; MP4 nicht im Repo) |
-| „The Hotel That Climbed Out of the Mud“ (Raising of Chicago, Tremont House 1861) | `projekt-chicago` | 65,7 s | erster Film im Look „Spielzeugwelt“; Figuren nach Nutzer-Zielbild 1:1 als 2D (MP4 nicht im Repo) |
+| „The Hotel That Climbed Out of the Mud“ (Raising of Chicago, Tremont House 1861) | `projekt-chicago` | 65,7 s | erster Film im Look „Spielzeugwelt“; Figuren-Körper direkt aus dem Nutzer-Zielbild (Sprites, ESRGAN), Körper biegt/tanzt (MP4 nicht im Repo) |
 
 Vorlage für den nächsten Short: `engine-ink/films/havasu/` auf `projekt-havasu` (mit Auto-Aim im build_film.py, Tone.js-Partitur, Belichtung je Set) (build_film.py, cast.json, audio/mix.py, make_srt.py, SCRIPT.md, UPLOAD.md).
 
@@ -107,3 +107,4 @@ Nutzer: „Du darfst ab jetzt alles verwenden, ob Sounds, Musik oder Modelle; ve
 - Erst mit 3D-Toon-Blob (`src/toon.js`) gebaut. Dann hat der Nutzer ein Zielbild der Figur geschickt und verlangt: alle Figuren 1:1 so, als 2D. Umgesetzt als `style:"target"` (src/blob.js) und 2D-Komparsen (`crowd(...,{flat:true})`). Das ist ab jetzt der Standard für alle Figuren.
 - Ton: ElevenLabs-Stimme, 62 CC0-Geräusche, Tone.js-Partitur + matchering, Mix −14 LUFS.
 - Vorlage für den nächsten Short: `engine-ink/films/chicago/` auf `projekt-chicago`.
+- Danach (Nutzer: „nicht ähnlich genug“, „sieht modelliert aus“, „nimm die Figur vom Vorbild“, „soll sich bücken und beim Tanzen den Körper bewegen, Farbe heller und näher am Original“): Körper sind jetzt Sprites aus dem Zielbild (rembg, Real-ESRGAN ×4, LAB-Umfärbung), in Streifen verformt (Atmen, Gehen, Tanz, Bücken), Farbe mit Canvas-Filter auf das Original abgeglichen (gemessen). Details im PLAYBOOK.
