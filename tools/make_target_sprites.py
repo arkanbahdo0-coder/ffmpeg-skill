@@ -28,6 +28,9 @@ yy0=np.arange(Sil.shape[0])[:,None]
 st0=np.percentile(np.nonzero(big(yel&Sil))[0],2)
 trim=Sil&~E&(V<120)&(yy0>st0)
 Sil=Sil&~trim
+low=np.arange(Sil.shape[0])[:,None]>st0+35   # unterhalb des Schalbands: Hand-/Bein-Reste wegöffnen
+op=cv2.morphologyEx(Sil.astype(np.uint8),cv2.MORPH_OPEN,disk(14))>0
+Sil=np.where(low,op,Sil)
 Sil=big(cv2.morphologyEx(Sil.astype(np.uint8),cv2.MORPH_OPEN,disk(3))>0);Sil=ndimage.binary_fill_holes(Sil)
 dist=ndimage.distance_transform_edt(Sil)
 ys,xs=np.nonzero(Sil);yelB=big(yel&Sil)
@@ -51,6 +54,11 @@ band=(dist<=3)&(yy<scarf_top)&(cv2.dilate(face.astype(np.uint8),disk(10))>0)
 pre=im.copy();bm=im[tealB&(dist>4)].mean(0);pre[~Sil|band]=bm
 clean=cv2.inpaint(pre,(face|(~Sil)|band).astype(np.uint8)*255,7,cv2.INPAINT_TELEA)
 clean[~band&Sil&~face]=im[~band&Sil&~face]
+# Reste der Hüft-Hand / Brauen am linken Rand innen übermalen
+dist2=ndimage.distance_transform_edt(Sil);xs_=np.nonzero(Sil.any(0))[0]
+spots=(V<120)&Sil&(dist2>3.5)&(dist2<30)&(xx<xs_.min()+.3*(xs_.max()-xs_.min()))&~(cv2.dilate(yel.astype(np.uint8),disk(6))>0)
+spots=cv2.dilate(spots.astype(np.uint8),disk(3))>0
+if spots.any():clean=cv2.inpaint(clean,(spots&Sil).astype(np.uint8)*255,6,cv2.INPAINT_TELEA)
 # Körper-Box ohne Büschel: Ellipsen-Fit
 cnt,_=cv2.findContours(Sil.astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE);c=max(cnt,key=len)[:,0]
 ytop=ys.min();keep=c[(c[:,1]>ytop+55)&(c[:,1]<ys.max()-2)]
@@ -58,12 +66,16 @@ ytop=ys.min();keep=c[(c[:,1]>ytop+55)&(c[:,1]<ys.max()-2)]
 x0,x1,ybot=xs.min(),xs.max(),ys.max();top=ecy-max(ea,eb)/2
 BW,BH=x1-x0,ybot-top
 nx=lambda v:(v-x0)/BW;ny=lambda v:(v-top)/BH
-SC=3
-up=lambda img:cv2.resize(img,None,fx=SC,fy=SC,interpolation=cv2.INTER_CUBIC)
+SC=4
+import onnxruntime as ort,os
+_ES=ort.InferenceSession(os.path.expanduser('~/.cache/esrgan/anime6b.onnx'))   # Real-ESRGAN x4plus anime 6B (BSD-3), huggingface.co/RekluzLabs/realesrgan_anime6b.onnx
+def up(img):  # KI-Hochskalierung x4 für Zeichentrick (saubere Linien statt weicher Kanten)
+    x=(cv2.cvtColor(img,cv2.COLOR_BGR2RGB).astype(np.float32)/255).transpose(2,0,1)[None]
+    y=_ES.run(None,{'input':x})[0][0].transpose(1,2,0);return cv2.cvtColor((np.clip(y,0,1)*255).round().astype(np.uint8),cv2.COLOR_RGB2BGR)
 SilU=cv2.resize(Sil.astype(np.uint8)*255,None,fx=SC,fy=SC,interpolation=cv2.INTER_LINEAR)>127
 SilU=cv2.GaussianBlur(SilU.astype(np.float32),(0,0),7)>.5
 dU=ndimage.distance_transform_edt(SilU)
-outline=dU<=10   # ca. 2,75 px Original
+outline=dU<=13   # ca. 2,75 px Original
 alphaU=np.clip(dU/1.5,0,1)
 yA,xA=np.nonzero(SilU);CY0,CY1,CX0,CX1=max(0,yA.min()-6),yA.max()+7,max(0,xA.min()-6),xA.max()+7
 # Farbmasken (für Umfärben) im Original
@@ -74,14 +86,22 @@ def wmask(base,rad):
 wT=wmask(tb,14);wY=wmask(yb,16)
 def tolab(hexc):
     t=np.uint8([[[int(hexc[5:7],16),int(hexc[3:5],16),int(hexc[1:3],16)]]]);return cv2.cvtColor(t,cv2.COLOR_BGR2LAB).astype(np.float32)[0,0]
+HERO_UP=up(clean)
+labU=cv2.cvtColor(HERO_UP,cv2.COLOR_BGR2LAB).astype(np.float32)
+wTU=cv2.resize(wT,(labU.shape[1],labU.shape[0]),interpolation=cv2.INTER_CUBIC);wYU=cv2.resize(wY,(labU.shape[1],labU.shape[0]),interpolation=cv2.INTER_CUBIC)
 def make(name,body=None,scarf=None):
-    o=labO.copy()
-    for w,base,tgt in ((wT,tb,body),(wY,yb,scarf)):
+    # Umfärben über Farbton-Drehung in LAB: Pixel im Farbton-Fenster von Körper bzw. Schal (auch Kantenpixel) bekommen Zielfarbton,
+    # Buntheit und Helligkeit werden relativ skaliert -> keine farbigen Ränder
+    o=labU.copy();A_=labU[...,1]-128;B_=labU[...,2]-128;C=np.hypot(A_,B_);h=np.arctan2(B_,A_)
+    for base,tgt in ((tb,body),(yb,scarf)):
         if tgt is None:continue
-        t=tolab(tgt)
-        for ch in range(3):o[...,ch]+= (t[ch]-base[ch])*w*(1 if ch else .9)
-    img=cv2.cvtColor(np.clip(o,0,255).astype(np.uint8),cv2.COLOR_LAB2BGR)
-    u=up(img).astype(np.float32);b=cv2.GaussianBlur(u,(0,0),2.2);u=np.clip(u*1.6-b*.6,0,255)
+        t=tolab(tgt);hb=np.arctan2(base[2]-128,base[1]-128);ht=np.arctan2(t[2]-128,t[1]-128)
+        Cb=np.hypot(base[1]-128,base[2]-128);Ct=np.hypot(t[1]-128,t[2]-128)
+        d=np.angle(np.exp(1j*(h-hb)));w=np.clip(1-(np.abs(d)-.45)/.25,0,1)*np.clip((C-4)/8,0,1)
+        nh=ht+d;nC=C*Ct/Cb;k=np.clip(C/Cb,0,1)
+        na=np.cos(nh)*nC;nb=np.sin(nh)*nC;nL=labU[...,0]+(t[0]-base[0])*k
+        o[...,1]=o[...,1]*(1-w)+(na+128)*w;o[...,2]=o[...,2]*(1-w)+(nb+128)*w;o[...,0]=o[...,0]*(1-w)+nL*w
+    u=cv2.cvtColor(np.clip(o,0,255).astype(np.uint8),cv2.COLOR_LAB2BGR).astype(np.float32)
     u[outline]=(16,13,11)
     rgba=np.dstack([u.astype(np.uint8),(alphaU*255).astype(np.uint8)])[CY0:CY1,CX0:CX1]
     cv2.imwrite(f'{OUT}/{name}.webp',rgba,[cv2.IMWRITE_WEBP_QUALITY,95])

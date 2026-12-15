@@ -105,7 +105,7 @@ function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=
     let lie=0;if(a.lie!=null){if(typeof a.lie==='number')lie=a.lie;else{let v=0;for(const k of a.lie){if(lt<k.at)break;const fr=(k.frames||8)/FPS;const u=clamp((lt-k.at)/fr);v=lerp(k.from??v,k.v,E.ios?E.ios(u):u);if(u<1){break}}lie=v}}
     ch.draw({cast,sq,lie,lieDir:a.lieDir,halo:a.halo??set.halo??null,trolley:a.trolley?{dir:a.trolley.dir||1,handle:a.trolley.handle??-1,wheel:wdist/.07}:null,tilt:a.tilt||0,pose,face,walk,sit:a.sit,light:lightSide(lig.toLight),rim:a.rim===false?null:P.rim,
       prop:prk?prk.prop:a.prop,propDir:a.propDir,paintCol:a.paintCol,note:a.note,nope:a.nope&&lt>=a.nope,sitDir:a.sitDir,propRot:prk?prk.rot||0:a.propRot||0,propBehind:a.propBehind,
-      sweat:a.sweat!=null&&lt>=a.sweat?(lt-a.sweat)*FPS:null,sig:a.sig?clamp((lt-a.sig)*3):0,t,thumb:a.thumb&&lt>=a.thumb,lean:a.lean||0,armFwd:a.armFwd||0});if(ch.isToon)ch.setGain(toonGain(lig));
+      sweat:a.sweat!=null&&lt>=a.sweat?(lt-a.sweat)*FPS:null,sig:a.sig?clamp((lt-a.sig)*3):0,t,thumb:a.thumb&&lt>=a.thumb,lean:a.lean||0,armFwd:a.armFwd||0,dance:a.dance?(a.danceT==null||lt>=a.danceT):false,bow:a.bow?Math.min(1,Math.max(0,(lt-(a.bowT||0))*2.5))*(a.bow===true?1:a.bow):0,bend:a.bend||null});if(ch.isToon)ch.setGain(toonGain(lig));
     ch.blob.visible=a.blob!==false;ch.blob.position.set(wp.x,set.origin.y+(a.floorY||0)+.006,wp.z);ch.blob.scale.setScalar(sc)})}
 
 // ---- Zustand des Sets zum Zeitpunkt (state + anim) ----

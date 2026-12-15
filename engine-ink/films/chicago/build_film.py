@@ -55,8 +55,8 @@ shot('s07',49,'chi',DAY,'halbtotale',camera=cam([-11.6,1.35,4.9],[-12.0,1.3,4.6]
        faces=[FC('squint','frown'),FC('wide','o',T=54)],sweat='T52')])
 shot('s08',55,'chi',DAY,'medium',camera=cam([-16.8,1.6,1.6],[-16.75,1.6,1.9],[-16.7,1.32,5.6],fov=56),noAim=True,exposure=1.3,state=dict(OLD,mud=1,cholera=True),
      actors=[F(id='guest',pos=[-16.2,WALK,4.9],floorY=WALK,yaw=40,pose='stand',faces=[FC('side','line',sideDir=1),FC('wide','frown',T=58,brows='raised')],sweat='T57',hits=['T58'])])
-shot('s09',63,'chi',DAY,'reveal',camera=cam([-3.6,.5,2.2],[-7.5,6.5,9.0],[-1.0,1.0,-1.5],[0,2.6,-5.0],fov=46,fovTo=50),state=dict(OLD,mud=1,cheer=True),
-     actors=[F(id='guest',pos=[-1.8,0,.9],poses=[F(at=0,pose='point'),F(T=68,pose='raise',frames=5)],faces=[FC('dot','smile'),FC('happy','grin',T=68)],pops=['T68'])])
+shot('s09',63,'chi',DAY,'reveal',camera=cam([-2.6,1.4,4.4],[-3.0,2.8,5.6],[-1.8,1.0,.9],[-1.2,1.6,-2.0],fov=46,fovTo=50),state=dict(OLD,mud=1,cheer=True),
+     actors=[F(id='guest',pos=[-1.8,0,.9],poses=[F(at=0,pose='point'),F(T=68,pose='raise',frames=5)],faces=[FC('dot','smile'),FC('happy','grin',T=68)],pops=['T68'],dance=True,danceT='T68')])
 
 # ===== 4 STRASSE HOCH (26.2–32.1) =====
 shot('s10',74,'chi',DAY,'halbtotale',camera=cam([-9.5,1.3,3.4],[-8.0,1.2,3.2],[2.0,.4,0],[4.0,.4,0],fov=48),noAim=True,state=dict(OLD,mud=1,pipes=0,crowd=False),
@@ -122,7 +122,7 @@ for k,s in enumerate(S):
                     if 'T' in kf:kf['at']=rel('T%d'%kf.pop('T'),t0)
         for key in ('hits','pops'):
             if key in a:a[key]=[rel(x,t0) for x in a[key]]
-        for key in ('sweat','thumb','nope'):
+        for key in ('sweat','thumb','nope','danceT','bowT'):
             if key in a:a[key]=rel(a[key],t0)
         if 'talk' in a:a['talk']=[[rel(x,t0),round(rel(x,t0)+y,3)] if isinstance(x,str) else [x,y] for x,y in a['talk']]
         if 'walk' in a:a['walk']['t']=[rel(x,t0) for x in a['walk']['t']]

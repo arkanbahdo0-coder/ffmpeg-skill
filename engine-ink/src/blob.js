@@ -32,7 +32,17 @@ export function drawBlob(x,s,c,K){
   let drop=0;if(wk)drop=(1-Math.abs(Math.cos(wk.phase)))*16*(wk.amp||1);
   let hipY=FY-legLen+drop;if(tro)hipY=FY-250;if(s.sit&&!tro)hipY=FY-legLen*.62;
   const bottom=hipY+22, top=bottom-BH;
-  const jig=wk?Math.sin(wk.phase*2)*10:0;           // Wackeln beim Auftreten
+  const jig=wk?Math.sin(wk.phase*2)*10:0;
+  // Körper-Verformung (nur Bild-Figuren): Stauchen/Strecken, Biegen zur Seite, Bücken, Tanzen, Atmen
+  const tt=s.t||0;let SQ=1,LEAN=0;
+  if(SP){SQ*=1+.012*Math.sin(tt*2.4);
+    if(wk){SQ*=1+.035*Math.cos(wk.phase*2)*(wk.amp||1);LEAN+=.07*Math.sin(wk.phase)*(wk.amp||1)}
+    if(s.dance){const ph=tt*5.2;LEAN+=.45*Math.sin(ph);SQ*=1+.09*Math.abs(Math.sin(ph))-.03}
+    if(s.bow){SQ*=1-.24*s.bow;LEAN+=.08*s.bow}
+    if(s.bend){LEAN+=s.bend.lean||0;SQ*=s.bend.sq||1}
+    if(s.lean)LEAN+=s.lean*.5}
+  const WS=1/Math.sqrt(SQ);
+  const W=(px,py)=>{const u=(py-top)/BH;return [FX+(px-FX)*WS+LEAN*BW*.42*(1-u)*(1-u),bottom-(bottom-py)*SQ]};           // Wackeln beim Auftreten
   const hw=y=>{const u=(y-top)/BH;const m=T?.63:.62;const k=u<m?(u-m)/m:(u-m)/(1-m);return w2*Math.sqrt(Math.max(0,1-k*k))};
   // ---- Trolley (Rollbrett) unter der Figur ----
   if(tro){const py=FY-150,pw=BW*.62;x.fillStyle='#a8743f';x.strokeStyle=INK;x.lineWidth=9;x.beginPath();x.roundRect(FX-pw,py,pw*2,46,10);x.fill();x.stroke();
@@ -75,7 +85,11 @@ export function drawBlob(x,s,c,K){
   bp.moveTo(tx,top);bp.bezierCurveTo(tx+w2*q1,top,FX+w2,top+BH*q2,FX+w2,top+BH*q3);
   bp.bezierCurveTo(FX+w2,top+BH*q4,FX+w2*q5,bottom,FX,bottom);bp.bezierCurveTo(FX-w2*q5,bottom,FX-w2,top+BH*q4,FX-w2,top+BH*q3);
   bp.bezierCurveTo(FX-w2,top+BH*q2,tx-w2*q1,top,tx,top);
-  if(SP){const m=SP.meta,sx=BW/(SB[2]-SB[0]),sy=BH/(SB[3]-SB[1]);x.drawImage(SP.img[c.sprite],FX-w2-SB[0]*sx+jig*.5,top-SB[1]*sy,m.size[0]*sx,m.size[1]*sy)}
+  if(SP){const m=SP.meta,sx=BW/(SB[2]-SB[0]),sy=BH/(SB[3]-SB[1]),img=SP.img[c.sprite];const X0=FX-w2-SB[0]*sx,Y0=top-SB[1]*sy,N=110,Hs=m.size[1];
+    x.save();x.filter=K.SPRF||'none';
+    for(let i=0;i<N;i++){const s0=i*Hs/N,s1=(i+1)*Hs/N,yA=Y0+s0*sy,yB=Y0+s1*sy,ym=(yA+yB)/2;const a=W(FX,yA),b=W(FX,yB),mm=W(FX,ym);
+      x.drawImage(img,0,s0,m.size[0],s1-s0,mm[0]-(FX-X0)*WS,a[1],m.size[0]*sx*WS,b[1]-a[1]+.8)}
+    x.restore()}
   else if(T){// Zeichentrick: dicke Pinselkontur auf der Schattenseite (versetzte Tuscheform), flache Farbe, harte Schattenfläche, harter Glanzstrich
     x.save();x.translate(BW*.014,BH*.016);x.fillStyle=INK;x.fill(bp);x.restore();x.fillStyle=INK;x.fill(bp);
     x.save();x.clip(bp);x.fillStyle=shade(c.color,.8);x.fill(bp);x.fillStyle=c.color;x.beginPath();x.ellipse(FX-w2*.2,top+BH*.43,w2*1.0,BH*.5,-.12,0,7);x.fill();
@@ -98,7 +112,7 @@ export function drawBlob(x,s,c,K){
   // ---- Gesicht ----
   const cy=top+BH*.335+(s.headDY||0), fx=FX+(s.headDX||0)+jig*.5;
   if(s.lie){x.save();x.translate(fx,cy);x.rotate(-(s.lieDir||-1)*s.lie*Math.PI/2*.8);x.translate(-fx,-cy)}
-  if(SP){const E=SP.meta.eyes,M=SP.meta.mouth,X0=FX-w2+(s.headDX||0)+jig*.5,Y0=top+(s.headDY||0);K.geo={eyes:E.map(e=>[X0+e[0]*BW,Y0+e[1]*BH,e[2]*BW,e[3]*BW]),mouth:M?[X0+M[0]*BW,Y0+M[1]*BH]:null}}else K.geo=null;
+  if(SP){const E=SP.meta.eyes,M=SP.meta.mouth,X0=FX-w2+(s.headDX||0)+jig*.5,Y0=top+(s.headDY||0);K.geo={eyes:E.map(e=>{const p=W(X0+e[0]*BW,Y0+e[1]*BH);return [p[0],p[1],e[2]*BW,e[3]*BW]}),mouth:M?W(X0+M[0]*BW,Y0+M[1]*BH):null}}else K.geo=null;
   drawBlobFace(x,s.face||{},fx,cy+(T?-BH*.07:0),BW,c,K);if(s.lie)x.restore();
   // ---- Schal (Hauptfigur, immer sichtbar) ----
   if(ex.scarf&&T&&!SP){const y0=top+BH*.49,th=BW*.17;const a0=hw(y0)+14,a1=hw(y0+th)+14;const k=BW/850;
@@ -133,12 +147,12 @@ export function drawBlob(x,s,c,K){
     x.beginPath();x.moveTo(FX-40,top+BH*.6);x.lineTo(FX-20,bottom);x.moveTo(FX+40,top+BH*.6);x.lineTo(FX+20,bottom);x.stroke();
     for(let i=0;i<3;i++){x.fillStyle='#e6c04a';x.beginPath();x.arc(FX+56,top+BH*.68+i*58,10,0,7);x.fill();x.stroke()}x.restore();x.lineWidth=13;x.strokeStyle=INK;x.stroke(bp)}
   // ---- Hut ----
-  {const k=BW/850;x.save();x.translate(FX+jig,top);x.scale(k,k);drawBlobHat(x,c.hat,0,0,850,L);x.restore()}
+  {const k=BW/850;const hp=SP?W(FX,top):[FX,top];x.save();x.translate(hp[0]+jig,hp[1]);if(SP)x.rotate(-LEAN*.35);x.scale(k,k);drawBlobHat(x,c.hat,0,0,850,L);x.restore()}
   // Schweißtropfen
   if(s.sweat!=null){const sx2=FX+w2*.62,sy=top+BH*.15+Math.min(s.sweat,40)*4;x.fillStyle='#8fd3ff';x.strokeStyle=INK;x.lineWidth=6;
     x.beginPath();x.moveTo(sx2,sy-40);x.quadraticCurveTo(sx2+28,sy+4,sx2,sy+16);x.quadraticCurveTo(sx2-28,sy+4,sx2,sy-40);x.fill();x.stroke();x.fillStyle='#fff';x.beginPath();x.arc(sx2-7,sy+2,5,0,7);x.fill()}
   // ---- Arme + Requisit ----
-  const ay=top+BH*(T?.5:.66);const shL=[FX-hw(ay)+(T?6:14),ay],shR=[FX+hw(ay)-(T?6:14),ay];
+  const ay=top+BH*(T?.5:.66);let shL=[FX-hw(ay)+(T?6:14),ay],shR=[FX+hw(ay)-(T?6:14),ay];if(SP){shL=W(...shL);shR=W(...shR)}
   let P=s.pose||POSES.stand;if(T&&P===POSES.stand)P={armL:POSES.hip.armL,armR:POSES.stand.armR};const AS=(c.armScale||1)*1.22;
   const aL=P.armL.map(p=>[shL[0]+p[0]*AS,shL[1]+p[1]*AS]),aR=P.armR.map(p=>[shR[0]+p[0]*AS,shR[1]+p[1]*AS]);
   const PS=c.propScale||1.3;

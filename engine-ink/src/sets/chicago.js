@@ -73,7 +73,7 @@ export function buildChicago(scene,origin,opts={}){
   const darkGap=new THREE.Mesh(new THREE.BoxGeometry(HW-.1,1,HD-.5),flat('#7a5a40',{rough:1}));darkGap.position.set(0,.5,CH.FZ-HD/2);darkGap.receiveShadow=true;WK.add(darkGap);
   // Arbeiter im Graben (Köpfe auf Straßenhöhe), schauen zum Hotel
   const workerSpots=[];for(let i=0;i<17;i++){const x=-CH.HX+.6+i*(HW-1.2)/16;if(Math.abs(x)<1.6)continue;workerSpots.push([x,CH.FZ+.95+(i%2)*.25,Math.PI,{y:.12,col:['#8a7a66','#7f8a96','#9a8064','#6f7f6a'][i%4],amp:.6}])}
-  const WORK=crowd(WK,workerSpots,{seed:44,hats:.8,scale:1.05,flat:true});
+  const WORK=crowd(WK,workerSpots,{seed:44,hats:.8,scale:1.05,flat:true,zoff:.45});
   // Planken-Brücke über den Graben zur Treppe
   // ---- Gegenüber: Ladenzeile, weitere Häuser ----
   houseRow(G,{x0:-60,x1:60,z:6.5,face:-1,seed:23,minF:2,maxF:4,signs:['DRY GOODS','BAKERY','HARDWARE','PRINTER','BOOTS','GROCER','TAILOR','HATS','LUMBER','FEED STORE','DRUGS','BOOKS','COFFEE','SADDLERY','TIN SHOP','BANK','CLOCKS','SEEDS','POST','SOAP','CANDLES','LAMPS','FURS','CHINA']});
@@ -93,7 +93,7 @@ export function buildChicago(scene,origin,opts={}){
   // Cholera-Aushang
   const notice=signPlane([['CHOLERA',.17,.3,'#8b1e1e'],['BOIL ALL WATER',.085,.6],['- BOARD OF HEALTH -',.055,.82]],{w:.9,h:1.1,bg:'#f2e8d0',fg:'#2b1d16',border:'#8b1e1e'});notice.position.set(-17.0,1.45,5.92);notice.rotation.y=Math.PI;G.add(notice);const nb=rbox(1.1,1.35,.06,plankMat({base:'#8a5a36',seed:41,planks:4,tile:1}),.02);put(G,nb,-17.0,1.45,5.99);const nposts=[-1,1].map(sd=>put(G,cylm(.04,.04,1.6,flat('#6e4428')),-17.0+sd*.5,.8,6.0));
   // Schaulustige gegenüber (Blick zum Hotel = -z), einige am Rand, Kinder kleiner
-  const spots=[];const cr=rng(77);for(let i=0;i<20;i++){const x=-9+i*.95+(cr()-.5)*.4;spots.push([x,1.6+(i%3)*.55+cr()*.25,Math.PI+(cr()-.5)*.5,{s:i%7===3?.75:1}])}
+  const spots=[];const cr=rng(77);for(let i=0;i<20;i++){const x=-9+i*.95+(cr()-.5)*.4;const z=1.6+(i%3)*.55+cr()*.25,r=Math.PI+(cr()-.5)*.5;if(Math.abs(x+1.8)<1.4)continue;spots.push([x,z,r,{s:i%7===3?.75:1}])}
   for(let i=0;i<6;i++)spots.push([-18+i*1.4,-3.2+(i%2)*.3,null,{}]);
   const CROWD=crowd(G,spots,{seed:91,hats:.45,face:.15,flat:true});
   const crowdG=new THREE.Group();G.add(crowdG);CROWD.list.forEach(e=>{crowdG.attach(e.g)});
