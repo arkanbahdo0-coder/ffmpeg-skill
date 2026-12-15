@@ -13,7 +13,7 @@ const BUILDERS={study:buildStudy};
 try{const m=await import('./sets/hall.js');BUILDERS.hall=m.buildHall}catch(e){}
 try{const m=await import('./sets/street.js');BUILDERS.street=m.buildStreet}catch(e){}
 try{const m=await import('./sets/listen.js');BUILDERS.listen=m.buildListen}catch(e){}
-for(const [k,f,fn] of [['rail','rail','buildRail'],['cabin','cabin','buildCabin'],['market','market','buildMarket'],['office','office','buildOffice'],['bridge','bridge','buildBridge'],['frat','frat','buildFrat'],['flat','flat','buildFlat'],['apron','apron','buildApron'],['hold','hold','buildHold'],['shed','shed','buildShed'],['road','road','buildRoad'],['home','home','buildHome'],['map','map','buildMap'],['thames','thames','buildThames'],['havasu','havasu','buildHavasu'],['council','council','buildCouncil'],['tycoon','tycoon','buildTycoon'],['canal','canal','buildCanal'],['chicago','chicago','buildChicago'],['tremont','tremont','buildTremont']]){try{const m=await import(`./sets/${f}.js`);BUILDERS[k]=m[fn]}catch(e){if(!String(e).includes('Failed to fetch'))console.error('set '+k+': '+e)}}
+for(const [k,f,fn] of [['rail','rail','buildRail'],['cabin','cabin','buildCabin'],['market','market','buildMarket'],['office','office','buildOffice'],['bridge','bridge','buildBridge'],['frat','frat','buildFrat'],['flat','flat','buildFlat'],['apron','apron','buildApron'],['hold','hold','buildHold'],['shed','shed','buildShed'],['road','road','buildRoad'],['home','home','buildHome'],['map','map','buildMap'],['thames','thames','buildThames'],['havasu','havasu','buildHavasu'],['council','council','buildCouncil'],['tycoon','tycoon','buildTycoon'],['canal','canal','buildCanal'],['chicago','chicago','buildChicago'],['tremont','tremont','buildTremont'],['vernal','vernal','buildVernal'],['brickyard','vernal','buildBrickyard'],['route','vernal','buildRoute']]){try{const m=await import(`./sets/${f}.js`);BUILDERS[k]=m[fn]}catch(e){if(!String(e).includes('Failed to fetch'))console.error('set '+k+': '+e)}}
 
 const q=new URLSearchParams(location.search);const slug=q.get('film')||'great-seal';
 const FILM=await (await fetch(`films/${slug}/film.json`)).json();
@@ -104,7 +104,7 @@ function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=
     if(TOY&&isB)ch.mat.color.setScalar((FILM.grade||{}).blobGain||1);else ch.mat.color.setRGB(...P.tint.map(v=>v*(isB?(P.blobTint??.62):1)))}
     let lie=0;if(a.lie!=null){if(typeof a.lie==='number')lie=a.lie;else{let v=0;for(const k of a.lie){if(lt<k.at)break;const fr=(k.frames||8)/FPS;const u=clamp((lt-k.at)/fr);v=lerp(k.from??v,k.v,E.ios?E.ios(u):u);if(u<1){break}}lie=v}}
     ch.draw({cast,sq,lie,lieDir:a.lieDir,halo:a.halo??set.halo??null,trolley:a.trolley?{dir:a.trolley.dir||1,handle:a.trolley.handle??-1,wheel:wdist/.07}:null,tilt:a.tilt||0,pose,face,walk,sit:a.sit,light:lightSide(lig.toLight),rim:a.rim===false?null:P.rim,
-      prop:prk?prk.prop:a.prop,propDir:a.propDir,paintCol:a.paintCol,note:a.note,nope:a.nope&&lt>=a.nope,sitDir:a.sitDir,propRot:prk?prk.rot||0:a.propRot||0,propBehind:a.propBehind,
+      prop:prk?prk.prop:a.prop,propDir:a.propDir,paintCol:a.paintCol,note:a.note,bigProp:a.bigProp,nope:a.nope&&lt>=a.nope,sitDir:a.sitDir,propRot:prk?prk.rot||0:a.propRot||0,propBehind:a.propBehind,
       sweat:a.sweat!=null&&lt>=a.sweat?(lt-a.sweat)*FPS:null,sig:a.sig?clamp((lt-a.sig)*3):0,t,thumb:a.thumb&&lt>=a.thumb,lean:a.lean||0,armFwd:a.armFwd||0,dance:a.dance?(a.danceT==null||lt>=a.danceT):false,bow:a.bow?Math.min(1,Math.max(0,(lt-(a.bowT||0))*2.5))*(a.bow===true?1:a.bow):0,bend:a.bend||null});if(ch.isToon)ch.setGain(toonGain(lig));
     ch.blob.visible=a.blob!==false;ch.blob.position.set(wp.x,set.origin.y+(a.floorY||0)+.006,wp.z);ch.blob.scale.setScalar(sc)})}
 
@@ -123,7 +123,7 @@ function renderShot(s,t,extra={}){const set=SETS[s.set];const lig=LIGHTS[s.set+'
   if(extra.yaw)camera.rotateY(extra.yaw);
   const lt=t-s.t0;set.apply(stateAt(s,lt),t,s.lighting,camera,lt);
   setupActors(s,t,lig,set);setPOV(s,t,lig);DUST.update(s,t,set,camera);
-  if(set.fog){const f=set.fog[s.lighting]||(s.lighting==='golden-hour'?set.fog.gold:set.fog.day);if(!scene.fog)scene.fog=new THREE.Fog(f[0],f[1],f[2]);scene.fog.color.set(f[0]);scene.fog.near=f[1];scene.fog.far=f[2]}else scene.fog=null;
+  if(set.fog){const f=set.fog[s.lighting]||set.fog[s.lighting.split('@')[0]]||(s.lighting==='golden-hour'?set.fog.gold:set.fog.day);if(!scene.fog)scene.fog=new THREE.Fog(f[0],f[1],f[2]);scene.fog.color.set(f[0]);scene.fog.near=f[1];scene.fog.far=f[2]}else scene.fog=null;
   const P=lig.P;const FG=FILM.grade||{};renderer.toneMappingExposure=(s.exposure||P.exposure)*(FG.exposure||1);scene.background=new THREE.Color(P.bg);
   post.bloom.strength=s.bloom??P.bloom;const gu=post.grade.uniforms;const g=P.grade;
   gu.lift.value.set(...g.lift);gu.gain.value.set(...g.gain);gu.sat.value=g.sat*(FG.sat||1);gu.contrast.value=FG.contrast||1;gu.scurve.value=FG.scurve||0;gu.charSat.value=FG.charSat!=null?g.sat*FG.charSat:-1;gu.gamma.value.setScalar(FG.gamma||1);post.ink.uniforms.amt.value=FG.ink||0;gu.warm.value.set(...g.warm);gu.cool.value.set(...g.cool);gu.vig.value=g.vig;

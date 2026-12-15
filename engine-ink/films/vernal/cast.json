@@ -1,0 +1,70 @@
+{
+ "hero": {
+  "name": "William Coltharp (hero, yellow scarf)",
+  "body": "blob",
+  "style": "target",
+  "color": "#52b49c",
+  "tuft": true,
+  "extras": {
+   "scarf": "#f2b134"
+  },
+  "legs": 0.79,
+  "blobW": 0.9,
+  "blobH": 0.92,
+  "sprite": "hero"
+ },
+ "postmaster": {
+  "name": "Vernal postmaster (blue, cap, mustache; props crate/telegram/notice)",
+  "body": "blob",
+  "style": "target",
+  "color": "#5fa8d3",
+  "blobW": 0.9,
+  "blobH": 0.98,
+  "legs": 0.79,
+  "hat": {
+   "type": "police",
+   "color": "#2f3f5e",
+   "band": "#d9b54a"
+  },
+  "extras": {
+   "mustache": "#3a2a22"
+  },
+  "sprite": "n2"
+ },
+ "wagoner": {
+  "name": "Freight wagoner (brown, flat cap; prop: FREIGHT sign)",
+  "body": "blob",
+  "style": "target",
+  "color": "#c98c5a",
+  "blobW": 0.92,
+  "blobH": 1.02,
+  "legs": 0.79,
+  "hat": {
+   "type": "flatcap",
+   "color": "#4f473e"
+  },
+  "extras": {
+   "neckerchief": "#b03a2e",
+   "mustache": "#3a2a22"
+  },
+  "sprite": "n7",
+  "scale": 1.04
+ },
+ "farmer": {
+  "name": "Farmer (green, red beanie; prop: pen)",
+  "body": "blob",
+  "style": "target",
+  "color": "#7fb069",
+  "blobW": 0.9,
+  "blobH": 0.94,
+  "legs": 0.79,
+  "hat": {
+   "type": "beanie",
+   "color": "#c0504d"
+  },
+  "extras": {
+   "neckerchief": "#2f4f7f"
+  },
+  "sprite": "n4"
+ }
+}

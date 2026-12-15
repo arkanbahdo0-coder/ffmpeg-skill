@@ -18,7 +18,8 @@ export const PRESETS={
   'control-room-blue':{exposure:1.55,bloom:.85,bg:0x04060e,grade:{lift:[.01,.015,.06],gain:[1.0,1.03,1.08],sat:1.06,warm:[1.06,1,.9],cool:[.82,.94,1.2],vig:.4},tint:[.84,.95,1.2],rim:'rgba(110,230,255,0.95)'}
 };
 // opts: {origin:Vector3, toLight:[x,y,z] (Richtung zur Hauptlichtquelle), center:[x,y,z], extent, practicals:[{pos,color,intensity,distance}], spot:{pos,target,angle}}
-export function makeLighting(scene,preset,opts={}){const P=PRESETS[preset];const G=new THREE.Group();const o=opts.origin||new THREE.Vector3();scene.add(G);
+export function makeLighting(scene,preset,opts={}){preset=preset.split('@')[0];// 'toy-day@b' = gleiches Preset, andere Lichtrichtung je Set (Vernal: zweite Straßenseite)
+  const P=PRESETS[preset];const G=new THREE.Group();const o=opts.origin||new THREE.Vector3();scene.add(G);
   const toL=V(opts.toLight||[1,.74,-.35]).normalize();const ctr=V(opts.center||[0,0,0]).add(o);const ext=opts.extent||4;
   let key;
   if(preset==='stage-spot'){const s=opts.spot||{pos:[0,5,1],target:[0,0,0],angle:.42};key=new THREE.SpotLight(0xffe6b8,opts.keyI||90,14,s.angle,.45,1.2);

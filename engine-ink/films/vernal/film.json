@@ -1,0 +1,1791 @@
+{
+ "slug": "vernal",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration": 66.117,
+ "wordsFile": "vo/cap_words.json",
+ "vo": "vo/vo.flac",
+ "cast": {
+  "hero": {
+   "name": "William Coltharp (hero, yellow scarf)",
+   "body": "blob",
+   "style": "target",
+   "color": "#52b49c",
+   "tuft": true,
+   "extras": {
+    "scarf": "#f2b134"
+   },
+   "legs": 0.79,
+   "blobW": 0.9,
+   "blobH": 0.92,
+   "sprite": "hero"
+  },
+  "postmaster": {
+   "name": "Vernal postmaster (blue, cap, mustache; props crate/telegram/notice)",
+   "body": "blob",
+   "style": "target",
+   "color": "#5fa8d3",
+   "blobW": 0.9,
+   "blobH": 0.98,
+   "legs": 0.79,
+   "hat": {
+    "type": "police",
+    "color": "#2f3f5e",
+    "band": "#d9b54a"
+   },
+   "extras": {
+    "mustache": "#3a2a22"
+   },
+   "sprite": "n2"
+  },
+  "wagoner": {
+   "name": "Freight wagoner (brown, flat cap; prop: FREIGHT sign)",
+   "body": "blob",
+   "style": "target",
+   "color": "#c98c5a",
+   "blobW": 0.92,
+   "blobH": 1.02,
+   "legs": 0.79,
+   "hat": {
+    "type": "flatcap",
+    "color": "#4f473e"
+   },
+   "extras": {
+    "neckerchief": "#b03a2e",
+    "mustache": "#3a2a22"
+   },
+   "sprite": "n7",
+   "scale": 1.04
+  },
+  "farmer": {
+   "name": "Farmer (green, red beanie; prop: pen)",
+   "body": "blob",
+   "style": "target",
+   "color": "#7fb069",
+   "blobW": 0.9,
+   "blobH": 0.94,
+   "legs": 0.79,
+   "hat": {
+    "type": "beanie",
+    "color": "#c0504d"
+   },
+   "extras": {
+    "neckerchief": "#2f4f7f"
+   },
+   "sprite": "n4"
+  }
+ },
+ "smaa": true,
+ "look": "toy",
+ "spriteCrowd": true,
+ "sets": [
+  {
+   "id": "ver",
+   "type": "vernal",
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "brk",
+   "type": "brickyard",
+   "origin": [
+    0,
+    0,
+    400
+   ]
+  },
+  {
+   "id": "rte",
+   "type": "route",
+   "origin": [
+    0,
+    0,
+    800
+   ]
+  }
+ ],
+ "grade": {
+  "exposure": 1.0,
+  "sat": 1.0,
+  "charSat": 1.0,
+  "contrast": 1.0,
+  "scurve": 0,
+  "ink": 0,
+  "gamma": 1.0,
+  "toonGain": 1.1
+ },
+ "captions": {
+  "y": 1344,
+  "emph": [
+   18,
+   23,
+   193
+  ]
+ },
+ "iris": {
+  "t0": 65.117,
+  "dur": 0.75,
+  "target": [
+   0,
+   2.6,
+   -6.3
+  ]
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "set": "brk",
+   "lighting": "toy-day",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     0.732,
+     1.372,
+     1.193
+    ],
+    "to": [
+     0.599,
+     1.23,
+     0.567
+    ],
+    "look": [
+     0.0,
+     0.592,
+     -2.25
+    ],
+    "fov": 44,
+    "ease": "ios",
+    "lookTo": [
+     0.0,
+     0.592,
+     -2.25
+    ]
+   },
+   "state": {
+    "packed": 0,
+    "wrapped": 0.8,
+    "pile": 0,
+    "freight": false
+   },
+   "actors": [
+    {
+     "id": "hero",
+     "pos": [
+      0.0,
+      0,
+      -2.25
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hold"
+      },
+      {
+       "pose": "give",
+       "frames": 4,
+       "at": 1.73
+      },
+      {
+       "pose": "hold",
+       "frames": 4,
+       "at": 2.519
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "parcel"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "squint",
+       "mouth": "grin",
+       "brows": "angry"
+      },
+      {
+       "eyes": "dot",
+       "mouth": "smile",
+       "at": 2.179
+      }
+     ],
+     "sweat": 0,
+     "hits": [
+      0.23,
+      1.73,
+      2.519
+     ]
+    }
+   ],
+   "t0": 0.0,
+   "t1": 2.904
+  },
+  {
+   "id": "s02",
+   "set": "ver",
+   "lighting": "toy-day",
+   "size": "halbtotale",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     -0.3,
+     1.25,
+     -7.0
+    ],
+    "to": [
+     -0.35,
+     1.3,
+     -6.5
+    ],
+    "look": [
+     0,
+     1.0,
+     1.6
+    ],
+    "fov": 48,
+    "ease": "ios",
+    "lookTo": [
+     0,
+     1.0,
+     1.8
+    ]
+   },
+   "noAim": true,
+   "state": {
+    "bank": 0,
+    "crowd": true,
+    "pile": 0.5,
+    "poster": "parcel"
+   },
+   "actors": [
+    {
+     "id": "hero",
+     "pos": [
+      0.0,
+      0.12,
+      -4.45
+     ],
+     "floorY": 0.12,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "raise"
+      }
+     ],
+     "prop": "parcel",
+     "faces": [
+      {
+       "eyes": "happy",
+       "mouth": "grin"
+      }
+     ]
+    }
+   ],
+   "t0": 2.904,
+   "t1": 4.193
+  },
+  {
+   "id": "s03",
+   "set": "ver",
+   "lighting": "toy-day",
+   "size": "close",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     -0.099,
+     0.881,
+     -1.242
+    ],
+    "to": [
+     -0.166,
+     0.86,
+     -1.717
+    ],
+    "look": [
+     -0.55,
+     0.74,
+     -4.45
+    ],
+    "fov": 42,
+    "ease": "ios",
+    "lookTo": [
+     -0.55,
+     0.74,
+     -4.45
+    ]
+   },
+   "state": {
+    "bank": 0,
+    "crowd": false,
+    "pile": 0.5,
+    "poster": "parcel"
+   },
+   "actors": [
+    {
+     "id": "hero",
+     "pos": [
+      -0.55,
+      0.12,
+      -4.45
+     ],
+     "floorY": 0.12,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "holdUp"
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "parcel"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "smug",
+       "mouth": "smirk",
+       "brows": "raised"
+      },
+      {
+       "eyes": "happy",
+       "mouth": "grin",
+       "at": 1.647
+      }
+     ],
+     "pops": [
+      1.044
+     ],
+     "talk": [
+      [
+       0.067,
+       1.567
+      ]
+     ]
+    }
+   ],
+   "t0": 4.193,
+   "t1": 6.453
+  },
+  {
+   "id": "s04",
+   "set": "ver",
+   "lighting": "toy-day@po",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     0.6,
+     1.25,
+     -2.5
+    ],
+    "to": [
+     0.5,
+     1.2,
+     -2.0
+    ],
+    "look": [
+     0,
+     0.95,
+     1.8
+    ],
+    "fov": 46,
+    "ease": "ios",
+    "lookTo": [
+     0,
+     0.95,
+     1.8
+    ]
+   },
+   "exposure": 1.25,
+   "state": {
+    "bank": 0,
+    "crowd": true,
+    "pile": 0.5,
+    "poster": "parcel",
+    "laugh": true
+   },
+   "actors": [
+    {
+     "id": "postmaster",
+     "pos": [
+      0.25,
+      0,
+      1.6
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hip"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "dot",
+       "mouth": "line"
+      },
+      {
+       "eyes": "happy",
+       "mouth": "grin",
+       "at": 0.703
+      }
+     ],
+     "dance": true,
+     "danceT": 0.703
+    },
+    {
+     "id": "wagoner",
+     "pos": [
+      -0.55,
+      0,
+      2.05
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "stand"
+      },
+      {
+       "pose": "shrug",
+       "frames": 4,
+       "at": 0.703
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "squint",
+       "mouth": "smile"
+      },
+      {
+       "eyes": "happy",
+       "mouth": "grin",
+       "at": 1.119
+      }
+     ],
+     "dance": true,
+     "danceT": 1.119
+    }
+   ],
+   "t0": 6.453,
+   "t1": 8.547
+  },
+  {
+   "id": "s05",
+   "set": "ver",
+   "lighting": "toy-day",
+   "size": "wide",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     17,
+     5.5,
+     2.2
+    ],
+    "to": [
+     14,
+     5.0,
+     1.6
+    ],
+    "look": [
+     -14,
+     1.2,
+     -7
+    ],
+    "fov": 50,
+    "ease": "ios",
+    "lookTo": [
+     -16,
+     1.6,
+     -8
+    ]
+   },
+   "noAim": true,
+   "state": {
+    "bank": 0,
+    "crowd": true,
+    "pile": 0.5,
+    "poster": "parcel"
+   },
+   "t0": 8.547,
+   "t1": 13.812
+  },
+  {
+   "id": "s06",
+   "set": "ver",
+   "lighting": "toy-day",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     1.579,
+     0.762,
+     -3.971
+    ],
+    "to": [
+     1.446,
+     0.739,
+     -4.382
+    ],
+    "look": [
+     0.4,
+     0.56,
+     -7.6
+    ],
+    "fov": 44,
+    "ease": "ios",
+    "lookTo": [
+     0.4,
+     0.56,
+     -7.6
+    ]
+   },
+   "state": {
+    "bank": 0,
+    "crowd": false,
+    "pile": 0.5,
+    "poster": "parcel"
+   },
+   "actors": [
+    {
+     "id": "hero",
+     "pos": [
+      0.4,
+      0,
+      -7.6
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "holdUp"
+      },
+      {
+       "pose": "holdUp",
+       "frames": 3,
+       "at": 2.236
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "plan"
+      },
+      {
+       "prop": "brick",
+       "at": 2.236
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "dot",
+       "mouth": "smile"
+      },
+      {
+       "eyes": "happy",
+       "mouth": "grin",
+       "brows": "raised",
+       "at": 2.236
+      }
+     ],
+     "pops": [
+      2.236
+     ]
+    }
+   ],
+   "t0": 13.812,
+   "t1": 17.412
+  },
+  {
+   "id": "s07",
+   "set": "brk",
+   "lighting": "toy-day",
+   "size": "wide",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     9,
+     4.2,
+     9
+    ],
+    "to": [
+     7.5,
+     3.6,
+     8
+    ],
+    "look": [
+     -2,
+     1,
+     -6
+    ],
+    "fov": 52,
+    "ease": "ios",
+    "lookTo": [
+     -3,
+     1.2,
+     -6
+    ]
+   },
+   "noAim": true,
+   "state": {
+    "packed": 10,
+    "wrapped": 0,
+    "pile": 0
+   },
+   "t0": 17.412,
+   "t1": 19.165
+  },
+  {
+   "id": "s08",
+   "set": "brk",
+   "lighting": "toy-day",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     -3.042,
+     0.86,
+     4.855
+    ],
+    "to": [
+     -3.23,
+     0.834,
+     4.452
+    ],
+    "look": [
+     -4.7,
+     0.633,
+     1.3
+    ],
+    "fov": 46,
+    "ease": "ios",
+    "lookTo": [
+     -4.7,
+     0.633,
+     1.3
+    ]
+   },
+   "aimAt": "wagoner",
+   "state": {
+    "packed": 10,
+    "wrapped": 0,
+    "pile": 0
+   },
+   "actors": [
+    {
+     "id": "wagoner",
+     "pos": [
+      -4.7,
+      0,
+      1.3
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hip"
+      },
+      {
+       "pose": "holdUp",
+       "frames": 4,
+       "at": 0.581
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": null
+      },
+      {
+       "prop": "sign4x",
+       "at": 0.581
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "smug",
+       "mouth": "smirk"
+      },
+      {
+       "eyes": "happy",
+       "mouth": "grin",
+       "at": 1.458
+      }
+     ],
+     "pops": [
+      1.458
+     ],
+     "talk": [
+      [
+       0.264,
+       1.664
+      ]
+     ]
+    },
+    {
+     "id": "hero",
+     "pos": [
+      -5.15,
+      0,
+      1.65
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "stand"
+      },
+      {
+       "pose": "shock",
+       "frames": 3,
+       "at": 1.458
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "side",
+       "mouth": "line",
+       "sideDir": -1
+      },
+      {
+       "eyes": "wide",
+       "mouth": "o",
+       "brows": "raised",
+       "at": 1.458
+      }
+     ],
+     "sweat": 1.918
+    }
+   ],
+   "t0": 19.165,
+   "t1": 22.683
+  },
+  {
+   "id": "s09",
+   "set": "ver",
+   "lighting": "toy-day@po",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     2.3,
+     1.4,
+     2.5
+    ],
+    "to": [
+     2.4,
+     1.65,
+     4.4
+    ],
+    "look": [
+     2.1,
+     1.35,
+     5.6
+    ],
+    "fov": 46,
+    "ease": "ios",
+    "lookTo": [
+     2.4,
+     1.72,
+     6.05
+    ],
+    "fovTo": 36
+   },
+   "noAim": true,
+   "exposure": 1.25,
+   "state": {
+    "bank": 0,
+    "crowd": false,
+    "pile": 0,
+    "poster": "parcel"
+   },
+   "actors": [
+    {
+     "id": "hero",
+     "pos": [
+      1.35,
+      0.3,
+      5.35
+     ],
+     "floorY": 0.3,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "think"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "side",
+       "mouth": "line",
+       "sideDir": 1
+      },
+      {
+       "eyes": "squint",
+       "mouth": "o",
+       "sideDir": 1,
+       "at": 3.867
+      }
+     ]
+    }
+   ],
+   "t0": 22.683,
+   "t1": 27.631
+  },
+  {
+   "id": "s10",
+   "set": "ver",
+   "lighting": "toy-day@po",
+   "size": "close",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     2.05,
+     1.062,
+     2.05
+    ],
+    "to": [
+     2.05,
+     1.039,
+     2.65
+    ],
+    "look": [
+     2.05,
+     0.932,
+     5.35
+    ],
+    "fov": 40,
+    "ease": "ios",
+    "lookTo": [
+     2.05,
+     0.932,
+     5.35
+    ]
+   },
+   "exposure": 1.25,
+   "state": {
+    "bank": 0,
+    "crowd": false,
+    "pile": 0,
+    "poster": "parcel"
+   },
+   "actors": [
+    {
+     "id": "hero",
+     "pos": [
+      2.05,
+      0.3,
+      5.35
+     ],
+     "floorY": 0.3,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "think"
+      },
+      {
+       "pose": "raise",
+       "frames": 4,
+       "at": 1.031
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "squint",
+       "mouth": "line"
+      },
+      {
+       "eyes": "wide",
+       "mouth": "o",
+       "brows": "raised",
+       "at": 0.648
+      },
+      {
+       "eyes": "happy",
+       "mouth": "grin",
+       "at": 1.031
+      }
+     ],
+     "pops": [
+      1.031
+     ]
+    }
+   ],
+   "t0": 27.631,
+   "t1": 30.336
+  },
+  {
+   "id": "s11",
+   "set": "brk",
+   "lighting": "toy-day",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     -0.589,
+     1.396,
+     1.09
+    ],
+    "to": [
+     -0.522,
+     1.305,
+     0.712
+    ],
+    "look": [
+     0.0,
+     0.592,
+     -2.25
+    ],
+    "fov": 44,
+    "ease": "ios",
+    "lookTo": [
+     0.0,
+     0.592,
+     -2.25
+    ]
+   },
+   "state": {
+    "packed": 0,
+    "wrapped": 0,
+    "pile": 0,
+    "freight": false
+   },
+   "anim": [
+    {
+     "key": "packed",
+     "from": 0,
+     "to": 10,
+     "ease": "lin",
+     "t0": 0.959,
+     "t1": 2.556
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "pos": [
+      0.0,
+      0,
+      -2.25
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "give"
+      },
+      {
+       "pose": "hold",
+       "frames": 3,
+       "at": 1.941
+      },
+      {
+       "pose": "give",
+       "frames": 3,
+       "at": 2.193
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "brick"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "squint",
+       "mouth": "line",
+       "brows": "angry"
+      },
+      {
+       "eyes": "happy",
+       "mouth": "grin",
+       "at": 2.696
+      }
+     ],
+     "hits": [
+      1.579,
+      2.116,
+      2.556
+     ]
+    }
+   ],
+   "t0": 30.336,
+   "t1": 33.73
+  },
+  {
+   "id": "s12",
+   "set": "brk",
+   "lighting": "toy-day",
+   "size": "reveal",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     2.6,
+     1.3,
+     5.2
+    ],
+    "to": [
+     -0.5,
+     5.2,
+     13
+    ],
+    "look": [
+     4.6,
+     0.9,
+     1.4
+    ],
+    "fov": 46,
+    "ease": "ios",
+    "lookTo": [
+     5.2,
+     1.4,
+     0.2
+    ],
+    "fovTo": 50
+   },
+   "noAim": true,
+   "state": {
+    "packed": 10,
+    "wrapped": 0,
+    "pile": 0.35,
+    "freight": false
+   },
+   "anim": [
+    {
+     "key": "pile",
+     "from": 0.35,
+     "to": 1.0,
+     "ease": "ios",
+     "t0": 0.067,
+     "t1": 1.876
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "pos": [
+      4.0,
+      0,
+      2.45
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "swingUp"
+      },
+      {
+       "pose": "swingDn",
+       "frames": 3,
+       "at": 1.075
+      },
+      {
+       "pose": "raise",
+       "frames": 4,
+       "at": 1.776
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "stamp"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "happy",
+       "mouth": "grin"
+      }
+     ],
+     "hits": [
+      1.075
+     ]
+    }
+   ],
+   "t0": 33.73,
+   "t1": 36.428
+  },
+  {
+   "id": "s13",
+   "set": "ver",
+   "lighting": "toy-day@po",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     -1.0,
+     1.3,
+     1.5
+    ],
+    "to": [
+     -1.3,
+     1.35,
+     1.95
+    ],
+    "look": [
+     -2.2,
+     1.1,
+     5.3
+    ],
+    "fov": 48,
+    "ease": "ios",
+    "lookTo": [
+     -2.2,
+     1.1,
+     5.3
+    ]
+   },
+   "exposure": 1.3,
+   "state": {
+    "bank": 0,
+    "crowd": false,
+    "pile": 0.85,
+    "poster": "parcel",
+    "mailwagon": true
+   },
+   "actors": [
+    {
+     "id": "postmaster",
+     "pos": [
+      -2.2,
+      0.3,
+      5.3
+     ],
+     "floorY": 0.3,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hold"
+      },
+      {
+       "pose": "shrug",
+       "frames": 4,
+       "at": 1.46
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "crate"
+      },
+      {
+       "prop": null,
+       "at": 1.46
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "squint",
+       "mouth": "frown"
+      },
+      {
+       "eyes": "wide",
+       "mouth": "o",
+       "brows": "raised",
+       "at": 1.46
+      }
+     ],
+     "sweat": 0,
+     "hits": [
+      0.804
+     ]
+    }
+   ],
+   "t0": 36.428,
+   "t1": 39.817
+  },
+  {
+   "id": "s14",
+   "set": "rte",
+   "lighting": "toy-day",
+   "size": "halbtotale",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     5,
+     2.3,
+     7.5
+    ],
+    "to": [
+     3,
+     2.0,
+     6.5
+    ],
+    "look": [
+     -3,
+     1,
+     0
+    ],
+    "fov": 48,
+    "ease": "ios",
+    "lookTo": [
+     1,
+     1,
+     0
+    ]
+   },
+   "noAim": true,
+   "state": {
+    "trainX": -10,
+    "wagon": false
+   },
+   "anim": [
+    {
+     "key": "trainX",
+     "from": -10,
+     "to": 3,
+     "ease": "lin",
+     "t0": 0.067,
+     "t1": 3.485
+    }
+   ],
+   "t0": 39.817,
+   "t1": 43.235
+  },
+  {
+   "id": "s15",
+   "set": "rte",
+   "lighting": "toy-day",
+   "size": "wide",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     -13,
+     3.323720411398713,
+     -0.9
+    ],
+    "to": [
+     -9,
+     3.7013592960710926,
+     -0.6
+    ],
+    "look": [
+     -13.5,
+     1.8746380836262144,
+     -8.5
+    ],
+    "fov": 48,
+    "ease": "ios",
+    "lookTo": [
+     -2,
+     2.654322515359856,
+     -11.2
+    ]
+   },
+   "noAim": true,
+   "state": {
+    "trainX": -60,
+    "train": false,
+    "wagonU": 0.3
+   },
+   "anim": [
+    {
+     "key": "wagonU",
+     "from": 0.3,
+     "to": 0.48,
+     "ease": "lin",
+     "t0": 0.067,
+     "t1": 2.229
+    }
+   ],
+   "t0": 43.235,
+   "t1": 45.397
+  },
+  {
+   "id": "s16",
+   "set": "ver",
+   "lighting": "toy-day@po",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     0.293,
+     1.096,
+     1.855
+    ],
+    "to": [
+     0.361,
+     1.076,
+     2.245
+    ],
+    "look": [
+     0.9,
+     0.92,
+     5.3
+    ],
+    "fov": 44,
+    "ease": "ios",
+    "lookTo": [
+     0.9,
+     0.92,
+     5.3
+    ]
+   },
+   "exposure": 1.3,
+   "state": {
+    "bank": 0,
+    "crowd": false,
+    "pile": 0.85,
+    "poster": "parcel",
+    "mailwagon": true
+   },
+   "actors": [
+    {
+     "id": "postmaster",
+     "pos": [
+      0.9,
+      0.3,
+      5.3
+     ],
+     "floorY": 0.3,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "stand"
+      },
+      {
+       "pose": "holdUp",
+       "frames": 4,
+       "at": 0.406
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": null
+      },
+      {
+       "prop": "telegram",
+       "at": 0.406
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "dot",
+       "mouth": "line"
+      },
+      {
+       "eyes": "wide",
+       "mouth": "o",
+       "brows": "raised",
+       "at": 1.205
+      }
+     ],
+     "pops": [
+      0.406
+     ]
+    }
+   ],
+   "t0": 45.397,
+   "t1": 47.594
+  },
+  {
+   "id": "s17",
+   "set": "ver",
+   "lighting": "toy-day@po",
+   "size": "close",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     0.7,
+     1.2,
+     2.7
+    ],
+    "to": [
+     0.75,
+     1.22,
+     3.05
+    ],
+    "look": [
+     0.92,
+     1.0,
+     5.3
+    ],
+    "fov": 42,
+    "ease": "ios"
+   },
+   "noAim": true,
+   "exposure": 1.3,
+   "state": {
+    "bank": 0,
+    "crowd": false,
+    "pile": 0.85,
+    "poster": "parcel"
+   },
+   "actors": [
+    {
+     "id": "postmaster",
+     "pos": [
+      0.9,
+      0.3,
+      5.3
+     ],
+     "floorY": 0.3,
+     "pose": "holdUp",
+     "prop": "telegram",
+     "bigProp": true,
+     "faces": [
+      {
+       "eyes": "wide",
+       "mouth": "frown",
+       "brows": "raised"
+      }
+     ],
+     "sweat": 0
+    }
+   ],
+   "t0": 47.594,
+   "t1": 51.093
+  },
+  {
+   "id": "s18",
+   "set": "ver",
+   "lighting": "toy-day",
+   "size": "halbtotale",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     -3.2,
+     2.0,
+     -0.6
+    ],
+    "to": [
+     -4.6,
+     2.3,
+     -0.2
+    ],
+    "look": [
+     -6.5,
+     0.7,
+     2.4
+    ],
+    "fov": 50,
+    "ease": "ios",
+    "lookTo": [
+     -8,
+     0.7,
+     2.5
+    ]
+   },
+   "noAim": true,
+   "exposure": 1.2,
+   "state": {
+    "bank": 0,
+    "crowd": false,
+    "pile": 0.85,
+    "poster": "parcel",
+    "queue": true
+   },
+   "t0": 51.093,
+   "t1": 53.628
+  },
+  {
+   "id": "s19",
+   "set": "ver",
+   "lighting": "toy-day@po",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     -0.6,
+     1.3,
+     2.0
+    ],
+    "to": [
+     -0.75,
+     1.3,
+     2.4
+    ],
+    "look": [
+     -0.85,
+     1.0,
+     5.3
+    ],
+    "fov": 46,
+    "ease": "ios",
+    "lookTo": [
+     -0.871,
+     1.0,
+     5.299
+    ]
+   },
+   "exposure": 1.3,
+   "aimAt": "farmer",
+   "state": {
+    "bank": 0,
+    "crowd": false,
+    "pile": 0.7,
+    "poster": "parcel"
+   },
+   "actors": [
+    {
+     "id": "farmer",
+     "pos": [
+      -1.35,
+      0.3,
+      5.6
+     ],
+     "floorY": 0.3,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "give"
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "pen"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "squint",
+       "mouth": "line"
+      },
+      {
+       "eyes": "happy",
+       "mouth": "smile",
+       "at": 1.512
+      }
+     ],
+     "hits": [
+      1.063
+     ]
+    },
+    {
+     "id": "postmaster",
+     "pos": [
+      -0.62,
+      0.3,
+      5.3
+     ],
+     "floorY": 0.3,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hold"
+      }
+     ],
+     "prop": "crate",
+     "faces": [
+      {
+       "eyes": "dot",
+       "mouth": "smile"
+      }
+     ]
+    }
+   ],
+   "t0": 53.628,
+   "t1": 56.662
+  },
+  {
+   "id": "s20",
+   "set": "ver",
+   "lighting": "toy-day",
+   "size": "reveal",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     2.6,
+     1.5,
+     -0.6
+    ],
+    "to": [
+     9,
+     6.5,
+     9.5
+    ],
+    "look": [
+     0,
+     2.0,
+     -6.2
+    ],
+    "fov": 48,
+    "ease": "ios",
+    "lookTo": [
+     0,
+     2.8,
+     -7
+    ],
+    "fovTo": 54
+   },
+   "noAim": true,
+   "state": {
+    "bank": 0.03,
+    "crowd": true,
+    "pile": 0.3,
+    "poster": "parcel",
+    "cheer": true
+   },
+   "anim": [
+    {
+     "key": "bank",
+     "from": 0.03,
+     "to": 1.0,
+     "ease": "lin",
+     "t0": 0.067,
+     "t1": 2.598
+    }
+   ],
+   "t0": 56.662,
+   "t1": 61.554
+  },
+  {
+   "id": "s21",
+   "set": "ver",
+   "lighting": "toy-day@po",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     1.151,
+     1.097,
+     1.825
+    ],
+    "to": [
+     1.236,
+     1.076,
+     2.224
+    ],
+    "look": [
+     1.9,
+     0.912,
+     5.35
+    ],
+    "fov": 44,
+    "ease": "ios",
+    "lookTo": [
+     1.9,
+     0.912,
+     5.35
+    ]
+   },
+   "exposure": 1.3,
+   "state": {
+    "bank": 1,
+    "crowd": false,
+    "pile": 0,
+    "poster": "rule"
+   },
+   "actors": [
+    {
+     "id": "postmaster",
+     "pos": [
+      1.55,
+      0.3,
+      5.35
+     ],
+     "floorY": 0.3,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "point"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "smug",
+       "mouth": "smirk",
+       "sideDir": 1
+      },
+      {
+       "eyes": "dot",
+       "mouth": "smile",
+       "at": 1.24
+      }
+     ],
+     "hits": [
+      0.582
+     ]
+    }
+   ],
+   "t0": 61.554,
+   "t1": 63.615
+  },
+  {
+   "id": "s22",
+   "set": "ver",
+   "lighting": "toy-day",
+   "size": "reveal",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     -0.4,
+     1.05,
+     -2.15
+    ],
+    "to": [
+     2.5,
+     3.0,
+     5.0
+    ],
+    "look": [
+     -0.55,
+     0.95,
+     -4.45
+    ],
+    "fov": 42,
+    "ease": "ios",
+    "lookTo": [
+     0.013,
+     1.351,
+     -6.441
+    ],
+    "fovTo": 52
+   },
+   "state": {
+    "bank": 1,
+    "crowd": true,
+    "pile": 0,
+    "poster": "parcel",
+    "cheer": true
+   },
+   "aimSkipFrom": false,
+   "actors": [
+    {
+     "id": "hero",
+     "pos": [
+      -0.55,
+      0.12,
+      -4.45
+     ],
+     "floorY": 0.12,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "holdUp"
+      },
+      {
+       "pose": "raise",
+       "frames": 4,
+       "at": 0.767
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "parcel"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "smug",
+       "mouth": "smirk"
+      },
+      {
+       "eyes": "happy",
+       "mouth": "grin",
+       "at": 0.571
+      }
+     ],
+     "pops": [
+      0.571
+     ]
+    }
+   ],
+   "t0": 63.615,
+   "t1": 66.117
+  }
+ ]
+}
