@@ -1,0 +1,975 @@
+{
+"tempo": 1.06,
+"words": [
+{
+"text": "He",
+"start": 0.0,
+"end": 0.164
+},
+{
+"text": "wrapped",
+"start": 0.23,
+"end": 0.547
+},
+{
+"text": "fifteen",
+"start": 0.635,
+"end": 1.139
+},
+{
+"text": "thousand",
+"start": 1.216,
+"end": 1.665
+},
+{
+"text": "bricks",
+"start": 1.73,
+"end": 2.026
+},
+{
+"text": "in",
+"start": 2.048,
+"end": 2.114
+},
+{
+"text": "brown",
+"start": 2.179,
+"end": 2.454
+},
+{
+"text": "paper",
+"start": 2.519,
+"end": 2.903
+},
+{
+"text": "and",
+"start": 2.971,
+"end": 3.152
+},
+{
+"text": "told",
+"start": 3.228,
+"end": 3.436
+},
+{
+"text": "the",
+"start": 3.469,
+"end": 3.535
+},
+{
+"text": "whole",
+"start": 3.568,
+"end": 3.787
+},
+{
+"text": "town,",
+"start": 3.82,
+"end": 4.26
+},
+{
+"text": "\"The",
+"start": 4.26,
+"end": 4.438
+},
+{
+"text": "mailman",
+"start": 4.503,
+"end": 4.975
+},
+{
+"text": "will",
+"start": 5.029,
+"end": 5.182
+},
+{
+"text": "deliver",
+"start": 5.237,
+"end": 5.588
+},
+{
+"text": "my",
+"start": 5.653,
+"end": 5.762
+},
+{
+"text": "bank.\"",
+"start": 5.84,
+"end": 6.34
+},
+{
+"text": "They",
+"start": 6.52,
+"end": 6.739
+},
+{
+"text": "all",
+"start": 6.805,
+"end": 7.024
+},
+{
+"text": "burst",
+"start": 7.156,
+"end": 7.506
+},
+{
+"text": "out",
+"start": 7.572,
+"end": 7.747
+},
+{
+"text": "laughing.",
+"start": 7.813,
+"end": 8.459
+},
+{
+"text": "You",
+"start": 8.614,
+"end": 8.713
+},
+{
+"text": "see,",
+"start": 8.768,
+"end": 8.932
+},
+{
+"text": "back",
+"start": 8.965,
+"end": 9.174
+},
+{
+"text": "in",
+"start": 9.239,
+"end": 9.294
+},
+{
+"text": "1916,",
+"start": 9.36,
+"end": 10.457
+},
+{
+"text": "Vernal,",
+"start": 10.626,
+"end": 11.153
+},
+{
+"text": "Utah,",
+"start": 11.24,
+"end": 11.766
+},
+{
+"text": "sat",
+"start": 11.788,
+"end": 12.051
+},
+{
+"text": "far",
+"start": 12.149,
+"end": 12.445
+},
+{
+"text": "from",
+"start": 12.522,
+"end": 12.653
+},
+{
+"text": "any",
+"start": 12.73,
+"end": 12.927
+},
+{
+"text": "railroad.",
+"start": 13.004,
+"end": 13.66
+},
+{
+"text": "William",
+"start": 13.879,
+"end": 14.229
+},
+{
+"text": "Coltharp",
+"start": 14.307,
+"end": 14.799
+},
+{
+"text": "wanted",
+"start": 14.865,
+"end": 15.15
+},
+{
+"text": "a",
+"start": 15.182,
+"end": 15.215
+},
+{
+"text": "new",
+"start": 15.293,
+"end": 15.424
+},
+{
+"text": "bank",
+"start": 15.5,
+"end": 15.752
+},
+{
+"text": "with",
+"start": 15.785,
+"end": 15.894
+},
+{
+"text": "a",
+"start": 15.927,
+"end": 15.949
+},
+{
+"text": "fine",
+"start": 16.048,
+"end": 16.431
+},
+{
+"text": "brick",
+"start": 16.486,
+"end": 16.727
+},
+{
+"text": "front.",
+"start": 16.793,
+"end": 17.362
+},
+{
+"text": "The",
+"start": 17.479,
+"end": 17.612
+},
+{
+"text": "bricks",
+"start": 17.677,
+"end": 17.95
+},
+{
+"text": "were",
+"start": 17.983,
+"end": 18.159
+},
+{
+"text": "in",
+"start": 18.192,
+"end": 18.257
+},
+{
+"text": "Salt",
+"start": 18.345,
+"end": 18.662
+},
+{
+"text": "Lake",
+"start": 18.695,
+"end": 18.881
+},
+{
+"text": "City,",
+"start": 18.936,
+"end": 19.21
+},
+{
+"text": "and",
+"start": 19.232,
+"end": 19.297
+},
+{
+"text": "the",
+"start": 19.33,
+"end": 19.396
+},
+{
+"text": "freight",
+"start": 19.429,
+"end": 19.692
+},
+{
+"text": "wagons",
+"start": 19.746,
+"end": 20.162
+},
+{
+"text": "wanted",
+"start": 20.218,
+"end": 20.492
+},
+{
+"text": "four",
+"start": 20.623,
+"end": 21.006
+},
+{
+"text": "times",
+"start": 21.083,
+"end": 21.433
+},
+{
+"text": "what",
+"start": 21.455,
+"end": 21.565
+},
+{
+"text": "the",
+"start": 21.597,
+"end": 21.663
+},
+{
+"text": "bricks",
+"start": 21.696,
+"end": 21.959
+},
+{
+"text": "cost.",
+"start": 22.014,
+"end": 22.573
+},
+{
+"text": "Then",
+"start": 22.75,
+"end": 22.957
+},
+{
+"text": "he",
+"start": 23.024,
+"end": 23.09
+},
+{
+"text": "read",
+"start": 23.188,
+"end": 23.374
+},
+{
+"text": "the",
+"start": 23.429,
+"end": 23.494
+},
+{
+"text": "new",
+"start": 23.56,
+"end": 23.691
+},
+{
+"text": "parcel",
+"start": 23.768,
+"end": 24.162
+},
+{
+"text": "post",
+"start": 24.24,
+"end": 24.546
+},
+{
+"text": "rules.",
+"start": 24.611,
+"end": 25.138
+},
+{
+"text": "A",
+"start": 25.499,
+"end": 25.575
+},
+{
+"text": "package",
+"start": 25.663,
+"end": 26.036
+},
+{
+"text": "could",
+"start": 26.069,
+"end": 26.212
+},
+{
+"text": "weigh",
+"start": 26.266,
+"end": 26.474
+},
+{
+"text": "fifty",
+"start": 26.55,
+"end": 26.857
+},
+{
+"text": "pounds.",
+"start": 26.934,
+"end": 27.558
+},
+{
+"text": "Nobody",
+"start": 27.698,
+"end": 28.037
+},
+{
+"text": "said",
+"start": 28.07,
+"end": 28.224
+},
+{
+"text": "how",
+"start": 28.279,
+"end": 28.367
+},
+{
+"text": "many",
+"start": 28.421,
+"end": 28.596
+},
+{
+"text": "packages",
+"start": 28.662,
+"end": 29.1
+},
+{
+"text": "you",
+"start": 29.133,
+"end": 29.2
+},
+{
+"text": "could",
+"start": 29.232,
+"end": 29.352
+},
+{
+"text": "send.",
+"start": 29.385,
+"end": 29.911
+},
+{
+"text": "So",
+"start": 30.403,
+"end": 30.568
+},
+{
+"text": "he",
+"start": 30.632,
+"end": 30.698
+},
+{
+"text": "wrapped",
+"start": 30.776,
+"end": 31.098
+},
+{
+"text": "his",
+"start": 31.119,
+"end": 31.218
+},
+{
+"text": "bricks,",
+"start": 31.295,
+"end": 31.834
+},
+{
+"text": "ten",
+"start": 31.915,
+"end": 32.201
+},
+{
+"text": "to",
+"start": 32.277,
+"end": 32.364
+},
+{
+"text": "a",
+"start": 32.452,
+"end": 32.474
+},
+{
+"text": "crate,",
+"start": 32.529,
+"end": 32.868
+},
+{
+"text": "and",
+"start": 32.892,
+"end": 32.967
+},
+{
+"text": "mailed",
+"start": 33.032,
+"end": 33.328
+},
+{
+"text": "them.",
+"start": 33.361,
+"end": 33.675
+},
+{
+"text": "Fifteen",
+"start": 33.797,
+"end": 34.29
+},
+{
+"text": "thousand",
+"start": 34.345,
+"end": 34.75
+},
+{
+"text": "bricks,",
+"start": 34.805,
+"end": 35.101
+},
+{
+"text": "at",
+"start": 35.122,
+"end": 35.21
+},
+{
+"text": "half",
+"start": 35.275,
+"end": 35.451
+},
+{
+"text": "the",
+"start": 35.506,
+"end": 35.572
+},
+{
+"text": "freight",
+"start": 35.606,
+"end": 35.79
+},
+{
+"text": "price.",
+"start": 35.804,
+"end": 36.307
+},
+{
+"text": "the",
+"start": 36.495,
+"end": 36.561
+},
+{
+"text": "post",
+"start": 36.586,
+"end": 36.848
+},
+{
+"text": "office",
+"start": 36.903,
+"end": 37.199
+},
+{
+"text": "had",
+"start": 37.232,
+"end": 37.375
+},
+{
+"text": "to",
+"start": 37.407,
+"end": 37.45
+},
+{
+"text": "deliver",
+"start": 37.516,
+"end": 37.856
+},
+{
+"text": "every",
+"start": 37.888,
+"end": 38.249
+},
+{
+"text": "package",
+"start": 38.303,
+"end": 38.752
+},
+{
+"text": "it",
+"start": 38.785,
+"end": 38.851
+},
+{
+"text": "accepted.",
+"start": 38.884,
+"end": 39.661
+},
+{
+"text": "The",
+"start": 39.884,
+"end": 40.015
+},
+{
+"text": "crates",
+"start": 40.069,
+"end": 40.387
+},
+{
+"text": "rode",
+"start": 40.442,
+"end": 40.638
+},
+{
+"text": "a",
+"start": 40.672,
+"end": 40.693
+},
+{
+"text": "train,",
+"start": 40.748,
+"end": 41.286
+},
+{
+"text": "then",
+"start": 41.34,
+"end": 41.526
+},
+{
+"text": "a",
+"start": 41.592,
+"end": 41.614
+},
+{
+"text": "narrow-gauge",
+"start": 41.702,
+"end": 42.381
+},
+{
+"text": "railroad,",
+"start": 42.447,
+"end": 43.097
+},
+{
+"text": "then",
+"start": 43.302,
+"end": 43.468
+},
+{
+"text": "a",
+"start": 43.522,
+"end": 43.544
+},
+{
+"text": "mail",
+"start": 43.62,
+"end": 43.872
+},
+{
+"text": "wagon",
+"start": 43.938,
+"end": 44.244
+},
+{
+"text": "over",
+"start": 44.299,
+"end": 44.419
+},
+{
+"text": "the",
+"start": 44.474,
+"end": 44.54
+},
+{
+"text": "mountains.",
+"start": 44.573,
+"end": 45.285
+},
+{
+"text": "Then",
+"start": 45.464,
+"end": 45.671
+},
+{
+"text": "a",
+"start": 45.726,
+"end": 45.749
+},
+{
+"text": "telegram",
+"start": 45.803,
+"end": 46.329
+},
+{
+"text": "came",
+"start": 46.395,
+"end": 46.58
+},
+{
+"text": "from",
+"start": 46.602,
+"end": 46.712
+},
+{
+"text": "Washington.",
+"start": 46.778,
+"end": 47.531
+},
+{
+"text": "No",
+"start": 47.661,
+"end": 47.836
+},
+{
+"text": "more",
+"start": 47.911,
+"end": 48.087
+},
+{
+"text": "than",
+"start": 48.121,
+"end": 48.251
+},
+{
+"text": "two",
+"start": 48.317,
+"end": 48.515
+},
+{
+"text": "hundred",
+"start": 48.58,
+"end": 48.832
+},
+{
+"text": "pounds",
+"start": 48.887,
+"end": 49.161
+},
+{
+"text": "a",
+"start": 49.194,
+"end": 49.227
+},
+{
+"text": "day",
+"start": 49.293,
+"end": 49.446
+},
+{
+"text": "to",
+"start": 49.501,
+"end": 49.556
+},
+{
+"text": "one",
+"start": 49.62,
+"end": 49.752
+},
+{
+"text": "person.",
+"start": 49.807,
+"end": 50.476
+},
+{
+"text": "So",
+"start": 51.16,
+"end": 51.487
+},
+{
+"text": "the",
+"start": 51.565,
+"end": 51.631
+},
+{
+"text": "people",
+"start": 51.686,
+"end": 51.971
+},
+{
+"text": "of",
+"start": 52.003,
+"end": 52.047
+},
+{
+"text": "Vernal",
+"start": 52.113,
+"end": 52.463
+},
+{
+"text": "each",
+"start": 52.542,
+"end": 52.784
+},
+{
+"text": "took",
+"start": 52.817,
+"end": 52.981
+},
+{
+"text": "a",
+"start": 53.035,
+"end": 53.057
+},
+{
+"text": "share.",
+"start": 53.111,
+"end": 53.56
+},
+{
+"text": "Neighbors",
+"start": 53.695,
+"end": 54.089
+},
+{
+"text": "and",
+"start": 54.122,
+"end": 54.199
+},
+{
+"text": "farmers",
+"start": 54.264,
+"end": 54.658
+},
+{
+"text": "signed",
+"start": 54.691,
+"end": 54.943
+},
+{
+"text": "for",
+"start": 54.976,
+"end": 55.075
+},
+{
+"text": "bricks",
+"start": 55.14,
+"end": 55.458
+},
+{
+"text": "in",
+"start": 55.48,
+"end": 55.534
+},
+{
+"text": "their",
+"start": 55.589,
+"end": 55.71
+},
+{
+"text": "own",
+"start": 55.764,
+"end": 55.94
+},
+{
+"text": "names.",
+"start": 55.994,
+"end": 56.542
+},
+{
+"text": "The",
+"start": 56.729,
+"end": 56.859
+},
+{
+"text": "bank",
+"start": 56.926,
+"end": 57.145
+},
+{
+"text": "opened,",
+"start": 57.222,
+"end": 57.659
+},
+{
+"text": "brick",
+"start": 57.736,
+"end": 58.008
+},
+{
+"text": "by",
+"start": 58.064,
+"end": 58.195
+},
+{
+"text": "mailed",
+"start": 58.272,
+"end": 58.579
+},
+{
+"text": "brick.",
+"start": 58.612,
+"end": 59.125
+},
+{
+"text": "It",
+"start": 59.26,
+"end": 59.413
+},
+{
+"text": "still",
+"start": 59.446,
+"end": 59.72
+},
+{
+"text": "stands",
+"start": 59.785,
+"end": 60.115
+},
+{
+"text": "on",
+"start": 60.146,
+"end": 60.234
+},
+{
+"text": "Main",
+"start": 60.3,
+"end": 60.476
+},
+{
+"text": "Street",
+"start": 60.53,
+"end": 60.771
+},
+{
+"text": "today.",
+"start": 60.804,
+"end": 61.395
+},
+{
+"text": "The",
+"start": 61.621,
+"end": 61.764
+},
+{
+"text": "post",
+"start": 61.819,
+"end": 62.07
+},
+{
+"text": "office",
+"start": 62.136,
+"end": 62.443
+},
+{
+"text": "got",
+"start": 62.466,
+"end": 62.629
+},
+{
+"text": "its",
+"start": 62.663,
+"end": 62.738
+},
+{
+"text": "new",
+"start": 62.794,
+"end": 62.915
+},
+{
+"text": "rule.",
+"start": 62.98,
+"end": 63.444
+},
+{
+"text": "Vernal",
+"start": 63.682,
+"end": 64.099
+},
+{
+"text": "got",
+"start": 64.186,
+"end": 64.328
+},
+{
+"text": "its",
+"start": 64.382,
+"end": 64.449
+},
+{
+"text": "bank.",
+"start": 64.491,
+"end": 64.817
+}
+]
+}

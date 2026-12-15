@@ -255,6 +255,21 @@ export function drawProp(x,p,hl,hr,rot,s){x.save();x.strokeStyle=INK;x.lineWidth
   else if(p==='pane'){const cx=(hl[0]+hr[0])/2,cy=(hl[1]+hr[1])/2;x.translate(cx,cy);x.rotate(rot);x.lineWidth=10;x.strokeStyle=INK;
     x.fillStyle='rgba(190,225,240,.55)';x.beginPath();x.rect(-190,-300,380,320);x.fill();x.stroke();x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=12;
     x.beginPath();x.moveTo(-140,-250);x.lineTo(-60,-170);x.moveTo(-150,-180);x.lineTo(-110,-140);x.stroke()}
+  else if(p==='brick'){x.translate(hr[0],hr[1]-30);x.rotate(rot);x.lineWidth=8;x.strokeStyle=INK;x.fillStyle='#b9583e';x.beginPath();x.roundRect(-95,-52,190,74,8);x.fill();x.stroke();
+    x.fillStyle='#d27a5c';x.beginPath();x.roundRect(-95,-52,190,20,8);x.fill();x.stroke();x.fillStyle='rgba(60,25,15,.25)';for(const [a,b] of [[-60,0],[10,-10],[55,6],[-20,8]]){x.beginPath();x.arc(a,b,5,0,7);x.fill()}}
+  else if(p==='crate'){const cx=(hl[0]+hr[0])/2,cy=(hl[1]+hr[1])/2;x.translate(cx,cy-70);x.rotate(rot);x.lineWidth=9;x.strokeStyle=INK;x.fillStyle='#c99a5e';x.beginPath();x.roundRect(-150,-110,300,200,10);x.fill();x.stroke();
+    x.strokeStyle='#8e6638';x.lineWidth=6;for(const yy of [-45,20]){x.beginPath();x.moveTo(-145,yy);x.lineTo(145,yy);x.stroke()}x.strokeStyle=INK;x.lineWidth=8;x.beginPath();x.moveTo(-150,-110);x.lineTo(150,90);x.stroke();
+    x.fillStyle='#f4ecd8';x.beginPath();x.roundRect(-110,-95,150,62,6);x.fill();x.lineWidth=5;x.stroke();x.fillStyle=INK;x.font='800 22px Poppins';x.textAlign='left';x.textBaseline='middle';x.fillText('BRICKS',-100,-77);x.font='700 17px Poppins';x.fillText('VERNAL, UTAH',-100,-52);
+    x.fillStyle='#d14b3c';x.beginPath();x.roundRect(62,-95,62,72,4);x.fill();x.stroke();x.fillStyle='#fff';x.font='900 26px Poppins';x.textAlign='center';x.fillText('5¢',93,-58)}
+  else if(p==='stamp'){x.translate(hr[0],hr[1]);x.rotate(rot);x.lineWidth=8;x.strokeStyle=INK;x.fillStyle='#7a4a26';x.beginPath();x.ellipse(0,-150,34,30,0,0,7);x.fill();x.stroke();
+    x.fillRect(-12,-125,24,90);x.strokeRect(-12,-125,24,90);x.fillStyle='#3a3f48';x.beginPath();x.roundRect(-55,-40,110,46,6);x.fill();x.stroke();x.fillStyle='#c9342b';x.fillRect(-50,6,100,12)}
+  else if(p==='telegram'||p==='plan'||p==='sign4x'||p==='notice'){const cx=(hl[0]+hr[0])/2,cy=(hl[1]+hr[1])/2;x.translate(cx,cy-80);x.rotate(rot);x.lineWidth=8;x.strokeStyle=INK;
+    const L={telegram:[['#f3e7b8','WESTERN TELEGRAM',['NO MORE THAN','200 LBS A DAY','TO ONE PERSON']]],plan:[['#cfe3f4','BANK OF VERNAL',[]]],sign4x:[['#2f3a33','FREIGHT',['4 × THE','PRICE OF','THE BRICKS']]],notice:[['#f6efdc','NEW RULE',['200 LBS','PER DAY']]]}[p][0];
+    const w=p==='plan'?340:300,h=p==='plan'?240:280;x.fillStyle=L[0];x.beginPath();x.roundRect(-w/2,-h/2,w,h,8);x.fill();x.stroke();
+    const dark=p==='sign4x';x.fillStyle=dark?'#f4efe6':(p==='plan'?'#1f4f7a':'#7a1f1f');x.textAlign='center';x.textBaseline='middle';x.font='900 30px Poppins';x.fillText(L[1],0,-h/2+36);
+    x.fillStyle=dark?'#f2c230':'#231a17';x.font='900 40px Poppins';(L[2]).forEach((t,i)=>x.fillText(t,0,-h/2+100+i*52));
+    if(p==='plan'){x.strokeStyle='#1f4f7a';x.lineWidth=6;x.strokeRect(-110,-60,220,150);for(let i=0;i<3;i++){x.strokeRect(-90+i*68,-35,44,50)}x.strokeRect(-25,30,50,60);x.beginPath();x.moveTo(-125,-60);x.lineTo(0,-95);x.lineTo(125,-60);x.stroke()}}
+  else if(p==='pen'){x.translate(hr[0],hr[1]);x.rotate(rot);x.lineWidth=7;x.strokeStyle=INK;x.fillStyle='#2b2b33';x.beginPath();x.moveTo(-8,-120);x.lineTo(8,-120);x.lineTo(4,10);x.lineTo(0,26);x.lineTo(-4,10);x.closePath();x.fill();x.stroke();x.fillStyle='#e6f0ff';x.beginPath();x.moveTo(-6,-150);x.quadraticCurveTo(-50,-210,-14,-260);x.quadraticCurveTo(10,-200,6,-150);x.fill();x.stroke()}
   else if(p==='key'){x.translate(hr[0],hr[1]);x.rotate(rot);x.fillStyle='#e6b94a';x.lineWidth=7;x.beginPath();x.arc(0,-150,46,0,7);x.fill();x.stroke();x.fillStyle='#7a5a20';x.beginPath();x.arc(0,-150,18,0,7);x.fill();x.stroke();
     x.fillStyle='#e6b94a';x.fillRect(-11,-106,22,140);x.strokeRect(-11,-106,22,140);x.fillRect(11,0,34,16);x.strokeRect(11,0,34,16);x.fillRect(11,-30,26,14);x.strokeRect(11,-30,26,14);
     x.fillStyle='#fbf8ef';x.beginPath();x.moveTo(-40,-196);x.lineTo(-90,-250);x.lineTo(-30,-262);x.closePath();x.fill();x.stroke()}

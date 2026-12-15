@@ -169,7 +169,7 @@ export function drawBlob(x,s,c,K){
   let P=s.pose||POSES.stand;if(T&&P===POSES.stand)P={armL:POSES.hip.armL,armR:POSES.stand.armR};const AS=(c.armScale||1)*1.22;
   const aL=P.armL.map(p=>[shL[0]+p[0]*AS,shL[1]+p[1]*AS]),aR=P.armR.map(p=>[shR[0]+p[0]*AS,shR[1]+p[1]*AS]);
   const PS=c.propScale||1.3;
-  const prop=()=>{if(!s.prop)return;x.save();const m=[(aL[2][0]+aR[2][0])/2,(aL[2][1]+aR[2][1])/2];const piv=['paper','secret','receiver','eagle','letter'].includes(s.prop)?m:aR[2];
+  const prop=()=>{if(!s.prop)return;x.save();const m=[(aL[2][0]+aR[2][0])/2,(aL[2][1]+aR[2][1])/2];const piv=['paper','secret','receiver','eagle','letter','crate','telegram','plan','sign4x','notice'].includes(s.prop)?m:aR[2];
     x.translate(piv[0],piv[1]);x.scale(PS,PS);x.translate(-piv[0],-piv[1]);drawProp(x,s.prop,aL[2],aR[2],s.propRot||0,s);x.restore()};
   if(s.propBehind)prop();
   if(s.halo){x.strokeStyle=s.halo;x.lineWidth=LIMB+14;x.lineCap='round';for(const a of [aL,aR]){x.beginPath();x.moveTo(...a[0]);x.quadraticCurveTo(...a[1],...a[2]);x.stroke()}

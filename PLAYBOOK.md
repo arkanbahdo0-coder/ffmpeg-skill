@@ -433,6 +433,18 @@ Video-Download aus der Cloud blockiert (YouTube 429/403), analysiert nur über T
 - Figuren groß im Bild, Zweier-Einstellungen, sehr deutliche Gesichtsausdrücke (Staunen, Grinsen, Mitleid).
 - Geschichte mit Gefühl: Gefangener und Wächter, Geste mit Essen, Ende versöhnlich auf einer Parkbank. Titel als Rätsel ohne Auflösung, mit Urteil („They thought he was crazy, but they were wrong“).
 
+### Hook-Muster „He [Verb] … and told … / They all laughed / You see, back …“ (Nutzer-Bildschirmaufnahmen, 15.12.2026)
+Quelle: zwei Anfangs-Aufnahmen (4,6 s und 7,9 s) der Shorts „Why They Put Tires on a Train“ (Timeless moments) und „How He Got Rich Selling Water“ (claudeguy). Text aus den eingebrannten Ein-Wort-Untertiteln abgelesen (4 Bilder/s), nicht transkribiert.
+- V1: „He ripped the steel wheels [off] a train, put on rubber tires … told his boss: Now everyone …“
+- V2: „He cut a block of ice out of his dad's pond and told his rich friends, ‚This is going to make me rich.‘ They all burst out laughing. You see, back …“
+Muster (Nutzer: „Die meisten fangen so an“):
+1. **Satz 1 = die seltsame Tat**, 3. Person Vergangenheit, „He“ + starkes Verb + konkretes Objekt + konkreter Ort (ripped the steel wheels / cut a block of ice). Erstes Bild: Figur schon mitten in der Tat (Anstrengung, Schweiß, fliegende Teile), Kamera nah.
+2. **„… and told [Zuhörer], ‚[kühne Behauptung]‘“**: wörtliche Rede an Chef/Freunde, Schnitt auf die Zuhörer-Gruppe.
+3. **Reaktion der Zweifler**: „They all burst out laughing.“ (Lachgesichter, Geld fliegt).
+4. **„You see, back [then] …“** ab ca. 6–7 s: erst jetzt Ort/Zeit/Regel.
+Tempo V2: ca. 3,3 Wörter/s, Schnitt alle ca. 1–1,5 s in den ersten 8 s (Totale → nah auf Tat → Zuhörer → Held nah → Lacher → Totale). Untertitel 1–2 Wörter, weiß mit schwarzer Kontur.
+Anwendung ab „Vernal“: „He wrapped fifteen thousand bricks in brown paper and told the whole town, ‚The mailman will deliver my bank.‘ They all burst out laughing. You see, back in 1916 …“ Der Schlusssatz löst die Behauptung ein („Vernal got its bank.“). Wörtliche Rede und Lachen sind erzählerische Zuspitzung (in SCRIPT.md unter Vereinfachungen vermerkt).
+
 ### Blender in der Cloud (getestet 14.12.2026)
 Blender 4.2.23 LTS läuft headless (Installation in tools/setup_workspace.sh). Testszene (Ebene, Kugel, Sonne, Himmel) in 1080x1920: Cycles CPU 32 Samples mit Denoiser 27,5 s, EEVEE über Mesa-Software 66 s (inkl. Shader-Kompilierung). Ganze Filme (ca. 1.900 Bilder) damit zu rendern dauert geschätzt 15–50 h und ist zu langsam. Sinnvoll (nur Theorie, ungetestet): Licht/Schatten in Blender in Texturen backen und in three.js verwenden, Hintergrund-Plates oder Himmel/HDRI in Blender rendern, Modelle als glTF exportieren.
 
