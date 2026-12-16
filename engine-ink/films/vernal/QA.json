@@ -5,9 +5,9 @@
   "lufs": -14.4,
   "tp": -2.5
  },
- "analyze2": "vernal.mp4             Bewegung Median  1.5 | stehend  12% | Hell 136 S\u00e4tt 144 | Kontrast 46.3 | Kanten  9.5% | Schwarz 1.8% | Schnitte 21",
- "detail": "/home/user/koepenick-film/engine-ink/films/vernal/out/vernal.mp4: edge pixels median 3.00% (p10 1.83, p90 4.70), laplacian median 243 (p10 123, p90 395), 66 frames",
- "look": "0- 3s luma 0.337 black 0.096 white 0.636  dark 0/12\n 3- 6s luma 0.427 black 0.108 white 0.728  dark 0/12\n 6- 9s luma 0.430 black 0.097 white 0.708  dark 0/12\n 9-12s luma 0.527 black 0.288 white 0.848  dark 0/12\n12-15s luma 0.491 black 0.289 white 0.857  dark 0/12\n15-18s luma 0.408 black 0.131 white 0.681  dark 0/12\n18-21s luma 0.407 black 0.092 white 0.821  dark 0/12\n21-24s luma 0.444 black 0.083 white 0.830  dark 0/12\n24-27s luma 0.555 black 0.138 white 0.832  dark 0/12\n27-30s luma 0.502 black 0.082 white 0.813  dark 0/12\n30-33s luma 0.347 black 0.078 white 0.605  dark 0/12\n33-36s luma 0.373 black 0.141 white 0.622  dark 0/12\n36-39s luma 0.437 black 0.097 white 0.755  dark 0/12\n39-42s luma 0.455 black 0.115 white 0.769  dark 0/12\n42-45s luma 0.419 black 0.120 white 0.600  dark 0/12\n45-48s luma 0.379 black 0.088 white 0.759  dark 0/12\n48-51s luma 0.391 black 0.032 white 0.904  dark 0/12\n51-54s luma 0.355 black 0.117 white 0.623  dark 0/12\n54-57s luma 0.455 black 0.102 white 0.779  dark 0/12\n57-60s luma 0.387 black 0.103 white 0.716  dark 0/12\n60-63s luma 0.498 black 0.168 white 0.774  dark 0/12\n63-66s luma 0.302 black 0.082 white 0.659  dark 2/12\nALL brightness 0.424 black 0.102 white 0.760 dark 0.8% light 0.0%",
+ "analyze2": "vernal.mp4             Bewegung Median  1.4 | stehend  12% | Hell 135 S\u00e4tt 145 | Kontrast 46.5 | Kanten  9.6% | Schwarz 1.8% | Schnitte 21",
+ "detail": "/home/user/koepenick-film/engine-ink/films/vernal/out/vernal.mp4: edge pixels median 3.02% (p10 1.90, p90 4.67), laplacian median 243 (p10 123, p90 395), 66 frames",
+ "look": "0- 3s luma 0.337 black 0.096 white 0.636  dark 0/12\n 3- 6s luma 0.427 black 0.108 white 0.728  dark 0/12\n 6- 9s luma 0.430 black 0.097 white 0.708  dark 0/12\n 9-12s luma 0.527 black 0.288 white 0.848  dark 0/12\n12-15s luma 0.491 black 0.289 white 0.857  dark 0/12\n15-18s luma 0.408 black 0.131 white 0.681  dark 0/12\n18-21s luma 0.407 black 0.092 white 0.821  dark 0/12\n21-24s luma 0.444 black 0.083 white 0.830  dark 0/12\n24-27s luma 0.555 black 0.138 white 0.832  dark 0/12\n27-30s luma 0.502 black 0.082 white 0.813  dark 0/12\n30-33s luma 0.347 black 0.078 white 0.605  dark 0/12\n33-36s luma 0.373 black 0.141 white 0.622  dark 0/12\n36-39s luma 0.437 black 0.097 white 0.755  dark 0/12\n39-42s luma 0.455 black 0.115 white 0.769  dark 0/12\n42-45s luma 0.419 black 0.120 white 0.600  dark 0/12\n45-48s luma 0.379 black 0.088 white 0.759  dark 0/12\n48-51s luma 0.391 black 0.032 white 0.904  dark 0/12\n51-54s luma 0.355 black 0.117 white 0.623  dark 0/12\n54-57s luma 0.455 black 0.102 white 0.779  dark 0/12\n57-60s luma 0.357 black 0.102 white 0.641  dark 0/12\n60-63s luma 0.440 black 0.102 white 0.759  dark 0/12\n63-66s luma 0.302 black 0.082 white 0.659  dark 2/12\nALL brightness 0.420 black 0.102 white 0.757 dark 0.8% light 0.0%",
  "shots": [
   {
    "shot": "s01",
@@ -126,20 +126,20 @@
   {
    "shot": "s20",
    "set": "ver",
-   "luma": 0.42,
-   "edges": 4.25
+   "luma": 0.38,
+   "edges": 4.48
   },
   {
    "shot": "s21",
    "set": "ver",
    "luma": 0.44,
-   "edges": 3.38
+   "edges": 3.37
   },
   {
    "shot": "s22",
    "set": "ver",
    "luma": 0.3,
-   "edges": 4.58
+   "edges": 4.59
   }
  ],
  "cuts": {
@@ -197,7 +197,7 @@
   "order_ok": true,
   "mix_raw": "23:14:02",
   "mix": "23:14:12",
-  "mp4": "23:40:01"
+  "mp4": "23:53:59"
  },
  "geo": []
 }

@@ -450,6 +450,8 @@ Anwendung ab „Vernal“: „He wrapped fifteen thousand bricks in brown paper 
 - **Licht-Alias** `preset@name` (z. B. `toy-day@po`): gleiche Look-Einstellungen, aber eigene Lichtrichtung pro Set (lights.js schneidet `@…` ab, Nebel fällt auf den Basis-Namen zurück). Damit liegt eine Fassade, die zur Kamera zeigt, nicht im Schatten.
 - **Requisiten vor dem Gesicht:** Papier-Requisiten (telegram, plan, sign4x, notice) klein auf Brusthöhe zeichnen; nur im Insert `bigProp:True` (groß, verdeckt das Gesicht bewusst). Tisch-/Bankhöhe ≤ .52, sonst verdeckt die Möbelkante das Gesicht.
 - **Veranda-Pfosten / Masten** nur an den Rändern (±3,6), sonst stehen sie in jeder nahen Kamera.
+- **Kamerafahrten mit `to` weit weg** (s20: Ende z 9,5) können hinter Häusern landen; Preflight prüft nur ein Bild pro Shot. Endpunkt immer über der Straße halten und den Kontaktbogen im 0,5-s-Raster prüfen; Teil-Render nur der betroffenen Frames reicht.
+- **Detail im Spielzeug-Look:** kräftige Bretterfugen (`plankMat({seam:.5,seamW:7})`, `houseRow({plankOpt})`), dichtere Bodentexturen (tile 2,5–4), Hinterhof-Häuser statt leerem Himmel, lose Ziegel/Gras als InstancedMesh. Preflight-Median 2,29 → 3,23 %.
 - **Hook-Take nachsprechen statt ganzen Take:** Hook neu erzeugen (239 Credits) und vor den alten Take setzen (12-ms-Überblendung, Pegel angleichen). Klang weicht leicht ab (Schwerpunkt +280 Hz); nur wenn Credits knapp sind.
 - **Musik nach Nutzer-Vorgabe:** geschützten Song nie einbauen; Tempo/Helligkeit mit librosa messen und eigenen Beat bauen (`films/vernal/audio/score_tone.js`: Kick/Snare/Hats/Sub/Keys/Pluck, Abschnitte mit Stopps auf Pointen). matchering nur mit passender CC0-Referenz.
 

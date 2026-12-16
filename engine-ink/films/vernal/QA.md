@@ -1,12 +1,12 @@
-# QS vernal – vernal.mp4 (15.12.2026 23:46)
+# QS vernal – vernal.mp4 (16.12.2026 00:04)
 
 | Prüfung | Urteil | Wert | Ziel |
 |---|---|---|---|
 | check.py youtube-shorts | OK | 0 Fehler, 0 Warnungen | 0 / 0 |
 | Länge | OK | 65.95 s | ≥ 61 s |
-| Kanten (analyze2) | FEHLER | 9.5 % | ~15 % |
+| Kanten (analyze2) | FEHLER | 9.6 % | ~15 % |
 | Schwarz (analyze2) | OK | 1.8 % | < 15 % |
-| Detail-Median (detail.py) | OK | 3.00 % (p10 1.83) | ≥ 3 % (Spiers 2,6) |
+| Detail-Median (detail.py) | OK | 3.02 % (p10 1.90) | ≥ 3 % (Spiers 2,6) |
 | dunkle 3-s-Abschnitte (look.py) | OK | keine | keine |
 | schwache Shots (Luma < 0,3 / Kanten < 2 %) | WARN | s12( K1.6), s15( K1.9) | keine |
 | Schnitte/min (PySceneDetect) | OK | 19.1 (geplant 19.1) | 15–21 (Spiers ~28) |
@@ -37,6 +37,6 @@
 | s17 | ver | 0.39 | 2.87 |
 | s18 | ver | 0.34 | 3.47 |
 | s19 | ver | 0.46 | 4.1 |
-| s20 | ver | 0.42 | 4.25 |
-| s21 | ver | 0.44 | 3.38 |
-| s22 | ver | 0.3 | 4.58 |
+| s20 | ver | 0.38 | 4.48 |
+| s21 | ver | 0.44 | 3.37 |
+| s22 | ver | 0.3 | 4.59 |
