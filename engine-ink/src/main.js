@@ -2,8 +2,9 @@
 // Shots, Cast, Sets, Licht-Presets, Übergänge (cut, dissolve, whip, snapZoom mit Bewegungsunschärfe), Laufzyklus,
 // Lippenbewegung, Ink-Boil, Untertitel aus Wortzeiten, Tinten-Kreis am Ende.
 import * as THREE from 'three';
-import {makeCharacter,POSES,drawPOV} from './character.js';
+import {makeCharacter,POSES,drawPOV,setInk} from './character.js';
 import {makeToon} from './toon.js';
+import {makeBike} from './bike.js';
 import {makePost} from './post.js';
 import {makeLighting} from './lights.js';
 import {boilUpdate,blob,rng} from './common.js';
@@ -13,11 +14,11 @@ const BUILDERS={study:buildStudy};
 try{const m=await import('./sets/hall.js');BUILDERS.hall=m.buildHall}catch(e){}
 try{const m=await import('./sets/street.js');BUILDERS.street=m.buildStreet}catch(e){}
 try{const m=await import('./sets/listen.js');BUILDERS.listen=m.buildListen}catch(e){}
-for(const [k,f,fn] of [['rail','rail','buildRail'],['cabin','cabin','buildCabin'],['market','market','buildMarket'],['office','office','buildOffice'],['bridge','bridge','buildBridge'],['frat','frat','buildFrat'],['flat','flat','buildFlat'],['apron','apron','buildApron'],['hold','hold','buildHold'],['shed','shed','buildShed'],['road','road','buildRoad'],['home','home','buildHome'],['map','map','buildMap'],['thames','thames','buildThames'],['havasu','havasu','buildHavasu'],['council','council','buildCouncil'],['tycoon','tycoon','buildTycoon'],['canal','canal','buildCanal'],['chicago','chicago','buildChicago'],['tremont','tremont','buildTremont'],['vernal','vernal','buildVernal'],['brickyard','vernal','buildBrickyard'],['route','vernal','buildRoute']]){try{const m=await import(`./sets/${f}.js`);BUILDERS[k]=m[fn]}catch(e){if(!String(e).includes('Failed to fetch'))console.error('set '+k+': '+e)}}
+for(const [k,f,fn] of [['rail','rail','buildRail'],['cabin','cabin','buildCabin'],['market','market','buildMarket'],['office','office','buildOffice'],['bridge','bridge','buildBridge'],['frat','frat','buildFrat'],['flat','flat','buildFlat'],['apron','apron','buildApron'],['hold','hold','buildHold'],['shed','shed','buildShed'],['road','road','buildRoad'],['home','home','buildHome'],['map','map','buildMap'],['thames','thames','buildThames'],['havasu','havasu','buildHavasu'],['council','council','buildCouncil'],['tycoon','tycoon','buildTycoon'],['canal','canal','buildCanal'],['chicago','chicago','buildChicago'],['tremont','tremont','buildTremont'],['vernal','vernal','buildVernal'],['brickyard','vernal','buildBrickyard'],['route','vernal','buildRoute'],['avenue','nyc','buildAvenue'],['loft','nyc','buildLoft'],['press','nyc','buildPress']]){try{const m=await import(`./sets/${f}.js`);BUILDERS[k]=m[fn]}catch(e){if(!String(e).includes('Failed to fetch'))console.error('set '+k+': '+e)}}
 
 const q=new URLSearchParams(location.search);const slug=q.get('film')||'great-seal';
 const FILM=await (await fetch(`films/${slug}/film.json`)).json();
-window.FILM=FILM;
+window.FILM=FILM;setInk(FILM.ink);
 if(JSON.stringify(FILM.cast||{}).includes('"sprite"')||FILM.spriteCrowd){const {loadSprites}=await import('./character.js');await loadSprites()}
 const W=FILM.width||1080,H=FILM.height||1920,FPS=FILM.fps||30;
 const WORDS=FILM.words||(await (await fetch(`films/${slug}/${FILM.wordsFile}`)).json()).words;
@@ -74,14 +75,26 @@ function camFor(s,t){const c=s.camera,lt=t-s.t0,D=s.t1-s.t0;const u=lt/D;const e
 // ---- Figuren je Shot ----
 function lightSide(toL){const right=new THREE.Vector3(1,0,0).applyQuaternion(camera.quaternion);return clamp(right.dot(toL)*1.4,-.9,.9)||.6}
 function toonGain(lig){if(lig._tg!=null)return lig._tg;let Ih=0;lig.G.traverse(o=>{if(o.isHemisphereLight)Ih+=o.intensity});const I=lig.key.intensity;const E=(lig.P.exposure)*((FILM.grade||{}).exposure||1);lig._tg=Math.PI/((I+Ih*.8)*E)*((FILM.grade||{}).toonGain||1);return lig._tg}
-function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=false});TPOOL.forEach(c=>c.show(false));
+const BIKES=[];
+function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=false});TPOOL.forEach(c=>c.show(false));BIKES.forEach(b=>b.G.visible=false);
   const lt=t-s.t0;(s.actors||[]).forEach((a,i)=>{const ch=chFor(a,i);const cast=FILM.cast[a.id];const sc=(a.scale||cast.scale||1)*1.15;
     let pos=V3(a.pos);let walk=null;let wdist=0;let walkYaw=null;
     if(a.walk){const [w0,w1]=a.walk.t;const k=clamp((lt-w0)/(w1-w0));const ek=a.walk.ease?E[a.walk.ease](k):k;pos=V3(a.walk.from).lerp(V3(a.walk.to),ek);
       const dist=V3(a.walk.from).distanceTo(V3(a.walk.to))*ek;wdist=dist;const moving=lt>w0&&lt<w1;
-      if((moving||a.walk.always)&&!a.walk.ride){const sp=V3(a.walk.to).sub(V3(a.walk.from));const pr=sp.clone().project(camera).x-new THREE.Vector3().project(camera).x;
+      if((moving||a.walk.always)&&!a.walk.ride&&!a.bike){const sp=V3(a.walk.to).sub(V3(a.walk.from));const pr=sp.clone().project(camera).x-new THREE.Vector3().project(camera).x;
         const cr=new THREE.Vector3(1,0,0).applyQuaternion(camera.quaternion);const sdir=clamp(cr.dot(sp.clone().normalize())*1.6,-1,1);
         walk={phase:dist/(.55*sc)*Math.PI,dir:Math.abs(sdir)>.35?sdir:0,amp:1};walkYaw=Math.atan2(sp.x,sp.z)}}
+    // ---- Fahrrad (Bike Lanes): pos/walk = Boden unter dem Tretlager; Fahrer sitzt .12 m dahinter auf .30 m; Sturz mit crash:{at,dist,h,dur,roll} ----
+    let pedal=null,bikeLie=null,bikeTilt=0;
+    if(a.bike){const yaw=a.walk?Math.atan2(-(a.walk.to[2]-a.walk.from[2]),a.walk.to[0]-a.walk.from[0]):((a.bike.yaw||0)*Math.PI/180);
+      const hd=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const bd=wdist+(a.bike.d0||0)+(a.walk?0:lt*(a.bike.spin||0));
+      while(BIKES.length<=i)BIKES.push(makeBike(scene,{col:'#d9483b'}));const bk=BIKES[i];
+      const cr=a.crash;let roll=0,k=0;if(cr&&lt>=cr.at){k=clamp((lt-cr.at)/(cr.dur||.5));roll=E.ios(clamp((lt-cr.at)/.45))*1.3*(cr.roll||1)}
+      bk.set(pos.clone().add(set.origin),yaw,bd,roll,cr&&lt>=cr.at?-.12*Math.sin(Math.PI*clamp((lt-cr.at)/.25)):0);
+      const crx=new THREE.Vector3(1,0,0).applyQuaternion(camera.quaternion);const sdir=clamp(crx.dot(hd)*1.6,-1,1);
+      pos=pos.clone().addScaledVector(hd,-.12);pos.y+=.30;
+      if(cr&&lt>=cr.at){const ek=E.ios(k);pos.addScaledVector(hd,(cr.dist??1.2)*ek);pos.y=pos.y*(1-ek)+(cr.land||0)*ek+(cr.h??.7)*4*k*(1-k);bikeLie=ek;bikeTilt=0}
+      else pedal={phase:bd/.29*.55,dir:sdir}}
     const wp=pos.clone().add(set.origin);
     // Pose (Snap über 4 Frames mit easeOutBack)
     const pk=a.poses||[{at:0,pose:a.pose||'stand'}];let pi=-1;for(let k=0;k<pk.length;k++)if(lt>=pk[k].at)pi=k;pi=Math.max(0,pi);
@@ -103,7 +116,8 @@ function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=
     const P=lig.P;const isB=cast.body==='blob';if(!ch.isToon){if(ch.mat.toneMapped===isB){ch.mat.toneMapped=!isB;ch.mat.needsUpdate=true}
     if(TOY&&isB)ch.mat.color.setScalar((FILM.grade||{}).blobGain||1);else ch.mat.color.setRGB(...P.tint.map(v=>v*(isB?(P.blobTint??.62):1)))}
     let lie=0;if(a.lie!=null){if(typeof a.lie==='number')lie=a.lie;else{let v=0;for(const k of a.lie){if(lt<k.at)break;const fr=(k.frames||8)/FPS;const u=clamp((lt-k.at)/fr);v=lerp(k.from??v,k.v,E.ios?E.ios(u):u);if(u<1){break}}lie=v}}
-    ch.draw({cast,sq,lie,lieDir:a.lieDir,halo:a.halo??set.halo??null,trolley:a.trolley?{dir:a.trolley.dir||1,handle:a.trolley.handle??-1,wheel:wdist/.07}:null,tilt:a.tilt||0,pose,face,walk,sit:a.sit,light:lightSide(lig.toLight),rim:a.rim===false?null:P.rim,
+    if(bikeLie!=null){lie=bikeLie;if(a.lieDir==null)a.lieDir=1}
+    ch.draw({pedal,dizzy:a.dizzy!=null&&lt>=a.dizzy,freeArms:a.freeArms,cast,sq,lie,lieDir:a.lieDir,halo:a.halo??set.halo??null,trolley:a.trolley?{dir:a.trolley.dir||1,handle:a.trolley.handle??-1,wheel:wdist/.07}:null,tilt:a.tilt||0,pose,face,walk,sit:a.sit,light:lightSide(lig.toLight),rim:a.rim===false?null:P.rim,
       prop:prk?prk.prop:a.prop,propDir:a.propDir,paintCol:a.paintCol,note:a.note,bigProp:a.bigProp,nope:a.nope&&lt>=a.nope,sitDir:a.sitDir,propRot:prk?prk.rot||0:a.propRot||0,propBehind:a.propBehind,
       sweat:a.sweat!=null&&lt>=a.sweat?(lt-a.sweat)*FPS:null,sig:a.sig?clamp((lt-a.sig)*3):0,t,thumb:a.thumb&&lt>=a.thumb,lean:a.lean||0,armFwd:a.armFwd||0,dance:a.dance?(a.danceT==null||lt>=a.danceT):false,bow:a.bow?Math.min(1,Math.max(0,(lt-(a.bowT||0))*2.5))*(a.bow===true?1:a.bow):0,bend:a.bend||null});if(ch.isToon)ch.setGain(toonGain(lig));
     ch.blob.visible=a.blob!==false;ch.blob.position.set(wp.x,set.origin.y+(a.floorY||0)+.006,wp.z);ch.blob.scale.setScalar(sc)})}

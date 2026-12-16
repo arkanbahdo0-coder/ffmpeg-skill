@@ -1,0 +1,188 @@
+{
+ "film": "bikelanes",
+ "voice": {
+  "provider": "ElevenLabs",
+  "voice_id": "UgBBYS2sOqTuMpoF3BR0",
+  "model": "eleven_multilingual_v2",
+  "note": "Kommerzielle Nutzung nur mit bezahltem ElevenLabs-Abo erlaubt (Free-Tier: nicht kommerziell, Namensnennung nötig)."
+ },
+ "music": {
+  "source": "eigener Beat (audio/score_tone.js, Tone.js MIT), ohne fremde Aufnahmen und ohne matchering; Wunsch-Song „Invincible“ ist NICHT enthalten, nur Tempo/Gefühl angelehnt, keine Melodie, kein Sample übernommen"
+ },
+ "sounds": [
+  {
+   "file": "crowd.mp3",
+   "title": "smallcrowd.wav",
+   "author": "moxobna",
+   "url": "https://freesound.org/s/32260/",
+   "license": "CC0 1.0",
+   "via": "projekt-vernal:vernal/CREDITS.json"
+  },
+  {
+   "file": "hit.mp3",
+   "title": "Bright sfx hit",
+   "author": "xkeril",
+   "url": "https://freesound.org/s/736849/",
+   "license": "CC0 1.0",
+   "via": "projekt-vernal:vernal/CREDITS.json"
+  },
+  {
+   "file": "laugh2.mp3",
+   "title": "Female crowd laughing",
+   "author": "kikorurelas",
+   "url": "https://freesound.org/s/767470/",
+   "license": "CC0 1.0",
+   "via": "projekt-vernal:vernal/CREDITS.json"
+  },
+  {
+   "file": "paper.mp3",
+   "title": "Paper Rustle",
+   "author": "BenjaminNelan",
+   "url": "https://freesound.org/s/353125/",
+   "license": "CC0 1.0",
+   "via": "projekt-vernal:vernal/CREDITS.json"
+  },
+  {
+   "file": "pop.mp3",
+   "title": "Cartoon Pop (Distorted)",
+   "author": "unfa",
+   "url": "https://freesound.org/s/245646/",
+   "license": "CC0 1.0",
+   "via": "projekt-vernal:vernal/CREDITS.json"
+  },
+  {
+   "file": "thud.mp3",
+   "title": "Knocking on Wood Door (1)",
+   "author": "Flem0527",
+   "url": "https://freesound.org/s/629987/",
+   "license": "CC0 1.0",
+   "via": "projekt-vernal:vernal/CREDITS.json"
+  },
+  {
+   "file": "whoosh.mp3",
+   "title": "whip03.wav",
+   "author": "snowflakes",
+   "url": "https://freesound.org/s/72191/",
+   "license": "CC0 1.0",
+   "via": "projekt-vernal:vernal/CREDITS.json"
+  },
+  {
+   "file": "crash.mp3",
+   "title": "Bike_Wreck.wav",
+   "author": "1sticky8",
+   "url": "https://freesound.org/s/78483/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "metal.mp3",
+   "title": "Car Crash (with Glass)",
+   "author": "magnuswaker",
+   "url": "https://freesound.org/s/592388/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "bell.mp3",
+   "title": "Rotating Bicycle Bell",
+   "author": "AntumDeluge",
+   "url": "https://freesound.org/s/188032/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "freewheel.mp3",
+   "title": "Bike click",
+   "author": "fredelisle",
+   "url": "https://freesound.org/s/378211/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "horn.mp3",
+   "title": "La cucaracha car Horn.wav",
+   "author": "csnmedia",
+   "url": "https://freesound.org/s/388276/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "siren.mp3",
+   "title": "Siren.ogg",
+   "author": "egomassive",
+   "url": "https://freesound.org/s/536773/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "shutter.mp3",
+   "title": "camera shutter 2.wav",
+   "author": "mywhats",
+   "url": "https://freesound.org/s/175516/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "keys.mp3",
+   "title": "Keyboard typing sounds: modded Omnikey 101",
+   "author": "zrrion",
+   "url": "https://freesound.org/s/685984/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "tearoff.mp3",
+   "title": "TearingPaper11",
+   "author": "falcospizaetus",
+   "url": "https://freesound.org/s/489968/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "horn.mp3",
+   "title": "Car horn beep beep two beeps honk honk",
+   "author": "AmishRob",
+   "url": "https://freesound.org/s/423990/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "cones.mp3",
+   "title": "Object dropped on plastic bag",
+   "author": "Dalesome",
+   "url": "https://freesound.org/s/352717/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "city.mp3",
+   "title": "city ambience, pedestrian subway, at entrance, night, distant traffic, trains and railway station announcements - Stereo preview.wav",
+   "author": "be_a_hero_not_a_patriot",
+   "url": "https://freesound.org/s/332785/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "beep.mp3",
+   "title": "Beep Sound",
+   "author": "Entershift",
+   "url": "https://freesound.org/s/704134/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "cones.mp3",
+   "title": "Plastic Calculator Case Dropped on mic",
+   "author": "cb9382",
+   "url": "https://freesound.org/s/877932/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "city.mp3",
+   "title": "Street_with_less_traffic.wav",
+   "author": "eagl3",
+   "url": "https://freesound.org/s/260569/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "ding.mp3",
+   "title": "bell ding 1.wav",
+   "author": "5ro4",
+   "url": "https://freesound.org/s/611113/",
+   "license": "CC0 1.0",
+   "via": "projekt-chicago:chicago/CREDITS.json"
+  }
+ ],
+ "code": {
+  "three": "three.js r187 (MIT)",
+  "tone": "Tone.js (MIT)"
+ },
+ "figures": "eigene Entwürfe (Strichfiguren, nur in diesem Film), keine echten Marken oder Logos"
+}

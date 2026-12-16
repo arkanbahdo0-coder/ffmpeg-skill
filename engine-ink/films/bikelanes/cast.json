@@ -1,0 +1,10 @@
+{
+ "hero": {"name": "Casey (hero: teal stick figure, yellow scarf; props: camera, ticket)", "color": "#2fb5a6", "outfit": "shirt", "pocket": false,
+   "hair": {"style": "side", "color": "#2a1f1a"}, "extras": {"scarf": "#f2b134"}},
+ "cop": {"name": "NYPD-style officer (navy, police cap, badge; prop: ticket book)", "color": "#3f5f9a", "outfit": "coat",
+   "hair": {"style": "buzz", "color": "#3a2a22"}, "hat": {"type": "police", "color": "#2f4677", "band": "#e6c04a"}, "extras": {"badge": true, "mustache": "#3a2a22"}},
+ "mayor": {"name": "Mayor (grey suit, red tie, receding hair; prop: podium)", "color": "#8f96a3", "outfit": "suit",
+   "hair": {"style": "receding", "color": "#d8d4cc"}, "extras": {"tie": "#b03a2e"}},
+ "reporter": {"name": "Reporter (orange, cap; prop: microphone)", "color": "#e07a5f", "outfit": "shirt",
+   "hair": {"style": "bun", "color": "#4a3a30"}, "extras": {"glasses": true}}
+}

@@ -175,7 +175,10 @@ function crowdFlat(G,spots,{seed=31,hats=.35,scale=1,zoff=0,kind='town'}={}){con
     let oi=-1;if(window.FILM&&window.FILM.spriteCrowd){ // Kleidung passend zur Zeit (Chicago 1861): nicht jeder trägt Schal
       const O=kind==='workers'?OUT_WORK:kind==='guests'?OUT_GUEST:OUT_TOWN;const tot=O.reduce((a,o)=>a+o.w,0);let q=r()*tot;oi=0;while(q>O[oi].w){q-=O[oi].w;oi++}const o=O[oi];
       cast={...cast,sprite:(o.scarf?'e':'n')+ci,hat:o.hat||null,tuft:!o.hat,extras:o.ex||{}}}
-    const key=[col,hi,POSE[pi],bh.toFixed(2),cast.tuft,fi,kind,oi,ci].join('|');
+    if(window.FILM&&window.FILM.crowdStyle==='stick'){// Strichfiguren-Komparsen (Bike Lanes): Frisur/Mütze/Kleidung variieren, gleiche Zeichnung wie die Hauptfiguren
+      const HS=['side','buzz','receding','tuft','bun','pigtails'],HC=['#3a2a22','#1f1a17','#7a4a2a','#c99a4a','#4a3a30'],OF=['shirt','coat','suit','overalls','shirt'];
+      cast={color:col,hair:{style:HS[Math.floor(r()*HS.length)],color:HC[Math.floor(r()*HC.length)]},outfit:OF[Math.floor(r()*OF.length)],hat:r()<.2?{type:'cap',color:['#2f3a4a','#b03a2e','#3f6f4f'][Math.floor(r()*3)]}:null,extras:r()<.3?{glasses:true}:{},face:FACES[fi]};oi=99}
+    const key=[col,hi,POSE[pi],bh.toFixed(2),cast.tuft,fi,kind,oi,ci,JSON.stringify(cast.hair||''),cast.outfit,JSON.stringify(cast.hat||'')].join('|');
     const m=new THREE.MeshBasicMaterial({map:flatTex(key,cast,POSE[pi]),alphaTest:.5,toneMapped:false});m.userData.blobToneMap=true;
     const g=new THREE.Group();g.position.set(x,opt.y||0,z);g.scale.setScalar(s*.92);G.add(g);
     const body=new THREE.Group();body.position.y=.34;g.add(body);

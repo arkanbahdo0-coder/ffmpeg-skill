@@ -4,7 +4,8 @@
 import * as THREE from 'three';
 import {eagleTextures} from './eagle.js';
 import {drawBlob} from './blob.js';
-const INK='#231a17', HEAD='#fbfbf9', SHADE='#d8d9e2';
+let INK='#231a17';const HEAD='#fbfbf9', SHADE='#d8d9e2';
+export function setInk(c){if(c)INK=c}   // Film-Option FILM.ink (Bike Lanes: helleres Braun gegen Schwarzanteil)
 export const CW=1280, CH=1920, PPM=820;
 const FX=CW/2, FY=1860;
 const H=380;
@@ -65,8 +66,15 @@ export function drawChar(x,s){
     if(s.sit){fy=FY-12-200;fx=FX+sd*.3*bodyW+90;kx=hipx+120;ky=FY-legLen*.55}
     legs.push([hipx,fx,fy,kx,ky,sd])}
   if(wk)drop=(1-Math.abs(Math.cos(wk.phase)))*14;
-  const hipY=FY-legLen+drop, topY=hipY-bodyH+30;
-  for(const [hipx,fx,fy,kx,ky,sd] of legs){bez(x,[hipx,hipY-10],[kx,ky??(hipY+fy)/2],[fx,fy],LIMB+1);
+  const pd=s.pedal;// Radfahren: {phase, dir(-1..1 Bildschirm-x)}; Kurbel bei (FX+dir*85, FY), Hüfte 330 px darüber (bike.js: Sattel .76 m)
+  const hipY=pd?FY-330:FY-legLen+drop, topY=hipY-bodyH+30;
+  if(pd){const dr=Math.abs(pd.dir)>.3?Math.sign(pd.dir):0;const cx=FX+dr*85,cy=FY;const seg=205;
+    for(const sd of [1,-1]){const a=pd.phase+(sd>0?0:Math.PI);const fx=cx+Math.cos(a)*86*(dr?1:.25)*(dr||1),fy=cy+Math.sin(a)*86;const hipx=FX+(dr?0:sd*.15*bodyW);
+      const mx=(hipx+fx)/2,my=(hipY-10+fy)/2;const d=Math.hypot(fx-hipx,fy-hipY+10);const h=Math.sqrt(Math.max(0,seg*seg-d*d/4));
+      const nx=-(fy-hipY+10)/d,ny=(fx-hipx)/d;const sgn=dr?(nx*dr>0?1:-1):1;const kx=mx+nx*h*sgn,ky=my+ny*h*sgn;
+      x.lineWidth=LIMB+1;x.lineCap='round';x.strokeStyle=sd<0?shade(INK,1.6):INK;x.beginPath();x.moveTo(hipx,hipY-10);x.lineTo(kx,ky);x.lineTo(fx,fy);x.stroke();
+      x.fillStyle=INK;x.beginPath();x.ellipse(fx+(dr||sd)*20,fy,32,13,0,0,7);x.fill()}}
+  else for(const [hipx,fx,fy,kx,ky,sd] of legs){bez(x,[hipx,hipY-10],[kx,ky??(hipY+fy)/2],[fx,fy],LIMB+1);
     x.fillStyle=INK;x.beginPath();const fd=wk&&Math.abs(wk.dir)>.35?Math.sign(wk.dir):sd;x.ellipse(fx+fd*26,fy,36,14,0,0,7);x.fill()}
   // ---- Körper ----
   const bp=new Path2D();const bt=topY,bb=hipY+18,w2=bodyW/2;
@@ -108,6 +116,11 @@ export function drawChar(x,s){
   if(ex.badge){x.fillStyle='#e6c04a';x.beginPath();x.arc(FX-w2*.45,bt+140,22,0,7);x.fill();x.stroke()}
   x.restore();
   x.lineWidth=LW;x.strokeStyle=INK;x.stroke(bp);
+  if(ex.scarf){const sc=ex.scarf,y0=bt+6;x.fillStyle=sc;x.strokeStyle=INK;x.lineWidth=6;// Schal (Kanal-Markenzeichen): Wulst am Hals + hängendes Ende mit Fransen
+    const sw=(s.t?Math.sin(s.t*3.1)*10:0);const p=new Path2D();p.moveTo(FX-w2*.78,y0+18);p.quadraticCurveTo(FX,y0-34,FX+w2*.78,y0+18);p.quadraticCurveTo(FX+w2*.82,y0+62,FX+w2*.6,y0+70);p.quadraticCurveTo(FX,y0+40,FX-w2*.6,y0+70);p.quadraticCurveTo(FX-w2*.82,y0+62,FX-w2*.78,y0+18);x.fill(p);x.stroke(p);
+    const e=new Path2D();const ex0=FX+w2*.28;e.moveTo(ex0,y0+40);e.lineTo(ex0+58,y0+44);e.lineTo(ex0+64+sw,y0+190);e.lineTo(ex0+8+sw,y0+186);e.closePath();x.fill(e);x.stroke(e);
+    x.lineWidth=5;for(let k=0;k<4;k++){const fx=ex0+12+sw+k*15;x.beginPath();x.moveTo(fx,y0+186);x.lineTo(fx+2,y0+212);x.stroke()}
+    x.strokeStyle='rgba(0,0,0,.18)';x.lineWidth=8;x.beginPath();x.moveTo(ex0+16,y0+90);x.lineTo(ex0+58+sw*.8,y0+92);x.stroke()}
   if(s.rim){x.save();x.clip(bp);x.strokeStyle=s.rim;x.lineWidth=7;x.globalAlpha=.9;x.beginPath();
     x.ellipse(FX+(L>0?6:-6),(bt+bb)/2,w2-4,bodyH/2,0,L>0?-1.2:1.9,L>0?1.2:4.3);x.stroke();x.restore()}
   // ---- Kopf ----
@@ -139,10 +152,16 @@ export function drawChar(x,s){
     x.beginPath();x.moveTo(sx2,sy-34);x.quadraticCurveTo(sx2+24,sy+4,sx2,sy+14);x.quadraticCurveTo(sx2-24,sy+4,sx2,sy-34);x.fill();x.stroke();
     x.fillStyle='#fff';x.beginPath();x.arc(sx2-6,sy+2,4,0,7);x.fill()}
   x.restore();
+  if(s.dizzy){const t=s.t||0;for(let k=0;k<3;k++){const a=t*5+k*2.09;const sx=hx+Math.cos(a)*hw*1.15,sy=hy-hh*1.05+Math.sin(a)*hh*.22;x.save();x.translate(sx,sy);x.rotate(t*4+k);
+    x.fillStyle='#ffd23f';x.strokeStyle=INK;x.lineWidth=5;x.beginPath();for(let i=0;i<10;i++){const r=i%2?16:38,b=i/10*Math.PI*2-Math.PI/2;x.lineTo(Math.cos(b)*r,Math.sin(b)*r)}x.closePath();x.fill();x.stroke();x.restore()}}
   // ---- Arme, Hände, Requisit ----
   const sh=[FX-w2*.86,topY+bodyH*.28],sr=[FX+w2*.86,topY+bodyH*.28];
   const P=s.pose||POSES.stand;
-  const aL=P.armL.map(p=>[sh[0]+p[0],sh[1]+p[1]]),aR=P.armR.map(p=>[sr[0]+p[0],sr[1]+p[1]]);
+  let aL=P.armL.map(p=>[sh[0]+p[0],sh[1]+p[1]]),aR=P.armR.map(p=>[sr[0]+p[0],sr[1]+p[1]]);
+  if(pd&&!s.freeArms){const dr=Math.abs(pd.dir)>.3?Math.sign(pd.dir):0;// Hände am Lenker (bike.js: +.40 m vor dem Tretlager, .98 m hoch)
+    const hy=FY-475+Math.sin((s.t||0)*9)*4;const hx=dr?FX+dr*370:null;
+    const arm=(S,side)=>{const ex=hx??(FX+side*190),ey=dr?hy:FY-430;const cx=(S[0]+ex)/2+(dr?0:side*30),cy=(S[1]+ey)/2+60;return [[S[0],S[1]],[cx,cy],[ex+(dr?side*-6:0),ey]]};
+    aL=arm(sh,-1);aR=arm(sr,1)}
   const back=s.propBehind;
   if(s.prop&&back)drawProp(x,s.prop,aL[2],aR[2],s.propRot||0,s);
   bez(x,aL[0],aL[1],aL[2],LIMB);bez(x,aR[0],aR[1],aR[2],LIMB);
@@ -171,6 +190,9 @@ function drawHat(x,h,hw,hh,L){if(!h)return;x.strokeStyle=INK;x.lineWidth=LW;cons
   if(h.type==='fedora'){x.fillStyle=col;x.beginPath();x.ellipse(0,-hh*.72,hw*1.25,hh*.16,0,0,7);x.fill();x.stroke();
     const p=new Path2D();p.moveTo(-hw*.75,-hh*.75);p.lineTo(-hw*.68,-hh*1.32);p.quadraticCurveTo(0,-hh*1.15,hw*.68,-hh*1.32);p.lineTo(hw*.75,-hh*.75);p.closePath();x.fill(p);x.stroke(p);
     x.fillStyle='#231a17';x.fillRect(-hw*.74,-hh*.9,hw*1.48,hh*.12)}
+  else if(h.type==='police'){const p=new Path2D();p.moveTo(-hw*.9,-hh*.55);p.lineTo(-hw*1.08,-hh*1.12);p.quadraticCurveTo(0,-hh*1.32,hw*1.08,-hh*1.12);p.lineTo(hw*.9,-hh*.55);p.closePath();x.fillStyle=col;x.fill(p);x.stroke(p);
+    x.fillStyle='#1a1a22';x.fillRect(-hw*.92,-hh*.68,hw*1.84,hh*.14);x.beginPath();x.ellipse(0,-hh*.52,hw*.95,hh*.1,0,0,Math.PI);x.fill();x.stroke();
+    x.fillStyle=h.band||'#e6c04a';x.beginPath();x.moveTo(0,-hh*1.08);x.lineTo(hw*.14,-hh*.92);x.lineTo(0,-hh*.76);x.lineTo(-hw*.14,-hh*.92);x.closePath();x.fill();x.lineWidth=5;x.stroke()}
   else if(h.type==='cap'){const p=new Path2D();p.moveTo(-hw*.98,-hh*.35);p.bezierCurveTo(-hw*.95,-hh*1.2,hw*.95,-hh*1.2,hw*.98,-hh*.35);p.closePath();x.fillStyle=col;x.fill(p);x.stroke(p);
     x.beginPath();x.ellipse(hw*.75*(L>0?1:-1),-hh*.38,hw*.55,hh*.1,0,0,7);x.fill();x.stroke();x.fillStyle='rgba(255,255,255,.2)';x.beginPath();x.ellipse(-hw*.2,-hh*.95,hw*.35,hh*.08,0,0,7);x.fill()}}
 
@@ -323,6 +345,15 @@ export function drawProp(x,p,hl,hr,rot,s){x.save();x.strokeStyle=INK;x.lineWidth
   else if(p==='bill'){x.translate(mid[0],mid[1]-40);x.rotate(rot);x.lineWidth=7;x.fillStyle='#fbf4e2';x.fillRect(-120,-160,240,300);x.strokeRect(-120,-160,240,300);
     x.fillStyle=INK;x.font='800 36px Poppins';x.textAlign='center';x.fillText('FREIGHT',0,-110);x.fillText('BILL',0,-72);x.fillRect(-90,-56,180,6);for(let i=0;i<3;i++)x.fillRect(-90,-30+i*30,150-(i*40%70),7);
     x.save();x.translate(0,80);x.rotate(-.16);x.strokeStyle='#d6322b';x.fillStyle='#d6322b';x.lineWidth=8;x.strokeRect(-104,-40,208,80);x.font='900 46px Poppins';x.fillText('C.O.D.',0,16);x.restore()}
+  else if(p==='camcorder'){x.translate(hr[0],hr[1]);x.rotate(rot);x.lineWidth=7;x.strokeStyle=INK;x.fillStyle='#2b2b33';x.beginPath();x.roundRect(-70,-120,150,90,14);x.fill();x.stroke();
+    x.fillStyle='#3a3f48';x.beginPath();x.roundRect(80,-110,50,70,10);x.fill();x.stroke();x.fillStyle='#8fc4ea';x.beginPath();x.arc(105,-75,20,0,7);x.fill();x.stroke();
+    x.fillStyle='#ff3030';x.beginPath();x.arc(-46,-100,9,0,7);x.fill();x.fillStyle='#5a5f6a';x.fillRect(-60,-30,26,40);x.strokeRect(-60,-30,26,40)}
+  else if(p==='ticket'||p==='ticketbook'){const cx=(hl[0]+hr[0])/2,cy=(hl[1]+hr[1])/2;x.translate(p==='ticketbook'?hr[0]:cx,(p==='ticketbook'?hr[1]-60:cy)+(s&&s.bigProp?-90:-10));x.rotate(rot);if(!(s&&s.bigProp))x.scale(.62,.62);x.lineWidth=8;x.strokeStyle=INK;
+    x.fillStyle='#fbf1c8';x.beginPath();x.roundRect(-130,-170,260,330,8);x.fill();x.stroke();x.fillStyle='#c9342b';x.fillRect(-130,-170,260,58);x.strokeRect(-130,-170,260,58);
+    x.fillStyle='#fff';x.font='900 34px Poppins';x.textAlign='center';x.textBaseline='middle';x.fillText('SUMMONS',0,-140);x.fillStyle=INK;x.font='800 24px Poppins';x.fillText('NOT IN',0,-80);x.fillText('BIKE LANE',0,-50);
+    x.fillStyle='#c9342b';x.font='900 84px Poppins';x.fillText('$50',0,30);x.fillStyle=INK;for(let i=0;i<3;i++)x.fillRect(-96,88+i*22,192-(i*50%90),7)}
+  else if(p==='mic'){x.translate(hr[0],hr[1]);x.rotate(rot);x.lineWidth=7;x.strokeStyle=INK;x.fillStyle='#2b2b33';x.beginPath();x.roundRect(-14,-120,28,150,10);x.fill();x.stroke();
+    x.fillStyle='#5a5f6a';x.beginPath();x.arc(0,-140,34,0,7);x.fill();x.stroke();x.fillStyle='#2f6fd8';x.fillRect(-22,-90,44,34);x.strokeRect(-22,-90,44,34)}
   x.restore()}
 
 export function makeCharacter(scene,{name='actor'}={}){
