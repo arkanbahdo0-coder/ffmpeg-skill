@@ -1,5 +1,5 @@
 # Tonmix Bike Lanes (Vorlage Vernal): VO + eigener Tone.js-Beat (score_tone.js, ohne matchering: die Ukulele-Referenz passt nicht zu Hip-Hop), 8 dB Ducking + CC0-Geräusche auf jedem sichtbaren Ereignis -> mix_raw.wav
-# Aufruf: MUSIC=tone python3 mix.py ; danach loudness.py mix_raw_tone.wav -I -14 --tp -3 -o mix.wav (AAC hebt den True Peak um bis zu 2 dB)
+# Aufruf: MUSIC=raw python3 mix.py ; dann (Rohmix ~−20 LUFS) ffmpeg -i mix_raw_raw.wav -af "aresample=192000,volume=6dB,alimiter=limit=0.5:attack=3:release=80:level=false:asc=1,aresample=48000" -c:a pcm_s24le mix_lim.wav ; danach loudness.py mix_lim.wav -I -14 --tp -3 -o mix.wav (sonst AAC-True-Peak +1,3 dBTP)
 # Regeln aus Spiers: breitbandige Teppiche nur beim ersten Auftritt voll, danach anderer, leiserer Sound; nach lauten Ereignissen (Schiffshorn) Abstand;
 # Applaus/Menge nur sauber und leise einsetzend.
 import numpy as np, subprocess, os, json
@@ -66,7 +66,7 @@ S=np.zeros((N,2));cache={};HITS=[];AMBS=np.zeros((N,2))
 AMB={'city','crowd','freewheel','keys','laugh2','cheer'}  # tick nach Spitze pegeln (Crest 31 dB)
 for t,f,db,ln,_ in SFX:
     x=cache.get(f)
-    if x is None:x=cache[f]=load(f'{D}/{f}.mp3',af='lowpass=f=9000:poles=2' if f in ('shutter','keys') else None)  # tick: 37 % Energie >12 kHz -> AAC-Überschwinger
+    if x is None:x=cache[f]=load(f'{D}/{f}.mp3',af='lowpass=f=7000:poles=2' if f in ('shutter','keys','freewheel','bell','beep') else None)  # tick: 37 % Energie >12 kHz -> AAC-Überschwinger
     if f in AMB:
         st=int(len(x)*(.0 if f in ('crowd','laugh2','keys','freewheel') else .15));y=x[st:][:int(ln*SR)]
         fi=.35 if f in('crowd','cheer','city') else .08;y=fade(y,fi,min(.5,ln/3));y=y/(rms(y)+1e-9)*10**((db-6)/20)

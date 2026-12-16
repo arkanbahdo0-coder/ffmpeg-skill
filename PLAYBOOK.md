@@ -455,6 +455,16 @@ Anwendung ab „Vernal“: „He wrapped fifteen thousand bricks in brown paper 
 - **Hook-Take nachsprechen statt ganzen Take:** Hook neu erzeugen (239 Credits) und vor den alten Take setzen (12-ms-Überblendung, Pegel angleichen). Klang weicht leicht ab (Schwerpunkt +280 Hz); nur wenn Credits knapp sind.
 - **Musik nach Nutzer-Vorgabe:** geschützten Song nie einbauen; Tempo/Helligkeit mit librosa messen und eigenen Beat bauen (`films/vernal/audio/score_tone.js`: Kick/Snare/Hats/Sub/Keys/Pluck, Abschnitte mit Stopps auf Pointen). matchering nur mit passender CC0-Referenz.
 
+### Bike-Lanes-Erkenntnisse (16.12.2026, Strichfiguren nur in diesem Film)
+- **Strichfiguren als Einmal-Stil:** Cast ohne `body` = Ink-Strichfigur (src/character.js); Komparsen mit `FILM.crowdStyle='stick'` (world.js crowdFlat). Standard bleibt Blob-Welt (Nutzerwunsch: „erstmal nur für dieses video“).
+- **Schwarzanteil bei Strichfiguren:** Konturen/Beine rendern unter Luma .06 → 7–19 % Schwarz. Neue Film-Option `FILM.ink` (character.js `setInk`), hier `#4e3a32` (dunkelbraun, passt zur Lutacyt-Regel), dazu `grade.gamma 1.06`, Feuerleitern `#56606c` → Schwarz Median 10 % → 4,5 %.
+- **Fahrrad:** `src/bike.js` (3D-Rad, Speichen drehen mit der Strecke), Actor `bike:{}` + `walk.ride` (Pedal-IK der Beine), `crash:{at,dist,h,land,dur}` (Flug, Landung auf Höhe `land`, z. B. 1,04 = Kofferraum), `dizzy`. Sturz rückwärts mit `dist<0`.
+- **Kamera-Fehler im Preflight gefunden:** `med()` mit Azimut ~180° stellt die Kamera auf die Fahrbahn (Autos vor der Linse) bzw. hinter die Loft-Wand; immer Gesichtshöhe als y übergeben (`[x,1.32,z]`), nicht 0 – sonst Kamera auf Kniehöhe, Pult verdeckt das Gesicht.
+- **Auto-Aim bei langen Fahrten:** zielt `lookTo` aufs Fahrtende, während die Figur noch steht → Figur verlässt das Bild. Bei Fahrten `noAim` und Kamera mitführen; Verfolger-Einstellung (Kamera hinter dem Fahrer auf der Spur, Blick aufs Hindernis) zeigt Figur und Ziel zugleich.
+- **Masten/Bäume vor Pointen:** Laternen- und Baumraster prüfen und an Pointen-Orten (Streifenwagen, Hütchen) aussparen; im 0,5-s-Raster sichtbar, im Preflight (1 Bild/Shot) nicht.
+- **Speicher:** 4 Render-Worker × ~480 Bilder → zwei vom OOM-Killer beendet (je ~4,5 GB nach vielen Bildern). Teilbereiche ≤ 200 Bilder pro Worker oder 3 Worker.
+- **True Peak nach AAC:** loudnorm wechselt bei leisem Rohmix (−20 LUFS, Spitzen −3,4) in den dynamischen Modus → flach begrenzte Wellenform, AAC +4,5 dB (MP4 +1,3 dBTP, check.py FEHLER). Lösung: vorher `volume=6dB,alimiter=limit=0.5` bei 192 kHz, dann `loudness.py -I -14 --tp -3` → −14,0 LUFS, AAC −1,9 dBTP.
+
 ### Blender in der Cloud (getestet 14.12.2026)
 Blender 4.2.23 LTS läuft headless (Installation in tools/setup_workspace.sh). Testszene (Ebene, Kugel, Sonne, Himmel) in 1080x1920: Cycles CPU 32 Samples mit Denoiser 27,5 s, EEVEE über Mesa-Software 66 s (inkl. Shader-Kompilierung). Ganze Filme (ca. 1.900 Bilder) damit zu rendern dauert geschätzt 15–50 h und ist zu langsam. Sinnvoll (nur Theorie, ungetestet): Licht/Schatten in Blender in Texturen backen und in three.js verwenden, Hintergrund-Plates oder Himmel/HDRI in Blender rendern, Modelle als glTF exportieren.
 
@@ -571,3 +581,4 @@ Für uns: Konturfarbe der Blobs dunkelbraun (z. B. #2b1d16) statt Schwarz testen
 | „The Human Ruler“ (`engine-ink/films/smoot`, Branch `projekt-smoot`) | Short 69,4 s, Blob-Welt | Sets bridge, frat, hall×2; Liegen, Halo, Figuren-Sättigung |
 | „Jack the Signalman“ (`engine-ink/films/jack`, Branch `projekt-jack`) | Short 67,5 s, Blob-Welt | erster Blob-Film. Sets rail, cabin, market, office |
 | „The Hotel That Climbed Out of the Mud“ (`engine-ink/films/chicago`, Branch `projekt-chicago`) | Short 65,7 s, Look „Spielzeugwelt“ | erster Film mit 2D-Figuren im Zielbild-Stil (Toon-Blob verworfen); Sets chicago, tremont |
+| „Bike Lanes“ (`engine-ink/films/bikelanes`, Branch `projekt-bikelanes`) | Short 64,4 s, Spielzeugwelt mit Strichfiguren (einmalig) | fertig 16.12.; Sets avenue, loft, press (`src/sets/nyc.js`), Fahrrad `src/bike.js` |

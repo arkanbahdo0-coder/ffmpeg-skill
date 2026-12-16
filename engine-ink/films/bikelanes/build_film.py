@@ -36,7 +36,7 @@ def ride(x0,x1,T0,T1,z=0.0):return F(**{'from':[x0,0,z],'to':[x1,0,z],'t':[T0,T1
 BASE=F(cop=False,cop2=False,walkers=True)
 
 # ===== 1 HOOK (0–8.0): Tat, Behauptung, Gelächter =====
-shot('s01',0,AV,DAY+'@c','medium',camera=cam([CP_STOP-3.2,1.25,3.6],[CP_STOP-.6,1.3,3.9],[CP_STOP-2.6,1.0,0],[CP_STOP+.4,1.0,0],fov=46,ease='lin'),
+shot('s01',0,AV,DAY+'@c','medium',camera=cam([CP_STOP-3.4,1.3,4.4],[CP_STOP-1.2,1.35,4.7],[CP_STOP-2.2,1.0,0],[CP_STOP+1.0,1.0,0],fov=50,ease='lin'),
      state=dict(BASE,cop=True,lights=True),
      actors=[F(id='hero',pos=[CP_STOP,0,0],bike={},walk=ride(CP_STOP-4.2,CP_STOP,0,'T9'),crash=F(T='T9',dist=1.5,h=.9,land=1.04,dur=.55),dizzy='T9',lieDir=1,blob=False,
        faces=[FC('squint','grin',brows='angry'),FC('wide','shout',T=8,brows='raised')])])
@@ -72,14 +72,14 @@ shot('s10',82,AV,DAY+'@a','reveal',camera=cam([6.2,.55,0],[8.4,.6,0],[30,.9,0],[
 # ===== 5 AKTION (29.8–43.4): Kamera, Taxi, Hütchen, Lieferwagen =====
 shot('s11',88,AV,DAY,'medium',camera=cam([-5.8,1.25,3.3],[-5.2,1.3,3.1],[-5.6,1.0,.3],[-4.8,1.0,.3],fov=48),noAim=True,state=dict(BASE,film=-6.6,filmYaw=.3),
      actors=[F(id='hero',pos=[-5.6,0,.3],bike={},walk=ride(-5.6,-3.4,'T93','T96',z=.3),blob=False,poses=[F(at=0,pose='holdUp')],props=[F(at=0,prop='camcorder'),F(T=92,prop=None)],freeArms=False,faces=[FC('happy','grin'),FC('squint','smirk',T=93,brows='angry')])])
-shot('s12',96,AV,DAY+'@a','halbtotale',camera=cam([TX_STOP-5.0,1.2,3.6],[TX_STOP-2.4,1.25,3.7],[TX_STOP-4,1.0,0],[TX_STOP-1,1.0,0],fov=50,ease='lin'),state=dict(BASE),
+shot('s12',96,AV,DAY+'@a','halbtotale',camera=cam([TX_STOP-8.0,1.5,.55],[TX_STOP-4.9,1.45,.5],[TX_STOP+1.5,1.0,-.45],[TX_STOP+2.0,1.0,-.45],fov=48,ease='lin'),noAim=True,state=dict(BASE),
      actors=[F(id='hero',pos=[TX_STOP-6,0,0],bike={},walk=ride(TX_STOP-5.5,TX_STOP-1.4,0,'T106'),blob=False,faces=[FC('squint','line',brows='angry'),FC('squint','grimace',T=103,brows='angry')],sweat='T104')])
 shot('s13',106,AV,DAY+'@a','medium',camera=cam([TX_STOP+.4,1.35,3.4],[TX_STOP+.7,1.4,3.6],[TX_STOP+.8,1.0,0],fov=46),aimSkipFrom=True,state=dict(BASE),
      actors=[F(id='hero',pos=[TX_STOP,0,0],bike={},walk=ride(TX_STOP-1.4,TX_STOP,0,.25),crash=F(at=.25,dist=1.5,h=.8,land=1.04,dur=.45),dizzy=.6,lieDir=1,blob=False,faces=[FC('wide','shout',brows='raised')])])
-shot('s14',107,AV,DAY+'@b','medium',camera=cam([CN_STOP-2.2,1.3,3.5],[CN_STOP-.8,1.35,3.7],[CN_STOP+.2,.8,0],[CN_STOP+1.4,.7,0],fov=46),aimSkipFrom=True,state=dict(BASE,tumble=0),
+shot('s14',107,AV,DAY+'@b','medium',camera=cam([CN_STOP-2.0,1.3,3.8],[CN_STOP+.2,1.35,4.2],[CN_STOP+.2,.8,0],[CN_STOP+2.0,.6,0],fov=50),aimSkipFrom=True,state=dict(BASE,tumble=0),
      anim=[F(key='tumble',**{'from':0,'to':1},T0=109,T1=110,ease='ios')],
-     actors=[F(id='hero',pos=[CN_STOP,0,0],bike={},walk=ride(CN_STOP-5,CN_STOP,0,'T109'),crash=F(T='T109',dist=1.6,h=.7,land=0,dur=.5),dizzy='T110',lieDir=1,blob=False,faces=[FC('squint','line',brows='angry'),FC('wide','shout',T=109,brows='raised')])])
-shot('s15',110,AV,DAY+'@b','medium',camera=cam([TR_STOP-3.4,1.1,3.2],[TR_STOP-2.0,1.15,3.4],[TR_STOP-.4,1.4,0],[TR_STOP,1.2,0],fov=48),aimSkipFrom=True,state=dict(BASE),
+     actors=[F(id='hero',pos=[CN_STOP,0,0],bike={},walk=ride(CN_STOP-5,CN_STOP,0,'T109'),crash=F(T='T109',dist=.85,h=.8,land=0,dur=.5),dizzy='T110',lieDir=1,blob=False,faces=[FC('squint','line',brows='angry'),FC('wide','shout',T=109,brows='raised')])])
+shot('s15',110,AV,DAY+'@b','medium',camera=cam([TR_STOP-3.4,1.15,3.6],[TR_STOP-2.6,1.2,4.0],[TR_STOP-.6,1.3,0],[TR_STOP-1.0,.8,0],fov=52),aimSkipFrom=True,state=dict(BASE),
      actors=[F(id='hero',pos=[TR_STOP,0,0],bike={},walk=ride(TR_STOP-5,TR_STOP,0,'T113'),crash=F(T='T113',dist=-1.3,h=.6,land=0,dur=.45),dizzy='T113',lieDir=-1,blob=False,faces=[FC('squint','grimace',brows='angry'),FC('wide','shout',T=113,brows='raised')])])
 shot('s16',114,AV,DAY+'@b','close',camera=cam([TR_STOP-1.2,.9,3.4],[TR_STOP-1.4,1.25,3.6],[TR_STOP-1.7,.45,.15],[TR_STOP-1.6,1.05,.15],fov=46),state=dict(BASE),
      actors=[F(id='hero',pos=[TR_STOP-1.55,0,.15],lie=[F(at=0,v=1,frames=1),F(T=121,v=0,frames=12)],lieDir=-1,dizzy=0,poses=[F(at=0,pose='stand'),F(T=123,pose='thumb',frames=4)],
@@ -102,9 +102,9 @@ shot('s20',151,PR,INT,'medium',camera=med([0,1.62,-2.95],0,3.0,fov=42,dolly=.16,
 # ===== 8 SCHLUSS (55.8–Ende): reimt auf den Hook =====
 shot('s21',161,AV,DAY+'@b','medium',camera=med([25,1.32,.55],12,3.0,fov=44,dolly=.15,dx=.2),aimAt='hero',state=dict(BASE),
      actors=[F(id='hero',pos=[25,0,.55],poses=[F(at=0,pose='hip'),F(T=162,pose='thumb',frames=4)],props=[F(at=0,prop=None)],faces=[FC('dot','line'),FC('smug','grin',T=162,brows='raised'),FC('happy','grin',T=164)],pops=['T162'],talk=[['T163',1.2]])])
-shot('s22',169,AV,DAY+'@c','reveal',camera=cam([CP_STOP-14,1.0,1.2],[CP_STOP-6,1.1,1.4],[CP_STOP+2,1.0,0],[CP_STOP+2,1.1,0],fov=44,fovTo=36,ease='lin'),state=dict(BASE,cop=True,lights=True),
-     actors=[F(id='hero',pos=[CP_STOP-9,0,0],bike={},walk=ride(CP_STOP-12.5,CP_STOP-4.2,0,'T178'),blob=False,faces=[FC('squint','line',brows='angry')])])
-shot('s23',178,AV,DAY+'@c','medium',camera=cam([CP_STOP+1.4,1.6,4.2],[CP_STOP+2.0,2.4,5.2],[CP_STOP+.6,1.1,0],[CP_STOP+.8,1.3,0],fov=46),state=dict(BASE,cop=True,lights=True),
+shot('s22',169,AV,DAY+'@c','reveal',camera=cam([CP_STOP-12.2,1.5,.55],[CP_STOP-7.6,1.45,.5],[CP_STOP+2.5,1.0,-.45],[CP_STOP+2.5,1.0,-.45],fov=46,fovTo=40,ease='lin'),noAim=True,state=dict(BASE,cop=True,lights=True),
+     actors=[F(id='hero',pos=[CP_STOP-9,0,0],bike={},walk=ride(CP_STOP-9.0,CP_STOP-4.2,0,'T178'),blob=False,faces=[FC('squint','line',brows='angry')])])
+shot('s23',178,AV,DAY+'@c','medium',camera=cam([CP_STOP-.6,1.45,4.5],[CP_STOP+.2,1.9,5.2],[CP_STOP+.6,1.1,.3],[CP_STOP+.9,1.25,.3],fov=50),noAim=True,state=dict(BASE,cop=True,lights=True),
      actors=[F(id='hero',pos=[CP_STOP,0,0],bike={},walk=ride(CP_STOP-4.2,CP_STOP,0,'T180'),crash=F(T='T180',dist=1.5,h=.9,land=1.04,dur=.55),dizzy='T181',lieDir=1,blob=False,faces=[FC('squint','grin',brows='angry'),FC('wide','shout',T=180,brows='raised')]),
              F(id='cop',pos=[CP_STOP+.25,0,1.6],poses=[F(at=0,pose='stand'),F(T=181,pose='shock',frames=4)],faces=[FC('dot','line'),FC('wide','o',T=181,brows='raised')])])
 

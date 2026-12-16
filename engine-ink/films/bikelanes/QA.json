@@ -1,0 +1,239 @@
+{
+ "check": {
+  "fails": 0,
+  "warns": 0,
+  "lufs": -14.1,
+  "tp": -1.9
+ },
+ "analyze2": "bikelanes.mp4          Bewegung Median  1.9 | stehend   5% | Hell 118 S\u00e4tt 138 | Kontrast 56.0 | Kanten 10.9% | Schwarz 1.3% | Schnitte 28",
+ "detail": "/home/user/koepenick-film/engine-ink/films/bikelanes/out/bikelanes.mp4: edge pixels median 3.20% (p10 1.32, p90 4.16), laplacian median 290 (p10 104, p90 404), 65 frames",
+ "look": "0- 3s luma 0.379 black 0.073 white 0.753  dark 0/12\n 3- 6s luma 0.400 black 0.034 white 0.929  dark 0/12\n 6- 9s luma 0.371 black 0.058 white 0.870  dark 0/12\n 9-12s luma 0.412 black 0.138 white 0.788  dark 0/12\n12-15s luma 0.391 black 0.037 white 0.865  dark 0/12\n15-18s luma 0.386 black 0.088 white 0.764  dark 0/12\n18-21s luma 0.399 black 0.018 white 0.929  dark 0/12\n21-24s luma 0.347 black 0.074 white 0.913  dark 0/12\n24-27s luma 0.347 black 0.072 white 0.922  dark 0/12\n27-30s luma 0.347 black 0.035 white 0.815  dark 0/12\n30-33s luma 0.342 black 0.062 white 0.899  dark 0/12\n33-36s luma 0.369 black 0.066 white 0.830  dark 0/12\n36-39s luma 0.377 black 0.098 white 0.721  dark 0/12\n39-42s luma 0.322 black 0.097 white 0.717  dark 0/12\n42-45s luma 0.328 black 0.073 white 0.850  dark 0/12\n45-48s luma 0.435 black 0.126 white 0.923  dark 0/12\n48-51s luma 0.434 black 0.123 white 0.924  dark 0/12\n51-54s luma 0.301 black 0.117 white 0.943  dark 0/12\n54-57s luma 0.340 black 0.117 white 0.943  dark 0/12\n57-60s luma 0.332 black 0.093 white 0.922  dark 0/12\n60-63s luma 0.352 black 0.076 white 0.929  dark 0/12\n63-66s luma 0.277 black 0.039 white 0.806  dark 2/6\nALL brightness 0.365 black 0.073 white 0.891 dark 0.8% light 0.0%",
+ "shots": [
+  {
+   "shot": "s01",
+   "set": "av",
+   "luma": 0.38,
+   "edges": 3.83
+  },
+  {
+   "shot": "s02",
+   "set": "av",
+   "luma": 0.4,
+   "edges": 1.57
+  },
+  {
+   "shot": "s03",
+   "set": "av",
+   "luma": 0.39,
+   "edges": 4.75
+  },
+  {
+   "shot": "s04",
+   "set": "av",
+   "luma": 0.41,
+   "edges": 1.88
+  },
+  {
+   "shot": "s05",
+   "set": "av",
+   "luma": 0.37,
+   "edges": 3.77
+  },
+  {
+   "shot": "s06",
+   "set": "av",
+   "luma": 0.38,
+   "edges": 1.68
+  },
+  {
+   "shot": "s07",
+   "set": "av",
+   "luma": 0.42,
+   "edges": 1.53
+  },
+  {
+   "shot": "s08",
+   "set": "av",
+   "luma": 0.35,
+   "edges": 3.93
+  },
+  {
+   "shot": "s09",
+   "set": "lo",
+   "luma": 0.35,
+   "edges": 2.88
+  },
+  {
+   "shot": "s10",
+   "set": "av",
+   "luma": 0.35,
+   "edges": 1.66
+  },
+  {
+   "shot": "s11",
+   "set": "av",
+   "luma": 0.29,
+   "edges": 3.27
+  },
+  {
+   "shot": "s12",
+   "set": "av",
+   "luma": 0.41,
+   "edges": 4.75
+  },
+  {
+   "shot": "s13",
+   "set": "av",
+   "luma": 0.29,
+   "edges": 3.06
+  },
+  {
+   "shot": "s14",
+   "set": "av",
+   "luma": 0.43,
+   "edges": 4.04
+  },
+  {
+   "shot": "s15",
+   "set": "av",
+   "luma": 0.32,
+   "edges": 4.1
+  },
+  {
+   "shot": "s16",
+   "set": "av",
+   "luma": 0.31,
+   "edges": 3.32
+  },
+  {
+   "shot": "s17",
+   "set": "lo",
+   "luma": 0.34,
+   "edges": 3.3
+  },
+  {
+   "shot": "s18",
+   "set": "lo",
+   "luma": 0.46,
+   "edges": 2.15
+  },
+  {
+   "shot": "s19",
+   "set": "pr",
+   "luma": 0.26,
+   "edges": 0.94
+  },
+  {
+   "shot": "s20",
+   "set": "pr",
+   "luma": 0.34,
+   "edges": 1.21
+  },
+  {
+   "shot": "s21",
+   "set": "av",
+   "luma": 0.33,
+   "edges": 3.67
+  },
+  {
+   "shot": "s22",
+   "set": "av",
+   "luma": 0.34,
+   "edges": 3.74
+  },
+  {
+   "shot": "s23",
+   "set": "av",
+   "luma": 0.37,
+   "edges": 3.86
+  }
+ ],
+ "cuts": {
+  "detected": 23,
+  "per_min": 21.4,
+  "planned_per_min": 20.5
+ },
+ "sfx": {
+  "hits": 48,
+  "found": 42,
+  "missing": [
+   [
+    2.62,
+    "siren"
+   ],
+   [
+    2.87,
+    "beep"
+   ],
+   [
+    32.84,
+    "horn"
+   ],
+   [
+    59.7,
+    "bell"
+   ],
+   [
+    61.88,
+    "siren"
+   ],
+   [
+    62.88,
+    "pop"
+   ]
+  ],
+  "quietest": [
+   [
+    -24.4,
+    39.97,
+    "pop"
+   ],
+   [
+    -23.2,
+    23.22,
+    "pop"
+   ],
+   [
+    -21.2,
+    46.97,
+    "pop"
+   ],
+   [
+    -20.6,
+    54.53,
+    "shutter"
+   ],
+   [
+    -20.1,
+    3.43,
+    "pop"
+   ]
+  ]
+ },
+ "audio_proof": {
+  "corr": 0.9994,
+  "order_ok": true,
+  "mix_raw": "11:58:53",
+  "mix": "12:00:00",
+  "mp4": "12:00:16"
+ },
+ "geo": [
+  "s01 hero F\u00fc\u00dfe nicht am Boden (y=0.3, Boden 0): 5\u00d7 (Frames 0\u201360)",
+  "s04 hero F\u00fc\u00dfe nicht am Boden (y=0.3, Boden 0): 10\u00d7 (Frames 240\u2013375)",
+  "s05 hero F\u00fc\u00dfe nicht am Boden (y=0.3, Boden 0): 4\u00d7 (Frames 390\u2013435)",
+  "s06 hero F\u00fc\u00dfe nicht am Boden (y=0.3, Boden 0): 6\u00d7 (Frames 450\u2013525)",
+  "s11 hero F\u00fc\u00dfe nicht am Boden (y=0.3, Boden 0): 4\u00d7 (Frames 900\u2013945)",
+  "s12 hero F\u00fc\u00dfe nicht am Boden (y=0.3, Boden 0): 6\u00d7 (Frames 960\u20131035)",
+  "s13 hero F\u00fc\u00dfe nicht am Boden (y=0.934, Boden 0): 1\u00d7 (Frames 1050\u20131050)",
+  "s14 hero F\u00fc\u00dfe nicht am Boden (y=0.3, Boden 0): 3\u00d7 (Frames 1065\u20131095)",
+  "s14 hero F\u00fc\u00dfe nicht am Boden (y=0.284, Boden 0): 1\u00d7 (Frames 1110\u20131110)",
+  "s15 hero F\u00fc\u00dfe nicht am Boden (y=0.3, Boden 0): 3\u00d7 (Frames 1125\u20131155)",
+  "s15 hero F\u00fc\u00dfe nicht am Boden (y=0.532, Boden 0): 1\u00d7 (Frames 1170\u20131170)",
+  "s19 mayor Kopf verdeckt von PlaneGeometry: 4\u00d7 (Frames 1515\u20131560)",
+  "s19 reporter Kopf verdeckt von PlaneGeometry: 4\u00d7 (Frames 1515\u20131560)",
+  "s22 hero F\u00fc\u00dfe nicht am Boden (y=0.3, Boden 0): 6\u00d7 (Frames 1770\u20131845)",
+  "s23 hero F\u00fc\u00dfe nicht am Boden (y=0.3, Boden 0): 1\u00d7 (Frames 1860\u20131860)",
+  "s23 hero F\u00fc\u00dfe nicht am Boden (y=1.496, Boden 0): 1\u00d7 (Frames 1875\u20131875)",
+  "s23 hero F\u00fc\u00dfe nicht am Boden (y=1.04, Boden 0): 3\u00d7 (Frames 1890\u20131920)"
+ ]
+}

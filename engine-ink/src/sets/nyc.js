@@ -96,8 +96,8 @@ export function buildAvenue(scene,origin,opts={}){
   houseRow(G,{x0:-60,x1:130,z:-36,face:1,seed:43,minF:9,maxF:14,floorH:3,pal:PAL,depth:10});   // zweite Reihe (höher) hinter der Nordzeile
   // Feuerleitern an der Nordzeile (typische Silhouette)
   const fe=flat('#56606c',{rough:.5,metal:.2});for(let x=-70;x<140;x+=9+r()*6){for(let f=1;f<5;f++){const y=f*3+.1;put(G,rbox(2.2,.05,.7,fe,.01),x,y,-19.85);put(G,rbox(2.2,.6,.03,fe,.005),x,y+.3,-19.5)}}
-  for(let x=-76;x<150;x+=9){if(Math.abs(x-AV.STOP)<3)continue;tree(G,x,2.1,{y:AV.WALK,seed:x+300,s:1.5,col:['#6f9e4c','#7aa652','#5f8f44'][Math.abs(x)%3]})}
-  for(let x=-72;x<150;x+=18){streetLight(G,x,1.55);streetLight(G,x+9,-16.2).rotation.y=Math.PI}
+  for(let x=-76;x<150;x+=9){if(Math.abs(x-AV.STOP)<3||Math.abs(x-AV.COP)<5||Math.abs(x-AV.CONES)<4)continue;tree(G,x,2.1,{y:AV.WALK,seed:x+300,s:1.5,col:['#6f9e4c','#7aa652','#5f8f44'][Math.abs(x)%3]})}
+  for(let x=-72;x<150;x+=18){if(Math.abs(x-AV.COP)>7)streetLight(G,x,1.55);streetLight(G,x+9,-16.2).rotation.y=Math.PI}
   for(const x of [-30,6,26,47,68,96])hydrant(G,x,1.6);for(const x of [-24,12,40,62,88])trashCan(G,x,4.9);
   // ---- Hindernisse im Radweg ----
   const TAXI=car(G,AV.TAXI,0,{kind:'taxi',col:'#f4c430'});
