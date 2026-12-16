@@ -1,0 +1,915 @@
+{
+"tempo": 1.0,
+"words": [
+{
+"text": "He",
+"start": 0.0,
+"end": 0.151
+},
+{
+"text": "rode",
+"start": 0.221,
+"end": 0.441
+},
+{
+"text": "his",
+"start": 0.464,
+"end": 0.557
+},
+{
+"text": "bike",
+"start": 0.589,
+"end": 0.834
+},
+{
+"text": "straight",
+"start": 0.869,
+"end": 1.194
+},
+{
+"text": "into",
+"start": 1.252,
+"end": 1.426
+},
+{
+"text": "a",
+"start": 1.507,
+"end": 1.53
+},
+{
+"text": "parked",
+"start": 1.572,
+"end": 1.874
+},
+{
+"text": "police",
+"start": 1.932,
+"end": 2.28
+},
+{
+"text": "car",
+"start": 2.315,
+"end": 2.501
+},
+{
+"text": "and",
+"start": 2.536,
+"end": 2.605
+},
+{
+"text": "told",
+"start": 2.663,
+"end": 2.849
+},
+{
+"text": "the",
+"start": 2.884,
+"end": 2.954
+},
+{
+"text": "camera,",
+"start": 2.988,
+"end": 3.429
+},
+{
+"text": "\"I'm",
+"start": 3.429,
+"end": 3.698
+},
+{
+"text": "only",
+"start": 3.779,
+"end": 4.162
+},
+{
+"text": "obeying",
+"start": 4.255,
+"end": 4.731
+},
+{
+"text": "the",
+"start": 4.801,
+"end": 4.87
+},
+{
+"text": "law.\"",
+"start": 4.94,
+"end": 5.49
+},
+{
+"text": "Millions",
+"start": 5.717,
+"end": 6.146
+},
+{
+"text": "of",
+"start": 6.181,
+"end": 6.228
+},
+{
+"text": "people",
+"start": 6.27,
+"end": 6.572
+},
+{
+"text": "burst",
+"start": 6.63,
+"end": 6.92
+},
+{
+"text": "out",
+"start": 6.979,
+"end": 7.106
+},
+{
+"text": "laughing.",
+"start": 7.176,
+"end": 7.791
+},
+{
+"text": "You",
+"start": 7.993,
+"end": 8.109
+},
+{
+"text": "see,",
+"start": 8.167,
+"end": 8.318
+},
+{
+"text": "back",
+"start": 8.353,
+"end": 8.562
+},
+{
+"text": "in",
+"start": 8.62,
+"end": 8.678
+},
+{
+"text": "2011,",
+"start": 8.736,
+"end": 9.656
+},
+{
+"text": "a",
+"start": 9.981,
+"end": 10.051
+},
+{
+"text": "New",
+"start": 10.19,
+"end": 10.318
+},
+{
+"text": "York",
+"start": 10.352,
+"end": 10.561
+},
+{
+"text": "filmmaker",
+"start": 10.631,
+"end": 11.2
+},
+{
+"text": "named",
+"start": 11.27,
+"end": 11.502
+},
+{
+"text": "Casey",
+"start": 11.543,
+"end": 12.007
+},
+{
+"text": "Neistat",
+"start": 12.147,
+"end": 12.789
+},
+{
+"text": "got",
+"start": 12.837,
+"end": 13.07
+},
+{
+"text": "a",
+"start": 13.104,
+"end": 13.128
+},
+{
+"text": "ticket.",
+"start": 13.163,
+"end": 13.657
+},
+{
+"text": "His",
+"start": 13.748,
+"end": 13.933
+},
+{
+"text": "crime?",
+"start": 14.003,
+"end": 14.781
+},
+{
+"text": "Riding",
+"start": 15.034,
+"end": 15.487
+},
+{
+"text": "next",
+"start": 15.557,
+"end": 15.754
+},
+{
+"text": "to",
+"start": 15.778,
+"end": 15.824
+},
+{
+"text": "the",
+"start": 15.882,
+"end": 15.952
+},
+{
+"text": "bike",
+"start": 16.01,
+"end": 16.265
+},
+{
+"text": "lane,",
+"start": 16.3,
+"end": 16.6
+},
+{
+"text": "instead",
+"start": 16.6,
+"end": 16.868
+},
+{
+"text": "of",
+"start": 16.892,
+"end": 16.95
+},
+{
+"text": "inside",
+"start": 16.984,
+"end": 17.414
+},
+{
+"text": "it.",
+"start": 17.472,
+"end": 17.735
+},
+{
+"text": "The",
+"start": 17.763,
+"end": 17.914
+},
+{
+"text": "fine:",
+"start": 17.972,
+"end": 18.518
+},
+{
+"text": "fifty",
+"start": 18.823,
+"end": 19.183
+},
+{
+"text": "dollars.",
+"start": 19.241,
+"end": 19.812
+},
+{
+"text": "Casey",
+"start": 19.874,
+"end": 20.269
+},
+{
+"text": "said",
+"start": 20.327,
+"end": 20.49
+},
+{
+"text": "the",
+"start": 20.524,
+"end": 20.594
+},
+{
+"text": "lane",
+"start": 20.652,
+"end": 20.884
+},
+{
+"text": "was",
+"start": 20.908,
+"end": 21.059
+},
+{
+"text": "always",
+"start": 21.091,
+"end": 21.513
+},
+{
+"text": "blocked.",
+"start": 21.583,
+"end": 22.17
+},
+{
+"text": "The",
+"start": 22.265,
+"end": 22.428
+},
+{
+"text": "officer",
+"start": 22.498,
+"end": 22.904
+},
+{
+"text": "didn't",
+"start": 22.962,
+"end": 23.183
+},
+{
+"text": "care.",
+"start": 23.217,
+"end": 23.786
+},
+{
+"text": "So",
+"start": 23.995,
+"end": 24.181
+},
+{
+"text": "Casey",
+"start": 24.262,
+"end": 24.599
+},
+{
+"text": "made",
+"start": 24.657,
+"end": 24.796
+},
+{
+"text": "a",
+"start": 24.819,
+"end": 24.842
+},
+{
+"text": "decision.",
+"start": 24.9,
+"end": 25.546
+},
+{
+"text": "From",
+"start": 25.627,
+"end": 25.836
+},
+{
+"text": "now",
+"start": 25.906,
+"end": 26.138
+},
+{
+"text": "on,",
+"start": 26.231,
+"end": 26.451
+},
+{
+"text": "he",
+"start": 26.486,
+"end": 26.544
+},
+{
+"text": "would",
+"start": 26.579,
+"end": 26.742
+},
+{
+"text": "never",
+"start": 26.846,
+"end": 27.148
+},
+{
+"text": "leave",
+"start": 27.229,
+"end": 27.496
+},
+{
+"text": "the",
+"start": 27.519,
+"end": 27.589
+},
+{
+"text": "bike",
+"start": 27.624,
+"end": 27.879
+},
+{
+"text": "lane.",
+"start": 27.937,
+"end": 28.17
+},
+{
+"text": "No",
+"start": 28.193,
+"end": 28.251
+},
+{
+"text": "matter",
+"start": 28.309,
+"end": 28.506
+},
+{
+"text": "what",
+"start": 28.576,
+"end": 28.739
+},
+{
+"text": "was",
+"start": 28.797,
+"end": 28.913
+},
+{
+"text": "in",
+"start": 28.994,
+"end": 29.075
+},
+{
+"text": "it.",
+"start": 29.133,
+"end": 29.385
+},
+{
+"text": "He",
+"start": 29.759,
+"end": 29.864
+},
+{
+"text": "grabbed",
+"start": 29.922,
+"end": 30.165
+},
+{
+"text": "a",
+"start": 30.189,
+"end": 30.212
+},
+{
+"text": "camera",
+"start": 30.247,
+"end": 30.607
+},
+{
+"text": "and",
+"start": 30.641,
+"end": 30.711
+},
+{
+"text": "rode",
+"start": 30.792,
+"end": 31.036
+},
+{
+"text": "back",
+"start": 31.071,
+"end": 31.303
+},
+{
+"text": "out.",
+"start": 31.396,
+"end": 31.765
+},
+{
+"text": "A",
+"start": 31.814,
+"end": 31.896
+},
+{
+"text": "taxi",
+"start": 31.977,
+"end": 32.348
+},
+{
+"text": "was",
+"start": 32.406,
+"end": 32.499
+},
+{
+"text": "parked",
+"start": 32.569,
+"end": 32.813
+},
+{
+"text": "in",
+"start": 32.836,
+"end": 32.882
+},
+{
+"text": "the",
+"start": 32.906,
+"end": 32.975
+},
+{
+"text": "lane.",
+"start": 33.01,
+"end": 33.421
+},
+{
+"text": "He",
+"start": 33.482,
+"end": 33.586
+},
+{
+"text": "didn't",
+"start": 33.644,
+"end": 33.842
+},
+{
+"text": "swerve.",
+"start": 33.877,
+"end": 34.503
+},
+{
+"text": "Crash.",
+"start": 34.718,
+"end": 35.438
+},
+{
+"text": "Traffic",
+"start": 35.524,
+"end": 36.001
+},
+{
+"text": "cones.",
+"start": 36.05,
+"end": 36.49
+},
+{
+"text": "Crash.",
+"start": 36.548,
+"end": 37.314
+},
+{
+"text": "A",
+"start": 37.454,
+"end": 37.535
+},
+{
+"text": "delivery",
+"start": 37.616,
+"end": 38.034
+},
+{
+"text": "truck.",
+"start": 38.092,
+"end": 38.588
+},
+{
+"text": "Crash.",
+"start": 38.674,
+"end": 39.633
+},
+{
+"text": "He",
+"start": 39.79,
+"end": 39.906
+},
+{
+"text": "hit",
+"start": 39.965,
+"end": 40.092
+},
+{
+"text": "the",
+"start": 40.127,
+"end": 40.197
+},
+{
+"text": "ground",
+"start": 40.232,
+"end": 40.522
+},
+{
+"text": "again",
+"start": 40.58,
+"end": 40.928
+},
+{
+"text": "and",
+"start": 41.009,
+"end": 41.091
+},
+{
+"text": "again,",
+"start": 41.149,
+"end": 41.497
+},
+{
+"text": "but",
+"start": 41.532,
+"end": 41.636
+},
+{
+"text": "he",
+"start": 41.671,
+"end": 41.741
+},
+{
+"text": "never",
+"start": 41.915,
+"end": 42.275
+},
+{
+"text": "left",
+"start": 42.368,
+"end": 42.635
+},
+{
+"text": "the",
+"start": 42.67,
+"end": 42.739
+},
+{
+"text": "lane.",
+"start": 42.797,
+"end": 43.298
+},
+{
+"text": "Then",
+"start": 43.433,
+"end": 43.631
+},
+{
+"text": "he",
+"start": 43.689,
+"end": 43.735
+},
+{
+"text": "posted",
+"start": 43.817,
+"end": 44.235
+},
+{
+"text": "the",
+"start": 44.269,
+"end": 44.339
+},
+{
+"text": "video",
+"start": 44.362,
+"end": 44.653
+},
+{
+"text": "online.",
+"start": 44.745,
+"end": 45.407
+},
+{
+"text": "In",
+"start": 45.458,
+"end": 45.632
+},
+{
+"text": "two",
+"start": 45.714,
+"end": 45.969
+},
+{
+"text": "days,",
+"start": 46.05,
+"end": 46.445
+},
+{
+"text": "more",
+"start": 46.503,
+"end": 46.666
+},
+{
+"text": "than",
+"start": 46.689,
+"end": 46.828
+},
+{
+"text": "seven",
+"start": 46.968,
+"end": 47.409
+},
+{
+"text": "hundred",
+"start": 47.548,
+"end": 47.978
+},
+{
+"text": "thousand",
+"start": 48.071,
+"end": 48.616
+},
+{
+"text": "people",
+"start": 48.697,
+"end": 49.115
+},
+{
+"text": "watched",
+"start": 49.173,
+"end": 49.51
+},
+{
+"text": "him",
+"start": 49.545,
+"end": 49.638
+},
+{
+"text": "fall.",
+"start": 49.719,
+"end": 50.252
+},
+{
+"text": "Reporters",
+"start": 50.441,
+"end": 50.975
+},
+{
+"text": "asked",
+"start": 51.033,
+"end": 51.265
+},
+{
+"text": "the",
+"start": 51.288,
+"end": 51.358
+},
+{
+"text": "mayor",
+"start": 51.393,
+"end": 51.625
+},
+{
+"text": "about",
+"start": 51.66,
+"end": 51.927
+},
+{
+"text": "it.",
+"start": 51.962,
+"end": 52.175
+},
+{
+"text": "\"Generally",
+"start": 52.175,
+"end": 52.777
+},
+{
+"text": "speaking,\"",
+"start": 52.835,
+"end": 53.416
+},
+{
+"text": "he",
+"start": 53.497,
+"end": 53.555
+},
+{
+"text": "said,",
+"start": 53.625,
+"end": 53.997
+},
+{
+"text": "\"you",
+"start": 53.997,
+"end": 54.222
+},
+{
+"text": "have",
+"start": 54.327,
+"end": 54.478
+},
+{
+"text": "to",
+"start": 54.501,
+"end": 54.547
+},
+{
+"text": "obey",
+"start": 54.64,
+"end": 54.895
+},
+{
+"text": "the",
+"start": 54.965,
+"end": 55.035
+},
+{
+"text": "laws.\"",
+"start": 55.07,
+"end": 55.69
+},
+{
+"text": "Casey",
+"start": 55.841,
+"end": 56.248
+},
+{
+"text": "agreed.",
+"start": 56.306,
+"end": 56.902
+},
+{
+"text": "That's",
+"start": 56.929,
+"end": 57.185
+},
+{
+"text": "exactly",
+"start": 57.243,
+"end": 57.905
+},
+{
+"text": "what",
+"start": 57.94,
+"end": 58.056
+},
+{
+"text": "he",
+"start": 58.09,
+"end": 58.137
+},
+{
+"text": "had",
+"start": 58.195,
+"end": 58.288
+},
+{
+"text": "done.",
+"start": 58.323,
+"end": 58.781
+},
+{
+"text": "Because",
+"start": 58.896,
+"end": 59.187
+},
+{
+"text": "the",
+"start": 59.21,
+"end": 59.28
+},
+{
+"text": "last",
+"start": 59.361,
+"end": 59.663
+},
+{
+"text": "thing",
+"start": 59.697,
+"end": 59.872
+},
+{
+"text": "standing",
+"start": 59.953,
+"end": 60.348
+},
+{
+"text": "in",
+"start": 60.382,
+"end": 60.429
+},
+{
+"text": "the",
+"start": 60.464,
+"end": 60.533
+},
+{
+"text": "bike",
+"start": 60.568,
+"end": 60.835
+},
+{
+"text": "lane...",
+"start": 60.893,
+"end": 61.346
+},
+{
+"text": "was",
+"start": 61.896,
+"end": 62.105
+},
+{
+"text": "a",
+"start": 62.163,
+"end": 62.197
+},
+{
+"text": "police",
+"start": 62.255,
+"end": 62.743
+},
+{
+"text": "car.",
+"start": 62.778,
+"end": 63.145
+}
+]
+}
