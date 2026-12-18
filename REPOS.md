@@ -145,3 +145,7 @@ Hinweis: Das blender-shorts-Kit (Lutacyt) hat keine Lizenz. Der Prompt in NEXT-C
 | ponytail | MIT | Plugin installiert und aktiv | **Token-Sparer**, im Setup-Skript |
 | graphify, claude-memory-compiler, CodePilot, horizon, free-claude-code | – | README gelesen | nicht übernommen (kein Sparen in Claude Code oder Mehrverbrauch) |
 Die Einsparungsangaben der Token-Sparer stammen von den Autoren, nicht nachgemessen.
+
+## Nachtrag 18.12.2026 (Nacht)
+- **cartoon-shorts-kit: gelöscht, nicht mehr verwenden.** Laut Nutzer hat es die Videos schlechter gemacht (King Von schwächer als Bike Lanes). Aus dem Setup-Skript entfernt.
+- **Gemini** (`tools/gemini_mcp/`, eigener MCP-Server, Modell gemini-3.5-flash): **nutzen** für Video-Analyse (Dateien und YouTube-Links). Getestet: YouTube-Short und hochgeladenes MP4 richtig erkannt. Im Setup-Skript (lädt `server.py` vom Branch projekt-king-von nach `/opt/gemini-mcp`).

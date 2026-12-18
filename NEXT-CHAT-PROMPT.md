@@ -10,8 +10,9 @@ Ein neuer Short, 40–60 s, 1080x1920, 30 fps, Strichmännchen in einer 3D-Welt,
 **Thema: frag mich zuerst.** Wenn ich keins nenne, schlag 3 wahre Geschichten vor (je ein Satz Hook plus 2 belegende Quellen) und warte auf meine Wahl. Danach vom Branch `projekt-king-von` den Branch `projekt-<thema>` abzweigen, Ordner `engine-ink/films/<thema>/`.
 
 ## Umgebung (Setup-Skript der Default-Umgebung)
-Beim Start prüfen und in einem Satz melden: Plugins context-mode, caveman, ponytail (`claude plugin list`); Node 24 unter `/opt/node24`; `/home/user/arkanbahdo0-coder/cartoon-shorts-kit` (mit `node_modules`), `sfx-kit`, `style-short`; Python librosa, scenedetect, opencv, playwright. Fehlt etwas: Zeilen aus dem Setup-Skript von Hand nachholen. Für `tools/qa_short.py` ffmpeg-skill **main** nach `/home/user/ffmpeg-skill` klonen (`git clone --depth 1`).
-- **Gemini-Konnektor** (`tools/gemini_mcp/`): Nur wenn ein Netzwerk-Secret für `generativelanguage.googleapis.com` gesetzt ist (trägt der Nutzer selbst ein): `pip install -q -r tools/gemini_mcp/requirements.txt`, dann `claude mcp add -s user gemini-media -e GEMINI_API_KEY=proxy -- python3 /home/user/koepenick-film/tools/gemini_mcp/server.py`. Mit `analyze_media` zuerst die Vorbild-Shorts (Links unten) auswerten und neue Punkte in die Qualitätsregeln übernehmen. Ohne Secret überspringen; nie nach dem Schlüssel im Chat fragen. Getestet 18.12.2026 (gemini-3.5-flash): YouTube-Link und Datei-Upload funktionieren.
+Beim Start prüfen und in einem Satz melden: Plugins context-mode, caveman, ponytail (`claude plugin list`); Node 24 unter `/opt/node24`; `/home/user/arkanbahdo0-coder/sfx-kit`, `style-short`; Python librosa, scenedetect, opencv, playwright, faster-whisper, soundfile; MCP-Server `gemini-media` (`claude mcp list`, Code unter `/opt/gemini-mcp`). Fehlt etwas: Zeilen aus dem Setup-Skript von Hand nachholen. Für `tools/qa_short.py` ffmpeg-skill **main** nach `/home/user/ffmpeg-skill` klonen (`git clone --depth 1`).
+- **Gemini (verfügbar, Schlüssel liegt als Netzwerk-Secret in der Default-Umgebung):** Werkzeug `analyze_media(source, prompt)` des MCP-Servers `gemini-media`; `source` = lokale Bild-/Videodatei (≤ 100 MB) oder YouTube-Link. Fehlt das Werkzeug, direkt aufrufen: `GEMINI_API_KEY=proxy python3 -c "import sys; sys.path.insert(0,'/opt/gemini-mcp'); import server; print(server.analyze_media('<pfad-oder-link>','<frage>'))"`. Modell `gemini-3.5-flash` (ältere sind für neue Nutzer gesperrt). Nie nach dem Schlüssel im Chat fragen.
+  - **Einsatz:** (1) Zu Beginn die Vorbild-Shorts (Links unten) mit dem Vergleichs-Prompt auswerten und neue Punkte in die Qualitätsregeln übernehmen. (2) Probe-Frame und fertigen Render von Gemini gegen die Qualitätsregeln und ein Vorbild prüfen lassen. (3) Vom Nutzer hochgeladene Videos zusätzlich zur eigenen Prüfung (Einzelbilder + Transkript) auswerten lassen. Geminis Zeitstempel und Zahlen stichprobenartig selbst nachprüfen.
 
 ## Ablauf
 1. **Skript** `films/<thema>/SCRIPT.md`: Tabelle Zeit | Bild | Sprache (EN) | Quelle. Jede Zeile belegt, Artikel vollständig lesen; nicht Belegtes steht im Abschnitt „Was NICHT im Skript steht“. Mir zeigen, Freigabe abwarten.
@@ -81,15 +82,23 @@ Jede Regel vor dem Probe-Frame und vor dem Vollrender abhaken; im Kontaktbogen p
 - https://youtube.com/shorts/mvdD6aMkxyE
 - „The Woman Who Kept Turning Off the Lighthouse“ (vom Nutzer hochgeladen, 18.12.)
 
+## Technische Lehren (18.12.2026)
+- **Transkription lokal:** faster-whisper „small“, int8 auf CPU. Audio vorher mit ffmpeg nach 16 kHz mono WAV, mit `soundfile` als Array laden und übergeben (Dateipfad scheitert an der installierten `av`-Version).
+- **Einzelbilder:** `ffmpeg -i v.mp4 -vf "fps=1,scale=180:-1,drawtext=text='%{pts\:hms}':x=4:y=4:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6,tile=10x4" -frames:v 1 sheet.jpg` (dann ab `-ss 40` weiter) – ganze Länge ansehen.
+- **Harte Schnitte zählen:** `ffmpeg -i v.mp4 -vf "select='gt(scene,0.3)',showinfo" -an -f null -` (PySceneDetect zählt Einblendungen mit).
+- **Große Ausgaben** (Logs, Renders, JSON) über `ctx_execute` von context-mode laufen lassen und nur das Ergebnis ausgeben.
+- **Push:** Wenn GitHub 403 meldet, das Repo mit `add_repo` (Schreibzugriff) an die Sitzung hängen lassen; Push mit `git -c push.negotiate=true push`.
+
 ## Fakten (verbindlich)
 Nur belegte Aussagen. Keine Verurteilung behaupten, die es nicht gibt; Anklage ≠ Schuld, fallen gelassen ≠ Freispruch. Nicht abrufbare Quellen nicht zitieren. Keine erfundenen Szenen, keine Gefängniskleidung ohne Beleg.
 
 ## Werkzeuge und Lizenzen
+**Gelöscht 18.12.2026: cartoon-shorts-kit (Piraten-Kit) – hat die Videos laut Nutzer schlechter gemacht. Nicht verwenden, nicht neu klonen.**
 Erlaubt: ffmpeg-skill, style-short, claude-animation-skills, threejs-game-skills (MIT); sfx-kit (CC0); librosa (ISC); three.js, Tone.js (MIT); PySceneDetect (BSD-3); Poly Haven, freesound-CC0 (in CREDITS.json). Nicht: blender-shorts-Kit (keine Lizenz), KI-Videogeneratoren, KI-Figuren, App-Repos. KI-Horizont nur im Test oben. Urteile: REPOS.md.
 
 ## Vorlagen
 - **Bike Lanes** (`engine-ink/films/bikelanes/`, 16.12.2026): Motor und Look für den neuen Short.
-- King Von (`engine-ink/films/king-von/`, cartoon-shorts-kit): fertig, aber schwächer; nur Skript-Struktur und Fakten-Regeln übernehmen, nicht den Code.
+- King Von (`engine-ink/films/king-von/`): fertig, aber schwächer (cartoon-shorts-kit, gelöscht); nur Skript-Struktur und Fakten-Regeln übernehmen, nicht den Code.
 
 ## Feste Regeln
 - Commit und Push auf den Projekt-Branch, wenn Änderungen fertig sind.
