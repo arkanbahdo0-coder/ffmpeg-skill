@@ -1,4 +1,4 @@
-# Startprompt für den nächsten Chat (King Von, Strichmännchen-Short, Stand 18.12.2026, abends)
+# Startprompt für den nächsten Chat (King Von, Strichmännchen-Short, Stand 18.12.2026, spät)
 
 > **Startsatz zum Einfügen** (genügt allein):
 > `Hol das Repo arkanbahdo0-coder/ffmpeg-skill, Branch projekt-king-von, nach /home/user/koepenick-film, lies dort NEXT-CHAT-PROMPT.md und führe ihn genau aus.`
@@ -7,6 +7,15 @@ Du arbeitest für meinen faceless YouTube-Kanal mit wahren Geschichten. Antworte
 
 ## Auftrag
 Ein Short, ca. 46 s, 1080x1920, 30 fps, Strichmännchen in einer 3D-Welt. Thema: King Von und die Anklage 2019 in Atlanta. **Das Skript steht fest: `engine-ink/films/king-von/SCRIPT.md`, Fassung 2.** Nicht umschreiben, Fakten und Quellen sind vom Nutzer geprüft.
+
+## Stand (18.12.2026, spät)
+- **Probe-Frame Beat 1 gebaut, Freigabe offen:** `engine-ink/films/king-von/probe-kit/kv_probe_frame120.png` (1080x1920) und `strip.png` (Frames 26/120/155).
+- Code: `engine-ink/films/king-von/kit-short/` = Ordner `shorts/king-von/` im cartoon-shorts-kit. Zum Weiterarbeiten nach `/home/user/arkanbahdo0-coder/cartoon-shorts-kit/shorts/king-von/` kopieren (Importe `../../kit/`).
+  Still: `npx remotion still shorts/king-von/index.ts KingVon out/x.png --frame=120 --scale=0.5 --gl=swiftshader --browser-executable=/opt/pw-browsers/chromium --timeout=180000`
+- Umgesetzt nach Nutzer-Foto: Haut `#8E5B3D` (cartoon), Dreads fast schwarz `#1B1411` mit honigblonden Twists `#D9A864`, Kette **Silber** (iced Cuban), Dreads wackeln bei Kopfdrehung (`dreads.ts`, Feder-Simulation, reine Funktion des Frames; eigenes Modul, `kit/` unverändert).
+- Zweite Figur (Durk) nur von hinten, schwarze Dreads, Hoodie. Auto vorn links, fährt ab Frame 150 nach links weg. Einblendung „LAUT ANKLAGE“ ab Frame 150.
+- Wortzeiten in `words.ts` sind Platzhalter (gleichmäßig verteilt) bis zur Stimme.
+- Noch nicht gemacht: `checks.ts` (Kamera/Kontakte) für diesen Short, Reviewer-Durchgang, Szenen 2–7.
 
 ## Was vom alten Stand gilt und was nicht
 - **Verworfen:** der alte Probe-Frame `engine-ink/films/king-von/probe3d/` (Kamera im Hotdog-Stand, keine Figur) und alles, was ein früheres, schwaches Modell gebaut hat. Nicht weiterverwenden.
@@ -38,7 +47,8 @@ Beim Start prüfen, ob da ist, und kurz melden:
 8. Upload-Paket: Titel, Beschreibung mit Quellenliste aus SCRIPT.md plus Satz „Alle Vorwürfe sind Anklagen oder Berichte. Keine Verurteilung.“, Hashtags, Tags.
 
 ## Offene Entscheidungen des Nutzers
-- Farben der Dreads (bis dahin Braun/Orange als Platzhalter).
+- ~~Farben der Dreads~~: erledigt nach Foto (siehe Stand).
+- Einblendungen auf Deutsch (z. B. „LAUT ANKLAGE“) bei englischer Stimme/Untertiteln: so lassen oder Englisch („ACCORDING TO PROSECUTORS“)?
 - Stimme: ElevenLabs (Stimme UgBBYS2sOqTuMpoF3BR0, eleven_multilingual_v2) oder andere – nur nach Freigabe.
 - Freigabe des Probe-Frames.
 
