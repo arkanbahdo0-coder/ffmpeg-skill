@@ -11,6 +11,7 @@ Ein neuer Short, 40–60 s, 1080x1920, 30 fps, Strichmännchen in einer 3D-Welt,
 
 ## Umgebung (Setup-Skript der Default-Umgebung)
 Beim Start prüfen und in einem Satz melden: Plugins context-mode, caveman, ponytail (`claude plugin list`); Node 24 unter `/opt/node24`; `/home/user/arkanbahdo0-coder/cartoon-shorts-kit` (mit `node_modules`), `sfx-kit`, `style-short`; Python librosa, scenedetect, opencv, playwright. Fehlt etwas: Zeilen aus dem Setup-Skript von Hand nachholen. Für `tools/qa_short.py` ffmpeg-skill **main** nach `/home/user/ffmpeg-skill` klonen (`git clone --depth 1`).
+- **Gemini-Konnektor** (`tools/gemini_mcp/`): Nur wenn ein Netzwerk-Secret für `generativelanguage.googleapis.com` gesetzt ist (trägt der Nutzer selbst ein): `pip install -q -r tools/gemini_mcp/requirements.txt`, dann `claude mcp add -s user -e GEMINI_API_KEY=proxy gemini-media -- python3 /home/user/koepenick-film/tools/gemini_mcp/server.py`. Mit `analyze_media` zuerst die Vorbild-Shorts (Links unten) auswerten und neue Punkte in die Qualitätsregeln übernehmen. Ohne Secret überspringen; nie nach dem Schlüssel im Chat fragen. Noch ungetestet gegen die echte API.
 
 ## Ablauf
 1. **Skript** `films/<thema>/SCRIPT.md`: Tabelle Zeit | Bild | Sprache (EN) | Quelle. Jede Zeile belegt, Artikel vollständig lesen; nicht Belegtes steht im Abschnitt „Was NICHT im Skript steht“. Mir zeigen, Freigabe abwarten.
