@@ -32,27 +32,37 @@ Beim Start prüfen und in einem Satz melden: Plugins context-mode, caveman, pony
 - **Zuerst nur den ersten Frame** mit Horizont bauen und zeigen. Erst nach Freigabe weitere Prompts und Sets.
 - Gefällt es dem Nutzer, bleibt es so; sonst zurück zu reinem 3D. In `CREDITS.json`: „AI-generated horizon (ChatGPT), prompt in BG_PROMPTS.md“.
 
-## Lehren aus King Von (Vergleich mit Profi-Shorts, 18.12.2026)
-1. Jede Hauptfigur tut in jedem Shot etwas mit den Händen (Requisit greifen, zeigen, tragen); nie nur dastehen.
-2. Große, klare Mimik: Augenbrauen, Mundform, Gefühl sofort lesbar.
-3. Kleidung mit Details und Tuschelinien: Nähte, Knöpfe, Taschen, Falten, Muster, Glanzlicht; keine glatten Farbflächen.
-4. Bild voll: keine leeren Flächen (kein leerer Boden im unteren Drittel); Muster auf Boden und Wänden.
-5. Requisiten erzählen die Geschichte (Uhr, Kalender, Schild, Dokument), nicht nur der Text.
-6. Licht: warmes Hauptlicht, sichtbare leuchtende Quellen, Glanzlichter, warm/kalt-Kontrast; nicht flach und blass.
-7. Satte Gegenfarben statt gedämpfter Töne.
-8. Drei Ebenen: etwas im Vordergrund, Figur in der Mitte, Tiefe dahinter; Figur groß, gern angeschnitten; Untertitel nicht über dem Gesicht.
-9. Nebenfiguren mit klarem Kostüm, Gesicht und Haltung; keine dunklen Klumpen.
-10. Haare als geschlossene Form mit Strähnen-Linien, nicht als Perlenketten.
+## Qualitätsregeln (aus King-Von-Fehlern + Profi-Vergleich, 18.12.2026) – verbindlich
+Jede Regel vor dem Probe-Frame und vor dem Vollrender abhaken; im Kontaktbogen prüfen.
 
-## Lehren aus dem Profi-Short „The Woman Who Kept Turning Off the Lighthouse“ (78 s, angesehen und transkribiert 18.12.2026)
-11. **Hook = Rätsel:** seltsames Verhalten plus Folge in 4 s („Every night at nine, she turns off the lighthouse for exactly three seconds, and ships keep crashing.“). Die Auflösung kommt erst bei ~55 s und beantwortet genau diese Frage.
-12. **Running Gag mit Dreier-Steigerung:** sign → padlock → guard → „the guard is counting along with her“. Jede Stufe ist ein Bild.
-13. **Text in der Welt statt Einblendung:** Schilder, die Figuren halten oder die hängen („DO NOT TOUCH“, „GUARD“, „NEW KEEPER“, „KEEPER WANTED“, „FALSE LIGHT!“), Wochentags-Schild MON→FRI, Uhr, Schalter „9:00 OFF 1 2 3 ON“, Armbanduhr-Insert „8:59“→„9:00“.
-14. **Bild und Wort synchron:** Finger zählen „1, 2, 3“ mit der Stimme; das Requisit erscheint genau auf seinem Wort.
-15. **Wenige Orte, aber lebendig:** nur ~6 Sets, nur 4 harte Schnitte in 78 s; die Energie kommt aus ständiger Kamerabewegung (Push-ins, Schwenks), wechselnden Requisiten im selben Raum und Übergängen durch Bewegung (Flug durch Wolken). Die alte Regel „15–21 Schnitte/min“ gilt deshalb als Bildwechsel (Schnitt, Kamerabewegung oder neues Requisit) alle 1–3 s, nicht als harte Schnitte.
-16. **Ein Heimat-Set**, das am Anfang, in der Mitte und am Ende wiederkommt (Leuchtturmraum); Ende im selben Bild wie der Anfang, letzter Satz läuft in den ersten („And that's why…“ → „Every night at nine…“).
-17. **Jede Figur hat ein Erkennungs-Requisit** (Tasse und Regenmantel, Armbanduhr, Schild) und eine feste Grundstimmung.
-18. **Tempo:** 249 Wörter in 78 s ≈ 3,2 Wörter/s.
+**Geschichte**
+1. Hook = Rätsel in ≤ 4 s: seltsame Handlung plus Folge, Hauptfigur mit Namen. Die offene Frage trägt bis zur Auflösung bei ~70 % der Länge.
+2. Steigerung als Running Gag in drei Stufen, jede Stufe ein eigenes Bild mit Pointe.
+3. Ein Heimat-Set, das am Anfang, in der Mitte und am Ende vorkommt. Letztes Bild = erstes Bild, letzter Satz führt in den ersten (Schleife).
+4. Tempo ≈ 3 Wörter/s.
+
+**Bild erzählt mit**
+5. Text in der Welt statt Einblendungen: Schilder, die Figuren halten oder die hängen, Uhren, Kalender, Dokumente, Zähler. Einblendungen nur, wenn kein Requisit geht; dann Englisch.
+6. Bild und Wort synchron: Requisit, Geste oder Zahl erscheint genau auf seinem Wort (Finger zählen mit, Uhr springt auf dem Wort).
+7. Requisiten erzählen die Geschichte so, dass man sie ohne Ton versteht.
+
+**Figuren**
+8. Jede Hauptfigur tut in jedem Shot etwas mit den Händen (greifen, zeigen, tragen, trinken); nie nur dastehen.
+9. Große, klare Mimik mit Augenbrauen und Mundform; Gefühl sofort lesbar. Jede Figur hat eine feste Grundstimmung.
+10. Jede Figur hat ein Erkennungs-Requisit (Tasse, Uhr, Schild, Mütze).
+11. Kleidung mit Details und Tuschelinien: Nähte, Knöpfe, Taschen, Flicken, Muster, Glanzlicht. Keine glatten Farbflächen.
+12. Haare als geschlossene Form mit Strähnen-Linien, nicht als Perlenketten.
+13. Nebenfiguren mit klarem Kostüm, Gesicht und Haltung; keine dunklen Klumpen, keine leeren Gesichter.
+
+**Kulisse, Licht, Farbe**
+14. Bild voll: keine leeren Flächen (kein leerer Boden im unteren Drittel); Muster auf Boden, Teppich, Wänden.
+15. Drei Ebenen: Vordergrund-Element, Figur in der Mitte, Tiefe dahinter; Figur groß, gern angeschnitten.
+16. Licht: warmes Hauptlicht, sichtbare leuchtende Quellen (Lampe, Feuer, Fenster), Glanzlichter, Kontrast warm/kalt. Nie flach und blass.
+17. Satte Gegenfarben (Rot/Türkis, Gold/Nachtblau) statt gedämpfter Töne.
+
+**Kamera und Schnitt**
+18. Wenige Orte (4–6), dafür lebendig: Bildwechsel alle 1–3 s durch Schnitt, Kamerabewegung (Push-in, Schwenk) oder neues Requisit im selben Raum. Harte Schnitte sind wenige; Übergänge gern durch Bewegung (Flug durch Wolken, Schwenk).
+19. Untertitel Wort für Wort, nie über dem Gesicht.
 
 ## Fakten (verbindlich)
 Nur belegte Aussagen. Keine Verurteilung behaupten, die es nicht gibt; Anklage ≠ Schuld, fallen gelassen ≠ Freispruch. Nicht abrufbare Quellen nicht zitieren. Keine erfundenen Szenen, keine Gefängniskleidung ohne Beleg.
