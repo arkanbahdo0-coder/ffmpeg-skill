@@ -90,7 +90,7 @@ try:
 except Exception as e: verdict('Geräusch-Prüfung', None, f'übersprungen: {e}', '')
 def ld(f, sr=8000): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-map', '0:a', '-ac', '1', '-ar', str(sr), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
 mw = f'{AUD}/mix.wav'; A, B = ld(mw), ld(mp4); nn = min(len(A), len(B)); corr = float(np.corrcoef(A[:nn], B[:nn])[0, 1])
-tm = lambda f: os.path.getmtime(f); raw = sorted(glob.glob(f'{AUD}/mix_raw*.wav'), key=tm)[-1]; order = tm(raw) <= tm(mw) <= tm(mp4)
+tm = lambda f: os.path.getmtime(f); raws = sorted(glob.glob(f'{AUD}/mix_raw*.wav'), key=tm); raw = raws[-1] if raws else mw; order = tm(raw) <= tm(mw) <= tm(mp4)   # no mix_raw (one-step mixer, e.g. cartoon-shorts-kit sound.py): only mix <= mp4
 R['audio_proof'] = dict(corr=round(corr, 4), order_ok=order, mix_raw=time.strftime('%T', time.localtime(tm(raw))), mix=time.strftime('%T', time.localtime(tm(mw))), mp4=time.strftime('%T', time.localtime(tm(mp4))))
 verdict('Ton im MP4 = mix.wav', corr > .99 and order, f'Korrelation {corr:.4f}, Zeitstempel {"ok" if order else "FALSCHE REIHENFOLGE"}', '> 0,99')
 if R['check']['tp'] is not None and R['check']['tp'] > -1.1:

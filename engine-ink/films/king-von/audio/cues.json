@@ -1,0 +1,158 @@
+[
+ {
+  "f": 0,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/impacts/impact-medium-firm.wav",
+  "db": -3
+ },
+ {
+  "f": 22,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/money/money-notes.wav",
+  "db": -3
+ },
+ {
+  "f": 100,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/whooshes/whoosh-fast-soft.wav",
+  "db": -2
+ },
+ {
+  "f": 150,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/whooshes/whoosh-slow-soft.wav",
+  "db": -2,
+  "pan": -0.6
+ },
+ {
+  "f": 200,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/whooshes/whoosh-fast-soft.wav",
+  "db": -2
+ },
+ {
+  "f": 225,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/impacts/impact-medium-hard.wav",
+  "db": -3
+ },
+ {
+  "f": 267,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/whooshes/whoosh-fast-soft.wav",
+  "db": -2
+ },
+ {
+  "f": 316,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/impacts/impact-heavy-hard.wav",
+  "db": -4,
+  "rate": 1.45
+ },
+ {
+  "f": 316,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/booms-and-bass/boom-hit-soft.wav",
+  "db": -10,
+  "rate": 1.7,
+  "max": 0.6
+ },
+ {
+  "f": 369,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/impacts/impact-medium-hard.wav",
+  "db": -3
+ },
+ {
+  "f": 399,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/whooshes/whoosh-medium-soft.wav",
+  "db": -2
+ },
+ {
+  "f": 442,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/impacts/impact-medium-hard.wav",
+  "db": -3,
+  "rate": 0.75
+ },
+ {
+  "f": 443,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/impacts/impact-light-hard.wav",
+  "db": -2,
+  "rate": 0.9
+ },
+ {
+  "f": 487,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/whooshes/whoosh-fast-soft.wav",
+  "db": -2
+ },
+ {
+  "f": 494,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/impacts/impact-heavy-firm.wav",
+  "db": -4
+ },
+ {
+  "f": 506,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/foley/foley-paper-slide.wav",
+  "db": -2
+ },
+ {
+  "f": 551,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/reverse-whooshes/reverse-whoosh-short-strong.wav",
+  "db": -5
+ },
+ {
+  "f": 566,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/impacts/impact-deep-soft.wav",
+  "db": -7
+ },
+ {
+  "f": 608,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/impacts/impact-light-firm.wav",
+  "db": -2
+ },
+ {
+  "f": 650,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/whooshes/whoosh-fast-soft.wav",
+  "db": -2
+ },
+ {
+  "f": 710,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/whooshes/whoosh-slow-soft.wav",
+  "db": -2
+ },
+ {
+  "f": 766,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/booms-and-bass/boom-drop-soft.wav",
+  "db": -8
+ },
+ {
+  "f": 770,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/impacts/impact-light-firm.wav",
+  "db": -2
+ },
+ {
+  "f": 840,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/whooshes/whoosh-fast-soft.wav",
+  "db": -2
+ },
+ {
+  "f": 848,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/impacts/impact-light-soft.wav",
+  "db": -2
+ },
+ {
+  "f": 928,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/whooshes/whoosh-medium-soft.wav",
+  "db": -2
+ },
+ {
+  "f": 983,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/whooshes/whoosh-medium-soft.wav",
+  "db": -2
+ },
+ {
+  "f": 995,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/impacts/impact-medium-hard.wav",
+  "db": -3
+ },
+ {
+  "f": 1075,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/reverse-whooshes/reverse-whoosh-medium-soft.wav",
+  "db": -3
+ },
+ {
+  "f": 1163,
+  "file": "/home/user/arkanbahdo0-coder/sfx-kit/sounds/risers-and-fallers/riser-2s-soft.wav",
+  "db": -3
+ }
+]

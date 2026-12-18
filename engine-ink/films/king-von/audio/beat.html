@@ -1,0 +1,41 @@
+<!doctype html><script src="node_modules/tone/build/Tone.js"></script>
+<script>
+// own beat for the King Von short: dark half-time trap in C minor, 140 BPM; sections follow the cut (seconds of voice take 1)
+window.make = async () => {
+  const DUR = 41.2, BPM = 140, b = 60 / BPM;           // one beat
+  const buf = await Tone.Offline(({ transport }) => {
+    const out = new Tone.Gain(0.8).toDestination();
+    const kick = new Tone.MembraneSynth({ pitchDecay: 0.03, octaves: 6, envelope: { attack: 0.001, decay: 0.35, sustain: 0 } }).connect(out);
+    const sub = new Tone.MonoSynth({ oscillator: { type: "sine" }, envelope: { attack: 0.005, decay: 1.2, sustain: 0.3, release: 0.4 }, filterEnvelope: { baseFrequency: 80, octaves: 1 } }).connect(new Tone.Gain(0.9).connect(out));
+    const clap = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.001, decay: 0.16, sustain: 0 } }).connect(new Tone.Filter(1800, "highpass").connect(new Tone.Gain(0.45).connect(out)));
+    const hat = new Tone.MetalSynth({ envelope: { attack: 0.001, decay: 0.04, release: 0.01 }, harmonicity: 5.1, modulationIndex: 32, resonance: 6000, octaves: 1.5 }).connect(new Tone.Gain(0.08).connect(out));
+    const rev = new Tone.Reverb({ decay: 4, wet: 0.45 }).connect(out);
+    const pad = new Tone.PolySynth(Tone.Synth, { oscillator: { type: "triangle" }, envelope: { attack: 0.8, decay: 0.5, sustain: 0.6, release: 1.5 } }).connect(new Tone.Gain(0.12).connect(rev));
+    const bell = new Tone.FMSynth({ harmonicity: 3.01, modulationIndex: 12, envelope: { attack: 0.001, decay: 0.8, sustain: 0, release: 0.5 } }).connect(new Tone.Gain(0.1).connect(rev));
+    const chords = [["C3", "Eb3", "G3"], ["Ab2", "C3", "Eb3"], ["F2", "Ab2", "C3"], ["G2", "B2", "D3"]], roots = ["C1", "Ab0", "F1", "G1"];
+    const melody = ["G4", "Eb4", "C5", "Bb4", "G4", "F4", "Eb4", "D4"];
+    // sections: full = whole beat, break = pad only (+ riser noise), sparse = pad + slow kick + sub
+    const sec = (t) => t < 16.2 ? "full" : t < 18.6 ? "break" : t < 23.6 ? "full" : t < 32.7 ? "sparse" : t < 35.8 ? "pad" : "full";
+    const bars = Math.ceil(DUR / (4 * b));
+    for (let bar = 0; bar < bars; bar++) {
+      const t0 = bar * 4 * b, s = sec(t0 + 0.01), ch = bar % 4;
+      pad.triggerAttackRelease(chords[ch], 4 * b * 0.95, t0, 0.6);
+      if (s === "pad" || s === "break") continue;
+      kick.triggerAttackRelease("C1", "8n", t0, 1); sub.triggerAttackRelease(roots[ch], 2.6 * b, t0, 0.9);
+      if (s === "sparse") { kick.triggerAttackRelease("C1", "8n", t0 + 2.5 * b, 0.6); continue; }
+      kick.triggerAttackRelease("C1", "8n", t0 + 1.75 * b, 0.8); kick.triggerAttackRelease("C1", "8n", t0 + 2.5 * b, 0.9);
+      clap.triggerAttackRelease("16n", t0 + 2 * b, 0.9);          // half-time snare on beat 3
+      for (let i = 0; i < 8; i++) hat.triggerAttackRelease("C6", "32n", t0 + i * b / 2, i % 2 ? 0.5 : 0.9);
+      if (bar % 2 === 1) for (let i = 0; i < 4; i++) hat.triggerAttackRelease("C6", "64n", t0 + 3.5625 * b + i * b / 8, 0.6);   // roll (after the last 8th, before the next bar)
+      for (let i = 0; i < 2; i++) bell.triggerAttackRelease(melody[(bar * 2 + i) % 8], "8n", t0 + i * 2 * b + 0.5 * b, 0.7);
+    }
+  }, DUR, 2, 48000);
+  const L = buf.getChannelData(0), R = buf.getChannelData(1), n = L.length, dv = new DataView(new ArrayBuffer(44 + n * 4));
+  const w = (o, s) => [...s].forEach((c, i) => dv.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); dv.setUint32(4, 36 + n * 4, true); w(8, "WAVEfmt "); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 2, true);
+  dv.setUint32(24, 48000, true); dv.setUint32(28, 192000, true); dv.setUint16(32, 4, true); dv.setUint16(34, 16, true); w(36, "data"); dv.setUint32(40, n * 4, true);
+  for (let i = 0; i < n; i++) { dv.setInt16(44 + i * 4, Math.max(-1, Math.min(1, L[i])) * 32767, true); dv.setInt16(46 + i * 4, Math.max(-1, Math.min(1, R[i])) * 32767, true); }
+  let s = ""; const u = new Uint8Array(dv.buffer); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000));
+  return btoa(s);
+};
+</script>

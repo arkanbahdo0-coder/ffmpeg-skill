@@ -44,3 +44,25 @@ export const OTHER: CastMember = {
   },
   face: { eyes: "line", mouth: "line", eyesY: 0.03 },
 };
+
+/** Lil Durk's face when he turns round (17 s): calm, half-closed eyes */
+export const OTHER_FACE: Face = { eyes: "moon", lid: 0.55, mouth: "line", brows: { ang: -0.06, height: 0 }, eyesY: 0.03 };
+
+/** the man from the charge: an anonymous figure (grey hoodie, cap of short hair); no face detail that points to a real person */
+export const MAN: CastMember = {
+  id: "man",
+  style: { ...BASE, skin: "#B9835A", width: 1.06, hat: null,
+    clothes: [{ t: "plain", color: "#8E95A3" }, { t: "band", s0: -0.1, s1: 0.28, color: "#3A4660" }, { t: "band", s0: 0.95, s1: 1.02, color: "#7A8090" }],
+    hair: { color: "#2A1E18", theta: 0.7, spikes: 0, amp: 0.02 } },
+  face: { eyes: "O", mouth: "line", eyesY: 0.03 },
+};
+export const MAN_HURT: Face = { eyes: "line", mouth: "o", mouthOpen: 0.8, brows: { ang: 0.35, height: 0.06 }, eyesY: 0.03 };
+
+/** the judge: black robe, white collar, grey hair */
+export const JUDGE: CastMember = {
+  id: "judge",
+  style: { ...BASE, skin: "#F1CDA8", width: 1.16, hat: null,
+    clothes: [{ t: "plain", color: "#1E1E26" }, { t: "panel", s0: 0.86, s1: 1.06, a: 0.32, color: "#F6F3EC" }],
+    hair: { color: "#C9CCD2", theta: 0.62, spikes: 6, amp: 0.03 } },
+  face: { eyes: "moon", lid: 0.45, mouth: "line", brows: { ang: -0.18, height: 0.02 }, eyesY: 0.04 },
+};

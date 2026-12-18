@@ -8,7 +8,8 @@ import { Builder } from "../../kit/builder";
 import { paintedWood, paintedStone, paintedMetal, flatPaint } from "../../kit/painted_wood";
 import { applySiteLight } from "../../kit/character/paint";
 import { mountLights, skyUrls, type Hour, type Lights } from "./lights";
-import { STAND, CURB_Z, CURB_H, CAR, carX, D_SCALE } from "./layout";
+import { STAND, CURB_Z, CURB_H, CAR, carX, D_SCALE, type SetName } from "./layout";
+import { buildCourt, buildStreet } from "./sets";
 
 export type HourMix = { a: Hour; b?: Hour; k?: number };
 
@@ -48,12 +49,12 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
   const asphalt = paintedStone({ base: "#4f5566", metres: 3, cracks: 0.5, seed: 3, rough: 0.9 });
   const slabs = paintedStone({ base: "#dccbb0", metres: 1.2, cracks: 0.25, seed: 7, rough: 0.85 });
   const curbM = paintedStone({ base: "#b8b2a8", metres: 1, cracks: 0.1, seed: 11 });
-  G.box(60, 0.1, 30, asphalt, 0, -0.05, CURB_Z + 15, 0);
-  G.box(60, CURB_H, CURB_Z - STAND.front + 6, slabs, 0, CURB_H / 2 - 0.0, (CURB_Z + STAND.front - 6) / 2, 0);
-  G.box(60, CURB_H + 0.02, 0.22, curbM, 0, (CURB_H + 0.02) / 2 - 0.01, CURB_Z, 0.03);
+  G.box(200, 0.1, 30, asphalt, 0, -0.05, CURB_Z + 15, 0);
+  G.box(200, CURB_H, CURB_Z - STAND.front + 6, slabs, 0, CURB_H / 2 - 0.0, (CURB_Z + STAND.front - 6) / 2, 0);
+  G.box(200, CURB_H + 0.02, 0.22, curbM, 0, (CURB_H + 0.02) / 2 - 0.01, CURB_Z, 0.03);
   // painted lane marks
   const lane = flatPaint("#f4f1e6", 0.6);
-  for (let i = -6; i <= 6; i++) G.box(2.2, 0.012, 0.16, lane, i * 4.5, 0.006, CURB_Z + 5.2, 0);
+  for (let i = -12; i <= 6; i++) G.box(2.2, 0.012, 0.16, lane, i * 4.5, 0.006, CURB_Z + 5.2, 0);
   const ground = G.done(false); root.add(ground);
   const SW = CURB_H; // everything on the sidewalk stands on y = SW
 
@@ -132,6 +133,9 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
   for (const [x, z] of [[1.35, 0.85], [-1.35, 0.85], [1.35, -0.85], [-1.35, -0.85]]) { C.cyl(0.36, 0.24, tyre, x, 0.36, z, [Math.PI / 2, 0, 0], 20); C.cyl(0.2, 0.26, rim, x, 0.36, z, [Math.PI / 2, 0, 0], 16); }
   const car = C.done(); car.rotation.y = Math.PI; root.add(car);
 
+  // everything built so far except the ground belongs to the stand set
+  const standG = new THREE.Group(); [...root.children].filter((c) => c !== ground).forEach((c) => standG.add(c)); root.add(standG);
+  const court = buildCourt(), street = buildStreet(); root.add(court.g, street.g);
   root.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).receiveShadow = true; });
   inkOutline(root, { width: 0.02, min: 3.2, max: 7 });   // pirate example settings, on every set piece
   scene.add(root);
@@ -140,12 +144,13 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
 
   return { root, L, chars, car,
     load: async () => { await L.load(skyUrls(staticFile)); await texturesReady(); },
-    update: (F: number, cam: THREE.PerspectiveCamera, h: HourMix) => {
-      const e = L.blend(h.a, h.b ?? h.a, h.k ?? 0);
-      car.position.set(carX(F), 0, CAR.at[1]);
+    update: (F: number, cam: THREE.PerspectiveCamera, h: HourMix, set: SetName) => {
+      const e = L.blend(h.a, h.b ?? h.a, h.k ?? 0), kN = (h.a === "night" ? 1 - (h.k ?? 0) : 0) + (h.b === "night" ? (h.k ?? 0) : 0);
+      standG.visible = set === "stand"; street.g.visible = set === "street"; court.g.visible = set === "court"; ground.visible = set !== "court";
+      car.position.set(carX(F), 0, CAR.at[1]); court.update(F); street.update(F);
       L.light.fit(cam, 22, 12); scene.userData.camera = cam;
-      INK.color.set("#24120a");
-      return { ...e, night: 0 };
+      INK.color.set("#24120a").lerp(new THREE.Color("#070b1e"), kN);
+      return { ...e, night: kN };
     },
     siteLight: (group: THREE.Object3D, e: { character: { color: string; ambient: string } }) => {
       const p = group.worldToLocal(warm.getWorldPosition(new THREE.Vector3()));

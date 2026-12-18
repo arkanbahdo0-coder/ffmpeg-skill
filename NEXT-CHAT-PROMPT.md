@@ -1,4 +1,4 @@
-# Startprompt für den nächsten Chat (King Von, Strichmännchen-Short, Stand 18.12.2026, spät)
+# Startprompt für den nächsten Chat (King Von, Strichmännchen-Short, Stand 18.12.2026, Nacht)
 
 > **Startsatz zum Einfügen** (genügt allein):
 > `Hol das Repo arkanbahdo0-coder/ffmpeg-skill, Branch projekt-king-von, nach /home/user/koepenick-film, lies dort NEXT-CHAT-PROMPT.md und führe ihn genau aus.`
@@ -8,7 +8,14 @@ Du arbeitest für meinen faceless YouTube-Kanal mit wahren Geschichten. Antworte
 ## Auftrag
 Ein Short, ca. 46 s, 1080x1920, 30 fps, Strichmännchen in einer 3D-Welt. Thema: King Von und die Anklage 2019 in Atlanta. **Das Skript steht fest: `engine-ink/films/king-von/SCRIPT.md`, Fassung 2.** Nicht umschreiben, Fakten und Quellen sind vom Nutzer geprüft.
 
-## Stand (18.12.2026, spät)
+## Stand (18.12.2026, Nacht) – Short fertig gerendert, Upload-Freigabe offen
+- **Fertig:** `engine-ink/films/king-von/out/king_von_en_final.mp4` (41 s, 1080x1920, BT.709, Ton −14,4 LUFS / −2,5 dBTP, englische SRT-Spur). `out/` ist gitignored – liegt nur im Container. Neu bauen: Clean-Render `KingVonNoCaptions` → `kit-short/fix_frames.mjs` + `splice_frames.py` → `KingVonFinal` → ffmpeg BT.709 + SRT → Ton `audio/mix.wav` (Limiter eingebacken).
+- **Render-Fehler swiftshader:** Bei `--concurrency=3` kommen ~18 % der Frames kaputt (Bild vertikal gekachelt). Erkennen: Zeilen-Periodizität (Skript in `splice_frames.py`/Scan), dann einzeln als Still nachrendern (`fix_frames.mjs`, ein Browser) und einsetzen. Danach 0 kaputte Frames.
+- QA (`QA.md`): check.py 0/0, Detail 5,1 %, Schwarz 1,6 %, Ton = mix.wav (0,9996). FEHLER laut qa_short: Länge 41 s (< 61 s, alte Kanalregel; Skript ist so lang), Kanten 12,9 % (Ziel ~15), Nachtstraße 27–33 s dunkel (gewollt), PySceneDetect zählt Einblendungen als Schnitte (geplante Rate prüft `checks.ts`: PASS). Geräusch-Prüfung übersprungen (keine Stems).
+- Stimme `vo/voice_en_take1.mp3` (eGSd0uV8dNQnZuEEX9lu, eleven_v4), Wortzeiten `vo/words_take1.json` (faster-whisper). Upload-Paket: `UPLOAD.md`.
+- Offen: Nutzer-Abnahme des Videos, Sprache der Einblendungen (DE/EN), Reviewer-Durchgang.
+
+## Älterer Stand (18.12.2026, spät)
 - **Probe-Frame Beat 1 gebaut, Freigabe offen:** `engine-ink/films/king-von/probe-kit/kv_probe_frame120.png` (1080x1920) und `strip.png` (Frames 26/120/155).
 - Code: `engine-ink/films/king-von/kit-short/` = Ordner `shorts/king-von/` im cartoon-shorts-kit. Zum Weiterarbeiten nach `/home/user/arkanbahdo0-coder/cartoon-shorts-kit/shorts/king-von/` kopieren (Importe `../../kit/`).
   Still: `npx remotion still shorts/king-von/index.ts KingVon out/x.png --frame=120 --scale=0.5 --gl=swiftshader --browser-executable=/opt/pw-browsers/chromium --timeout=180000`
