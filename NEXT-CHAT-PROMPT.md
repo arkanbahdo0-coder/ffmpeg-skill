@@ -38,7 +38,7 @@ Jede Regel vor dem Probe-Frame und vor dem Vollrender abhaken; im Kontaktbogen p
 **Geschichte**
 1. Hook = Rätsel in ≤ 4 s: seltsame Handlung plus Folge, Hauptfigur mit Namen. Die offene Frage trägt bis zur Auflösung bei ~70 % der Länge.
 2. Steigerung als Running Gag in drei Stufen, jede Stufe ein eigenes Bild mit Pointe.
-3. Ein Heimat-Set, das am Anfang, in der Mitte und am Ende vorkommt. Letztes Bild = erstes Bild, letzter Satz führt in den ersten (Schleife).
+3. Ein Heimat-Set, das am Anfang, in der Mitte und am Ende vorkommt. Letztes Bild = erstes Bild, letzter Satz spitzt die Prämisse zu und führt in den ersten (Schleife).
 4. Tempo ≈ 3 Wörter/s.
 
 **Bild erzählt mit**
@@ -48,7 +48,7 @@ Jede Regel vor dem Probe-Frame und vor dem Vollrender abhaken; im Kontaktbogen p
 
 **Figuren**
 8. Jede Hauptfigur tut in jedem Shot etwas mit den Händen (greifen, zeigen, tragen, trinken); nie nur dastehen.
-9. Große, klare Mimik mit Augenbrauen und Mundform; Gefühl sofort lesbar. Jede Figur hat eine feste Grundstimmung.
+9. Große, klare Mimik mit Augenbrauen und Mundform; Gefühl sofort lesbar und wechselt deutlich mit der Geschichte (Erwartung → Schock → Triumph). Jede Figur hat eine feste Grundstimmung.
 10. Jede Figur hat ein Erkennungs-Requisit (Tasse, Uhr, Schild, Mütze).
 11. Kleidung mit Details und Tuschelinien: Nähte, Knöpfe, Taschen, Flicken, Muster, Glanzlicht. Keine glatten Farbflächen.
 12. Haare als geschlossene Form mit Strähnen-Linien, nicht als Perlenketten.
@@ -57,12 +57,28 @@ Jede Regel vor dem Probe-Frame und vor dem Vollrender abhaken; im Kontaktbogen p
 **Kulisse, Licht, Farbe**
 14. Bild voll: keine leeren Flächen (kein leerer Boden im unteren Drittel); Muster auf Boden, Teppich, Wänden.
 15. Drei Ebenen: Vordergrund-Element, Figur in der Mitte, Tiefe dahinter; Figur groß, gern angeschnitten.
-16. Licht: warmes Hauptlicht, sichtbare leuchtende Quellen (Lampe, Feuer, Fenster), Glanzlichter, Kontrast warm/kalt. Nie flach und blass.
+16. Licht: warmes Hauptlicht, sichtbare leuchtende Quellen (Lampe, Feuer, Fenster), Glanzlichter, Kontrast warm/kalt. Nie flach und blass. Licht und Kontrast trennen die Hauptaktion vom Rest und markieren Szenenwechsel (z. B. Tag → Nachtblau).
 17. Satte Gegenfarben (Rot/Türkis, Gold/Nachtblau) statt gedämpfter Töne.
 
 **Kamera und Schnitt**
 18. Wenige Orte (4–6), dafür lebendig: Bildwechsel alle 1–3 s durch Schnitt, Kamerabewegung (Push-in, Schwenk) oder neues Requisit im selben Raum. Harte Schnitte sind wenige; Übergänge gern durch Bewegung (Flug durch Wolken, Schwenk).
-19. Untertitel Wort für Wort, nie über dem Gesicht.
+19. Untertitel kurz (1–4 Wörter je Einblendung), kontrastreich, in einer festen Lesezone in der Bildmitte, nie über dem Gesicht. Jeder neue Story-Beat bekommt einen Perspektiv- oder Einstellungswechsel.
+
+**Ergänzt aus der Gemini-Analyse (5 Profi-Shorts, 18.12.2026)**
+20. Jeder Satz löst eine sichtbare Ursache-Wirkung-Kette aus (etwas passiert, etwas reagiert), nicht nur Bebilderung.
+21. Erklärungen als Alltags-Analogie im Bild (z. B. Dartscheibe als Verkaufsautomat, Schuhkarton als Größenvergleich), nicht als Text.
+22. Komplizierte Regeln oder Abläufe mit farbigen Markierungen, Pfeilen oder einem einfachen Schema direkt in der Welt zeigen.
+23. Geräusche betonen Bewegungen, Treffer und Übergänge (Whoosh beim Schwenk, Impact auf dem Schlüsselwort), nicht nur Atmosphäre.
+24. Stimme dynamisch: Betonung auf Schlüsselwörtern, kurze Pausen vor der Pointe, wörtliche Rede mit anderer Färbung; kein gleichmäßiger Vortrag.
+25. Gags und Impact-Frames landen exakt auf dem Wort (Frame des Wortbeginns aus den Wortzeiten).
+
+**Vorbilder des Nutzers** (Stil gefällt; vor dem Skript ansehen, wenn möglich): 
+- https://youtube.com/shorts/v_34pSNZHxY (besonders)
+- https://youtube.com/shorts/sdmj29cC3lY
+- https://youtube.com/shorts/AHlWXzCO4HI
+- https://youtube.com/shorts/OC1PUNLbcHM
+- https://youtube.com/shorts/mvdD6aMkxyE
+- „The Woman Who Kept Turning Off the Lighthouse“ (vom Nutzer hochgeladen, 18.12.)
 
 ## Fakten (verbindlich)
 Nur belegte Aussagen. Keine Verurteilung behaupten, die es nicht gibt; Anklage ≠ Schuld, fallen gelassen ≠ Freispruch. Nicht abrufbare Quellen nicht zitieren. Keine erfundenen Szenen, keine Gefängniskleidung ohne Beleg.
