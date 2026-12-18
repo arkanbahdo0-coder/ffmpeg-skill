@@ -138,6 +138,17 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
   const court = buildCourt(), street = buildStreet(); root.add(court.g, street.g);
   root.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).receiveShadow = true; });
   inkOutline(root, { width: 0.02, min: 3.2, max: 7 });   // pirate example settings, on every set piece
+  // ---- living things on the stand set: steam off the roller grill, pigeons pecking on the sidewalk ----
+  const steamM = new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.35, depthWrite: false });
+  const steam = Array.from({ length: 7 }, () => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 8), steamM.clone()); standG.add(m); return m; });
+  const pigeonM = new THREE.MeshStandardMaterial({ color: "#8a8f9c", roughness: 0.8 }), neckM = new THREE.MeshStandardMaterial({ color: "#5d6f74", roughness: 0.6 });
+  const pigeons = ([[0.2, -0.15, 2.6], [0.95, -0.8, -2.2], [-0.95, -0.2, 0.9]] as const).map(([x, z, r]) => {
+    const g = new THREE.Group(); g.position.set(x, SW, z); g.rotation.y = r;
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.085, 14, 10), pigeonM); body.scale.set(0.8, 0.75, 1.35); body.position.y = 0.09;
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 8), neckM); head.position.set(0, 0.17, 0.1);
+    const tail = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.015, 0.1), pigeonM); tail.position.set(0, 0.1, -0.14); tail.rotation.x = 0.4;
+    body.castShadow = head.castShadow = true; g.add(body, head, tail); standG.add(g); return { g, head, x, z };
+  });
   scene.add(root);
   // the characters' group stands on the sidewalk, 1 unit = 1 D
   const chars = new THREE.Group(); chars.scale.setScalar(D_SCALE); chars.position.y = SW; root.add(chars);
@@ -148,6 +159,10 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
       const e = L.blend(h.a, h.b ?? h.a, h.k ?? 0), kN = (h.a === "night" ? 1 - (h.k ?? 0) : 0) + (h.b === "night" ? (h.k ?? 0) : 0);
       standG.visible = set === "stand"; street.g.visible = set === "street"; court.g.visible = set === "court"; ground.visible = set !== "court";
       car.position.set(carX(F), 0, CAR.at[1]); court.update(F); street.update(F);
+      steam.forEach((m, i) => { const q = ((F + i * 9) % 63) / 63; m.position.set(-1.2 + 0.25 * Math.sin(i * 2.1 + q * 3), SW + STAND.counterH + 0.42 + 0.9 * q, STAND.front - 0.35 + 0.1 * Math.cos(i));
+        m.scale.setScalar(0.6 + 2.2 * q); (m.material as THREE.MeshBasicMaterial).opacity = 0.32 * Math.sin(Math.PI * q) * (1 - 0.6 * kN); });
+      pigeons.forEach((p, i) => { const c = (F + i * 17) % 37, peck = c < 6 ? Math.sin((Math.PI * c) / 6) : 0, hop = (F + i * 29) % 90 < 8;
+        p.head.position.set(0, 0.17 - 0.12 * peck, 0.1 + 0.07 * peck); p.g.position.set(p.x + (hop ? 0.004 * ((F + i * 29) % 90) : 0) + 0.12 * Math.sin((2 * Math.PI * F) / 1230 + i), SW + (hop ? 0.05 * Math.sin((Math.PI * ((F + i * 29) % 90)) / 8) : 0), p.z); });
       L.light.fit(cam, 22, 12); scene.userData.camera = cam;
       INK.color.set("#24120a").lerp(new THREE.Color("#070b1e"), kN);
       return { ...e, night: kN };

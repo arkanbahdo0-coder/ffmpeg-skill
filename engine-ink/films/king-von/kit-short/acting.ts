@@ -2,8 +2,8 @@
 // (the group stands on the sidewalk: y = 0 is the sidewalk top, CURB_H above the street).
 import { local, DIM, type Pose3, type V3, type Face } from "../../kit/character/skeleton";
 import { blinkAt, ramp, mix, mix3, faceChange } from "../../kit/character/motion";
-import { VON, OTHER, OTHER_FACE, MAN, MAN_HURT, JUDGE } from "./cast";
-import { VON_AT, OTHER_AT, MAN_AT, JUDGE_AT, COURT, CURB_H, EV, m2D, D_SCALE } from "./layout";
+import { VON, OTHER, OTHER_FACE, MAN, MAN_HURT, JUDGE, VENDOR } from "./cast";
+import { VON_AT, OTHER_AT, MAN_AT, JUDGE_AT, COURT, CURB_H, EV, m2D, D_SCALE, STAND } from "./layout";
 
 export const HAND_R = DIM.hand * D_SCALE;
 const D2 = (p: [number, number]): [number, number] => [m2D(p[0]), m2D(p[1])];
@@ -26,6 +26,11 @@ function stance(o: Stance): Pose3 {
 const loopT = (f: number) => (f >= 1075 ? f - 1230 : f);
 
 // ---------- King Von ----------
+/** stressed words in loop time (frames) where his head tilts, and his faces from those frames on */
+const VON_BEATS = [-139, -93, -40, 42, 50, 117, 589, 727, 747];   // 1091 "robbery?", 1137 "decide", 1190 "prosecutors" in loop time
+const VON_FACES: [number, Partial<Face>][] = [[-155, {}], [-139, { lid: 0.4, mouth: "line", brows: { ang: -0.3, height: 0.07 } }], [-93, {}], [-4, { lid: 0.35, brows: { ang: -0.22, height: 0.04 } }], [48, { lid: 0.6, mouth: "smile", brows: { ang: -0.25, height: 0.06 } }],
+  [112, { lid: 0.45, mouth: "smirk", brows: { ang: -0.05, height: 0 } }], [585, { lid: 0.5, brows: { ang: -0.3, height: 0.05 } }],
+  [725, { lid: 0.7, mouth: "line", brows: { ang: 0.18, height: -0.01 } }], [745, { lid: 0.55, mouth: "line", brows: { ang: 0.1, height: 0 } }]];
 const VAT = D2(VON_AT), VTURN = towards(VAT, D2([0.3, 3.0])) - 0.2;
 export const VON_HAND_UP: V3 = [0.42, 0.95, 0.42];
 /** how far the cash is raised (0-1): up on the hook, down again before he stands alone (710) and in the loop */
@@ -36,9 +41,12 @@ export function vonPose(f: number): Pose3 {
   const toOther = t < 0 ? 0.75 * ramp(t, -60, -20) : 0.75 * (1 - ramp(t, EV.cashLift[0], EV.cashLift[0] + 10));
   const glance = -0.55 * Math.sin(Math.PI * ramp(t, 138, 178));
   const handR = mix3([0.5, 0.35, 0.12], VON_HAND_UP, lift);
-  const face: Face = { ...VON.face, blink: blinkAt(f, [52, 128, 190, 250, 600, 735, 1120, 1190]) };
-  return stance({ at: VAT, turn: VTURN, weight: 1, open: 0.12, lean: [0.02 * sway, -0.03],
-    head: { turn: VTURN + 0.2 + toOther + glance, tilt: -0.06 + 0.02 * sway, dy: 0 },
+  // a new face on the stressed words (changes in 1 f), head tilt 3-6 deg on them
+  const ex = [...VON_FACES].reverse().find(([p]) => t >= p);
+  const face: Face = { ...VON.face, ...(ex ? ex[1] : {}), blink: blinkAt(f, [52, 128, 190, 250, 600, 735, 1120, 1190]) };
+  const nod = VON_BEATS.reduce((a, p) => a + Math.sin(Math.PI * ramp(t, p - 2, p + 10)), 0);
+  return stance({ at: VAT, turn: VTURN, weight: 1, open: 0.12, lean: [0.02 * sway, -0.03 + 0.03 * nod],
+    head: { turn: VTURN + 0.2 + toOther + glance, tilt: -0.06 + 0.02 * sway + 0.09 * nod, dy: 0 },
     handR, handL: [-0.5, 0.3, 0.1], elbowR: dl(VTURN, 1, -0.4, -0.2), elbowL: dl(VTURN, -1, -0.2, -0.3), face });
 }
 
@@ -79,11 +87,24 @@ export function judgePose(f: number): Pose3 {
     handR: mix3([0.42, 0.62, 0.55], [0.45, 1.5, 0.35], up), handL: [-0.42, 0.62, 0.55], elbowR: dl(JTURN, 1, -0.3, -0.2), elbowL: dl(JTURN, -1, -0.3, -0.2), face });
 }
 
+// ---------- the vendor: turns hotdogs on the roller grill, looks up now and then, flinches at the shot ----------
+const NAT = D2([0.05, STAND.front - 0.75]), NTURN = towards(NAT, D2([-0.6, 3.0]));
+export function vendorPose(f: number): Pose3 {
+  const work = Math.floor(f / 14) % 4, up = work === 3 ? 1 : 0, flinch = ramp(f, EV.shot, EV.shot + 3) * (1 - ramp(f, EV.shot + 30, EV.shot + 45));
+  const reach = work === 1 ? 1 : work === 2 ? 0.5 : 0;
+  const face: Face = { ...VENDOR.face, ...(flinch > 0.5 ? { eyes: "O", mouth: "o", mouthOpen: 0.7, brows: { ang: 0.3, height: 0.07 } } : up ? { mouth: "smile" } : {}), blink: blinkAt(f, [40, 180, 620, 1140]) };
+  return stance({ at: NAT, turn: NTURN, y: m2D(0.3), weight: -1, lean: [0, 0.1 * (1 - up) * (1 - flinch) - 0.06 * flinch],
+    head: { turn: NTURN + 0.4 * (1 - up) * (1 - flinch), tilt: 0.15 * (1 - up) * (1 - flinch), dy: 0 },
+    handR: mix3(mix3([0.45, 0.75, 0.45], [0.2, 0.8, 0.6], reach), [0.5, 1.45, 0.2], flinch), handL: mix3([-0.45, 0.7, 0.4], [-0.5, 1.45, 0.2], flinch),
+    elbowR: dl(NTURN, 1, -0.3, -0.2), elbowL: dl(NTURN, -1, -0.3, -0.2), face });
+}
+
 // ---------- who is on screen when ----------
 const inR = (f: number, a: number, b: number) => f >= a && f < b;
 export const POSES = [
   { id: "von", pose: vonPose, style: VON.style, on: (f: number) => (inR(f, 0, 267) || inR(f, 560, 650) || inR(f, 710, 766) || f >= 1075) },
   { id: "other", pose: otherPose, style: OTHER.style, on: (f: number) => (inR(f, 0, 267) || inR(f, 560, 710) || f >= 1075) },
   { id: "man", pose: manPose, style: MAN.style, on: (f: number) => inR(f, 267, 399) },
+  { id: "vendor", pose: vendorPose, style: VENDOR.style, on: (f: number) => (inR(f, 0, 200) || inR(f, 267, 399) || inR(f, 560, 650) || inR(f, 710, 766) || f >= 1075) },
   { id: "judge", pose: judgePose, style: JUDGE.style, on: (f: number) => inR(f, 399, 560) },
 ];

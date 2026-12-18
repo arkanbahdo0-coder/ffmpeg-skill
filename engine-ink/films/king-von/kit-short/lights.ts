@@ -18,7 +18,7 @@ export type ShipPreset = Preset & { skyTint: string; skyCol: string; groundCol: 
 export const PRESETS: Record<Hour, ShipPreset> = {
   /** CLEAN AFTERNOON: warm white sun at 32°, light fill, clean blue sky, turquoise sea; the sunset is only an ACCENT
    *  (a cream band on the horizon, clouds with a peach belly). No orange veil: the fog is pale blue. Tone mapping: Neutral (world.ts) */
-  afternoon: { hdr: "sky/kloppenheim_06_puresky_2k.hdr", light: { sun: [0.646, 0.62, -0.747], strength: 3.5, fill: 1.45, warm: "#fff0d6", soft: 1.6 },
+  afternoon: { hdr: "sky/kloppenheim_06_puresky_2k.hdr", light: { sun: [0.93, 0.34, 0.12], strength: 3.9, fill: 1.25, warm: "#ffe0ae", soft: 1.5 },   // King Von: low warm sun from the side (was [0.646, 0.62, -0.747])
     env: 0.3, bg: 1.0, blur: 0, fog: [140, 1700], fogColor: "#cfe3f2", shadow: "#3a4e9a", satur: 0.14, skyTint: "#ffffff", skyCol: "#dbe6fa", groundCol: "#f3dcbc", expo: 1.0,
     sea: { near: "#0a93ac", far: "#22bcc6", crest: "#5fe6e0", sky: "#3aa4e4", horizon: "#a6e6ea", foam: "#ffffff", stroke: 1, sunGlint: 0.7, fog: "#c4e6ee", fogD: [320, 2200], warm: 0.12 },
     character: { shadow: "#2e3a78", strength: 0.5, length: 1.5, color: "#fff0e0", ambient: "#b4c2e2" }, painted: { top: "#3a8ee4", hor: "#ffe4c2", paint: 1, halo: 0.9 } },

@@ -32,19 +32,20 @@ export const CAR = { at: [-2.5, 1.55] as [number, number], len: 4.4, wid: 1.8 };
 export type SetName = "stand" | "street" | "court";
 export type Hour = "afternoon" | "night" | "dawn";
 export type Shot = { pos: [number, number, number]; target: [number, number, number]; fov: number; roll: number };
-type ShotDef = { f0: number; f1: number; set: SetName; hour: Hour; toNight?: boolean; a: Shot; b: Shot };
+type ShotDef = { f0: number; f1: number; set: SetName; hour: Hour; toNight?: boolean; reveal?: boolean; a: Shot; b: Shot };
 const S = (pos: [number, number, number], target: [number, number, number], fov = 46, roll = 0): Shot => ({ pos, target, fov, roll });
 /** the first frame's camera; the last shot ends on it again (loop) */
-const OPEN = S([0.55, 1.32, 3.6], [0.2, 0.98, -1.2], 50, 0);
+/** close on King Von's face (a clear face in the first second), pulled back to the stand by f26 */
+const OPEN = S([-0.05, 1.36, 0.75], [-0.3, 1.3, -0.85], 46, 0);
 export const SHOTS: ShotDef[] = [
-  { f0: 0, f1: 100, set: "stand", hour: "afternoon", a: OPEN, b: S([0.3, 1.28, 3.2], [0.12, 0.98, -1.15], 46, 0.6) },
+  { f0: 0, f1: 100, set: "stand", hour: "afternoon", reveal: true, a: OPEN, b: S([0.4, 1.3, 3.3], [0.15, 0.98, -1.15], 48, 0.6) },
   { f0: 100, f1: 200, set: "stand", hour: "afternoon", a: S([-1.25, 1.25, 0.4], [-0.25, 1.05, -0.9], 46), b: S([-1.0, 1.22, 0.25], [-0.25, 1.1, -0.9], 42, -0.8)   /* sidewalk side: the parked car is at z 0.65-2.45 */ },
-  { f0: 200, f1: 267, set: "stand", hour: "afternoon", a: S([1.6, 1.3, 2.6], [0.0, 1.0, -1.2], 46), b: S([1.35, 1.28, 2.3], [0.0, 1.02, -1.2], 43) },
+  { f0: 200, f1: 267, set: "court", hour: "afternoon", a: S([69.3, 1.2, 2.2], [70.6, 0.82, 0.9], 50, 2), b: S([69.6, 1.05, 1.85], [70.6, 0.82, 0.9], 44, -1) },   /* prosecutors' table: the closed folder */
   { f0: 267, f1: 399, set: "stand", hour: "afternoon", a: S([-4.4, 1.2, 2.3], [-1.9, 0.85, 0.0], 48), b: S([-4.0, 1.1, 1.8], [-1.9, 0.75, 0.0], 42, 0.8) },
   { f0: 399, f1: 487, set: "court", hour: "afternoon", a: S([70.3, 2.0, -1.4], [70, 2.05, -5.0], 46), b: S([70.15, 2.02, -2.3], [70, 2.1, -5.0], 42) },
   { f0: 487, f1: 560, set: "court", hour: "afternoon", a: S([71.5, 1.7, 2.4], [70.6, 0.8, 1.0], 44), b: S([71.25, 1.6, 2.15], [70.6, 0.8, 1.0], 40, -1) },
   { f0: 560, f1: 650, set: "stand", hour: "afternoon", a: S([0.9, 1.28, 2.2], [0.5, 1.05, -1.5], 44), b: S([0.75, 1.27, 1.7], [0.5, 1.1, -1.5], 40) },
-  { f0: 650, f1: 710, set: "stand", hour: "afternoon", a: S([-0.6, 1.42, 0.9], [0.5, 1.38, -1.5], 40), b: S([-0.5, 1.42, 0.75], [0.5, 1.4, -1.5], 38) },
+  { f0: 650, f1: 710, set: "court", hour: "afternoon", a: S([70, 2.6, 5.6], [70, 1.5, -3.0], 52), b: S([70.4, 2.2, 3.6], [70, 1.6, -3.0], 48, 1.2) },   /* empty courtroom: charges dropped */
   { f0: 710, f1: 766, set: "stand", hour: "afternoon", toNight: true, a: S([0.9, 1.38, 1.6], [-0.3, 1.28, -0.85], 44), b: S([0.75, 1.4, 1.2], [-0.3, 1.33, -0.85], 40) },
   { f0: 766, f1: 840, set: "street", hour: "night", a: S([-16, 1.35, 3.6], [-30, 1.4, 1.0], 52), b: S([-17.5, 1.3, 3.4], [-30, 1.3, 1.0], 50) },
   { f0: 840, f1: 983, set: "street", hour: "night", a: S([-22.5, 1.2, 4.2], [-27.5, 1.0, 1.8], 46), b: S([-23.4, 1.15, 3.9], [-27.5, 1.0, 1.6], 42, 0.8) },
@@ -55,9 +56,32 @@ export const shotAt = (F: number) => SHOTS.find((s) => F >= s.f0 && F < s.f1) ??
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const lerp3 = (a: number[], b: number[], t: number) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)] as [number, number, number];
 /** camera at frame F: inside each shot a slow eased move from a to b (it never stands still) */
+const sm = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
+/** wider lens than the shot list, camera moved closer by the same ratio: the subject keeps its size, more of the world shows */
+const FOV_ADD = 14;
+/** pushes on stressed words (kind 0: +15 % in 4 f) and zoom hits on impacts (kind 1: +24 % in 3 f); out again over 7-8 f */
+export const PUSHES: [number, 0 | 1][] = [[50, 1], [77, 0], [117, 0], [226, 0], [277, 0], [310, 1], [369, 0], [403, 0], [442, 1], [526, 0], [589, 0],
+  [664, 0], [727, 0], [815, 1], [859, 0], [949, 0], [1020, 1], [1091, 0], [1137, 0], [1190, 0]];
+/** one-axis shakes on physical impacts only: the gunshot and the gavel */
+export const SHAKES = [310, 442];
+const pushScale = (F: number, f0: number) => {
+  let sc = 1;
+  for (const [p, kind] of PUSHES) {
+    if (F < p || F > p + 26 || p < f0 + 3) continue;
+    const [inF, amt, hold, out] = kind ? [3, 0.24, 10, 8] : [4, 0.15, 8, 7];
+    sc *= 1 + amt * sm((F - p) / inF) * (1 - sm((F - p - inF - hold) / out));
+  }
+  return sc;
+};
 export const cam = (F: number): Shot => {
-  const s = shotAt(F), k = Math.min(1, Math.max(0, (F - s.f0) / (s.f1 - 1 - s.f0))), e = k * (1.15 - 0.15 * k);
-  return { pos: lerp3(s.a.pos, s.b.pos, e), target: lerp3(s.a.target, s.b.target, e), fov: lerp(s.a.fov, s.b.fov, e), roll: lerp(s.a.roll, s.b.roll, e) };
+  const s = shotAt(F), k = Math.min(1, Math.max(0, (F - s.f0) / (s.f1 - 1 - s.f0)));
+  const e = s.reveal ? 0.85 * sm((F - s.f0) / 26) + 0.15 * k : k * (1.15 - 0.15 * k);
+  const fov0 = lerp(s.a.fov, s.b.fov, e), fov = fov0 + FOV_ADD;
+  const pos = lerp3(s.a.pos, s.b.pos, e), target = lerp3(s.a.target, s.b.target, e);
+  const d = Math.tan((fov0 * Math.PI) / 360) / Math.tan((fov * Math.PI) / 360) / pushScale(F, s.f0);
+  const p = pos.map((v, i) => target[i] + (v - target[i]) * d) as [number, number, number];
+  for (const f0 of SHAKES) if (F >= f0 && F < f0 + 10) { const dy = 0.035 * Math.sin((F - f0) * 2.6) * (1 - (F - f0) / 10); p[1] += dy; target[1] += dy; }
+  return { pos: p, target, fov, roll: lerp(s.a.roll, s.b.roll, e) };
 };
 /** light at frame F: one hour, or a blend afternoon -> night inside a toNight shot */
 export const hourAt = (F: number): { a: Hour; b?: Hour; k?: number } => {
@@ -75,11 +99,11 @@ export const EV = {
   durkTurns: [566, 584] as [number, number],
   police: 848,        // "Police arrested a man"
 };
-/** on-screen overlays (the user's list); text is the user's wording */
+/** on-screen overlays (the user's list); text is English only */
 export const OVERLAYS: { f0: number; f1: number; text: string; kind: "stamp" | "date" }[] = [
-  { f0: 225, f1: 267, text: "LAUT ANKLAGE", kind: "stamp" },
-  { f0: 369, f1: 399, text: "Anklage: Mordversuch", kind: "stamp" },
-  { f0: 608, f1: 705, text: "Oktober 2022", kind: "date" },
-  { f0: 770, f1: 840, text: "6. November 2020, Atlanta", kind: "date" },
-  { f0: 995, f1: 1075, text: "No verdict", kind: "stamp" },
+  { f0: 225, f1: 267, text: "ACCORDING TO PROSECUTORS", kind: "stamp" },
+  { f0: 369, f1: 399, text: "CHARGE: ATTEMPTED MURDER", kind: "stamp" },
+  { f0: 608, f1: 705, text: "October 2022", kind: "date" },
+  { f0: 770, f1: 840, text: "November 6, 2020 · Atlanta", kind: "date" },
+  { f0: 995, f1: 1075, text: "NO VERDICT", kind: "stamp" },
 ];

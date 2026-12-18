@@ -61,6 +61,14 @@ export const buildCourt = () => {
   // tall windows (glowing panes) on both side walls, ceiling lamps, a wall clock
   for (const s of [-1, 1]) for (const z of [-3.5, 0, 3.5]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 2.2), glow("#dff0ff")); w.position.set(cx + s * (W / 2 - 0.11), 2.8, cz + z); w.rotation.y = -s * Math.PI / 2; g.add(w);
     const f = new Builder(); f.box(0.06, 2.3, 0.08, darkWood, 0, 0, 0, 0); f.box(0.06, 0.08, 1.2, darkWood, 0, 0, 0, 0); const fr = f.done(false); fr.position.set(cx + s * (W / 2 - 0.13), 2.8, cz + z); g.add(fr); }
+  // sun shafts: the low side sun falls through the +x windows in warm beams (two crossed additive planes, fading along the beam)
+  const fade = document.createElement("canvas"); fade.width = 8; fade.height = 256; const fc = fade.getContext("2d")!, gr = fc.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, "rgba(255,255,255,0)"); gr.addColorStop(0.15, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)"); fc.fillStyle = gr; fc.fillRect(0, 0, 8, 256);
+  const shaftM = new THREE.MeshBasicMaterial({ color: "#ffd58a", alphaMap: new THREE.CanvasTexture(fade), transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+  const beam = new THREE.Vector3(-0.93, -0.34, -0.12).normalize(), BL = 7;
+  for (const z of [-3.5, 0, 3.5]) for (const r of [0, Math.PI / 2]) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.0, BL), shaftM); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), beam);
+    m.rotateY(r); m.position.set(cx + W / 2 - 0.15, 2.8, cz + z).addScaledVector(beam, BL / 2); g.add(m); }
   for (const z of [-3, 1]) { const l = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 10), glow("#fff1cc")); l.position.set(cx, H - 0.5, cz + z); g.add(l); }
   const clock = plate(textTex(["12:00"], "#fbf7ee", "#2a2a2a", 512, 512, null), 0.5, 0.5); clock.position.set(cx + 2.6, 3.4, back + 0.12); g.add(clock);
   const warm1 = new THREE.PointLight("#ffd9a0", 9, 12, 1.4); warm1.position.set(cx, H - 0.7, cz - 3); const warm2 = new THREE.PointLight("#ffe6c0", 7, 12, 1.4); warm2.position.set(cx, H - 0.7, cz + 1.5); g.add(warm1, warm2);

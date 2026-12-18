@@ -66,3 +66,12 @@ export const JUDGE: CastMember = {
     hair: { color: "#C9CCD2", theta: 0.62, spikes: 6, amp: 0.03 } },
   face: { eyes: "moon", lid: 0.45, mouth: "line", brows: { ang: -0.18, height: 0.02 }, eyesY: 0.04 },
 };
+
+/** the hotdog vendor behind the counter (a generic extra): white shirt, red apron */
+export const VENDOR: CastMember = {
+  id: "vendor",
+  style: { ...BASE, skin: "#C68E62", width: 1.1, hat: null,
+    clothes: [{ t: "plain", color: "#F4F1EA" }, { t: "band", s0: -0.1, s1: 0.75, color: "#C8322B" }],
+    hair: { color: "#3A2A20", theta: 0.6, spikes: 0, amp: 0.02 } },
+  face: { eyes: "O", mouth: "line", brows: { ang: 0, height: 0.02 }, eyesY: 0.03 },
+};
