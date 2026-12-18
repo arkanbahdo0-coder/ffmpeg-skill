@@ -114,3 +114,22 @@ blender-skills, three-scope-map-skill (Lizenz verbietet Weiterverwendung), skill
 
 ## Prüfung 16.12.2026 (Bike Lanes)
 list_repos: 43 Repos von arkanbahdo0-coder, alle schon in dieser Liste – keine neuen Forks zu prüfen. Neu genutzt: nichts Fremdes außer freesound-CC0 (CREDITS.json).
+
+## Prüfung 18.12.2026 (13 Forks ohne Urteil, nur gelesen: Lizenz, README, Zweck; nicht ausgeführt)
+| Repo | Lizenz | Inhalt | Urteil |
+|---|---|---|---|
+| anime (anime.js) | MIT | JS-Animationsbibliothek v5 | **Kandidat** für 2D-Bewegung im Browser (Tweens für Figuren-Overlays). Ungetestet; unsere Engine läuft auf three.js, Nutzen unklar. |
+| voicestudio | AGPL-3 | Sprach-Studio (Stimme erzeugen) | nur Theorie. Alternative zu ElevenLabs, nicht getestet. AGPL verpflichtet bei Netzbetrieb zur Quelloffenlegung. |
+| horizon | MIT | Forschung: lokale LLMs mit Prüfschicht | nicht für Videos |
+| graphify | Apache-2.0 | Wissensgraph für Code und Doku, Claude-Code-Plugin | nicht für Videos |
+| caveman | Apache-2.0 | Tool für kurze Agenten-Antworten | nicht für Videos; die Einsparung „21 % vs Codex“ ist Werbeangabe, nicht belegt |
+| ponytail | MIT | Entwickler-Helfer | nicht für Videos |
+| openproject | GPL-3 | Projektmanagement-Web-App | nicht für Videos |
+| cap | gemischt („Portions licensed“) | Screen-Recorder-App | nicht für Videos; Lizenz nicht eindeutig |
+| chatwoot | MIT (Community), Enterprise separat | Kundensupport-Plattform | nicht für Videos |
+| openwhispr | MIT | Diktier-App | nicht für Videos |
+| AgentPilot | MIT | Agenten-Plattform | nicht für Videos |
+| open-seo | MIT | SEO-Werkzeug | nicht für Videos |
+| LeetCodeAnimation | keine Lizenzdatei | chinesische LeetCode-Erklär-Animationen | nicht übernehmen: Lizenz fehlt, Inhalt fremd |
+
+Hinweis: Das blender-shorts-Kit (Lutacyt) hat keine Lizenz. Der Prompt in NEXT-CHAT-PROMPT.md verlangt es trotzdem als Look-Vorlage. Für monetarisierte Videos ist das nicht freigegeben, bis eine Lizenz vorliegt.
