@@ -10,7 +10,7 @@ from google import genai
 from google.genai import types
 from mcp.server.fastmcp import FastMCP
 
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash")
 MAX_BYTES = 100 * 1024 * 1024
 YT = re.compile(r"^https?://(www\.)?(youtube\.com|youtu\.be)/")
 
