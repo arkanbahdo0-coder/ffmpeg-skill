@@ -3,10 +3,10 @@
   "fails": 0,
   "warns": 0,
   "lufs": -14.5,
-  "tp": -2.6
+  "tp": -2.4
  },
- "analyze2": "king_von_en_final.mp4  Bewegung Median  1.8 | stehend   3% | Hell 134 S\u00e4tt 133 | Kontrast 54.1 | Kanten 12.9% | Schwarz 1.6% | Schnitte 13",
- "detail": "/home/user/koepenick-film/engine-ink/films/king-von/out/king_von_en_final.mp4: edge pixels median 5.08% (p10 1.59, p90 6.54), laplacian median 377 (p10 187, p90 574), 41 frames",
+ "analyze2": "king_von_song.mp4      Bewegung Median  1.8 | stehend   3% | Hell 134 S\u00e4tt 133 | Kontrast 54.1 | Kanten 12.9% | Schwarz 1.6% | Schnitte 13",
+ "detail": "/home/user/koepenick-film/engine-ink/films/king-von/out/king_von_song.mp4: edge pixels median 5.08% (p10 1.59, p90 6.54), laplacian median 377 (p10 187, p90 574), 41 frames",
  "look": "0- 3s luma 0.417 black 0.080 white 0.706  dark 0/12\n 3- 6s luma 0.340 black 0.008 white 0.678  dark 0/12\n 6- 9s luma 0.414 black 0.038 white 0.701  dark 0/12\n 9-12s luma 0.435 black 0.126 white 0.698  dark 0/12\n12-15s luma 0.446 black 0.116 white 0.784  dark 0/12\n15-18s luma 0.426 black 0.114 white 0.810  dark 0/12\n18-21s luma 0.436 black 0.084 white 0.724  dark 0/12\n21-24s luma 0.371 black 0.057 white 0.712  dark 0/12\n24-27s luma 0.258 black 0.064 white 0.613  dark 6/12\n27-30s luma 0.215 black 0.010 white 0.689  dark 9/12\n30-33s luma 0.280 black 0.009 white 0.712  dark 7/12\n33-36s luma 0.507 black 0.137 white 0.844  dark 0/12\n36-39s luma 0.426 black 0.058 white 0.713  dark 0/12\n39-42s luma 0.411 black 0.082 white 0.704  dark 0/8\nALL brightness 0.384 black 0.070 white 0.711 dark 13.4% light 0.0%",
  "shots": [
   {
@@ -99,8 +99,8 @@
  "audio_proof": {
   "corr": 0.9996,
   "order_ok": true,
-  "mix_raw": "16:55:28",
-  "mix": "16:55:28",
-  "mp4": "16:55:30"
+  "mix_raw": "16:57:23",
+  "mix": "16:57:23",
+  "mp4": "16:57:25"
  }
 }

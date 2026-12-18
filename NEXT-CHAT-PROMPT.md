@@ -13,6 +13,7 @@ Ein Short, ca. 46 s, 1080x1920, 30 fps, Strichmännchen in einer 3D-Welt. Thema:
 - **Render-Fehler swiftshader:** Bei `--concurrency=3` kommen ~18 % der Frames kaputt (Bild vertikal gekachelt). Erkennen: Zeilen-Periodizität (Skript in `splice_frames.py`/Scan), dann einzeln als Still nachrendern (`fix_frames.mjs`, ein Browser) und einsetzen. Danach 0 kaputte Frames.
 - QA (`QA.md`): check.py 0/0, Detail 5,1 %, Schwarz 1,6 %, Ton = mix.wav (0,9996). FEHLER laut qa_short: Länge 41 s (< 61 s, alte Kanalregel; Skript ist so lang), Kanten 12,9 % (Ziel ~15), Nachtstraße 27–33 s dunkel (gewollt), PySceneDetect zählt Einblendungen als Schnitte (geplante Rate prüft `checks.ts`: PASS). Geräusch-Prüfung übersprungen (keine Stems).
 - Stimme `vo/voice_en_take1.mp3` (eGSd0uV8dNQnZuEEX9lu, eleven_v4), Wortzeiten `vo/words_take1.json` (faster-whisper). Upload-Paket: `UPLOAD.md`.
+- **Song-Fassung:** Nutzer will ein King-Von-Instrumental (Upload `.mov`, 47,8 s) statt des eigenen Beats, Urheberrecht ihm bewusst (Content-ID-Risiko gesagt). `audio/music_song.wav` (gitignored, nicht ins Repo) → `sound.py --music music_song.wav` → Limiter → `out/king_von_song.mp4`. check.py 0/0, −14,5 LUFS, −2,4 dBTP, Musik 19,4 LU unter der Stimme.
 - Offen: Nutzer-Abnahme des Videos, Sprache der Einblendungen (DE/EN), Reviewer-Durchgang.
 
 ## Älterer Stand (18.12.2026, spät)
