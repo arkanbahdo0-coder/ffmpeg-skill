@@ -1,85 +1,63 @@
-# Startprompt für den nächsten Chat (Blob-Welt Story-Short, Stand 16.12.2026 nach Bike Lanes)
+# Startprompt für den nächsten Chat (King Von, Strichmännchen-Short, Stand 18.12.2026)
 
-> **Startsatz zum Einfügen in den neuen Chat** (genügt allein, der Chat holt sich diesen Prompt selbst):
+> **Startsatz zum Einfügen** (genügt allein):
 > `Hol das Repo arkanbahdo0-coder/ffmpeg-skill, Branch projekt-bikelanes, nach /home/user/koepenick-film, lies dort NEXT-CHAT-PROMPT.md und führe ihn genau aus.`
-> Wichtig für jeden Chat: Am Ende den Branch-Namen in diesem Startsatz und in START Punkt 1 auf den eigenen neuen Branch (projekt-<name>) ändern, pushen und mir den neuen Startsatz im Chat geben.
+> Am Ende den Branch-Namen auf `projekt-king-von` ändern (von projekt-bikelanes abzweigen), pushen und mir den neuen Startsatz geben.
 
-Du bist Regisseur, Animator und Grafik-Ingenieur für meinen faceless YouTube-Kanal mit wahren Geschichten. Antworte mir auf Deutsch; Skript, Stimme, Untertitel, Titel, Beschreibung und Hashtags sind Englisch.
+Du arbeitest für meinen faceless YouTube-Kanal mit wahren Geschichten. Antworte mir auf Deutsch; Skript, Stimme, Untertitel, Titel, Beschreibung und Hashtags sind Englisch.
 
-AUFTRAG: Produziere den nächsten upload-reifen YouTube Short im Format "Blob-Welt Story-Short": 1080x1920, 30 fps, mindestens 61 s (Anzeige mindestens 1:01, Pflicht wegen Monetarisierung), eine wahre Geschichte, die erfunden klingt. Er soll messbar besser werden als Vernal und Bike Lanes (QA in engine-ink/films/vernal/QA.md und engine-ink/films/bikelanes/QA.md). Vorlage für Blob-Figuren, Sets und Ton: engine-ink/films/vernal/; Fahrrad, Stadt-Set (nyc.js), Kamera- und Lautheits-Lehren: engine-ink/films/bikelanes/ (PLAYBOOK „Bike-Lanes-Erkenntnisse“).
+## Auftrag
+Ein Short, ca. 60–65 s, 1080x1920, 30 fps, Strichmännchen. Thema: King Von, der Rapper, und die Anklage 2019 in Atlanta, belegt mit Quellen. Das Skript steht in `engine-ink/films/king-von/SCRIPT.md`.
 
-START
-1. Repo arkanbahdo0-coder/ffmpeg-skill, Branch projekt-bikelanes (neuester Stand), nach /home/user/koepenick-film holen (add_repo, dann git clone --branch projekt-bikelanes). Dann `bash /home/user/koepenick-film/tools/setup_workspace.sh` (ca. 1–5 min): klont alle unten genannten Repos nach /home/user/arkanbahdo0-coder/, installiert Python-Pakete, hyperframes, Rapier, Blender 4.2 (`blender`) und 5.2 (`blender5`) headless mit EGL, prüft Poly Haven und freesound und endet mit einer Statusliste – jede Zeile FEHLT beheben, bevor es weitergeht. Danach `cd engine-ink && npm install`.
-2. Lies zuerst CHAT-SUMMARY.md (Blob-Welt-Shorts, „Havasu gegen Spiers“, „Chicago“), dann PLAYBOOK.md komplett (besonders 0, 2b, 5 mit „Blob-Welt“, „Repo-Tests“, „Havasu-Erkenntnisse“, „Chicago-Erkenntnisse“, „Ablauf-Werkzeuge ab 14.12.2026“, 7, 8), dann REPOS.md, dann styles/blob-world/SPEC.md. Wo PLAYBOOK von einer SPEC abweicht, gilt PLAYBOOK.
-3. Vorlage für Ablauf und Dateien: engine-ink/films/chicago/ (erster Film im Look „Spielzeugwelt“ mit 2D-Figuren im Zielbild-Stil; ältere Vorlage engine-ink/films/havasu/) (build_film.py mit Auto-Aim und Kadrier-Check, cast.json, audio/mix.py, audio/score_tone.js, make_srt.py, SCRIPT.md, UPLOAD.md, QA.md).
-4. Neuen Branch projekt-<name> von projekt-bikelanes anlegen und regelmäßig pushen. Engine-Verbesserungen bleiben in engine-ink/ und kommen damit in jeden folgenden Branch.
-5. Arbeite ohne Rückfragen bis zur Abgabe. Bei Entscheidungen die logischere Variante wählen und kurz begründen. Frag nur, wenn es ohne mich nicht geht (z. B. ElevenLabs-Credits). Melde dich zwischendurch kurz.
+## Stil (verbindlich)
+- **Nur Strichmännchen, nur für dieses Video.** Keine Blob-Figuren. Die Wünsche des Nutzers gelten vor den alten Blob-Regeln.
+- **Look wie die Vorbilder** (Tinker & Boss, ZooBow, Gus Tales): 3D-Welt, Strichfiguren mit rundem Kopf und dünnen schwarzen Linien, Sonnenlicht mit Schatten, weiße Untertitel Wort für Wort.
+- **Erster Frame (Probe):** `engine-ink/films/king-von/probe3d/frame1.png` (three.js, Quelle `index.html` und `shot.js`). Der Nutzer hat ihn noch nicht freigegeben. Vor dem Bauen des Videos zuerst auf seine Freigabe warten.
+- **Figur King Von:** Kette, Jeans, weißes Unterhemd, Dreads in zwei Farben. **Die beiden Farben sind noch offen** (Probe: Braun und Orange als Platzhalter).
 
-FIGUREN (verbindlich)
-- STAND 16.12.2026 (Bike Lanes): Der Nutzer wollte NUR für Bike Lanes Strichmännchen („erstmal nur für dieses video, die anderen videos sollen weitergehen wie vorher“). Ab dem nächsten Film wieder Blob-Welt wie Vernal (Cast mit `"body":"blob","style":"target"`). Strichfiguren nur, wenn der Nutzer sie wieder ausdrücklich verlangt (dann `crowdStyle:'stick'`, `ink:'#4e3a32'`, Cast ohne body). Wunsch-Songs, die nicht NCS sind (z. B. „Invincible“), nie einbauen; ohne Datei eigenen Beat nach Gefühl bauen.
-- STAND 16.12.2026 (Vernal), VOM NUTZER VORGEGEBEN: (1) Hook-Muster aus zwei Referenz-Shorts: „He [Verb] [Objekt] … and told [Zuhörer], ‚[kühne Behauptung]‘“ → „They all burst out laughing.“ → „You see, back …“ (bei ~6–9 s), danach Erklärung. Erste Sekunde zeigt die Tat schon. Details PLAYBOOK „Hook-Muster“. Skript daran ausrichten, die Behauptung darf dramatisiert sein, in SCRIPT.md als erfunden kennzeichnen. (2) Musik: Hip-Hop-Beat-Gefühl (~96 BPM, Bounce, Sub-Bass, Snare) als eigener Tone.js-Beat (Vorlage engine-ink/films/vernal/audio/score_tone.js, ohne matchering). Geschützte Songs, die der Nutzer schickt, nie einbauen, nur Tempo/Gefühl messen (librosa) und eigenen Beat bauen.
-- STAND 15.12.2026 (Chicago): Der Nutzer hat ein Zielbild der Figur vorgegeben (türkiser Blob mit Blätter-Büschel, gelbem Schal mit Fransen, dicker schwarzer Kontur, großen runden Augen, kräftigen schrägen Brauen) und verlangt: ALLE Figuren 1:1 in diesem Aussehen, als 2D-Figuren. Umgesetzt und getestet: Cast `"body":"blob","style":"target"` (src/blob.js, Werte legs .62, blobW .92, blobH .92), Komparsen als 2D-Billboards im selben Stil (`crowd(...,{flat:true})` in src/world.js), Look „toy“ für die Welt (src/world.js, Presets toy-day/toy-interior). Der 3D-Toon-Blob (src/toon.js) ist NICHT mehr der Standard. Neue Figuren immer im Stil "target" bauen; weiter verbessern statt neu bauen (offen: sitzende Figur hinter Stuhl in s20, Pfeife bei Pullman kaum sichtbar).
-- Blob-Figuren laut Blob-SPEC (body "blob"). Hauptfigur: türkiser Blob #2fb5a6 mit gelbem Schal, in jedem Video gleich, ab dem ersten Bild zu sehen.
-- Nebenfiguren: eigene Farbe und je ein festes Requisit, höchstens 3 bis 4 benannte Figuren pro Short. Nur eigene Figuren.
-- NEUES FIGUREN-DESIGN (Pflicht): Hauptfigur und alle Blobs nach `styles/blob-world/hero_target.jpg` umbauen (SPEC-Abschnitt „Zielbild Hauptfigur“): flache 2D-Figuren, schlankere Eiform statt „fett“, dünnere Kontur, große Augen mit schrägen Brauen, Schal mit hängendem Ende. Zuerst 3 Testbilder neben dem Zielbild zeigen.
-- blender-shorts-Kit (REPOS.md, getestet): Die ZIP liegt privat in meinem Google Drive ("blender-shorts.zip", Datei-ID 1xSvITpLesEGNHSohLR92DsJZG5fv5kJ-, sha256 af0a6c84…f7e70f). Hol sie mit dem Google-Drive-Connector (download_file_content mit dieser ID, sonst search_files title contains 'blender-shorts'), prüfe sha256, entpacke sie in einen neuen leeren Ordner unter /home/user/blender-shorts (nicht ins Repo, keine Lizenz) und wende den Linux-Fix aus REPOS.md an. Nur falls Drive nicht verfügbar ist: mich um Upload bitten. Dann ZUERST eine Probe-Szene damit bauen (Linux-Fix aus REPOS.md), unseren Blob einsetzen und gegen den eigenen Engine-Weg messen (ref_look, Renderzeit, Aussehen); den besseren Weg nehmen. Browser-Weg für den ganzen Film, Blender-Licht nur für Schlüsselbilder.
-- FIGUREN AUS DEM ZIELBILD (Pflicht): Die Körper sind Sprites, direkt aus dem Zielbild des Nutzers freigestellt (`tools/make_target_sprites.py`, rembg + Real-ESRGAN ×4, Umfärbung in LAB für Pullman und Komparsen; Ergebnis in engine-ink/sprites/target). Gesicht, Arme und Beine zeichnet die Engine (`style:"target"`, Cast `"sprite":"hero"`, film.json `spriteCrowd`). Der Körper biegt sich beim Gehen, Tanzen (`dance`/`danceT`) und Bücken (`bow`/`bowT`). Farbe am Render gegen das Original messen (Ziel: Körper ≈ [79,170,150]). Keine 3D-Toon-Figuren, solange der Nutzer nichts anderes sagt. Vergleichsbild (Figur neben Zielbild) vor jedem Render prüfen.
-- Komparsen erlaubt: namenlose, vereinfachte Blobs in gedeckten Farben, ohne Requisit, meist von hinten, als Publikum/Menge in Totalen (10–20 Stück).
+## Fakten (verbindlich)
+- Nur belegte Aussagen. Jede Zeile im Skript hat eine Quelle in der Tabelle. Keine Gefängniskleidung, keine Verurteilung, keine erfundenen Szenen.
+- Der Hook darf den Raub nur als Anklage zeigen: „He robbed a man outside an Atlanta hotdog stand. At least, that's what prosecutors said.“ Belegt durch die Sun-Times (13.11.2020): „King Von and Lil Durk were charged with shooting a man outside Atlanta's popular Varsity hotdog stand and stealing $30,000, jewelry and a vehicle.“
+- Zu King Von selbst gibt es keinen Ausgang der Anklage. Das Skript sagt nur, dass er am 6.11.2020 erschossen wurde.
+- Lil Durk: Anklagen im Oktober 2022 fallen gelassen (Fox 5, The Fader).
+- Timothy Leeks (Mordanklage nach King Von): Anklage fallen gelassen (Complex 2023). Das ist kein Freispruch; das gehört in die Beschreibung.
+- NPR war nicht abrufbar (HTTP 503), nicht zitieren.
+- Das Alter 23 und die Schusszahl sind nicht belegt. Nicht verwenden.
+- Beschreibung: Quellenliste plus Satz „Alle Vorwürfe sind Anklagen oder Berichte. Keine Verurteilung.“
 
-NEUER LOOK „SPIELZEUGWELT / FILMISCHE WELT“ (Pflicht ab diesem Video, Grundlage: PLAYBOOK „Stilvergleich mit erfolgreichen Shorts“)
-- Vor Schritt D zuerst die Engine umstellen und am Einzelbild testen: neues Grade-/Look-Preset (Sättigung ca. 1,1 statt .85, Tuschekanten ink 0, keine Körnung, keine S-Kurve, weiche farbige Schatten), Himmel mit Wolken und Horizont (Berge/Baumreihe), Set-Texturen ohne Punkte/Ringe/Striche, stattdessen feine kontrastarme Materialmuster (Holz, Pflaster, Ziegel) und abgerundete Kanten. Alter Tusche-Look bleibt als Option erhalten. HAUPTVORBILD: PLAYBOOK „Referenz How Do You Weigh an Elephant“ (2D-Figuren in einfacher 3D-Welt mit echtem Licht, blauer Himmel, saubere Ziegel/Holz/Stein); zusätzlich PLAYBOOK „Referenz leapy“ und hero_target.jpg: realistisch wirkende Welt (Fels, Holz, Schotter, Himmel mit Sonne und Wolken), warmes Licht, satte Farben; Konturen nur an den Figuren.
-- Komparsen-Generator (Menge aus 10–20 Blobs mit leichtem Wippen) und Deko-Bausatz für bewohnte Orte (Laternenreihen, Bäume, Autos, Fahnen, Stände, Beete, Häuserzeilen bis zum Horizont).
-- Weltaufbau: pro Akt ein Ort mit klarem Mittelpunkt; erst Übersicht von schräg oben, dann nah auf denselben Ort; Requisit im Nahbild groß, Welt dahinter sichtbar. (Die Zahlen über den Köpfen in den Referenz-Shorts gehören zu deren Story und werden NICHT übernommen.)
-- Messung mit `python3 tools/ref_look.py <bilder|mp4>`: kräftig ≥ 25 %, Farbigkeit ≥ 45, Schwarz ≤ 5 % (Bild ohne Untertitel), Kanten 3–7 %. Das alte Ziel „Kanten ~15 %“ gilt NICHT mehr.
-- Erst 3 Testbilder im neuen Look (Hauptfigur, Übersicht mit Komparsen, Nahbild mit Requisit) messen und mir zeigen, dann ohne Rückfrage weiter.
+## Struktur (aus den Vorbildern gelernt)
+1. Hook (0–5 s): Tat zeigen, Satz mit der Quelle.
+2. Refrain: „At least, that's what prosecutors said.“ kommt wieder vor.
+3. Steigerung nur mit belegten Ereignissen.
+4. Wendung: Die Mitte zeigt, dass die Anklage nie zu einem Urteil führte.
+5. Rückbezug am Ende auf den Hook.
 
-REICHWEITE (PLAYBOOK „Kanal-Statistik“): Fast alle Shorts bleiben bei ca. 1.200 Aufrufen stehen, im Schnitt werden nur ca. 25 s gesehen, 36 % wischen weg. Deshalb: Titel und erster Satz als Rätsel statt Auflösung (wie Stace, 3.967 Aufrufe), erstes Bild mit Bewegung und offener Frage, nach etwa 20–25 s eine zweite Wendung, damit die Mitte hält. Gemessen: Stace (bester Short) verliert nur in den ersten 30 s und ist danach fast flach. Die ersten 30 s sind also die wichtigste Stelle des Skripts. Falls ich neue Studio-Zahlen pro Short schicke, zuerst auswerten.
+## Schnitt und Ton
+- Schnittrate: Hook (0–30 s) 15–21 pro Minute, danach 10–16 pro Minute (Regel seit 18.12.2026, PLAYBOOK).
+- **Musik zuletzt:** Erst das Video fertigstellen, dann einen eigenen Beat bauen, der zu Schnitt und Stimme passt. Kein „Invincible“, keine geschützte Musik.
+- Stimme: noch offen. Die Pipeline nutzt ElevenLabs (Stimme UgBBYS2sOqTuMpoF3BR0, eleven_multilingual_v2), nur nach Freigabe des Nutzers.
 
-ANIMATIONS-REGELN (zusätzlich aus Lutacyt, PLAYBOOK: dunkelbraune statt schwarzer Linien, Figuren stehen nie still, Kamera zoomt immer leicht; aus ClaudeAnimationBase/ANIMATION_GUIDE.md, siehe REPOS.md): pro Shot die „Reads“ auflisten (was muss der Zuschauer verstehen, eins nach dem anderen, mit Zeit zum Landen); Ursache und Reaktion nacheinander; Gefühlswechsel mit Vorwegnahme und Take statt hartem Umschalten (Augen und Brauen führen); Arme, Figuren und Komparsen nie synchron; in jedem Bild bewegt sich etwas; das Ende reimt auf den Anfang.
+## Werkzeuge und Lizenzen
+- **Erlaubt (Lizenz geprüft):** ffmpeg-skill, style-short, claude-animation-skills, threejs-game-skills, reverse-video, claude-video, inkworks-skill, blender-skills, claudeanimationbase (alle MIT); librosa (ISC); three.js, Tone.js (MIT); PySceneDetect (BSD-3); Poly Haven und freesound-CC0 für Fremdmaterial.
+- **Nicht verwenden für monetarisierte Videos:** blender-shorts-Kit (keine Lizenz), alle Apps (openproject, chatwoot, cap, voicestudio u. a.), LeetCodeAnimation (keine Lizenz).
+- **Der STALL-Prompt** (Instagram-Reel, zum Kopieren angeboten, kommerzielle Nutzung nicht genannt): nur als Vorbild für Schichten (Modell, Farbe, Material, Licht, Schnee, Wetter, Kamera). Eigenes Skript schreiben, nicht den Text kopieren. In `films/king-von/CREDITS.json` die Quelle eintragen, wenn er genutzt wird.
+- Repo-Urteile: REPOS.md.
 
-ABLAUF (jeder Schritt mit gemessenem Check)
-A. Story: 5 wahre, belegbare Kandidaten „klingt unmöglich, ist aber echt“ mit Mechanismus, der sich Bild für Bild erklären lässt; Prüfung auf ähnliche animierte Shorts; stärkste wählen und begründen. Bereits verwendet: Onoda, Arthur Stace, Ferdinand Cheval, Wilhelm Voigt, Great Seal Bug, Jack the Signalman, Oliver Smoot, Reg Spiers, London Bridge/Lake Havasu, Raising of Chicago, Parcel Post Bank Vernal, Casey Neistat „Bike Lanes“.
-B. Skript: ca. 170 bis 185 Wörter, 8-Beat-Formel, Beat-Tabelle, Quellen, jeder Satz filmbar, Schlusssatz beantwortet den Hook, höchstens 6 bis 8 Sets.
-C. Stimme: ElevenLabs, Stimme UgBBYS2sOqTuMpoF3BR0, Modell eleven_multilingual_v2, genau ein Take. Wortzeiten mit Scribe, Wort für Wort gegen das Skript prüfen (Scribe „busy“: nicht sofort wiederholen, mit send_later später). Dann tools/tighten_short.py (6. Argument idx:Mindestpause für Pointen-Pausen); Film mindestens 61 s.
-D. Engine und Sets: neue Sets/Requisiten nach dem Muster in engine-ink/src/sets/, jedes Teil zuerst am Einzelbild testen. Helle Flächenfarben in Innenräumen, Fülllicht über fillI/fillD/ambI. 3 Testbilder der Hauptfigur selbst prüfen und mir zeigen, danach ohne Rückfrage weiter.
-E. films/<slug>/build_film.py erzeugt film.json (Auto-Aim, Kadrier-Check 0 Warnungen). Dann PFLICHT `python3 tools/shot_preflight.py <slug>` VOR dem Render: alle markierten Shots beheben (dunkel/detailarm/schwarz), Kontaktbogen mit 1 Bild pro Shot selbst prüfen (Verdeckung durch Möbel, Paletten, Geländer sieht der Kadrier-Check nicht).
-F. Render mit 4 Workern (~21 min; Teilbereiche ≤ 200 Bilder pro Worker, sonst OOM, siehe Bike Lanes), "smaa":true. Tonmix (mix.py nach Havasu-Muster): Stimme; CC0-Geräusch von freesound (tools/fs_fetch.py, Zahlen mit führender Null, Treffertitel prüfen) auf jedem sichtbaren Ereignis; Teppiche nur beim ersten Auftritt voll; Tone.js-Partitur für die Abschnitte der neuen Geschichte (Vorlage havasu/audio/score_tone.js, tests/tone_render.mjs), mit matchering angleichen, `MUSIC=tone python3 mix.py`, Musik ca. 8 dB unter der Stimme; loudness.py -I -14 --tp -3 (ohne --overwrite vorher mix.wav löschen); liegt der Rohmix unter −17 LUFS, vorher `ffmpeg -af "aresample=192000,volume=<Δ>dB,alimiter=limit=0.5:level=false,aresample=48000"`, sonst AAC-True-Peak über 0 dBTP (Bike Lanes). Ausnahme: Ich lade einen Song hoch, dann den leise als Hintergrund.
-G. QS: Encode mit bt709-Matrix, `caption.py --mode mux --srt <srt>:eng --overwrite`, dann PFLICHT `python3 tools/qa_short.py <slug> <mp4>`: alle Zeilen OK (check.py 0/0, ref_look-Ziele des neuen Looks, Schwarz < 15 % laut analyze2, Detail-Median ≥ 3 %, keine dunklen 3-s-Abschnitte, Schnitte im Hook (0–30 s) 15–21/min und danach 10–16/min, ≥ 85 % Geräusch-Einsätze, leisestes Geräusch > −25 dB, Ton-Korrelation > 0,99 mit richtiger Zeitstempel-Reihenfolge). WARN begründen. Dazu Kontaktbogen alle 0,5 s selbst ansehen. Nur Fehlerhaftes neu rendern, danach qa_short.py erneut.
-H. Abgabe: 1080p-MP4 mit Untertitelspur, Vorschau, Kontaktbogen, SRT, QA.md, Upload-Paket (Titel, Beschreibung mit Quellen und Hashtags, Tags, Thumbnail-Prompt für ChatGPT, Upload-Zeit, ElevenLabs-Hinweis zur kommerziellen Nutzung). Titel, Beschreibung und Tags direkt im Chat zum Einfügen.
+## Ablauf
+1. Probe prüfen und dem Nutzer zeigen. Freigabe abwarten.
+2. Nach Freigabe: Szenen (Hotdog-Stand, Straße, Gerichtssaal, Schlussbild) als Strichmännchen in der 3D-Welt bauen, Frame für Frame prüfen.
+3. Untertitel Wort für Wort, Einblendungen „LAUT ANKLAGE“, „Anklage: Mordversuch“, „6. November 2020“, „No verdict“.
+4. Render, `tools/qa_short.py`, Schnittrate prüfen.
+5. Danach Beat bauen, abgestimmt auf die fertige Spur.
+6. Upload-Paket: Titel, Beschreibung mit Quellen, Hashtags, Tags.
 
-REPOS (Urteile und Messwerte: REPOS.md und PLAYBOOK „Repo-Tests“; jede Übernahme messen)
-Zu Beginn mit list_repos alle Repos von arkanbahdo0-coder ansehen. Steht ein Repo NICHT in REPOS.md (neu geforkt), kurz prüfen (README, Lizenz, Probelauf) und Urteil in REPOS.md eintragen; was die Videos messbar besser macht, sofort nutzen.
-- Pflicht im Ablauf:
-  - ffmpeg-skill (https://github.com/arkanbahdo0-coder/ffmpeg-skill): check.py, loudness.py, caption.py.
-  - style-short (https://github.com/arkanbahdo0-coder/style-short): detail.py, look.py (in tools/qa_short.py).
-  - tools/ref_look.py (Farbe/Look gegen Referenzen), tools/shot_preflight.py, tools/qa_short.py, tools/polyhaven.py (CC0-Texturen/HDRIs/Modelle, schreibt CREDITS.json).
-  - librosa, PySceneDetect, matchering, Tone.js, pmndrs/postprocessing (SMAA), three.js 0.187 (https://github.com/mrdoob/three.js) inkl. Sky.js, BokehPass, GLTFLoader+MeshoptDecoder (getestet in engine-ink/tests/hybrid/).
-  - Blender 5.2 + EL4CTEO/blender-skills (https://github.com/EL4CTEO/blender-skills): Welt bauen und Licht backen (terrain, scene_mood, scatter, bake_maps, export_asset --preset web, render_batch). Weg: Blender baut + backt → GLB + Textur → three.js mit 2D-Blobs, Himmel, Tiefenunschärfe.
-  - ClaudeAnimationBase (https://github.com/arkanbahdo0-coder/claudeanimationbase, Original JohnHeibel): ANIMATION_GUIDE.md als Regelwerk (Reads, Takes, kein Zwilling); Figur Clawd und Aquarell-Engine NICHT verwenden.
-- Bei Bedarf:
-  - hyperframes (https://github.com/arkanbahdo0-coder/hyperframes) über tools/hf_overlay/overlay.sh für 2D-Overlays.
-  - Rapier (/home/user/rapier, deterministisch getestet) für vorberechnete Physik (fallen, rollen, stapeln).
-  - blender-skills arjun988 (https://github.com/arkanbahdo0-coder/blender-skills): Checklisten reference-image-match, lighting, set-dressing, cartoon-style.
-  - claude-animation-skills, threejs-game-skills, reverse-video (nur für hochgeladene Referenz-Shorts), claude-video (/watch), inkworks-skill (alter Tusche-Look).
-  - Poly Haven (CC0, über tools/polyhaven.py), freesound (Geräusche, tools/fs_fetch.py), weitere CC0/CC-BY-Quellen nach Freigabe-Regel.
-- Nur gelesen/Referenz: mcp-for-blender (https://github.com/arkanbahdo0-coder/mcp-for-blender; GPL-3, Telemetrie, für Headless überflüssig).
-- Nicht verwenden (gemessen schlechter oder unpassend): pixelfx, vanta-Nebel-Overlay, N8AO, pedalboard-Schalter, three-good-godrays, Theatre.js, context-mode (Node 24 nötig), basic-memory (AGPL), claude-memory-compiler, three-scope-map-skill (Lizenz); restliche Forks laut REPOS.md ohne Bezug.
-- Grenzen: YouTube-Downloads aus der Cloud sind blockiert (429/403) – Referenz-Shorts als Datei hochladen lassen; oEmbed und i.ytimg.com-Vorschaubilder gehen.
+## Offene Entscheidungen des Nutzers
+- Farben der Dreads.
+- Stimme (ElevenLabs-Voice oder anderer Sprecher).
+- Freigabe des Frames vor dem Bauen des Videos.
 
-BESSER ALS HAVASU (offene Schwächen aus QA.md und PLAYBOOK)
-- Kein Shot unter Luma 0,3 oder 2 % Kanten (Havasu: s10 Kai im Nebel 0,26, s15 Betonkern-Nahaufnahme 1,7 %, s20 blaue Stunde 0,29).
-- Eröffnungs-/Bühnen-Shots ohne schwarze untere Bildhälfte (Fahrbahn im Schatten: Tageslicht oder Kamera höher).
-- Kein Hintergrund aus runden Klecksen (Dschungelhügel im Kanal-Set), keine rissartigen Pinsellinien auf Wänden.
-- Weiche Geräusche (Pinsel, Marker, Papier) unter der Stimme hörbar halten (> −22 dB relativ).
-- Weiter: Schnittrate gestaffelt (Regel seit 18.12.2026): Hook 0–30 s 15–21 Schnitte/min, danach 10–16/min; in der Mitte Kamerafahrt und Bewegung in der Einstellung statt Schnitt. Halbtotalen in dekorierten Sets, Requisiten im Raum, Laufbeine in einer Halbtotale, liegende/getragene Figuren nicht in Längsansicht, Hook-Bild mit Set und Figur.
-
-FESTE REGELN
-- „getestet“ und „nur Theorie“ trennen; nie „perfekt“ behaupten, Schwächen ehrlich nennen; eigene Fehldeutungen offen korrigieren.
-- Keine KI-Offenlegung, kein Call to Action. Nie selbst bei YouTube oder TikTok hochladen. Meine E-Mail nie an externe Dienste.
-- FREIGABE (Nutzer, 14.12.2026): Alle Hilfsmittel sind erlaubt – fremde Geräusche, Musik, 3D-Modelle, Texturen, HDRIs, Bibliotheken –, und Claude darf jede Arbeitsregel ändern, solange die Videos messbar besser werden. Jede Regeländerung im PLAYBOOK mit Grund und Messung festhalten.
-- Grenzen, die trotzdem gelten, weil sie Monetarisierung und Kanal schützen: nur Material, dessen Lizenz kommerzielle Nutzung auf YouTube erlaubt (CC0 bevorzugt: Poly Haven, ambientCG, Kenney, freesound-CC0; CC-BY nur mit Nennung in der Beschreibung); keine urheberrechtlich geschützte Musik oder Ausschnitte (Content-ID-Ansprüche nehmen die Einnahmen); pro Film eine Datei films/<slug>/CREDITS.json mit Quelle, Lizenz und Link jedes fremden Teils.
-- Hauptfigur und benannte Figuren bleiben eigene Entwürfe (Wiedererkennung des Kanals, Zielbild hero_target.jpg); fremde oder generierte Modelle nur für Requisiten, Gebäude, Landschaft, Fahrzeuge, Komparsen-Zubehör. Keine echten Marken und Logos sichtbar; nichts aus Referenz-Shorts kopieren. Skript und Texte bleiben eigene.
-- Keine Render-Frames, keine Dateien über 100 MB im Repo, main nicht anfassen.
-- PLAYBOOK, REPOS.md und CHAT-SUMMARY um neue Erkenntnisse ergänzen; am Ende diesen Prompt (NEXT-CHAT-PROMPT.md) auf den neuen Stand bringen.
-- Wenn ich Zielvideos hochlade, zuerst analysieren (PLAYBOOK Schritt 0, dazu PySceneDetect und reverse-video ohne torch); TikTok-Outro ignorieren.
-- ElevenLabs-Tarif: Hinweis zur kommerziellen Nutzung im Upload-Paket.
+## Feste Regeln
+- Commit und Push auf den aktuellen Branch, wenn Änderungen fertig sind.
+- Nichts als „getestet“ melden, was nicht getestet wurde.
+- Videos, die der Nutzer hochlädt, immer vollständig ansehen und die Tonspur komplett transkribieren, auch die Bilder über die ganze Länge.
+- Keine Modellbezeichnung in Commits oder Repos.
