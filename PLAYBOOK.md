@@ -582,3 +582,10 @@ Für uns: Konturfarbe der Blobs dunkelbraun (z. B. #2b1d16) statt Schwarz testen
 | „Jack the Signalman“ (`engine-ink/films/jack`, Branch `projekt-jack`) | Short 67,5 s, Blob-Welt | erster Blob-Film. Sets rail, cabin, market, office |
 | „The Hotel That Climbed Out of the Mud“ (`engine-ink/films/chicago`, Branch `projekt-chicago`) | Short 65,7 s, Look „Spielzeugwelt“ | erster Film mit 2D-Figuren im Zielbild-Stil (Toon-Blob verworfen); Sets chicago, tremont |
 | „Bike Lanes“ (`engine-ink/films/bikelanes`, Branch `projekt-bikelanes`) | Short 64,4 s, Spielzeugwelt mit Strichfiguren (einmalig) | fertig 16.12.; Sets avenue, loft, press (`src/sets/nyc.js`), Fahrrad `src/bike.js` |
+
+## Regeländerung 18.12.2026: Schnittrate gestaffelt
+- **Regel:** Im Hook (0–30 s) 15–21 Schnitte/min, danach 10–16 Schnitte/min. Die Mitte bekommt Bewegung in der Einstellung (Kamerafahrt, Zoom, Figur bewegt sich) statt eines Schnitts.
+- **Grund (Messung, PySceneDetect `detect-adaptive`, Schwelle wie in tools/qa_short.py):** Drei Referenz-Shorts des Nutzers (Tinker & Boss 63,5 s, ZooBow 67,8 s, Gus Tales 47,8 s) liegen bei 10,4 / 11,5 / 16,3 Schnitten/min (Schwelle 0,2; bei 0,3 zählt man 2 / 4 / 13). Gus Tales im Hook 18/min, danach 13,5/min. Unsere eigenen Shorts lagen bei 15,8 (Havasu), 19,1 (Vernal), 21,4 (Bike Lanes), 22,8 (Chicago) über das ganze Video.
+- **Einschränkung:** Nur drei Vergleichsvideos, davon einer mit Schnittrate über 15. Die Regel ist eine begründete Arbeitsannahme und wird am nächsten Short gemessen. Ergibt die Messung nichts, wird sie zurückgenommen.
+- **Umgesetzt:** `tools/qa_short.py` misst jetzt getrennt Hook (0–30 s) und Rest aus den Schnittzeiten der PySceneDetect-CSV (`Start Time (seconds)`); getestet an Gus Tales: Hook 18,0/min, Rest 13,5/min. NEXT-CHAT-PROMPT.md, Punkt G und die Liste der Regeln, angepasst.
+- **Nicht getestet:** Die volle `qa_short.py`-Prüfung braucht ein fertiges Short mit `film.json` und `ffmpeg-skill` unter `/home/user/ffmpeg-skill`; das gab es in dieser Session nicht.

@@ -52,10 +52,27 @@ weak = [f"{p['shot']}({'L%.2f' % p['luma'] if p['luma'] < .3 else ''}{' K%.1f' %
 R['shots'] = per; verdict('schwache Shots (Luma < 0,3 / Kanten < 2 %)', None if weak else True, ', '.join(weak) or 'keine', 'keine')
 # 3 Schnitte
 sd = f'/tmp/qa_sd_{slug}'; run(['rm', '-rf', sd]); run(['scenedetect', '-i', mp4, '-o', sd, 'detect-adaptive', 'list-scenes', '-q'])
-csv = glob.glob(f'{sd}/*.csv'); n = max(0, sum(1 for _ in open(csv[0])) - 3) if csv else -1
-cpm = n / dur * 60; planned = (len(film['shots']) - 1) / dur * 60
-R['cuts'] = dict(detected=n, per_min=round(cpm, 1), planned_per_min=round(planned, 1))
-verdict('Schnitte/min (PySceneDetect)', 15 <= cpm <= 21, f'{cpm:.1f} (geplant {planned:.1f})', '15–21 (Spiers ~28)')
+csv_files = glob.glob(f'{sd}/*.csv')
+# Schnittzeiten aus der PySceneDetect-CSV (Spalte „Start Time (seconds)“), erster Start ist kein Schnitt
+import csv as _csv
+starts = []
+if csv_files:
+    rows = list(_csv.reader(open(csv_files[0])))
+    h = next(i for i, r in enumerate(rows) if r and r[0].strip() == 'Scene Number')
+    col = rows[h].index('Start Time (seconds)')
+    starts = [float(r[col]) for r in rows[h + 1:] if r and r[0].strip().isdigit()]
+cuts = [t for t in starts[1:]]
+n = len(cuts) if csv_files else -1
+# Regel seit 18.12.2026: Hook (0–30 s) 15–21 Schnitte/min, danach 10–16 Schnitte/min
+hook_n = sum(1 for t in cuts if t < 30); rest_n = n - hook_n
+hook_len = min(30.0, dur); rest_len = max(dur - 30.0, 1e-6)
+hook_cpm = hook_n / hook_len * 60 if hook_len > 0 else 0.0
+rest_cpm = rest_n / rest_len * 60 if dur > 30 else 0.0
+cpm = n / dur * 60 if dur > 0 else 0.0; planned = (len(film['shots']) - 1) / dur * 60
+R['cuts'] = dict(detected=n, per_min=round(cpm, 1), planned_per_min=round(planned, 1),
+                 hook_per_min=round(hook_cpm, 1), rest_per_min=round(rest_cpm, 1), hook_s=30)
+verdict('Schnitte/min Hook 0–30 s (PySceneDetect)', 15 <= hook_cpm <= 21, f'{hook_cpm:.1f} ({hook_n} Schnitte)', '15–21')
+verdict('Schnitte/min ab 30 s (PySceneDetect)', 10 <= rest_cpm <= 16 or dur <= 30, f'{rest_cpm:.1f} ({rest_n} Schnitte; gesamt {cpm:.1f}, geplant {planned:.1f})', '10–16')
 # 4 Ton
 try:
     import librosa
