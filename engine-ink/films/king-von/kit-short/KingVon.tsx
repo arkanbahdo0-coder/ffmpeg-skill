@@ -29,7 +29,7 @@ const Inner: React.FC<{ hour: Hour; skeleton: boolean }> = ({ hour, skeleton }) 
   const F = useCurrentFrame();
   const { camera, scene, gl, advance, invalidate } = useThree(), cam = camera as THREE.PerspectiveCamera;
   const W = useMemo(() => mountWorld(scene, gl), [scene, gl]);
-  const meshes = useMemo(() => HAIR.map(() => dreadMesh(13 * 13)), []);
+  const meshes = useMemo(() => HAIR.map(() => [dreadMesh(16 * 11), dreadMesh(3 * 11, true)]), []);
   const [handle] = useState(() => delayRender("skies and textures"));
   useEffect(() => { (async () => { try { await W.load(); } catch (e) { console.error(e); }
     advance(performance.now()); requestAnimationFrame(() => { advance(performance.now()); continueRender(handle); }); })(); }, [W, handle, advance]);
@@ -46,10 +46,10 @@ const Inner: React.FC<{ hour: Hour; skeleton: boolean }> = ({ hour, skeleton }) 
     gs.forEach((g) => W.chars.add(g));
     // the bundle sits in King Von's right hand (hand ball centre + a little forward), turned with his body
     const p = vonPose(F), b = bundle(); b.position.set(p.handR[0], p.handR[1] + 0.12, p.handR[2]); b.rotation.set(0, p.turn + 0.4, 0.25); b.scale.setScalar(1 / D_SCALE); W.chars.add(b); // bundle is in metres, the group in D
-    HAIR.forEach((h, i) => { placeDreads(meshes[i], dreads(h.pose, F, env.cam, h.st)); W.chars.add(meshes[i]); });
+    HAIR.forEach((h, i) => { const all = dreads(h.pose, F, env.cam, h.st); placeDreads(meshes[i][0], all.filter((b) => !b.front)); placeDreads(meshes[i][1], all.filter((b) => b.front)); W.chars.add(...meshes[i]); });
     W.siteLight(W.chars, e);
     invalidate();
-    return () => { gs.forEach((g) => { W.chars.remove(g); disposeCharacter(g); }); W.chars.remove(b); meshes.forEach((m) => W.chars.remove(m)); };
+    return () => { gs.forEach((g) => { W.chars.remove(g); disposeCharacter(g); }); W.chars.remove(b); meshes.flat().forEach((m) => W.chars.remove(m)); };
   });
   return null;
 };
