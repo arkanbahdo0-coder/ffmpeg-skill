@@ -24,11 +24,31 @@ Beim Start prüfen und in einem Satz melden: Plugins context-mode, caveman, pony
 9. **QS:** `checks.ts` des Kits PASS, `tools/qa_short.py`, check.py 0 Fehler/0 Warnungen, −14 LUFS, ≤ −1 dBTP. Bekannt: PySceneDetect zählt Einblendungen als Schnitte, die Länge-Regel ≥ 61 s ist alt (Länge folgt dem Skript). Mir das Video zeigen.
 10. **Upload-Paket** `UPLOAD.md`: Titel (+ Alternative), Beschreibung mit Quellenliste, bei Vorwürfen der Satz „All allegations are charges or reports. No conviction.“, Hashtags, Tags.
 
+## Test im nächsten Video: KI-Hintergründe (Nutzer-Entscheidung 18.12.2026)
+- Gefällt es dem Nutzer, bleibt es so; sonst zurück zu rein selbst gebauten Sets.
+- **Ablauf:** Du schreibst pro Set einen englischen Bildprompt. Der Nutzer erzeugt das Bild selbst in ChatGPT und lädt es hier hoch. Du erzeugst keine Bilder selbst.
+- **Jeder Prompt enthält:** Hochformat 9:16; Stil „hand-painted cartoon background, thick dark ink outlines, rich saturated colors, warm key light with glowing light sources, warm/cool contrast, detailed textures and patterns“; Kamerahöhe und Blickrichtung passend zum Shot; Ort und Tageszeit; 5–8 Requisiten, die die Geschichte erzählen; **keine Personen, keine Figuren, kein Text, keine Logos, keine Marken**; freie Bodenfläche dort, wo die 3D-Figuren stehen (Bildmitte unten).
+- Prompts in eine Datei `films/<thema>/BG_PROMPTS.md` schreiben und mir zusätzlich im Chat zum Kopieren geben, je Set ein Codeblock.
+- **Einbau:** Bild als Hintergrundplatte hinter die 3D-Figuren und die nahen Requisiten; Horizont und Perspektive der Kamera an das Bild anpassen; Licht der Figuren (Richtung, Farbe) an das Bild angleichen; Bodenschatten der Figuren behalten. Figuren bleiben selbst gebaut.
+- In `CREDITS.json` je Bild eintragen: „AI-generated background (ChatGPT), prompt in BG_PROMPTS.md“. Keine echten Personen fotorealistisch.
+
+## Lehren aus King Von (Vergleich mit Profi-Shorts, 18.12.2026)
+1. Jede Hauptfigur tut in jedem Shot etwas mit den Händen (Requisit greifen, zeigen, tragen); nie nur dastehen.
+2. Große, klare Mimik: Augenbrauen, Mundform, Gefühl sofort lesbar.
+3. Kleidung mit Details und Tuschelinien: Nähte, Knöpfe, Taschen, Falten, Muster, Glanzlicht; keine glatten Farbflächen.
+4. Bild voll: keine leeren Flächen (kein leerer Boden im unteren Drittel); Muster auf Boden und Wänden.
+5. Requisiten erzählen die Geschichte (Uhr, Kalender, Schild, Dokument), nicht nur der Text.
+6. Licht: warmes Hauptlicht, sichtbare leuchtende Quellen, Glanzlichter, warm/kalt-Kontrast; nicht flach und blass.
+7. Satte Gegenfarben statt gedämpfter Töne.
+8. Drei Ebenen: etwas im Vordergrund, Figur in der Mitte, Tiefe dahinter; Figur groß, gern angeschnitten; Untertitel nicht über dem Gesicht.
+9. Nebenfiguren mit klarem Kostüm, Gesicht und Haltung; keine dunklen Klumpen.
+10. Haare als geschlossene Form mit Strähnen-Linien, nicht als Perlenketten.
+
 ## Fakten (verbindlich)
 Nur belegte Aussagen. Keine Verurteilung behaupten, die es nicht gibt; Anklage ≠ Schuld, fallen gelassen ≠ Freispruch. Nicht abrufbare Quellen nicht zitieren. Keine erfundenen Szenen, keine Gefängniskleidung ohne Beleg.
 
 ## Werkzeuge und Lizenzen
-Erlaubt: ffmpeg-skill, style-short, claude-animation-skills, threejs-game-skills (MIT); sfx-kit (CC0); librosa (ISC); three.js, Tone.js (MIT); PySceneDetect (BSD-3); Poly Haven, freesound-CC0 (in CREDITS.json). Nicht: blender-shorts-Kit (keine Lizenz), KI-Bild-/Videogeneratoren, App-Repos. Urteile: REPOS.md.
+Erlaubt: ffmpeg-skill, style-short, claude-animation-skills, threejs-game-skills (MIT); sfx-kit (CC0); librosa (ISC); three.js, Tone.js (MIT); PySceneDetect (BSD-3); Poly Haven, freesound-CC0 (in CREDITS.json). Nicht: blender-shorts-Kit (keine Lizenz), KI-Videogeneratoren, KI-Figuren, App-Repos. KI-Hintergründe nur im Test oben. Urteile: REPOS.md.
 
 ## Vorlagen
 - **Bike Lanes** (`engine-ink/films/bikelanes/`, 16.12.2026): Motor und Look für den neuen Short.
