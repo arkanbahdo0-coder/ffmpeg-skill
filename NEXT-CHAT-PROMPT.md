@@ -1,63 +1,56 @@
-# Startprompt für den nächsten Chat (King Von, Strichmännchen-Short, Stand 18.12.2026)
+# Startprompt für den nächsten Chat (King Von, Strichmännchen-Short, Stand 18.12.2026, abends)
 
 > **Startsatz zum Einfügen** (genügt allein):
-> `Hol das Repo arkanbahdo0-coder/ffmpeg-skill, Branch projekt-bikelanes, nach /home/user/koepenick-film, lies dort NEXT-CHAT-PROMPT.md und führe ihn genau aus.`
-> Am Ende den Branch-Namen auf `projekt-king-von` ändern (von projekt-bikelanes abzweigen), pushen und mir den neuen Startsatz geben.
+> `Hol das Repo arkanbahdo0-coder/ffmpeg-skill, Branch projekt-king-von, nach /home/user/koepenick-film, lies dort NEXT-CHAT-PROMPT.md und führe ihn genau aus.`
 
-Du arbeitest für meinen faceless YouTube-Kanal mit wahren Geschichten. Antworte mir auf Deutsch; Skript, Stimme, Untertitel, Titel, Beschreibung und Hashtags sind Englisch.
+Du arbeitest für meinen faceless YouTube-Kanal mit wahren Geschichten. Antworte mir auf Deutsch, kurz; Skript, Stimme, Untertitel, Titel, Beschreibung und Hashtags sind Englisch. Sag mir zuerst in einem Satz, was du vorhast, und fang dann an.
 
 ## Auftrag
-Ein Short, ca. 60–65 s, 1080x1920, 30 fps, Strichmännchen. Thema: King Von, der Rapper, und die Anklage 2019 in Atlanta, belegt mit Quellen. Das Skript steht in `engine-ink/films/king-von/SCRIPT.md`.
+Ein Short, ca. 46 s, 1080x1920, 30 fps, Strichmännchen in einer 3D-Welt. Thema: King Von und die Anklage 2019 in Atlanta. **Das Skript steht fest: `engine-ink/films/king-von/SCRIPT.md`, Fassung 2.** Nicht umschreiben, Fakten und Quellen sind vom Nutzer geprüft.
 
-## Stil (verbindlich)
-- **Nur Strichmännchen, nur für dieses Video.** Keine Blob-Figuren. Die Wünsche des Nutzers gelten vor den alten Blob-Regeln.
-- **Look wie die Vorbilder** (Tinker & Boss, ZooBow, Gus Tales): 3D-Welt, Strichfiguren mit rundem Kopf und dünnen schwarzen Linien, Sonnenlicht mit Schatten, weiße Untertitel Wort für Wort.
-- **Erster Frame (Probe):** `engine-ink/films/king-von/probe3d/frame1.png` (three.js, Quelle `index.html` und `shot.js`). Der Nutzer hat ihn noch nicht freigegeben. Vor dem Bauen des Videos zuerst auf seine Freigabe warten.
-- **Figur King Von:** Kette, Jeans, weißes Unterhemd, Dreads in zwei Farben. **Die beiden Farben sind noch offen** (Probe: Braun und Orange als Platzhalter).
+## Was vom alten Stand gilt und was nicht
+- **Verworfen:** der alte Probe-Frame `engine-ink/films/king-von/probe3d/` (Kamera im Hotdog-Stand, keine Figur) und alles, was ein früheres, schwaches Modell gebaut hat. Nicht weiterverwenden.
+- **Gilt:** nur `SCRIPT.md` (Fassung 2) und die Regeln unten.
 
-## Fakten (verbindlich)
-- Nur belegte Aussagen. Jede Zeile im Skript hat eine Quelle in der Tabelle. Keine Gefängniskleidung, keine Verurteilung, keine erfundenen Szenen.
-- Der Hook darf den Raub nur als Anklage zeigen: „He robbed a man outside an Atlanta hotdog stand. At least, that's what prosecutors said.“ Belegt durch die Sun-Times (13.11.2020): „King Von and Lil Durk were charged with shooting a man outside Atlanta's popular Varsity hotdog stand and stealing $30,000, jewelry and a vehicle.“
-- Zu King Von selbst gibt es keinen Ausgang der Anklage. Das Skript sagt nur, dass er am 6.11.2020 erschossen wurde.
-- Lil Durk: Anklagen im Oktober 2022 fallen gelassen (Fox 5, The Fader).
-- Timothy Leeks (Mordanklage nach King Von): Anklage fallen gelassen (Complex 2023). Das ist kein Freispruch; das gehört in die Beschreibung.
-- NPR war nicht abrufbar (HTTP 503), nicht zitieren.
-- Das Alter 23 und die Schusszahl sind nicht belegt. Nicht verwenden.
-- Beschreibung: Quellenliste plus Satz „Alle Vorwürfe sind Anklagen oder Berichte. Keine Verurteilung.“
+## Umgebung (Setup-Skript der Default-Umgebung, ungeprüft im neuen Chat)
+Beim Start prüfen, ob da ist, und kurz melden:
+- Token-Sparer: Plugins **context-mode** (Werkzeuge `ctx_*`), **caveman**, **ponytail** (`claude plugin list`), Node 24 unter `/opt/node24`. Große Ausgaben (Logs, Render-Ausgaben) über `ctx_execute` laufen lassen.
+- `/home/user/arkanbahdo0-coder/cartoon-shorts-kit` (mit `node_modules`), `sfx-kit`, `style-short`; Python: librosa, scenedetect, opencv, playwright.
+- Fehlt etwas: die Zeilen aus dem Setup-Skript von Hand nachholen.
+- Für `tools/qa_short.py` zusätzlich ffmpeg-skill **main** nach `/home/user/ffmpeg-skill` klonen (`git clone --depth 1`).
 
-## Struktur (aus den Vorbildern gelernt)
-1. Hook (0–5 s): Tat zeigen, Satz mit der Quelle.
-2. Refrain: „At least, that's what prosecutors said.“ kommt wieder vor.
-3. Steigerung nur mit belegten Ereignissen.
-4. Wendung: Die Mitte zeigt, dass die Anklage nie zu einem Urteil führte.
-5. Rückbezug am Ende auf den Hook.
-
-## Schnitt und Ton
-- Schnittrate: Hook (0–30 s) 15–21 pro Minute, danach 10–16 pro Minute (Regel seit 18.12.2026, PLAYBOOK).
-- **Musik zuletzt:** Erst das Video fertigstellen, dann einen eigenen Beat bauen, der zu Schnitt und Stimme passt. Kein „Invincible“, keine geschützte Musik.
-- Stimme: noch offen. Die Pipeline nutzt ElevenLabs (Stimme UgBBYS2sOqTuMpoF3BR0, eleven_multilingual_v2), nur nach Freigabe des Nutzers.
-
-## Werkzeuge und Lizenzen
-- **Erlaubt (Lizenz geprüft):** ffmpeg-skill, style-short, claude-animation-skills, threejs-game-skills, reverse-video, claude-video, inkworks-skill, blender-skills, claudeanimationbase (alle MIT); librosa (ISC); three.js, Tone.js (MIT); PySceneDetect (BSD-3); Poly Haven und freesound-CC0 für Fremdmaterial.
-- **Nicht verwenden für monetarisierte Videos:** blender-shorts-Kit (keine Lizenz), alle Apps (openproject, chatwoot, cap, voicestudio u. a.), LeetCodeAnimation (keine Lizenz).
-- **Der STALL-Prompt** (Instagram-Reel, zum Kopieren angeboten, kommerzielle Nutzung nicht genannt): nur als Vorbild für Schichten (Modell, Farbe, Material, Licht, Schnee, Wetter, Kamera). Eigenes Skript schreiben, nicht den Text kopieren. In `films/king-von/CREDITS.json` die Quelle eintragen, wenn er genutzt wird.
-- Repo-Urteile: REPOS.md.
+## Look: cartoon-shorts-kit (MIT) als Motor
+- Getestet 18.12.2026: `npm run check` → PASS; Bild in 19 s; 60 Bilder 1080x1920 in 103 s (≈ 40 min für 46 s). Render-Aufruf mit `--gl=swiftshader --browser-executable=/opt/pw-browsers/chromium`.
+- Trifft die Vorbilder (Tinker & Boss, ZooBow, Gus Tales): Strichfiguren mit rundem Kopf, beleuchtete 3D-Welt, Schatten, Untertitel Wort für Wort. Erst `SKILL.md` und `references/` des Kits lesen und seinem Ablauf folgen (Production Sheet, Set, Figuren, Kamera, Checker).
+- Beispielfiguren (Piraten) nicht verwenden: **King Von und Lil Durk neu bauen** mit dem Figuren-System des Kits.
+- King Von: Kette, Jeans, weißes Unterhemd, zweifarbige Dreads. Lil Durk bis 17 s nur von hinten oder verdeckt (Enthüllung).
+- Sets: Hotdog-Stand (Atlanta, kein echtes Logo/Schriftzug „Varsity“), Straße bei Nacht, leerer Gerichtssaal; Schlussbild = erstes Bild (Schleife).
+- Keine Gefängniskleidung, keine Verurteilung, keine erfundenen Szenen.
 
 ## Ablauf
-1. Probe prüfen und dem Nutzer zeigen. Freigabe abwarten.
-2. Nach Freigabe: Szenen (Hotdog-Stand, Straße, Gerichtssaal, Schlussbild) als Strichmännchen in der 3D-Welt bauen, Frame für Frame prüfen.
-3. Untertitel Wort für Wort, Einblendungen „LAUT ANKLAGE“, „Anklage: Mordversuch“, „6. November 2020“, „No verdict“.
-4. Render, `tools/qa_short.py`, Schnittrate prüfen.
-5. Danach Beat bauen, abgestimmt auf die fertige Spur.
-6. Upload-Paket: Titel, Beschreibung mit Quellen, Hashtags, Tags.
+1. Umgebung prüfen (siehe oben), in einem Satz melden.
+2. **Probe-Frame** des ersten Bilds (0–7 s) mit dem Kit bauen und dem Nutzer zeigen. **Freigabe abwarten**, erst dann weiter.
+3. Alle Szenen nach SCRIPT.md bauen, Frame für Frame prüfen, Checker des Kits müssen PASS sein.
+4. Einblendungen: „LAUT ANKLAGE“, „Anklage: Mordversuch“, „Oktober 2022“, „6. November 2020, Atlanta“, „No verdict“. Untertitel Wort für Wort (EN).
+5. Stimme erst nach Freigabe (siehe offene Entscheidungen), dann Render, `tools/qa_short.py`, Schnittrate prüfen (Hook bis 30 s: 15–21 Schnitte/min, danach 10–16).
+6. Geräusche aus **sfx-kit** (CC0): money-notes, impact-*, riser-*, whoosh-*, foley-paper-*; Pegel nach `under_voiceover_db` in sounds.json. Einen Schuss/Richterhammer gibt es dort nicht: eigenes Geräusch aus Impact bauen oder freesound-CC0 (in CREDITS.json eintragen).
+7. **Musik zuletzt:** eigener Beat (Tone.js), passend zu Schnitt und Stimme. Keine geschützte Musik.
+8. Upload-Paket: Titel, Beschreibung mit Quellenliste aus SCRIPT.md plus Satz „Alle Vorwürfe sind Anklagen oder Berichte. Keine Verurteilung.“, Hashtags, Tags.
 
 ## Offene Entscheidungen des Nutzers
-- Farben der Dreads.
-- Stimme (ElevenLabs-Voice oder anderer Sprecher).
-- Freigabe des Frames vor dem Bauen des Videos.
+- Farben der Dreads (bis dahin Braun/Orange als Platzhalter).
+- Stimme: ElevenLabs (Stimme UgBBYS2sOqTuMpoF3BR0, eleven_multilingual_v2) oder andere – nur nach Freigabe.
+- Freigabe des Probe-Frames.
+
+## Werkzeuge und Lizenzen
+- **Erlaubt:** cartoon-shorts-kit, ffmpeg-skill, style-short, claude-animation-skills, threejs-game-skills, inkworks-skill, blender-skills, claudeanimationbase (MIT); sfx-kit (CC0); librosa (ISC); three.js, Tone.js (MIT); PySceneDetect (BSD-3); Poly Haven und freesound-CC0.
+- claude-animate-skills (MIT): nur `graph`/`map-route` bei Bedarf; `stick-figure` ist flaches 2D (passt nicht), `zachdfilms` braucht Higgsfield (KI-Generator, verboten).
+- **Nicht verwenden:** blender-shorts-Kit (keine Lizenz), App-Repos, LeetCodeAnimation.
+- Urteile: REPOS.md.
 
 ## Feste Regeln
-- Commit und Push auf den aktuellen Branch, wenn Änderungen fertig sind.
+- Commit und Push auf `projekt-king-von`, wenn Änderungen fertig sind.
 - Nichts als „getestet“ melden, was nicht getestet wurde.
-- Videos, die der Nutzer hochlädt, immer vollständig ansehen und die Tonspur komplett transkribieren, auch die Bilder über die ganze Länge.
+- Videos, die der Nutzer hochlädt, immer vollständig ansehen und die Tonspur komplett transkribieren.
 - Keine Modellbezeichnung in Commits oder Repos.
+- Am Ende NEXT-CHAT-PROMPT.md aktualisieren und mir den Startsatz geben.

@@ -133,3 +133,15 @@ list_repos: 43 Repos von arkanbahdo0-coder, alle schon in dieser Liste – keine
 | LeetCodeAnimation | keine Lizenzdatei | chinesische LeetCode-Erklär-Animationen | nicht übernehmen: Lizenz fehlt, Inhalt fremd |
 
 Hinweis: Das blender-shorts-Kit (Lutacyt) hat keine Lizenz. Der Prompt in NEXT-CHAT-PROMPT.md verlangt es trotzdem als Look-Vorlage. Für monetarisierte Videos ist das nicht freigegeben, bis eine Lizenz vorliegt.
+
+## Prüfung 18.12.2026 abends (King Von)
+| Repo | Lizenz | Test | Urteil |
+|---|---|---|---|
+| cartoon-shorts-kit | MIT | install, fetch-assets, typecheck, `npm run check` PASS; Bild 19 s, 60 Bilder 1080x1920 in 103 s | **Motor für Strichmännchen-Shorts**, Look wie die Vorbilder; im Setup-Skript |
+| sfx-kit | CC0 | 320 WAVs, Prüfsummen alle OK, Metadaten (Sync, Pegel unter Stimme) | **nutzen** für Geräusche; im Setup-Skript |
+| claude-animate-skills | MIT | stick-figure rendert (Python-Playwright) | nur graph/map-route bei Bedarf; stick-figure 2D, zachdfilms braucht Higgsfield |
+| context-mode | Elastic-2.0 | Node 24, Release selbst gebaut, MCP-Server meldet 9 Werkzeuge, wirkt in der Sitzung | **Token-Sparer**, im Setup-Skript |
+| caveman | MIT/Apache-2.0 | Plugin installiert und aktiv | **Token-Sparer**, im Setup-Skript |
+| ponytail | MIT | Plugin installiert und aktiv | **Token-Sparer**, im Setup-Skript |
+| graphify, claude-memory-compiler, CodePilot, horizon, free-claude-code | – | README gelesen | nicht übernommen (kein Sparen in Claude Code oder Mehrverbrauch) |
+Die Einsparungsangaben der Token-Sparer stammen von den Autoren, nicht nachgemessen.
