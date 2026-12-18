@@ -13,6 +13,7 @@ Ein Short, ca. 46 s, 1080x1920, 30 fps, Strichmännchen in einer 3D-Welt. Thema:
 - Code: `engine-ink/films/king-von/kit-short/` = Ordner `shorts/king-von/` im cartoon-shorts-kit. Zum Weiterarbeiten nach `/home/user/arkanbahdo0-coder/cartoon-shorts-kit/shorts/king-von/` kopieren (Importe `../../kit/`).
   Still: `npx remotion still shorts/king-von/index.ts KingVon out/x.png --frame=120 --scale=0.5 --gl=swiftshader --browser-executable=/opt/pw-browsers/chromium --timeout=180000`
 - Umgesetzt nach Nutzer-Foto: Haut `#8E5B3D` (cartoon), Dreads fast schwarz `#1B1411` mit honigblonden Twists `#D9A864`, Kette **Silber** (iced Cuban), Dreads wackeln bei Kopfdrehung (`dreads.ts`, Feder-Simulation, reine Funktion des Frames; eigenes Modul, `kit/` unverändert).
+- **Version 2 (nach Nutzer-Kritik „flach, verwaschen“):** `probe-kit/kv_f120_v2.png` und `vergleich_kv_pirat_f120.png` (neben Pirat). Licht 1:1 `lights.ts` aus pirate_ship (HDR, Sonne von hinten, weiche Schatten), gemalte Texturen statt flatPaint, `inkOutline` aufs ganze Set (Pirat-Werte), Linse 50°→44°, Kamera 1,26–1,32 m, Figuren näher zusammen (Von ~46 % Bildhöhe). Auto ist in Frame 120 außerhalb des Bilds (enge Linse).
 - Zweite Figur (Durk) nur von hinten, schwarze Dreads, Hoodie. Auto vorn links, fährt ab Frame 150 nach links weg. Einblendung „LAUT ANKLAGE“ ab Frame 150.
 - Wortzeiten in `words.ts` sind Platzhalter (gleichmäßig verteilt) bis zur Stimme.
 - Noch nicht gemacht: `checks.ts` (Kamera/Kontakte) für diesen Short, Reviewer-Durchgang, Szenen 2–7.

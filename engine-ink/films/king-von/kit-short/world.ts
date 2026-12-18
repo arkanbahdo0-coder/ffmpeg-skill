@@ -46,7 +46,7 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
   // ---------- ground: street, curb, sidewalk slabs ----------
   const G = new Builder();
   const asphalt = paintedStone({ base: "#4f5566", metres: 3, cracks: 0.5, seed: 3, rough: 0.9 });
-  const slabs = paintedStone({ base: "#c9c1b4", metres: 1.2, cracks: 0.25, seed: 7, rough: 0.85 });
+  const slabs = paintedStone({ base: "#dccbb0", metres: 1.2, cracks: 0.25, seed: 7, rough: 0.85 });
   const curbM = paintedStone({ base: "#b8b2a8", metres: 1, cracks: 0.1, seed: 11 });
   G.box(60, 0.1, 30, asphalt, 0, -0.05, CURB_Z + 15, 0);
   G.box(60, CURB_H, CURB_Z - STAND.front + 6, slabs, 0, CURB_H / 2 - 0.0, (CURB_Z + STAND.front - 6) / 2, 0);
@@ -60,15 +60,15 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
   // ---------- the stand: cream walls, red trim, striped awning, counter, menu boards ----------
   const S = new Builder();
   const wall = paintedWood({ base: "#f3e2c2", width: 0.18, metres: 2, grain: 0.4, vertical: true, variation: 0.05 });
-  const red = flatPaint("#d6382c", 0.55), dark = flatPaint("#3a2a2e", 0.7), steel = paintedMetal("#b9c2cc", { rough: 0.35, metal: 0.6 });
+  const red = paintedWood({ base: "#d6382c", width: 0.14, metres: 2, grain: 0.6, variation: 0.06, edge: 0.2 }), redV = paintedWood({ base: "#d6382c", width: 0.12, metres: 2, grain: 0.6, variation: 0.06, vertical: true, edge: 0.2 }), steel = paintedMetal("#b9c2cc", { rough: 0.35, metal: 0.6 });
   const W0 = STAND.x1 - STAND.x0, cx = (STAND.x0 + STAND.x1) / 2, back = STAND.front - STAND.depth;
   S.box(W0, STAND.height, 0.2, wall, cx, SW + STAND.height / 2, back, 0.02);                                   // back wall
   S.box(0.25, STAND.height, STAND.depth, wall, STAND.x0, SW + STAND.height / 2, STAND.front - STAND.depth / 2, 0.03); // side walls
   S.box(0.25, STAND.height, STAND.depth, wall, STAND.x1, SW + STAND.height / 2, STAND.front - STAND.depth / 2, 0.03);
   S.box(W0 + 0.3, 0.5, STAND.depth + 0.2, red, cx, SW + STAND.height + 0.25, STAND.front - STAND.depth / 2, 0.05);   // roof band
   // counter: red front panel with a cream band, steel top
-  S.box(W0 - 0.3, STAND.counterH, 0.55, red, cx, SW + STAND.counterH / 2, STAND.front - 0.28, 0.04);
-  S.box(W0 - 0.3, 0.12, 0.6, flatPaint("#fff4dc"), cx, SW + STAND.counterH * 0.55, STAND.front - 0.27, 0.03);
+  S.box(W0 - 0.3, STAND.counterH, 0.55, redV, cx, SW + STAND.counterH / 2, STAND.front - 0.28, 0.04);
+  S.box(W0 - 0.3, 0.12, 0.6, paintedWood({ base: "#fff1d6", width: 0.12, metres: 2, grain: 0.3 }), cx, SW + STAND.counterH * 0.55, STAND.front - 0.27, 0.03);
   S.box(W0 - 0.2, 0.05, 0.7, steel, cx, SW + STAND.counterH + 0.025, STAND.front - 0.3, 0.015);
   // inside: hotdog roller grill, buns, mustard and ketchup bottles, a soda machine
   S.box(1.1, 0.25, 0.5, steel, -1.2, SW + STAND.counterH + 0.17, STAND.front - 0.35, 0.03);
@@ -76,7 +76,7 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
   S.box(0.55, 0.14, 0.32, flatPaint("#f0b66a"), -0.15, SW + STAND.counterH + 0.12, STAND.front - 0.38, 0.05);
   S.cyl(0.05, 0.26, flatPaint("#f5c92a", 0.4), 0.55, SW + STAND.counterH + 0.18, STAND.front - 0.3);
   S.cyl(0.05, 0.26, flatPaint("#d8322a", 0.4), 0.7, SW + STAND.counterH + 0.18, STAND.front - 0.3);
-  S.box(0.9, 1.9, 0.7, flatPaint("#2f6fd0", 0.5), 2.3, SW + 0.95, back + 0.5, 0.06);
+  S.box(0.9, 1.9, 0.7, paintedMetal("#2f6fd0", { rough: 0.45, metal: 0.3 }), 2.3, SW + 0.95, back + 0.5, 0.06);
   S.box(0.7, 0.9, 0.05, flatPaint("#e8f2ff", 0.3), 2.3, SW + 1.25, back + 0.87, 0.02);
   // shelves on the back wall with colourful cups
   S.box(3.2, 0.05, 0.3, wall, -0.6, SW + 1.9, back + 0.25, 0.01);
@@ -102,16 +102,16 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
 
   // ---------- sidewalk props: trash can, newspaper box, bench, lamp posts, hydrant, trees ----------
   const P = new Builder();
-  const green = flatPaint("#2e7d4f", 0.6), lampM = paintedMetal("#3b4254", { rough: 0.5, metal: 0.5 });
+  const green = paintedMetal("#2e7d4f", { rough: 0.55, metal: 0.3 }), lampM = paintedMetal("#3b4254", { rough: 0.5, metal: 0.5 });
   P.cyl(0.28, 0.9, green, -3.0, SW + 0.45, -0.6, [0, 0, 0], 16, 0.3); P.cyl(0.31, 0.06, lampM, -3.0, SW + 0.92, -0.6);
-  P.box(0.5, 1.0, 0.45, flatPaint("#2f62c9"), 1.95, SW + 0.5, -0.4, 0.04); P.box(0.42, 0.3, 0.02, flatPaint("#eaf2ff", 0.2), 1.95, SW + 0.78, -0.17, 0.01);
-  P.cyl(0.13, 0.55, flatPaint("#e33a2b", 0.5), 2.6, SW + 0.28, 0.2, [0, 0, 0], 14); P.ball(0.13, flatPaint("#e33a2b", 0.5), 2.6, SW + 0.56, 0.2);
+  P.box(0.5, 1.0, 0.45, paintedMetal("#2f62c9", { rough: 0.5, metal: 0.3 }), 1.95, SW + 0.5, -0.4, 0.04); P.box(0.42, 0.3, 0.02, flatPaint("#eaf2ff", 0.2), 1.95, SW + 0.78, -0.17, 0.01);
+  P.cyl(0.13, 0.55, paintedMetal("#e33a2b", { rough: 0.45, metal: 0.3 }), 2.6, SW + 0.28, 0.2, [0, 0, 0], 14); P.ball(0.13, paintedMetal("#e33a2b", { rough: 0.45, metal: 0.3 }), 2.6, SW + 0.56, 0.2);
   for (const x of [-4.6, 4.8]) { P.cyl(0.07, 4.4, lampM, x, SW + 2.2, 0.25); P.box(0.7, 0.06, 0.06, lampM, x + 0.3, SW + 4.35, 0.25, 0); }
   const props = P.done(); root.add(props);
   for (const x of [-4.6, 4.8]) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 8), new THREE.MeshBasicMaterial({ color: "#fff0c8", toneMapped: false })); b.position.set(x + 0.6, SW + 4.22, 0.25); root.add(b); }
   const T = new Builder(); const leaf = [flatPaint("#3f9a4a", 0.8), flatPaint("#57b25a", 0.8)];
   for (const [x, z, s] of [[-6.2, -3.2, 1.1], [6.6, -3.0, 1.2], [-9.5, -4.5, 1.3], [10, -5, 1.4]] as [number, number, number][]) {
-    T.cyl(0.14 * s, 2.6 * s, flatPaint("#7a5232", 0.8), x, SW + 1.3 * s, z);
+    T.cyl(0.14 * s, 2.6 * s, paintedWood({ base: "#7a5232", width: 0.06, metres: 1, grain: 1, vertical: true }), x, SW + 1.3 * s, z);
     T.ball(1.2 * s, leaf[0], x, SW + 3.2 * s, z); T.ball(0.9 * s, leaf[1], x + 0.6 * s, SW + 3.7 * s, z + 0.3); T.ball(0.85 * s, leaf[1], x - 0.7 * s, SW + 3.5 * s, z + 0.2); }
   root.add(T.done());
 
@@ -133,7 +133,7 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
   const car = C.done(); car.rotation.y = Math.PI; root.add(car);
 
   root.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).receiveShadow = true; });
-  inkOutline(stand, { width: 0.02, min: 3, max: 8 }); inkOutline(car, { width: 0.02, min: 3, max: 8 }); inkOutline(props, { width: 0.015, min: 3, max: 8 });
+  inkOutline(root, { width: 0.02, min: 3.2, max: 7 });   // pirate example settings, on every set piece
   scene.add(root);
   // the characters' group stands on the sidewalk, 1 unit = 1 D
   const chars = new THREE.Group(); chars.scale.setScalar(D_SCALE); chars.position.y = SW; root.add(chars);
