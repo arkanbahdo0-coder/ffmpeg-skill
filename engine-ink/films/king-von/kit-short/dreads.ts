@@ -10,12 +10,13 @@ export type Lock = { phi: number; len: number; twist: boolean; front?: boolean }
 export type DreadStyle = { dark: string; light: string; locks: Lock[]; bead?: number; beads?: number };
 
 /** locks framing the face like the reference photo: phi = angle around the head from the face direction (rad, + = character's left) */
+// user notes 18.12.: shorter, thinner, more of them, and the forehead covered left and right (no gap at the temples)
+const TWIST = new Set([1, 3, 4, 7, 9, 12, 14, 17, 19, 22, 24]);
 export const VON_LOCKS: Lock[] = [
-  // user note 18.12.: shorter (tips just below the chin) and a few locks over the eyes
-  { phi: -0.3, len: 0.5, twist: false, front: true }, { phi: 0.2, len: 0.46, twist: true, front: true }, { phi: 0.42, len: 0.54, twist: false, front: true },
-  { phi: 0.92, len: 0.66, twist: true }, { phi: -0.92, len: 0.66, twist: false }, { phi: 1.18, len: 0.68, twist: true }, { phi: -1.18, len: 0.68, twist: true },
-  { phi: 1.45, len: 0.7, twist: false }, { phi: -1.45, len: 0.7, twist: false }, { phi: 1.75, len: 0.7, twist: true }, { phi: -1.75, len: 0.7, twist: false },
-  { phi: 2.1, len: 0.72, twist: false }, { phi: -2.1, len: 0.72, twist: true }, { phi: 2.5, len: 0.72, twist: false }, { phi: -2.5, len: 0.72, twist: false }, { phi: Math.PI, len: 0.72, twist: true },
+  // front: across the whole forehead, temples included; the middle ones fall over the eyes
+  ...[-0.66, -0.46, -0.27, -0.09, 0.09, 0.27, 0.46, 0.66].map((phi, i) => ({ phi, len: 0.3 + 0.3 * Math.abs(phi), twist: i % 3 === 1, front: true })),
+  // sides and back: a dense ring, tips just below the chin
+  ...Array.from({ length: 24 }, (_, i) => { const u = i / 23, phi = (0.78 + u * (2 * Math.PI - 1.56)) - 0; return { phi: phi > Math.PI ? phi - 2 * Math.PI : phi, len: 0.64 + 0.08 * Math.sin(i * 1.7), twist: TWIST.has(i) }; }),
 ];
 export const DURK_LOCKS: Lock[] = [-2.9, -2.5, -2.1, -1.7, -1.3, 1.3, 1.7, 2.1, 2.5, 2.9, Math.PI].map((phi) => ({ phi, len: 0.95, twist: false }));
 
@@ -44,7 +45,7 @@ export function dreads(poseAt: (f: number) => Pose3, f: number, cam: V3, st: Dre
       if (!t.p) { t.p = target.clone(); return; }
       t.v.addScaledVector(target.clone().sub(t.p), K).multiplyScalar(1 - C); t.p.add(t.v); });
   }
-  const n = st.beads ?? 11, r = st.bead ?? 0.075, out: { p: THREE.Vector3; color: string; r: number; front: boolean }[] = [];
+  const n = st.beads ?? 16, r = st.bead ?? 0.048, out: { p: THREE.Vector3; color: string; r: number; front: boolean }[] = [];
   st.locks.forEach((l, k) => {
     const a = root(last.H, last.az, l), outDir = a.clone().sub(last.H).setY(0).normalize(), ctrl = a.clone().addScaledVector(outDir, l.front ? 0.34 : 0.16).add(new THREE.Vector3(0, l.front ? 0.02 : -0.25, 0)), b = tips[k].p!;
     const curve = new THREE.QuadraticBezierCurve3(a, ctrl, b);

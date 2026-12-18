@@ -29,7 +29,7 @@ const Inner: React.FC<{ hour: Hour; skeleton: boolean }> = ({ hour, skeleton }) 
   const F = useCurrentFrame();
   const { camera, scene, gl, advance, invalidate } = useThree(), cam = camera as THREE.PerspectiveCamera;
   const W = useMemo(() => mountWorld(scene, gl), [scene, gl]);
-  const meshes = useMemo(() => HAIR.map(() => [dreadMesh(16 * 11), dreadMesh(3 * 11, true)]), []);
+  const meshes = useMemo(() => HAIR.map((h) => [dreadMesh(h.st.locks.length * 16), dreadMesh(h.st.locks.length * 16, true)]), []);
   const [handle] = useState(() => delayRender("skies and textures"));
   useEffect(() => { (async () => { try { await W.load(); } catch (e) { console.error(e); }
     advance(performance.now()); requestAnimationFrame(() => { advance(performance.now()); continueRender(handle); }); })(); }, [W, handle, advance]);
