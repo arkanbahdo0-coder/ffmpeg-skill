@@ -57,3 +57,9 @@ Stand: Entwurf 2, Freigabe ausstehend.
 ## Quellen
 - Wikipedia, „Emu War“, Revision 1386571001: https://en.wikipedia.org/wiki/Emu_War (stützt sich v. a. auf Johnson 2006, Journal of Australian Studies 30(88), und Robin/Joseph/Heinsohn 2009, „Boom and Bust“)
 - Rebecca Toy, National Geographic, 6.12.2024: https://www.nationalgeographic.com/history/article/australian-emu-war-history
+
+## Stimme (Take 1)
+- ElevenLabs eleven_v4, Stimme eGSd0uV8dNQnZuEEX9lu, ein Take, Rohlänge 71,4 s (`vo/take1.mp3`, `vo/raw.flac`).
+- Wortzeiten: faster-whisper small int8 (`vo/words_raw.json`), Zahlen zusammengeführt und Satzzeichen aus dem Skript übernommen (`vo/words_fixed.json`).
+- `tools/tighten_short.py vo/raw.flac vo/words_fixed.json vo/vo 1.05 8,45,59,69,100,157,78,155` → 63,4 s, 2,79 Wörter/s (`vo/vo.flac`, `vo/vo_words.json`). Kunstpausen nach birds?!, fires., fall., truck., Again., Nope., stay., verdict?
+- Gegenprobe: zweiter Whisper-Lauf auf vo.flac, 172/176 Wörter gleich, mittlere Abweichung 0,02 s. Ausreißer „Then“/„They“ mit silencedetect nachgemessen: unsere Zeiten passen.
