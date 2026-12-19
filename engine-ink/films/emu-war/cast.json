@@ -1,4 +1,8 @@
 {
  "meredith": {"name": "Major Meredith (khaki officer coat, peaked cap, moustache; props: two machine guns, binoculars)", "color": "#a8925a", "outfit": "coat",
-   "hair": {"style": "buzz", "color": "#5a3a26"}, "hat": {"type": "police", "color": "#8c7c4c", "band": "#7a2a24"}, "extras": {"mustache": "#4a3326"}}
+   "hair": {"style": "buzz", "color": "#5a3a26"}, "hat": {"type": "police", "color": "#8c7c4c", "band": "#7a2a24"}, "extras": {"mustache": "#4a3326"}},
+ "farmer": {"name": "Wheat farmer and war veteran (blue overalls, straw-coloured cap, medal badge)", "color": "#4f7fb8", "outfit": "overalls",
+   "hair": {"style": "tuft", "color": "#7a5a3a"}, "hat": {"type": "cap", "color": "#d8b86a"}, "extras": {"badge": true}},
+ "sergeant": {"name": "Sergeant (khaki shirt, soldier cap)", "color": "#9a8a52", "outfit": "shirt", "hair": {"style": "buzz", "color": "#3a2a22"}, "hat": {"type": "cap", "color": "#7f7444"}, "extras": {"mustache": "#3a2a22"}},
+ "gunner": {"name": "Gunner (khaki shirt, soldier cap, young)", "color": "#b09a5e", "outfit": "shirt", "hair": {"style": "side", "color": "#6a4a2a"}, "hat": {"type": "cap", "color": "#7f7444"}}
 }
