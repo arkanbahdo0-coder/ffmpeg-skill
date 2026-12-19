@@ -596,3 +596,14 @@ Für uns: Konturfarbe der Blobs dunkelbraun (z. B. #2b1d16) statt Schwarz testen
 - **Messung (Gemini-Shotlisten, Rohdaten in `engine-ink/films/emu-war/review/cmp/`):** Emu War 32,5 Schnitte/min, Shot-Median 1,75 s, 19 % der Shots mit Kamerabewegung, Bewegung im Bild 1,25 von 3. Vier von fünf Vorbildern: 9–17 Schnitte/min, Median 3,1–5,9 s, Bewegung im Bild 1,6–1,85. Eigene Messung (optischer Fluss): Kamera in Emu War im Median ≈ 1 px/Frame bei 1080 px, knapp jeder zweite Shot praktisch still.
 - **Folge:** Die Regel vom 18.12. ist bestätigt und wird verschärft (siehe §0 und NEXT-CHAT-PROMPT.md, Regeln 26–29). Ein Schnitt pro Satz ist bei Erklärungen zu viel; bei Pointen-Stories ist er passend. Die Zielwerte gelten je nach Format (Nutzer, 19.12. abends).
 - **Einschränkung:** Die Vorbilder hat nur Gemini gezählt (YouTube blockt den Download). Ein Vorbild (sdmj29cC3lY) liegt bei 31 Schnitten/min.
+
+## Look und Bewegung: Regeln 30–37 (Nutzer, 19.12.2026)
+Handwerk übernehmen, keine Figuren, Sets oder Logos kopieren (Regel 2 PLAYBOOK).
+30. **Konturen:** dicke, saubere schwarze Linien an Figuren und Requisiten. Kantenanteil Ziel ca. 15 % (Emu War: 11 %, zu wenig). Test pro Film in `qa_short`.
+31. **Licht und Schatten:** eine starke Hauptlichtquelle mit Schlagschatten, warmer Randlicht-Akzent, Bodenkontakt-Schatten bei jeder Figur.
+32. **Tiefe:** drei Ebenen (vorn, Mitte, hinten), damit Kamerabewegung sichtbar wird. Tiefenunschärfe nur in Makro- und Großaufnahmen, nicht als Standard (Renderzeit, PLAYBOOK Look-Test).
+33. **Kamera sichtbar bewegen:** Ziel mindestens 25 % Bildgrößenänderung pro Shot, sanft ein- und ausgefahren (ease). Emu War bewegte sich im Median nur etwa 1 px pro Frame: das ist zu still.
+34. **Figuren leben:** Mund-Flattern beim Sprechen, Blinzeln, Gewichtsverlagerung. Keine stehenden Figuren über mehr als 2 s, außer bewusst.
+35. **Übergänge über Bewegung:** Whip-Pan oder Match-Cut statt hartem Schnitt, wo der Inhalt passt. Bewegungsunschärfe nur bei Whip und Snap, und erst nach dem Renderzeit-Test (noch nicht umgesetzt, PLAYBOOK Abschnitt Noch offen).
+36. **Impact-Frames:** kurzer Zoom oder Shake auf Schlüsselwörtern, mit dem Geräusch synchron.
+37. **Gemini auf Zwischenstand:** nach dem ersten vollständigen Render Qualitätsprüfung gegen das Vorbild, nicht erst am Ende.
