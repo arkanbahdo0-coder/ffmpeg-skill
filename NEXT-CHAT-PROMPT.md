@@ -104,6 +104,7 @@ Eigene Messung Emu War (optischer Fluss): Kamera im Median ≈ 1 px/Frame bei 10
 - **Hochgeladen 19.12.2026, lokal als Datei** (MP4 nicht im Repo; Transkript und Gemini-Shotlisten im Repo unter `engine-ink/films/emu-war/review/refs/video/`):
   - „The Samurai Who Can Cut Everything“ (`samurai_*`, 47,9 s, **Format: Erklärung**, ruhig, ca. 12 Shots, Hook „This samurai could cut anything in one try.“). Hinweis: unter 61 s, für unsere Shorts gilt trotzdem mindestens 61 s.
   - „The Man Who Painted His Gold Grey“ (`gold-grey_*`, 63,0 s, **Format: Story mit Pointen**, ca. 29 Shots, Refrain „Real money needs a real safe.“ → Schleife „Real money needs a real barbecue.“).
+  - Analyse gespeichert: `engine-ink/films/emu-war/review/refs/video/ANALYSE.md` (Kontaktbögen in `sheets/`, Transkripte, Gemini-Shotlisten). Diese Analyse zuerst lesen, nicht neu erzeugen, außer der Nutzer will es.
   - Vor dem Skript: Transkript und Shotliste lesen. Die MP4 liegen lokal im selben Ordner; falls nicht vorhanden, den Nutzer bitten, sie neu hochzuladen.
 
 ## Technische Lehren (18.12.2026)
