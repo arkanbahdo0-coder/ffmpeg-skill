@@ -107,6 +107,17 @@ Eigene Messung Emu War (optischer Fluss): Kamera im Median ≈ 1 px/Frame bei 10
   - Analyse gespeichert: `engine-ink/films/emu-war/review/refs/video/ANALYSE.md` (Kontaktbögen in `sheets/`, Transkripte, Gemini-Shotlisten). Diese Analyse zuerst lesen, nicht neu erzeugen, außer der Nutzer will es.
   - Vor dem Skript: Transkript und Shotliste lesen. Die MP4 liegen lokal im selben Ordner; falls nicht vorhanden, den Nutzer bitten, sie neu hochzuladen.
 
+## Prozess-Optimierung (Nutzer, 19.12.2026) – gilt ab jetzt
+- **Vorbilder nur einmal analysieren.** Ergebnis in `engine-ink/films/<thema>/review/refs/` ablegen; der nächste Chat liest nur. Neue Videos: Nutzer lädt die MP4 hoch (YouTube-Download wird geblockt).
+- **Gemini frei nutzen**, auch mehrfach. Parallel laufen lassen (4 Prozesse), mit Wiederholschleife (503 = Überlast). Ergebnis als JSON speichern, Prompt aus `engine-ink/films/emu-war/review/cmp/gemini_shotlist.py` wiederverwenden.
+- **Kontaktbogen statt Einzelbilder:** `fps=1/1.5` mit Zeitstempel, `tile`, dann mit Read ansehen.
+- **Format zuerst festlegen** (Erklärung oder Story mit Pointen, Regel 26). Daraus folgt die Schnittrate, bevor das Skript steht.
+- **Planwerte vor dem Render prüfen:** Schnitte/min und Shot-Median aus `film.json`.
+- **Stills vor dem Full-Render:** eine Einstellung pro Set, nicht sofort alle Frames.
+- **Ton:** `loudness.py … --overwrite` verwenden und danach immer neu encoden. Geräusche unter 0,1 s vermeiden (QA-Fenster).
+- **Stimme:** Kontingent vorher prüfen (`account_get_usage`), dann einen Take.
+- **Mechanische Schritte** (Encode, Konvertieren, Zählen) mit einem günstigeren Modell. Skript, Analyse und Regeln bei Opus.
+
 ## Technische Lehren (18.12.2026)
 - **Transkription lokal:** faster-whisper „small“, int8 auf CPU. Audio vorher mit ffmpeg nach 16 kHz mono WAV, mit `soundfile` als Array laden und übergeben (Dateipfad scheitert an der installierten `av`-Version).
 - **Einzelbilder:** `ffmpeg -i v.mp4 -vf "fps=1,scale=180:-1,drawtext=text='%{pts\:hms}':x=4:y=4:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6,tile=10x4" -frames:v 1 sheet.jpg` (dann ab `-ss 40` weiter) – ganze Länge ansehen.
