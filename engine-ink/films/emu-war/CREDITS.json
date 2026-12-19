@@ -1,6 +1,189 @@
 {
  "film": "emu-war",
  "assets": [
-  {"file": "bg/wheat_horizon.png", "use": "Fernkulisse Weizenfeld-Set (Himmel, Sonne, Hügel)", "source": "AI-generated horizon (ChatGPT), prompt in BG_PROMPTS.md", "by": "Nutzer, 19.12.2026"}
- ]
+  {
+   "file": "bg/wheat_horizon.png",
+   "use": "Fernkulisse Weizenfeld-Set (Himmel, Sonne, Hügel)",
+   "source": "AI-generated horizon (ChatGPT), prompt in BG_PROMPTS.md",
+   "by": "Nutzer, 19.12.2026"
+  }
+ ],
+ "voice": {
+  "provider": "ElevenLabs",
+  "voice_id": "eGSd0uV8dNQnZuEEX9lu",
+  "model": "eleven_v4",
+  "note": "Free-Tier-Konto: kommerzielle Nutzung nur mit bezahltem ElevenLabs-Abo erlaubt (Free-Tier: nicht kommerziell, Namensnennung nötig)."
+ },
+ "music": {
+  "source": "eigener Marsch (audio/score_tone.js, Tone.js MIT, 116 BPM, B-Dur), keine fremden Aufnahmen, kein Sample"
+ },
+ "sounds": [
+  {
+   "file": "mgun.mp3",
+   "title": "Heavy Machine Gun",
+   "author": "ShawnyBoy",
+   "url": "https://freesound.org/s/165394/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "jam.mp3",
+   "title": "A rifle being dry fired once",
+   "author": "serøutōnin--deprivəd",
+   "url": "https://freesound.org/s/725402/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "truck.mp3",
+   "title": "OldTruckCutsOff.MP3",
+   "author": "Icenhower",
+   "url": "https://freesound.org/s/390743/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "wind.mp3",
+   "title": "wind in the grass small town",
+   "author": "strangy",
+   "url": "https://freesound.org/s/176252/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "typewriter.mp3",
+   "title": "Typewriter Button SLIDE 1A.wav",
+   "author": "mincedbeats",
+   "url": "https://freesound.org/s/433600/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "marbles.mp3",
+   "title": "Marble Drop",
+   "author": "gamer500",
+   "url": "https://freesound.org/s/682661/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "stamp.mp3",
+   "title": "traditional stamp.wav",
+   "author": "I.fekry",
+   "url": "https://freesound.org/s/470710/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "laugh.mp3",
+   "title": "laughs",
+   "author": "wrc4all",
+   "url": "https://freesound.org/s/403058/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "birds.mp3",
+   "title": "Backyard nature",
+   "author": "danieldouch",
+   "url": "https://freesound.org/s/163997/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "truck.mp3",
+   "title": "car_engine_mini_cooper_1976.wav",
+   "author": "Dokuta_Gerovv",
+   "url": "https://freesound.org/s/686742/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "typewriter.mp3",
+   "title": "typewriter at work.wav",
+   "author": "NHumphrey",
+   "url": "https://freesound.org/s/204465/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "marbles.mp3",
+   "title": "Marble in plastic cup-3",
+   "author": "Valerie-Vivegnis",
+   "url": "https://freesound.org/s/759548/",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "tearoff.mp3",
+   "title": "TearingPaper11",
+   "author": "falcospizaetus",
+   "url": "https://freesound.org/s/489968/",
+   "license": "CC0 1.0",
+   "via": "bikelanes/audio"
+  },
+  {
+   "file": "bounce-spin-zoom/move-bounce.wav",
+   "source": "sfx-kit (arkanbahdo0-coder/sfx-kit)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "bounce-spin-zoom/move-spring.wav",
+   "source": "sfx-kit (arkanbahdo0-coder/sfx-kit)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "everyday-props/props-page-turn.wav",
+   "source": "sfx-kit (arkanbahdo0-coder/sfx-kit)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "foley/foley-paper-slide.wav",
+   "source": "sfx-kit (arkanbahdo0-coder/sfx-kit)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "interface/click-clip-soft.wav",
+   "source": "sfx-kit (arkanbahdo0-coder/sfx-kit)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "interface/click-snap-firm.wav",
+   "source": "sfx-kit (arkanbahdo0-coder/sfx-kit)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "mechanical/mechanical-lock-heavy.wav",
+   "source": "sfx-kit (arkanbahdo0-coder/sfx-kit)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "notifications/notification-failure-thud.wav",
+   "source": "sfx-kit (arkanbahdo0-coder/sfx-kit)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "phone/phone-ring-classic.wav",
+   "source": "sfx-kit (arkanbahdo0-coder/sfx-kit)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "pops/pop-large-bubble.wav",
+   "source": "sfx-kit (arkanbahdo0-coder/sfx-kit)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "pops/pop-medium-bubble.wav",
+   "source": "sfx-kit (arkanbahdo0-coder/sfx-kit)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "swishes-and-zips/swish-medium.wav",
+   "source": "sfx-kit (arkanbahdo0-coder/sfx-kit)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "whooshes/whoosh-fast-soft.wav",
+   "source": "sfx-kit (arkanbahdo0-coder/sfx-kit)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "writing-and-drawing/writing-pen-tick.wav",
+   "source": "sfx-kit (arkanbahdo0-coder/sfx-kit)",
+   "license": "CC0 1.0"
+  }
+ ],
+ "code": {
+  "three": "three.js (MIT)",
+  "tone": "Tone.js (MIT)"
+ },
+ "figures": "eigene Entwürfe (Strichfiguren, Emu-Figur src/emu.js), keine echten Marken, Logos oder Abzeichen"
 }

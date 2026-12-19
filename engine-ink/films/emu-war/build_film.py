@@ -64,13 +64,13 @@ shot('s09',31,CH,DAY,'medium',camera=med([0,face('meredith'),2.2],4,4.6,fov=46,d
 shot('s10',38,WB,DAY,'insert',camera=cam([3.3,.95,2.5],[3.2,.85,2.15],[3.0,.3,.45],fov=36),noAim=True,state=F(crate=[3.0,.45,-.15]))
 
 # ===== 3 TAG 1 (15.7–19.4): zu weit weg =====
-shot('s11',40,DK,DESK,'insert',camera=top([0,0,0],size=1.7),noAim=True,state=F(card=F(kind='cal',m='NOV',d=2,label='DAY 1',size=1.7,rot=.06)))
+shot('s11',40,DK,DESK,'insert',camera=top([0,0,0],size=1.7),noAim=True,state=F(card=F(kind='cal',m='NOV',d=2,day=1,size=1.7,rot=.06)))
 shot('s12',42,WB,DAY,'medium',camera=cam([0,1.6,3.7],[-.05,1.55,3.25],[-.25,1.15,-20],fov=44),noAim=True,state=F(guns=[[0,0,0]],wall=True),
      actors=[mer(pos=[.25,0,.95],poses=[F(at=0,pose='hold'),F(T=45,pose='shock',frames=3)],faces=[FC('squint','grin',brows='angry'),FC('wide','o',T=46,brows='raised')],hits=['T45'])])
 shot('s13',46,WB,DAY,'wide',camera=cam([0,1.6,1],[0,1.6,.6],[0,1.3,-24],fov=16,fovTo=14),noAim=True,state=F(wall=True,hero=hero(-1.5,-19.5,'stand','smug',1)))
 
 # ===== 4 TAG 3 (19.4–24.4): Hinterhalt am Damm, Ladehemmung =====
-shot('s14',50,DK,DESK,'insert',camera=top([0,0,0],size=1.7),noAim=True,state=F(card=F(kind='cal',m='NOV',d=4,label='DAY 3',size=1.7,rot=-.05)))
+shot('s14',50,DK,DESK,'insert',camera=top([0,0,0],size=1.7),noAim=True,state=F(card=F(kind='cal',m='NOV',d=4,day=3,size=1.7,rot=-.05)))
 shot('s15',52,DM,DAY,'wide',camera=cam([.4,.85,4.6],[.3,.95,3.9],[0,1.4,-14],fov=50),noAim=True,state=F(guns=[[0,1.9,0]],wall=True,flock='charge',flockT='T52'))
 shot('s16',58,DK,DESK,'insert',camera=top([0,0,0],size=2.0),noAim=True,state=F(card=F(kind='tally',n=12,size=2.0)))
 shot('s17',60,DM,DAY,'medium',camera=med([.3,face('meredith'),2.75],-28,2.5,fov=42,dolly=.12),aimAt='meredith',
@@ -91,7 +91,7 @@ shot('s21',79,CH,GOLD,'medium',camera=med([.4,face('meredith'),2.3],-15,3.4,fov=
      actors=[mer(pos=[.4,0,2.3],poses=[F(at=0,pose='think'),F(T=83,pose='shrug',frames=5)],faces=[FC('side','line',sideDir=-1,brows='worried'),FC('wide','frown',T=83,brows='worried')],sweat='T84')])
 shot('s22',85,DK,DESK,'insert',camera=top([0,0,0],size=2.2),noAim=True,state=F(card=F(kind='count',big='2,500',small='BULLETS',top='6 DAYS',size=2.2)))
 shot('s23',89,DK,DESK,'insert',camera=top([0,0,.1],size=2.2,push=.22),noAim=True,state=F(card=F(kind='paper',size=2.2,rot=-.08)))
-shot('s24',91,CH,GOLD,'wide',camera=cam([-7,1.8,1.8],[-6.4,1.75,1.7],[8,1.0,0],fov=44),noAim=True,state=F(truck=F(x0=-2.5,x1=11,t0=0,t1=1.3)))
+shot('s24',93,CH,GOLD,'wide',camera=cam([-7,1.8,1.8],[-6.4,1.75,1.7],[8,1.0,0],fov=44),noAim=True,state=F(truck=F(x0=-2.5,x1=11,t0=0,t1=1.3)))
 
 # ===== 7 RÜCKKEHR (35.7–39.6): Farmer geben nicht auf =====
 shot('s25',95,WB,DAY,'medium',camera=med([-12.5,face('farmer'),.4],-12,2.8,fov=44,dolly=.14),aimAt='farmer',state=F(wall=True),

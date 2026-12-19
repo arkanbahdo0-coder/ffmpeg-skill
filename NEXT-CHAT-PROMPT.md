@@ -1,13 +1,13 @@
-# Startprompt für den nächsten Chat (neuer Strichmännchen-Short, Stand 18.12.2026)
+# Startprompt für den nächsten Chat (neuer Strichmännchen-Short, Stand 19.12.2026)
 
 > **Startsatz zum Einfügen** (genügt allein):
-> `Hol das Repo arkanbahdo0-coder/ffmpeg-skill, Branch projekt-king-von, nach /home/user/koepenick-film, lies dort NEXT-CHAT-PROMPT.md und führe ihn genau aus.`
+> `Hol das Repo arkanbahdo0-coder/ffmpeg-skill, Branch projekt-emu-war, nach /home/user/koepenick-film, lies dort NEXT-CHAT-PROMPT.md und führe ihn genau aus.`
 
 Du arbeitest für meinen faceless YouTube-Kanal mit wahren Geschichten. Antworte mir auf Deutsch, kurz; Skript, Stimme, Untertitel, Einblendungen, Titel, Beschreibung und Hashtags sind Englisch. Sag mir zuerst in einem Satz, was du vorhast.
 
 ## Auftrag
 Ein neuer Short, 40–60 s, 1080x1920, 30 fps, Strichmännchen in einer 3D-Welt, im Look und mit der Kette von „Bike Lanes“.
-**Thema: frag mich zuerst.** Wenn ich keins nenne, schlag 3 wahre Geschichten vor (je ein Satz Hook plus 2 belegende Quellen) und warte auf meine Wahl. Danach vom Branch `projekt-king-von` den Branch `projekt-<thema>` abzweigen, Ordner `engine-ink/films/<thema>/`.
+**Thema: frag mich zuerst.** Wenn ich keins nenne, schlag 3 wahre Geschichten vor (je ein Satz Hook plus 2 belegende Quellen) und warte auf meine Wahl. Schon gemacht, nicht vorschlagen: Hauptmann von Köpenick, Emu War. Danach vom Branch `projekt-emu-war` den Branch `projekt-<thema>` abzweigen, Ordner `engine-ink/films/<thema>/`.
 
 ## Umgebung (Setup-Skript der Default-Umgebung)
 Beim Start prüfen und in einem Satz melden: Plugins context-mode, caveman, ponytail (`claude plugin list`); Node 24 unter `/opt/node24`; `/home/user/arkanbahdo0-coder/sfx-kit`, `style-short`; Python librosa, scenedetect, opencv, playwright, faster-whisper, soundfile; MCP-Server `gemini-media` (`claude mcp list`, Code unter `/opt/gemini-mcp`). Fehlt etwas: Zeilen aus dem Setup-Skript von Hand nachholen. Für `tools/qa_short.py` ffmpeg-skill **main** nach `/home/user/ffmpeg-skill` klonen (`git clone --depth 1`).
@@ -26,7 +26,7 @@ Beim Start prüfen und in einem Satz melden: Plugins context-mode, caveman, pony
 9. **QS:** Qualitätsregeln abhaken, `tools/qa_short.py`, check.py 0 Fehler/0 Warnungen, −14 LUFS, ≤ −1 dBTP. Bekannt: PySceneDetect zählt Einblendungen als Schnitte, die Länge-Regel ≥ 61 s ist alt (Länge folgt dem Skript). Mir das Video zeigen.
 10. **Upload-Paket** `UPLOAD.md`: Titel (+ Alternative), Beschreibung mit Quellenliste, bei Vorwürfen der Satz „All allegations are charges or reports. No conviction.“, Hashtags, Tags.
 
-## Test im nächsten Video: KI-Horizont (Nutzer-Entscheidung 18.12.2026)
+## KI-Horizont (Test in Emu War 19.12.2026: Nutzer „ist wohl ganz gut“ – beibehalten)
 - **Nur ganz hinten:** KI-Bild nur für den fernen Horizont (Himmel, Meer, Skyline, Berge), der sich bei Kamerabewegung nicht mitbewegen muss. Alles davor (Boden, Wände, Möbel, Requisiten, Figuren) baust du selbst in 3D.
 - **Ablauf:** Du schreibst pro Set einen englischen Bildprompt. Der Nutzer erzeugt das Bild in ChatGPT und lädt es hier hoch. Du erzeugst keine Bilder selbst.
 - **Jeder Prompt enthält:** Hochformat 9:16; nur ferne Landschaft/Himmel, kein Vordergrund, kein Boden; Stil „hand-painted cartoon background, thick dark ink outlines, rich saturated colors, warm/cool contrast“; Tageszeit und Wetter; Horizont auf der Höhe, die zur Kamera passt; **keine Personen, kein Text, keine Logos, keine Marken**.
@@ -87,6 +87,11 @@ Jede Regel vor dem Probe-Frame und vor dem Vollrender abhaken; im Kontaktbogen p
 - **Einzelbilder:** `ffmpeg -i v.mp4 -vf "fps=1,scale=180:-1,drawtext=text='%{pts\:hms}':x=4:y=4:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6,tile=10x4" -frames:v 1 sheet.jpg` (dann ab `-ss 40` weiter) – ganze Länge ansehen.
 - **Harte Schnitte zählen:** `ffmpeg -i v.mp4 -vf "select='gt(scene,0.3)',showinfo" -an -f null -` (PySceneDetect zählt Einblendungen mit).
 - **Große Ausgaben** (Logs, Renders, JSON) über `ctx_execute` von context-mode laufen lassen und nur das Ergebnis ausgeben.
+- **Gemini hört kein reines Audio** („Kein Bild oder Video“): Ton in schwarzes MP4 packen (`ffmpeg -f lavfi -i color=c=black:s=360x640:r=10 -i vo.mp3 -shortest -c:v libx264 -c:a aac x.mp4`). Bei 503 mit Wiederholschleife (20 s Pause) arbeiten.
+- **ElevenLabs:** vor der Stimme `account_get_usage` prüfen; Text ohne Tags ≈ 1.100 Zeichen, mit Tags ≈ 1.300. Free-Tier hat 10.000/Monat.
+- **Pausen straffen:** `tools/tighten_short.py raw.flac words.json vo <tempo> <pausen-idx> <idx:sekunden>` (Emu War: SCRIPT.md, Abschnitt Stimme). Danach Whisper-Gegenprobe.
+- **Ton-Master:** `loudness.py … --overwrite` (sonst bleibt das alte mix.wav stehen und encode.sh nimmt es). MP4 > 100 MB: `-crf 21` in encode.sh.
+- **qa_short „leisestes Geräusch“:** misst 150 ms ab Cue-Zeit, mix.py setzt aber 30 ms vorher ein. Sehr kurze Klicks (< 0,1 s) fallen dadurch fast ganz aus dem Fenster und melden −40…−80 dB, obwohl hörbar. Längere Dateien nehmen oder Messwert direkt nachprüfen.
 - **Push:** Wenn GitHub 403 meldet, das Repo mit `add_repo` (Schreibzugriff) an die Sitzung hängen lassen; Push mit `git -c push.negotiate=true push`.
 
 ## Fakten (verbindlich)
@@ -98,6 +103,7 @@ Erlaubt: ffmpeg-skill, style-short, claude-animation-skills, threejs-game-skills
 
 ## Vorlagen
 - **Bike Lanes** (`engine-ink/films/bikelanes/`, 16.12.2026): Motor und Look für den neuen Short.
+- **Emu War** (`engine-ink/films/emu-war/`, 19.12.2026): gleiche Kette plus KI-Horizont, Schreibtisch-Insert-Set `src/sets/emudesk.js` (Karte, Kalender, Zähler, Zeitung, Bericht, Bauplan), Außen-Sets `src/sets/wheatbelt.js`, Emu-Figur `src/emu.js`, eigener Marsch `audio/score_tone.js`. Offene QA-Punkte stehen in `films/emu-war/QA.md` (Schnittrate über PLAYBOOK-Ziel, Kanten 11 %).
 - King Von (`engine-ink/films/king-von/`): fertig, aber schwächer (cartoon-shorts-kit, gelöscht); nur Skript-Struktur und Fakten-Regeln übernehmen, nicht den Code.
 
 ## Feste Regeln

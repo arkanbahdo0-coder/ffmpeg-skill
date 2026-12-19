@@ -1,0 +1,310 @@
+{
+ "check": {
+  "fails": 0,
+  "warns": 0,
+  "lufs": -14.1,
+  "tp": -4.8
+ },
+ "analyze2": "emu-war.mp4            Bewegung Median  1.5 | stehend   7% | Hell 157 S\u00e4tt 171 | Kontrast 49.2 | Kanten 11.2% | Schwarz 0.4% | Schnitte 44",
+ "detail": "/home/user/koepenick-film/engine-ink/out/emu-war/emu-war.mp4: edge pixels median 4.67% (p10 0.76, p90 7.19), laplacian median 268 (p10 68, p90 578), 65 frames",
+ "look": "0- 3s luma 0.455 black 0.120 white 0.846  dark 0/12\n 3- 6s luma 0.462 black 0.124 white 0.819  dark 0/12\n 6- 9s luma 0.505 black 0.280 white 0.838  dark 0/12\n 9-12s luma 0.499 black 0.227 white 0.817  dark 0/12\n12-15s luma 0.430 black 0.114 white 0.854  dark 0/12\n15-18s luma 0.483 black 0.156 white 0.867  dark 0/12\n18-21s luma 0.540 black 0.131 white 0.838  dark 0/12\n21-24s luma 0.494 black 0.115 white 0.854  dark 0/12\n24-27s luma 0.466 black 0.078 white 0.929  dark 0/12\n27-30s luma 0.468 black 0.153 white 0.887  dark 0/12\n30-33s luma 0.453 black 0.091 white 0.777  dark 0/12\n33-36s luma 0.514 black 0.101 white 0.797  dark 0/12\n36-39s luma 0.473 black 0.133 white 0.883  dark 0/12\n39-42s luma 0.470 black 0.055 white 0.929  dark 0/12\n42-45s luma 0.457 black 0.333 white 0.533  dark 0/12\n45-48s luma 0.407 black 0.084 white 0.476  dark 0/12\n48-51s luma 0.567 black 0.273 white 0.832  dark 0/12\n51-54s luma 0.430 black 0.259 white 0.582  dark 0/12\n54-57s luma 0.499 black 0.185 white 0.896  dark 0/12\n57-60s luma 0.300 black 0.172 white 0.500  dark 0/12\n60-63s luma 0.379 black 0.128 white 0.839  dark 4/12\n63-66s luma 0.443 black 0.120 white 0.848  dark 0/7\nALL brightness 0.464 black 0.132 white 0.838 dark 1.5% light 0.8%",
+ "shots": [
+  {
+   "shot": "s01",
+   "set": "wb",
+   "luma": 0.45,
+   "edges": 5.98
+  },
+  {
+   "shot": "s02",
+   "set": "wb",
+   "luma": 0.47,
+   "edges": 3.81
+  },
+  {
+   "shot": "s03",
+   "set": "wb",
+   "luma": 0.48,
+   "edges": 6.3
+  },
+  {
+   "shot": "s04",
+   "set": "wb",
+   "luma": 0.45,
+   "edges": 5.73
+  },
+  {
+   "shot": "s05",
+   "set": "dk",
+   "luma": 0.46,
+   "edges": 5.65
+  },
+  {
+   "shot": "s06",
+   "set": "wb",
+   "luma": 0.54,
+   "edges": 8.88
+  },
+  {
+   "shot": "s07",
+   "set": "wb",
+   "luma": 0.51,
+   "edges": 8.66
+  },
+  {
+   "shot": "s08",
+   "set": "wb",
+   "luma": 0.47,
+   "edges": 6.45
+  },
+  {
+   "shot": "s09",
+   "set": "ch",
+   "luma": 0.47,
+   "edges": 2.42
+  },
+  {
+   "shot": "s10",
+   "set": "wb",
+   "luma": 0.32,
+   "edges": 5.81
+  },
+  {
+   "shot": "s11",
+   "set": "dk",
+   "luma": 0.55,
+   "edges": 0.64
+  },
+  {
+   "shot": "s12",
+   "set": "wb",
+   "luma": 0.53,
+   "edges": 6.43
+  },
+  {
+   "shot": "s13",
+   "set": "wb",
+   "luma": 0.54,
+   "edges": 7.39
+  },
+  {
+   "shot": "s14",
+   "set": "dk",
+   "luma": 0.54,
+   "edges": 0.7
+  },
+  {
+   "shot": "s15",
+   "set": "dm",
+   "luma": 0.52,
+   "edges": 3.03
+  },
+  {
+   "shot": "s16",
+   "set": "dk",
+   "luma": 0.49,
+   "edges": 0.81
+  },
+  {
+   "shot": "s17",
+   "set": "dm",
+   "luma": 0.46,
+   "edges": 2.51
+  },
+  {
+   "shot": "s18",
+   "set": "ch",
+   "luma": 0.45,
+   "edges": 1.11
+  },
+  {
+   "shot": "s19",
+   "set": "ch",
+   "luma": 0.51,
+   "edges": 3.44
+  },
+  {
+   "shot": "s20",
+   "set": "wb",
+   "luma": 0.48,
+   "edges": 5.76
+  },
+  {
+   "shot": "s21",
+   "set": "ch",
+   "luma": 0.43,
+   "edges": 1.89
+  },
+  {
+   "shot": "s22",
+   "set": "dk",
+   "luma": 0.47,
+   "edges": 0.76
+  },
+  {
+   "shot": "s23",
+   "set": "dk",
+   "luma": 0.54,
+   "edges": 2.06
+  },
+  {
+   "shot": "s24",
+   "set": "ch",
+   "luma": 0.47,
+   "edges": 2.09
+  },
+  {
+   "shot": "s25",
+   "set": "wb",
+   "luma": 0.49,
+   "edges": 6.82
+  },
+  {
+   "shot": "s26",
+   "set": "wb",
+   "luma": 0.48,
+   "edges": 4.48
+  },
+  {
+   "shot": "s27",
+   "set": "wb",
+   "luma": 0.45,
+   "edges": 6.97
+  },
+  {
+   "shot": "s28",
+   "set": "wb",
+   "luma": 0.47,
+   "edges": 6.12
+  },
+  {
+   "shot": "s29",
+   "set": "wb",
+   "luma": 0.45,
+   "edges": 21.69
+  },
+  {
+   "shot": "s30",
+   "set": "wb",
+   "luma": 0.48,
+   "edges": 2.35
+  },
+  {
+   "shot": "s31",
+   "set": "dk",
+   "luma": 0.37,
+   "edges": 0.58
+  },
+  {
+   "shot": "s32",
+   "set": "dk",
+   "luma": 0.63,
+   "edges": 0.8
+  },
+  {
+   "shot": "s33",
+   "set": "dk",
+   "luma": 0.4,
+   "edges": 0.82
+  },
+  {
+   "shot": "s34",
+   "set": "ch",
+   "luma": 0.51,
+   "edges": 1.88
+  },
+  {
+   "shot": "s35",
+   "set": "wb",
+   "luma": 0.49,
+   "edges": 5.72
+  },
+  {
+   "shot": "s36",
+   "set": "wb",
+   "luma": 0.48,
+   "edges": 4.78
+  },
+  {
+   "shot": "s37",
+   "set": "dk",
+   "luma": 0.26,
+   "edges": 2.26
+  },
+  {
+   "shot": "s38",
+   "set": "wb",
+   "luma": 0.45,
+   "edges": 5.94
+  }
+ ],
+ "cuts": {
+  "detected": 37,
+  "per_min": 34.3,
+  "planned_per_min": 34.3,
+  "hook_per_min": 40.0,
+  "rest_per_min": 29.4,
+  "hook_s": 30
+ },
+ "sfx": {
+  "hits": 42,
+  "found": 37,
+  "missing": [
+   [
+    2.38,
+    "pop"
+   ],
+   [
+    4.79,
+    "thud"
+   ],
+   [
+    10.9,
+    "ring"
+   ],
+   [
+    36.89,
+    "pop"
+   ],
+   [
+    39.98,
+    "pop"
+   ]
+  ],
+  "quietest": [
+   [
+    -35.8,
+    52.03,
+    "brass"
+   ],
+   [
+    -23.7,
+    13.54,
+    "popS"
+   ],
+   [
+    -22.2,
+    12.82,
+    "popS"
+   ],
+   [
+    -19.9,
+    51.66,
+    "brass"
+   ],
+   [
+    -19.5,
+    51.94,
+    "brass"
+   ]
+  ]
+ },
+ "audio_proof": {
+  "corr": 0.9996,
+  "order_ok": true,
+  "mix_raw": "10:06:20",
+  "mix": "10:06:26",
+  "mp4": "10:08:03"
+ },
+ "geo": []
+}

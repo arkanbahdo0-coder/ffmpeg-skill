@@ -1,0 +1,474 @@
+[
+ {
+  "t": 0,
+  "file": "wind",
+  "db": -40,
+  "dur": 5.46,
+  "event": "Wind im Weizen",
+  "kind": "bed"
+ },
+ {
+  "t": 0,
+  "file": "birds",
+  "db": -42,
+  "dur": 5.46,
+  "event": "V\u00f6gel",
+  "kind": "bed"
+ },
+ {
+  "t": 2.38,
+  "file": "pop",
+  "db": -20,
+  "dur": 0.3,
+  "event": "Grinsen",
+  "kind": "hit"
+ },
+ {
+  "t": 2.9,
+  "file": "spring",
+  "db": -17,
+  "dur": 0.8,
+  "event": "Emu im Lauf",
+  "kind": "hit"
+ },
+ {
+  "t": 4.79,
+  "file": "thud",
+  "db": -19,
+  "dur": 0.6,
+  "event": "verloren",
+  "kind": "hit"
+ },
+ {
+  "t": 5.46,
+  "file": "slide",
+  "db": -24,
+  "dur": 0.8,
+  "event": "Karte",
+  "kind": "hit"
+ },
+ {
+  "t": 7.21,
+  "file": "stamp",
+  "db": -14,
+  "dur": 1.0,
+  "event": "Stempel 1932",
+  "kind": "hit"
+ },
+ {
+  "t": 7.26,
+  "file": "wind",
+  "db": -38,
+  "dur": 4.96,
+  "event": "Feld",
+  "kind": "bed"
+ },
+ {
+  "t": 7.26,
+  "file": "whoosh",
+  "db": -22,
+  "dur": 0.6,
+  "event": "Ansturm",
+  "kind": "hit"
+ },
+ {
+  "t": 10.9,
+  "file": "ring",
+  "db": -24,
+  "dur": 1.3,
+  "event": "Telefon",
+  "kind": "hit"
+ },
+ {
+  "t": 12.82,
+  "file": "popS",
+  "db": -21,
+  "dur": 0.25,
+  "event": "Meredith",
+  "kind": "hit"
+ },
+ {
+  "t": 13.22,
+  "file": "popS",
+  "db": -21,
+  "dur": 0.25,
+  "event": "Sergeant",
+  "kind": "hit"
+ },
+ {
+  "t": 13.54,
+  "file": "popS",
+  "db": -21,
+  "dur": 0.25,
+  "event": "Sch\u00fctze",
+  "kind": "hit"
+ },
+ {
+  "t": 14.15,
+  "file": "clank",
+  "db": -24,
+  "dur": 0.6,
+  "event": "Kiste",
+  "kind": "hit"
+ },
+ {
+  "t": 15.62,
+  "file": "tearoff",
+  "db": -21,
+  "dur": 0.6,
+  "event": "Kalender",
+  "kind": "hit"
+ },
+ {
+  "t": 16.34,
+  "file": "wind",
+  "db": -40,
+  "dur": 2.99,
+  "event": "Feld",
+  "kind": "bed"
+ },
+ {
+  "t": 17.48,
+  "file": "mgun",
+  "db": -17,
+  "dur": 1.3,
+  "event": "Salve",
+  "kind": "hit"
+ },
+ {
+  "t": 19.34,
+  "file": "tearoff",
+  "db": -21,
+  "dur": 0.6,
+  "event": "Kalender",
+  "kind": "hit"
+ },
+ {
+  "t": 20.05,
+  "file": "wind",
+  "db": -40,
+  "dur": 2.16,
+  "event": "Damm",
+  "kind": "bed"
+ },
+ {
+  "t": 20.05,
+  "file": "swish",
+  "db": -24,
+  "dur": 0.5,
+  "event": "Schwarm",
+  "kind": "hit"
+ },
+ {
+  "t": 22.28,
+  "file": "mgun",
+  "db": -20,
+  "dur": 0.6,
+  "event": "Salve",
+  "kind": "hit"
+ },
+ {
+  "t": 22.38,
+  "file": "tick",
+  "db": -20,
+  "dur": 0.5,
+  "event": "Strichliste",
+  "kind": "hit"
+ },
+ {
+  "t": 23.31,
+  "file": "mgun",
+  "db": -19,
+  "dur": 0.43,
+  "event": "Dauerfeuer",
+  "kind": "hit"
+ },
+ {
+  "t": 23.74,
+  "file": "jam",
+  "db": -13,
+  "dur": 0.5,
+  "event": "Ladehemmung",
+  "kind": "hit"
+ },
+ {
+  "t": 23.79,
+  "file": "thud",
+  "db": -20,
+  "dur": 0.6,
+  "event": "Klemmt",
+  "kind": "hit"
+ },
+ {
+  "t": 24.68,
+  "file": "clank",
+  "db": -18,
+  "dur": 0.5,
+  "event": "Schrauben 1",
+  "kind": "hit"
+ },
+ {
+  "t": 25.06,
+  "file": "clank",
+  "db": -18,
+  "dur": 0.5,
+  "event": "Schrauben 2",
+  "kind": "hit"
+ },
+ {
+  "t": 25.85,
+  "file": "truck",
+  "db": -24,
+  "dur": 1.35,
+  "event": "Laster f\u00e4hrt",
+  "kind": "bed"
+ },
+ {
+  "t": 25.85,
+  "file": "whoosh",
+  "db": -22,
+  "dur": 0.6,
+  "event": "Emus rennen",
+  "kind": "hit"
+ },
+ {
+  "t": 27.62,
+  "file": "thud",
+  "db": -21,
+  "dur": 0.6,
+  "event": "verloren",
+  "kind": "hit"
+ },
+ {
+  "t": 28.22,
+  "file": "pop",
+  "db": -19,
+  "dur": 0.3,
+  "event": "Achselzucken",
+  "kind": "hit"
+ },
+ {
+  "t": 29.14,
+  "file": "wind",
+  "db": -40,
+  "dur": 1.93,
+  "event": "Abend",
+  "kind": "bed"
+ },
+ {
+  "t": 31.07,
+  "file": "slide",
+  "db": -24,
+  "dur": 0.8,
+  "event": "Zettel",
+  "kind": "hit"
+ },
+ {
+  "t": 33.25,
+  "file": "page",
+  "db": -20,
+  "dur": 0.8,
+  "event": "Zeitung",
+  "kind": "hit"
+ },
+ {
+  "t": 33.68,
+  "file": "laugh",
+  "db": -27,
+  "dur": 1.6,
+  "event": "Parlament lacht",
+  "kind": "bed"
+ },
+ {
+  "t": 34.77,
+  "file": "truck",
+  "db": -27,
+  "dur": 0.84,
+  "event": "Abfahrt",
+  "kind": "bed"
+ },
+ {
+  "t": 35.62,
+  "file": "wind",
+  "db": -40,
+  "dur": 6.83,
+  "event": "Farm",
+  "kind": "bed"
+ },
+ {
+  "t": 36.89,
+  "file": "pop",
+  "db": -18,
+  "dur": 0.3,
+  "event": "Nope",
+  "kind": "hit"
+ },
+ {
+  "t": 39.98,
+  "file": "pop",
+  "db": -19,
+  "dur": 0.3,
+  "event": "Wait",
+  "kind": "hit"
+ },
+ {
+  "t": 42.45,
+  "file": "whoosh",
+  "db": -22,
+  "dur": 0.7,
+  "event": "Schwarm teilt sich",
+  "kind": "hit"
+ },
+ {
+  "t": 44.9,
+  "file": "birds",
+  "db": -40,
+  "dur": 0.98,
+  "event": "Sp\u00e4her",
+  "kind": "bed"
+ },
+ {
+  "t": 47.01,
+  "file": "marbles",
+  "db": -16,
+  "dur": 2.0,
+  "event": "Murmeln",
+  "kind": "hit"
+ },
+ {
+  "t": 47.21,
+  "file": "bounce",
+  "db": -24,
+  "dur": 1.4,
+  "event": "Murmeln h\u00fcpfen",
+  "kind": "hit"
+ },
+ {
+  "t": 48.31,
+  "file": "typewriter",
+  "db": -24,
+  "dur": 2.42,
+  "event": "Schreibmaschine",
+  "kind": "bed"
+ },
+ {
+  "t": 51.2,
+  "file": "brass",
+  "db": -15,
+  "dur": 0.2,
+  "event": "Patrone 1",
+  "kind": "hit"
+ },
+ {
+  "t": 51.29,
+  "file": "brass",
+  "db": -15,
+  "dur": 0.2,
+  "event": "Patrone 2",
+  "kind": "hit"
+ },
+ {
+  "t": 51.38,
+  "file": "brass",
+  "db": -15,
+  "dur": 0.2,
+  "event": "Patrone 3",
+  "kind": "hit"
+ },
+ {
+  "t": 51.47,
+  "file": "brass",
+  "db": -15,
+  "dur": 0.2,
+  "event": "Patrone 4",
+  "kind": "hit"
+ },
+ {
+  "t": 51.57,
+  "file": "brass",
+  "db": -15,
+  "dur": 0.2,
+  "event": "Patrone 5",
+  "kind": "hit"
+ },
+ {
+  "t": 51.66,
+  "file": "brass",
+  "db": -15,
+  "dur": 0.2,
+  "event": "Patrone 6",
+  "kind": "hit"
+ },
+ {
+  "t": 51.75,
+  "file": "brass",
+  "db": -15,
+  "dur": 0.2,
+  "event": "Patrone 7",
+  "kind": "hit"
+ },
+ {
+  "t": 51.84,
+  "file": "brass",
+  "db": -15,
+  "dur": 0.2,
+  "event": "Patrone 8",
+  "kind": "hit"
+ },
+ {
+  "t": 51.94,
+  "file": "brass",
+  "db": -15,
+  "dur": 0.2,
+  "event": "Patrone 9",
+  "kind": "hit"
+ },
+ {
+  "t": 52.03,
+  "file": "brass",
+  "db": -15,
+  "dur": 0.2,
+  "event": "Patrone 10",
+  "kind": "hit"
+ },
+ {
+  "t": 52.93,
+  "file": "truck",
+  "db": -27,
+  "dur": 1.87,
+  "event": "Abzug Dezember",
+  "kind": "bed"
+ },
+ {
+  "t": 54.79,
+  "file": "birds",
+  "db": -38,
+  "dur": 1.41,
+  "event": "Emus bleiben",
+  "kind": "bed"
+ },
+ {
+  "t": 57.32,
+  "file": "slide",
+  "db": -24,
+  "dur": 0.8,
+  "event": "Bauplan",
+  "kind": "hit"
+ },
+ {
+  "t": 60.81,
+  "file": "wind",
+  "db": -40,
+  "dur": 3.83,
+  "event": "Wind",
+  "kind": "bed"
+ },
+ {
+  "t": 60.81,
+  "file": "birds",
+  "db": -42,
+  "dur": 3.83,
+  "event": "V\u00f6gel",
+  "kind": "bed"
+ }
+]

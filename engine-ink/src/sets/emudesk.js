@@ -25,10 +25,10 @@ const CARDS={
     T(x,'WHEATBELT',...P(118,-35.6),'900 44px Poppins','#5a4a10');
     const pc=P(115.9,-31.9);x.fillStyle=RED;x.beginPath();x.arc(pc[0],pc[1],14,0,7);x.fill();T(x,'Perth',pc[0]-70,pc[1],'700 40px Poppins',INKC);
     x.strokeStyle=INKC;x.lineWidth=14;x.strokeRect(7,7,w-14,h-14)}],
-  cal:({m='NOV',d=2,label='DAY 1'})=>[800,1000,(x,w,h)=>{paperBg(x,w,h,3210,'#fbf6ea');x.fillStyle=RED;x.fillRect(10,10,w-20,230);
+  // Kalender: große Zahl = Einsatztag (day), Datum klein in der Kopfzeile (m d) – sonst widersprechen sich „4“ und „DAY 3“
+  cal:({m='NOV',d=2,day=1})=>[800,1000,(x,w,h)=>{paperBg(x,w,h,3210,'#fbf6ea');x.fillStyle=RED;x.fillRect(10,10,w-20,230);
     for(let k=0;k<6;k++){x.fillStyle='#3a3030';x.beginPath();x.arc(110+k*116,40,16,0,7);x.fill()}
-    T(x,m+' 1932',w/2,150,'900 110px Poppins','#fbf6ea');T(x,String(d),w/2,560,'900 430px Poppins');
-    x.fillStyle='#ffd23f';x.beginPath();x.roundRect(110,800,w-220,150,30);x.fill();x.lineWidth=8;x.strokeStyle=INKC;x.stroke();T(x,label,w/2,878,'900 100px Poppins')}],
+    T(x,m+' '+d+', 1932',w/2,150,'900 96px Poppins','#fbf6ea');T(x,'DAY',w/2,330,'900 120px Poppins',RED);T(x,String(day),w/2,640,'900 430px Poppins')}],
   count:({big='2,500',small='BULLETS',top=''})=>[1100,800,(x,w,h)=>{paperBg(x,w,h,3220,'#e9dcb8');
     if(top)T(x,top,w/2,140,'900 90px Poppins',RED);T(x,big,w/2,top?400:360,'900 300px Poppins');T(x,small,w/2,top?640:600,'900 120px Poppins')}],
   tally:({n=12})=>[1100,800,(x,w,h)=>{paperBg(x,w,h,3225,'#e9dcb8');x.strokeStyle=INKC;x.lineWidth=22;x.lineCap='round';
@@ -97,5 +97,5 @@ export function buildEmuDesk(scene,origin){
       const mk=o.marbles;bag.visible=mk!=null;MB.forEach(b=>{b.m.visible=mk!=null&&mk>0;if(b.m.visible){const e=1-Math.pow(1-Math.min(1,mk),2.4);const d=b.d*e;
         b.m.position.set(Math.cos(b.a)*d,.07+Math.abs(Math.sin(e*Math.PI*(2+b.b*2)))*.12*(1-e),Math.sin(b.a)*d*.75)}});
       if(mk!=null){bag.scale.set(1+Math.min(1,mk)*.2,.7-Math.min(1,mk)*.45,1+Math.min(1,mk)*.2)}
-      ring.visible=!!o.scope;if(ring.visible){ring.position.set(Math.sin(lt*2.3)*1.1,.25,Math.cos(lt*1.7)*.7)}}};
+      ring.visible=!!o.scope;if(ring.visible){ring.position.set(Math.sin(lt*2.3)*.14,.6,.15+Math.cos(lt*1.7)*.18);ring.scale.setScalar(.75)}}};
 }
