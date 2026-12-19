@@ -49,12 +49,13 @@ for a,b in keep:
     x=a
     for T,d in cuts: segs.append(('a',x,T));segs.append(('s',d,None));x=T
     segs.append(('a',x,b))
-def mapt(t):
+def mapt(t,start=False):
+    # start=True: a word start exactly at an inserted silence maps after it
     acc=0.0
     for k,a,b in segs:
         if k=='s': acc+=a;continue
         if t<=a: return acc/tempo
-        if t<=b: return (acc+t-a)/tempo
+        if t<b or (t==b and not start): return (acc+t-a)/tempo
         acc+=b-a
     return acc/tempo
 fl=[];parts=[]
@@ -66,7 +67,7 @@ clean="highpass=f=70,deesser=i=0.4:m=0.5:f=0.5,acompressor=threshold=-20dB:ratio
 fl.append("".join(parts)+f"concat=n={len(segs)}:v=0:a=1,atempo={tempo:.4f},{clean}[o]")
 open(out+'_filter.txt','w').write(";\n".join(fl))
 subprocess.run(['ffmpeg','-y','-hide_banner','-loglevel','error','-i',src,'-filter_complex_script',out+'_filter.txt','-map','[o]','-ar','44100','-ac','1',out+'.wav'],check=True)
-nw=[{'text':w['text'],'start':round(mapt(w['start']),3),'end':round(mapt(w['end']),3)} for w in words]
+nw=[{'text':w['text'],'start':round(mapt(w['start'],True),3),'end':round(mapt(w['end']),3)} for w in words]
 json.dump({'tempo':tempo,'words':nw},open(out+'_words.json','w'),indent=0)
 L=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',out+'.wav']))
 print(f"orig {dur:.1f}s -> {L:.1f}s ({L/60:.2f} min) | words {len(nw)} | pace {len(nw)/nw[-1]['end']:.2f} w/s | first word {nw[0]['start']:.2f}s")

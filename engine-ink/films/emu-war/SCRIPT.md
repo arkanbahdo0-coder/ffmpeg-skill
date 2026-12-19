@@ -61,5 +61,6 @@ Stand: Entwurf 2, Freigabe ausstehend.
 ## Stimme (Take 1)
 - ElevenLabs eleven_v4, Stimme eGSd0uV8dNQnZuEEX9lu, ein Take, Rohlänge 71,4 s (`vo/take1.mp3`, `vo/raw.flac`).
 - Wortzeiten: faster-whisper small int8 (`vo/words_raw.json`), Zahlen zusammengeführt und Satzzeichen aus dem Skript übernommen (`vo/words_fixed.json`).
-- `tools/tighten_short.py vo/raw.flac vo/words_fixed.json vo/vo 1.05 8,45,59,69,100,157,78,155` → 63,4 s, 2,79 Wörter/s (`vo/vo.flac`, `vo/vo_words.json`). Kunstpausen nach birds?!, fires., fall., truck., Again., Nope., stay., verdict?
+- `tools/tighten_short.py vo/raw.flac vo/words_fixed.json vo/vo 1.05 8,45,59,69,100,157,78,155 7:0.32` → 63,7 s, 2,78 Wörter/s (`vo/vo.flac`, `vo/vo_words.json`). Kunstpausen nach birds?!, fires., fall., truck., Again., Nope., stay., verdict?
 - Gegenprobe: zweiter Whisper-Lauf auf vo.flac, 172/176 Wörter gleich, mittlere Abweichung 0,02 s. Ausreißer „Then“/„They“ mit silencedetect nachgemessen: unsere Zeiten passen.
+- Gemini hat die Stimme angehört (`review/gemini_vo_check.txt`): alle Wörter da, keine Artefakte, „Usable as-is“. Umgesetzt: 0,32 s Pause vor „birds?!“. Vom Nutzer freigegeben.
