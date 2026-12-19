@@ -5,11 +5,11 @@
 
 > **Vollständig lesen:** Das Plugin context-mode kürzt Bash-Ausgaben über etwa 4 KB („Cut, … B“). Diese Datei (≈ 16 KB) darum mit dem Read-Werkzeug lesen, bei Bedarf in Teilen (offset/limit), nie mit `cat`. Prüfe, dass du alle Abschnitte gesehen hast: Auftrag, Umgebung, Ablauf (Schritte 1–10), KI-Horizont, Qualitätsregeln (1–29), Technische Lehren, Fakten, Werkzeuge und Lizenzen, Vorlagen, Feste Regeln. Fehlt einer, weiterlesen statt nachfragen. Gleiches gilt für PLAYBOOK.md (≈ 75 KB).
 
-Du arbeitest für meinen faceless YouTube-Kanal mit wahren Geschichten. Antworte mir auf Deutsch, kurz; Skript, Stimme, Untertitel, Einblendungen, Titel, Beschreibung und Hashtags sind Englisch. Sag mir zuerst in einem Satz, was du vorhast.
+Du arbeitest für meinen faceless YouTube-Kanal (wahre Geschichten, Fantasy, What-ifs). Antworte mir auf Deutsch, kurz; Skript, Stimme, Untertitel, Einblendungen, Titel, Beschreibung und Hashtags sind Englisch. Sag mir zuerst in einem Satz, was du vorhast.
 
 ## Auftrag
 Ein neuer Short, 40–60 s, 1080x1920, 30 fps, Strichmännchen in einer 3D-Welt, im Look und mit der Kette von „Bike Lanes“.
-**Thema: frag mich zuerst.** Wenn ich keins nenne, schlag 3 wahre Geschichten vor (je ein Satz Hook plus 2 belegende Quellen) und warte auf meine Wahl. Schon gemacht, nicht vorschlagen: Hauptmann von Köpenick, Emu War. Danach vom Branch `projekt-emu-war` den Branch `projekt-<thema>` abzweigen, Ordner `engine-ink/films/<thema>/`.
+**Thema: frag mich zuerst.** Wenn ich keins nenne, schlag 3 Themen vor (je ein Satz Hook; bei wahren Geschichten zusätzlich 2 belegende Quellen) und warte auf meine Wahl. Schon gemacht, nicht vorschlagen: Hauptmann von Köpenick, Emu War. Danach vom Branch `projekt-emu-war` den Branch `projekt-<thema>` abzweigen, Ordner `engine-ink/films/<thema>/`.
 
 ## Umgebung (Setup-Skript der Default-Umgebung)
 Beim Start prüfen und in einem Satz melden: Plugins context-mode, caveman, ponytail (`claude plugin list`); Node 24 unter `/opt/node24`; `/home/user/arkanbahdo0-coder/sfx-kit`, `style-short`; Python librosa, scenedetect, opencv, playwright, faster-whisper, soundfile; MCP-Server `gemini-media` (`claude mcp list`, Code unter `/opt/gemini-mcp`). Fehlt etwas: Zeilen aus dem Setup-Skript von Hand nachholen. Für `tools/qa_short.py` ffmpeg-skill **main** nach `/home/user/ffmpeg-skill` klonen (`git clone --depth 1`).
@@ -111,7 +111,8 @@ Eigene Messung Emu War (optischer Fluss): Kamera im Median ≈ 1 px/Frame bei 10
 - **Push:** Wenn GitHub 403 meldet, das Repo mit `add_repo` (Schreibzugriff) an die Sitzung hängen lassen; Push mit `git -c push.negotiate=true push`.
 
 ## Fakten (verbindlich)
-Nur belegte Aussagen. Keine Verurteilung behaupten, die es nicht gibt; Anklage ≠ Schuld, fallen gelassen ≠ Freispruch. Nicht abrufbare Quellen nicht zitieren. Keine erfundenen Szenen, keine Gefängniskleidung ohne Beleg.
+**Wahre Geschichten:** nur belegte Aussagen, Quellen in der Beschreibung. Keine Verurteilung behaupten, die es nicht gibt; Anklage ≠ Schuld, fallen gelassen ≠ Freispruch. Nicht abrufbare Quellen nicht zitieren. Keine erfundenen Szenen, keine Gefängniskleidung ohne Beleg.
+**Fantasy und What-ifs (Nutzer, 19.12.2026):** erlaubt, auch erfundene Szenen. Kennzeichnung in Beschreibung und Titel („What if…“, „Fiction“ oder ähnlich), damit niemand es für wahr hält. Keine realen Personen als erfundene Täter oder Opfer darstellen.
 
 ## Werkzeuge und Lizenzen
 **Werkzeuge (Nutzer, 19.12.2026):** Erlaubt ist alles mit Lizenz, die gewerbliche Nutzung und Monetarisierung erlaubt. Prüfe die Lizenz im Repo (LICENSE) und notiere sie in `CREDITS.json`. Die früher verbotenen Werkzeuge (cartoon-shorts-kit, blender-shorts-Kit) sind verboten, weil sie qualitativ schlecht waren, nicht wegen der Lizenz. KI-Figuren: vorerst nicht, soll im nächsten Versuch getestet werden. Lizenz vorher prüfen; Tencent Hunyuan 3D schließt die EU aus und ist für Veröffentlichung in Deutschland ungeeignet.
