@@ -1,0 +1,4 @@
+{
+ "meredith": {"name": "Major Meredith (khaki officer coat, peaked cap, moustache; props: two machine guns, binoculars)", "color": "#a8925a", "outfit": "coat",
+   "hair": {"style": "buzz", "color": "#5a3a26"}, "hat": {"type": "police", "color": "#8c7c4c", "band": "#7a2a24"}, "extras": {"mustache": "#4a3326"}}
+}

@@ -1,0 +1,202 @@
+{
+ "slug": "emu-war",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration": 6.435,
+ "words": [
+  {
+   "start": 0.0,
+   "end": 0.405,
+   "text": "Major"
+  },
+  {
+   "start": 0.465,
+   "end": 1.005,
+   "text": "Meredith"
+  },
+  {
+   "start": 1.065,
+   "end": 1.56,
+   "text": "brought"
+  },
+  {
+   "start": 1.62,
+   "end": 1.935,
+   "text": "two"
+  },
+  {
+   "start": 1.995,
+   "end": 2.49,
+   "text": "machine"
+  },
+  {
+   "start": 2.55,
+   "end": 2.955,
+   "text": "guns."
+  },
+  {
+   "start": 3.015,
+   "end": 3.285,
+   "text": "To"
+  },
+  {
+   "start": 3.345,
+   "end": 3.885,
+   "text": "fight..."
+  },
+  {
+   "start": 3.945,
+   "end": 4.44,
+   "text": "birds?!"
+  },
+  {
+   "start": 4.5,
+   "end": 4.815,
+   "text": "And"
+  },
+  {
+   "start": 4.875,
+   "end": 5.19,
+   "text": "the"
+  },
+  {
+   "start": 5.25,
+   "end": 5.655,
+   "text": "birds"
+  },
+  {
+   "start": 5.715,
+   "end": 6.075,
+   "text": "won."
+  }
+ ],
+ "smaa": true,
+ "look": "toy",
+ "crowdStyle": "stick",
+ "ink": "#4e3a32",
+ "sets": [
+  {
+   "id": "wb",
+   "type": "wheat",
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "grade": {
+  "exposure": 1.0,
+  "sat": 1.0,
+  "charSat": 1.0,
+  "contrast": 1.0,
+  "scurve": 0,
+  "ink": 0,
+  "gamma": 1.06
+ },
+ "captions": {
+  "y": 1344,
+  "emph": []
+ },
+ "cast": {
+  "meredith": {
+   "name": "Major Meredith (khaki officer coat, peaked cap, moustache; props: two machine guns, binoculars)",
+   "color": "#a8925a",
+   "outfit": "coat",
+   "hair": {
+    "style": "buzz",
+    "color": "#5a3a26"
+   },
+   "hat": {
+    "type": "police",
+    "color": "#8c7c4c",
+    "band": "#7a2a24"
+   },
+   "extras": {
+    "mustache": "#4a3326"
+   }
+  }
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "t0": 0,
+   "t1": 6.435,
+   "set": "wb",
+   "lighting": "hot-noon",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     0.4,
+     1.05,
+     3.3
+    ],
+    "to": [
+     0.35,
+     1.05,
+     2.95
+    ],
+    "look": [
+     0.35,
+     1.05,
+     -1.0
+    ],
+    "fov": 54,
+    "ease": "ios"
+   },
+   "state": {
+    "guns": [
+     [
+      -0.9,
+      -0.5,
+      0.35
+     ],
+     [
+      0.55,
+      -0.35,
+      -0.25
+     ]
+    ],
+    "crate": [
+     -0.7,
+     1.25,
+     0.3
+    ],
+    "hero": {
+     "x": 1.5,
+     "z": -1.45,
+     "pose": "peek",
+     "eyes": "wide",
+     "dir": -1
+    },
+    "wall": true
+   },
+   "actors": [
+    {
+     "id": "meredith",
+     "pos": [
+      -0.05,
+      0,
+      0.45
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "point"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "grin",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
