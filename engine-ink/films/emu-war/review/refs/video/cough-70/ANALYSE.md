@@ -19,6 +19,7 @@ Quelle: Bildschirmaufnahme eines Shorts vom Kanal „HiddenLayer3D“ (Wasserzei
 - Ton: Husten und Schläge als Geräusch auf dem Wort (Regel 25). Hinter der Erzählung wenig Musik.
 
 ## Bewertung
+- Korrektur des Nutzers: Das ist eher militärische Strategie (Täuschung, Hinterhalt, List) als Erzählung aus einer Figuren-Perspektive (POV). Wir erleben die Lage von außen und folgen den Plänen beider Seiten. Ein POV-Format mit inneren Gedanken einer Figur trifft das Video nicht.
 - Format: Story mit Pointen, also Band 20–35 Schnitte/min (Regel 26). Passt zu Gold-Grey, nicht zu Samurai.
 - Übernehmen: Running Gag in drei Stufen mit Pointe, Schleife am Ende, Schlüsselwort in Farbe, Geräusch auf Wort.
 - Nicht übernehmen: Figuren, Boot-Set, Erzählung und Wasserzeichen des Kanals. Kein 1:1-Nachbau (Regel 1 aus dem Prompt).
