@@ -121,6 +121,14 @@ Handwerk übernehmen, keine Figuren, Sets oder Logos kopieren (Regel 2 PLAYBOOK)
 ## Übergabe an ChatGPT (Nutzer, 19.12.2026)
 Die Ideenpartner-Rolle für ChatGPT steht in `CHATGPT-HANDOVER.md` (Repo-Root). Wenn der Nutzer sie anfordert oder ChatGPT neu einführt, diese Datei zum Einfügen ausgeben. Vorher prüfen, ob Abschnitt 3 (bisherige Videos) und Abschnitt 5 (Regeln) noch zum Stand passen.
 
+## Videos des Nutzers (verbindlich, ab 19.12.2026)
+Jedes Video, das der Nutzer hochlädt, wird vollständig angesehen und ausgewertet, bevor du darauf antwortest oder etwas daraus ableitest:
+1. Kontaktbogen über die ganze Länge (`fps=1/1.5`, Zeitstempel), bei mehr als 30 s in zwei Bögen. Jeden Bogen mit dem Read-Werkzeug ansehen.
+2. Audio komplett transkribieren (faster-whisper small). Die Datei mit `soundfile` laden und als Array übergeben, `av`-Dateiöffnung schlägt in dieser Umgebung fehl.
+3. Kategorie festlegen (siehe Themenfrage) und Ergebnis in `engine-ink/films/emu-war/review/refs/video/<name>/ANALYSE.md` ablegen, zusammen mit Bögen und Transkript. Das Video selbst bleibt lokal.
+4. Unbelegte Behauptungen im Video werden nicht übernommen. Was du übernimmst, steht dort mit Begründung.
+Beispiel: `refs/video/montana/ANALYSE.md` (Life-Hack, Kategorie d).
+
 ## Prozess-Optimierung (Nutzer, 19.12.2026) – gilt ab jetzt
 - **Vorbilder nur einmal analysieren.** Ergebnis in `engine-ink/films/<thema>/review/refs/` ablegen; der nächste Chat liest nur. Neue Videos: Nutzer lädt die MP4 hoch (YouTube-Download wird geblockt).
 - **Gemini frei nutzen**, auch mehrfach. Parallel laufen lassen (4 Prozesse), mit Wiederholschleife (503 = Überlast). Ergebnis als JSON speichern, Prompt aus `engine-ink/films/emu-war/review/cmp/gemini_shotlist.py` wiederverwenden.
