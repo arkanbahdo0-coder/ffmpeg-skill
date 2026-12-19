@@ -3,7 +3,7 @@
 Quelle: Bildschirmaufnahme eines Shorts vom Kanal „HiddenLayer3D“ (Wasserzeichen im Bild), 74,8 s, 592×1280, 30 fps. Vollständig angesehen: Kontaktbogen 0–52 s und 52–75 s (`sheet_0-52s.jpg`, `sheet_52-75s.jpg`). Ton komplett transkribiert (`transcript.txt`, faster-whisper small).
 
 ## Kategorie
-(b) Fantasy / What-if, als Fiktion gekennzeichnet. Im Video steht keine Quelle. Es erzählt eine Kriegslist mit 70 Männern in einem Boot (Trojanisches-Pferd-Motiv). Eine historische Belegung habe ich nicht geprüft. Bis dahin gilt es als Erzählung ohne Beleg.
+(b1) Fantasy / What-if, Untergruppe Strategie oder List. Erklärung aus Figuren-POV, Fiktion. Keine Quelle nötig, Kennzeichnung wie bei b.
 
 ## Inhalt
 - Hook (0–7 s): „If one of these men coughs right now, all 70 of them die.“ Offene Frage mit Zahl und Gefahr.
@@ -23,4 +23,4 @@ Quelle: Bildschirmaufnahme eines Shorts vom Kanal „HiddenLayer3D“ (Wasserzei
 - Format: Story mit Pointen, also Band 20–35 Schnitte/min (Regel 26). Passt zu Gold-Grey, nicht zu Samurai.
 - Übernehmen: Running Gag in drei Stufen mit Pointe, Schleife am Ende, Schlüsselwort in Farbe, Geräusch auf Wort.
 - Nicht übernehmen: Figuren, Boot-Set, Erzählung und Wasserzeichen des Kanals. Kein 1:1-Nachbau (Regel 1 aus dem Prompt).
-- Sachlich: Die Geschichte ist eine Legende. Wenn sie als wahr gilt, braucht sie zwei belegende Quellen. Sonst als Fiktion kennzeichnen.
+- Fiktion, keine Quelle nötig, Kennzeichnung nach Regel b.
