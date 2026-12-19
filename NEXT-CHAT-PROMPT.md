@@ -85,10 +85,14 @@ Messwerte (Gemini, Rohdaten und Skript in `engine-ink/films/emu-war/review/cmp/`
 | 4 von 5 Vorbildern | 9–17 | 3,1–5,9 s | 0–65 % | 1,6–1,85 |
 
 Eigene Messung Emu War (optischer Fluss): Kamera im Median ≈ 1 px/Frame bei 1080 px, knapp jede zweite Einstellung praktisch still. Unsere „Fahrten“ (0,3–0,7 Einheiten in 1,7 s) sieht man nicht.
-26. **Weniger schneiden:** Ziel 14–18 Schnitte/min, Shot-Median ≥ 2,8 s, kein Shot < 1,2 s außer Impact-Inserts (höchstens 3 pro Film). Ein Shot trägt 2–3 Sätze. In `build_film.py` nicht pro Satz schneiden, sondern pro Story-Beat.
+26. **Schnittrate nach Format** (Format vor dem Skript festlegen und nennen):
+   - **Erklärung** (ruhig, Schema, Ursache-Wirkung): 10–18 Schnitte/min, Shot-Median ≥ 2,8 s. Ein Shot trägt 2–3 Sätze. Schnitt pro Story-Beat.
+   - **Story mit Pointen** (Comedy, Fiction, What-if): 20–35 Schnitte/min, Shot-Median 1,8–3 s. Schnitt auf dem Pointenwort ist erlaubt.
+   - Für beide: kein Shot unter 1,2 s außer Impact-Inserts (höchstens 3 pro Film). In `build_film.py` nach Story-Beat oder Pointe schneiden, nicht nach jedem Satz.
+   - Messwerte: Erklär-Short Samurai (47,9 s): ca. 12 Shots (Gemini). Story-Short Gold-Grey (63 s): ca. 29 Shots (Gemini), Median ca. 2 s.
 27. **Bewegung im Bild statt Schnitt:** Innerhalb eines Shots wechselt der Inhalt durch Aktion (Figur läuft rein, Requisit fällt, Zähler springt, Emu rennt durch). Jeder Shot hat mindestens eine Aktion auf einem Schlüsselwort.
 28. **Kamera sichtbar oder ganz still:** Entweder klar sichtbare Fahrt (Push-in ≥ 25 % Bildgröße über den Shot, Tracking mit dem Objekt, Zoom-Punch auf dem Wort) oder bewusst ruhig. Keine Mini-Drifts. Ziel: 35–60 % der Shots mit sichtbarer Bewegung.
-29. **Vor dem Rendern prüfen:** Planwerte aus `film.json` (Schnitte/min, Shot-Median) ausgeben und mit Regel 26 abgleichen; erst dann rendern. qa_short-Fehler „Schnitte/min“ ist ernst zu nehmen, nicht als Messfehler abtun.
+29. **Vor dem Rendern prüfen:** Planwerte aus `film.json` (Schnitte/min, Shot-Median) ausgeben und mit dem Band des gewählten Formats aus Regel 26 abgleichen; erst dann rendern. qa_short-Fehler „Schnitte/min“ ist ernst zu nehmen, nicht als Messfehler abtun.
 
 **Vorbilder des Nutzers** (Stil gefällt; vor dem Skript ansehen, wenn möglich): 
 - https://youtube.com/shorts/v_34pSNZHxY (besonders)

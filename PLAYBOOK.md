@@ -9,7 +9,7 @@ Es fasst alles zusammen, was bei Cheval (Short), Stace (Short) und Köpenick (Lo
 
 - **Short-Länge: jeder Short mindestens 61 s (YouTube zeigt 1:01).** Vorgabe des Nutzers wegen Monetarisierung, gilt ab Dezember 2026 und hat Vorrang vor allen älteren Längenangaben (auch SPEC).
 
-- **Schnitt und Kamera (Nutzer, 19.12.2026, gilt für jeden Chat):** höchstens 14–18 Schnitte/min, Shot-Median ≥ 2,8 s, ein Shot trägt 2–3 Sätze; Abwechslung durch Aktion im Bild statt Schnitt; Kamera entweder klar sichtbar fahren oder bewusst ruhig, keine Mini-Drifts. Planwerte aus `film.json` vor dem Rendern prüfen. Begründung und Messwerte: Abschnitt „Bestätigung 19.12.2026“ am Ende.
+- **Schnitt und Kamera (Nutzer, 19.12.2026, gilt für jeden Chat):** Schnittrate nach Format: Erklärung 10–18 Schnitte/min (Shot-Median ≥ 2,8 s), Story mit Pointen 20–35 Schnitte/min (Shot-Median 1,8–3 s); Abwechslung durch Aktion im Bild statt Schnitt; Kamera entweder klar sichtbar fahren oder bewusst ruhig, keine Mini-Drifts. Planwerte aus `film.json` vor dem Rendern prüfen. Begründung und Messwerte: Abschnitt „Bestätigung 19.12.2026“ am Ende.
 
 - **Rolle:** Claude ist Regisseur, Animator und Ingenieur.
 - **Sprache:** Mit dem Nutzer Deutsch. Skript, Stimme, Untertitel, Titel, Beschreibung und Hashtags auf **Englisch**.
@@ -594,5 +594,5 @@ Für uns: Konturfarbe der Blobs dunkelbraun (z. B. #2b1d16) statt Schwarz testen
 
 ## Bestätigung 19.12.2026: Schnitt und Kamera (Emu War gegen 5 Vorbilder)
 - **Messung (Gemini-Shotlisten, Rohdaten in `engine-ink/films/emu-war/review/cmp/`):** Emu War 32,5 Schnitte/min, Shot-Median 1,75 s, 19 % der Shots mit Kamerabewegung, Bewegung im Bild 1,25 von 3. Vier von fünf Vorbildern: 9–17 Schnitte/min, Median 3,1–5,9 s, Bewegung im Bild 1,6–1,85. Eigene Messung (optischer Fluss): Kamera in Emu War im Median ≈ 1 px/Frame bei 1080 px, knapp jeder zweite Shot praktisch still.
-- **Folge:** Die Regel vom 18.12. ist bestätigt und wird verschärft (siehe §0 und NEXT-CHAT-PROMPT.md, Regeln 26–29). Ein Schnitt pro Satz ist zu viel.
+- **Folge:** Die Regel vom 18.12. ist bestätigt und wird verschärft (siehe §0 und NEXT-CHAT-PROMPT.md, Regeln 26–29). Ein Schnitt pro Satz ist bei Erklärungen zu viel; bei Pointen-Stories ist er passend. Die Zielwerte gelten je nach Format (Nutzer, 19.12. abends).
 - **Einschränkung:** Die Vorbilder hat nur Gemini gezählt (YouTube blockt den Download). Ein Vorbild (sdmj29cC3lY) liegt bei 31 Schnitten/min.
