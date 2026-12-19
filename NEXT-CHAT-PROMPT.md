@@ -107,6 +107,17 @@ Eigene Messung Emu War (optischer Fluss): Kamera im Median ≈ 1 px/Frame bei 10
   - Analyse gespeichert: `engine-ink/films/emu-war/review/refs/video/ANALYSE.md` (Kontaktbögen in `sheets/`, Transkripte, Gemini-Shotlisten). Diese Analyse zuerst lesen, nicht neu erzeugen, außer der Nutzer will es.
   - Vor dem Skript: Transkript und Shotliste lesen. Die MP4 liegen lokal im selben Ordner; falls nicht vorhanden, den Nutzer bitten, sie neu hochzuladen.
 
+## Look und Bewegung (Nutzer, 19.12.2026) – verbindlich, Ziel: wie das Samurai-Vorbild
+Handwerk übernehmen, keine Figuren, Sets oder Logos kopieren (Regel 2 PLAYBOOK).
+30. **Konturen:** dicke, saubere schwarze Linien an Figuren und Requisiten. Kantenanteil Ziel ca. 15 % (Emu War: 11 %, zu wenig). Test pro Film in `qa_short`.
+31. **Licht und Schatten:** eine starke Hauptlichtquelle mit Schlagschatten, warmer Randlicht-Akzent, Bodenkontakt-Schatten bei jeder Figur.
+32. **Tiefe:** drei Ebenen (vorn, Mitte, hinten), hinten leicht unscharf, damit Kamerabewegung sichtbar wird.
+33. **Kamera sichtbar bewegen:** Ziel mindestens 25 % Bildgrößenänderung pro Shot, sanft ein- und ausgefahren (ease). Emu War bewegte sich im Median nur etwa 1 px pro Frame: das ist zu still.
+34. **Figuren leben:** Mund-Flattern beim Sprechen, Blinzeln, Gewichtsverlagerung. Keine stehenden Figuren über mehr als 2 s, außer bewusst.
+35. **Übergänge über Bewegung:** Whip-Pan oder Match-Cut statt hartem Schnitt, wo der Inhalt passt. Bewegungsunschärfe bei schnellen Bewegungen.
+36. **Impact-Frames:** kurzer Zoom oder Shake auf Schlüsselwörtern, mit dem Geräusch synchron.
+37. **Gemini auf Zwischenstand:** nach dem ersten vollständigen Render Qualitätsprüfung gegen das Vorbild, nicht erst am Ende.
+
 ## Prozess-Optimierung (Nutzer, 19.12.2026) – gilt ab jetzt
 - **Vorbilder nur einmal analysieren.** Ergebnis in `engine-ink/films/<thema>/review/refs/` ablegen; der nächste Chat liest nur. Neue Videos: Nutzer lädt die MP4 hoch (YouTube-Download wird geblockt).
 - **Gemini frei nutzen**, auch mehrfach. Parallel laufen lassen (4 Prozesse), mit Wiederholschleife (503 = Überlast). Ergebnis als JSON speichern, Prompt aus `engine-ink/films/emu-war/review/cmp/gemini_shotlist.py` wiederverwenden.
