@@ -114,7 +114,7 @@ Eigene Messung Emu War (optischer Fluss): Kamera im Median ≈ 1 px/Frame bei 10
 Nur belegte Aussagen. Keine Verurteilung behaupten, die es nicht gibt; Anklage ≠ Schuld, fallen gelassen ≠ Freispruch. Nicht abrufbare Quellen nicht zitieren. Keine erfundenen Szenen, keine Gefängniskleidung ohne Beleg.
 
 ## Werkzeuge und Lizenzen
-**Gelöscht 18.12.2026: cartoon-shorts-kit (Piraten-Kit) – hat die Videos laut Nutzer schlechter gemacht. Nicht verwenden, nicht neu klonen.**
+**Werkzeuge (Nutzer, 19.12.2026):** Erlaubt ist alles mit Lizenz, die gewerbliche Nutzung und Monetarisierung erlaubt. Prüfe die Lizenz im Repo (LICENSE) und notiere sie in `CREDITS.json`. Die früher verbotenen Werkzeuge (cartoon-shorts-kit, blender-shorts-Kit) sind verboten, weil sie qualitativ schlecht waren, nicht wegen der Lizenz. KI-Figuren: vorerst nicht, soll im nächsten Versuch getestet werden. Lizenz vorher prüfen; Tencent Hunyuan 3D schließt die EU aus und ist für Veröffentlichung in Deutschland ungeeignet.
 Erlaubt: ffmpeg-skill, style-short, claude-animation-skills, threejs-game-skills (MIT); sfx-kit (CC0); librosa (ISC); three.js, Tone.js (MIT); PySceneDetect (BSD-3); Poly Haven, freesound-CC0 (in CREDITS.json). Nicht: blender-shorts-Kit (keine Lizenz), KI-Videogeneratoren, KI-Figuren, App-Repos. KI-Horizont nur im Test oben. Urteile: REPOS.md.
 
 ## Vorlagen
