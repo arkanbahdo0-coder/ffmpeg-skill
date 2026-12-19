@@ -457,7 +457,7 @@ Anwendung ab „Vernal“: „He wrapped fifteen thousand bricks in brown paper 
 - **Hook-Take nachsprechen statt ganzen Take:** Hook neu erzeugen (239 Credits) und vor den alten Take setzen (12-ms-Überblendung, Pegel angleichen). Klang weicht leicht ab (Schwerpunkt +280 Hz); nur wenn Credits knapp sind.
 - **Musik nach Nutzer-Vorgabe:** geschützten Song nie einbauen; Tempo/Helligkeit mit librosa messen und eigenen Beat bauen (`films/vernal/audio/score_tone.js`: Kick/Snare/Hats/Sub/Keys/Pluck, Abschnitte mit Stopps auf Pointen). matchering nur mit passender CC0-Referenz.
 
-### Bike-Lanes-Erkenntnisse (16.12.2026, Strichfiguren nur in diesem Film)
+### Fahrrad-Erkenntnisse (16.12.2026, nur für Szenen mit Fahrrad)
 - **Strichfiguren als Einmal-Stil:** Cast ohne `body` = Ink-Strichfigur (src/character.js); Komparsen mit `FILM.crowdStyle='stick'` (world.js crowdFlat). Standard bleibt Blob-Welt (Nutzerwunsch: „erstmal nur für dieses video“).
 - **Schwarzanteil bei Strichfiguren:** Konturen/Beine rendern unter Luma .06 → 7–19 % Schwarz. Neue Film-Option `FILM.ink` (character.js `setInk`), hier `#4e3a32` (dunkelbraun, passt zur Lutacyt-Regel), dazu `grade.gamma 1.06`, Feuerleitern `#56606c` → Schwarz Median 10 % → 4,5 %.
 - **Fahrrad:** `src/bike.js` (3D-Rad, Speichen drehen mit der Strecke), Actor `bike:{}` + `walk.ride` (Pedal-IK der Beine), `crash:{at,dist,h,land,dur}` (Flug, Landung auf Höhe `land`, z. B. 1,04 = Kofferraum), `dizzy`. Sturz rückwärts mit `dist<0`.
@@ -583,7 +583,6 @@ Für uns: Konturfarbe der Blobs dunkelbraun (z. B. #2b1d16) statt Schwarz testen
 | „The Human Ruler“ (`engine-ink/films/smoot`, Branch `projekt-smoot`) | Short 69,4 s, Blob-Welt | Sets bridge, frat, hall×2; Liegen, Halo, Figuren-Sättigung |
 | „Jack the Signalman“ (`engine-ink/films/jack`, Branch `projekt-jack`) | Short 67,5 s, Blob-Welt | erster Blob-Film. Sets rail, cabin, market, office |
 | „The Hotel That Climbed Out of the Mud“ (`engine-ink/films/chicago`, Branch `projekt-chicago`) | Short 65,7 s, Look „Spielzeugwelt“ | erster Film mit 2D-Figuren im Zielbild-Stil (Toon-Blob verworfen); Sets chicago, tremont |
-| „Bike Lanes“ (`engine-ink/films/bikelanes`, Branch `projekt-bikelanes`) | Short 64,4 s, Spielzeugwelt mit Strichfiguren (einmalig) | fertig 16.12.; Sets avenue, loft, press (`src/sets/nyc.js`), Fahrrad `src/bike.js` |
 
 ## Regeländerung 18.12.2026: Schnittrate gestaffelt
 - **Regel:** Im Hook (0–30 s) 15–21 Schnitte/min, danach 10–16 Schnitte/min. Die Mitte bekommt Bewegung in der Einstellung (Kamerafahrt, Zoom, Figur bewegt sich) statt eines Schnitts.

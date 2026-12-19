@@ -8,7 +8,7 @@
 Du arbeitest für meinen faceless YouTube-Kanal (wahre Geschichten, Fantasy, What-ifs). Antworte mir auf Deutsch, kurz; Skript, Stimme, Untertitel, Einblendungen, Titel, Beschreibung und Hashtags sind Englisch. Sag mir zuerst in einem Satz, was du vorhast.
 
 ## Auftrag
-Ein neuer Short, 40–60 s, 1080x1920, 30 fps, Strichmännchen in einer 3D-Welt, im Look und mit der Kette von „Bike Lanes“.
+Ein neuer Short, 40–60 s, 1080x1920, 30 fps, Strichmännchen in einer 3D-Welt, im Look der Engine `engine-ink/` (Strichfiguren in 3D-Welt).
 **Thema: frag mich zuerst.** Wenn ich keins nenne, schlag 3 Themen vor (je ein Satz Hook; bei wahren Geschichten zusätzlich 2 belegende Quellen) und warte auf meine Wahl. Schon gemacht, nicht vorschlagen: Hauptmann von Köpenick, Emu War. Danach vom Branch `projekt-emu-war` den Branch `projekt-<thema>` abzweigen, Ordner `engine-ink/films/<thema>/`.
 
 ## Umgebung (Setup-Skript der Default-Umgebung)
@@ -19,9 +19,9 @@ Beim Start prüfen und in einem Satz melden: Plugins context-mode, caveman, pony
 ## Ablauf
 1. **Skript** `films/<thema>/SCRIPT.md`: Tabelle Zeit | Bild | Sprache (EN) | Quelle. Jede Zeile belegt, Artikel vollständig lesen; nicht Belegtes steht im Abschnitt „Was NICHT im Skript steht“. Mir zeigen, Freigabe abwarten.
 2. **Struktur:** Hook in 0–7 s mit Name, Einsatz und einer Wendung; Refrain, der wiederkommt; Steigerung nur mit belegten Ereignissen; Brücke vor der Mitte („Then … started to fall apart“); Wendung in der Mitte; Ende reimt auf den Hook (Schleife). Rund 3 Wörter/s.
-3. **Look und Motor: wie „Bike Lanes“** (Nutzer-Urteil 18.12.: besser als King Von). Eigene Engine `engine-ink/` (three.js r187, `src/{painted,character,set_records,post,main}.js`, `render.mjs`), Strichfiguren (`crowdStyle:'stick'`, `FILM.ink`). Vorlage: `engine-ink/films/bikelanes/` (`build_film.py` erzeugt `film.json` aus Wortzeiten, `cast.json`, `encode.sh`, `audio/mix.py`), Sets in `src/sets/nyc.js`, Fahrrad `src/bike.js`. Kontaktbogen `films/bikelanes/review/bikelanes_contact.jpg` ist der Qualitätsmaßstab. PLAYBOOK.md vorher lesen (Workflow, Auto-Aim, `tools/shot_preflight.py`). Neue Sets nach dem Muster von `nyc.js` bauen; keine Fremdfiguren, keine echten Logos.
-4. **Probe-Frame** des ersten Bilds rendern, neben ein Bild aus `bikelanes_contact.jpg` legen, mir zeigen, Freigabe abwarten. Aussehen der Hauptfigur nach meinen Angaben/Fotos.
-5. **Lebendig wie Bike Lanes, nach den Qualitätsregeln unten:** viele Einstellungen (Totale, Nah, Insert, Draufsicht), Requisiten, die die Geschichte erzählen (Strafzettel, Zähler, Pult), Gesichtsmimik auf Wörtern, Slapstick-Aktion, Statisten, Verkehr. Einblendungen nur Englisch.
+3. **Look und Motor:** Eigene Engine `engine-ink/` (three.js r187, `src/{painted,character,set_records,post,main}.js`, `render.mjs`), Strichfiguren (`crowdStyle:'stick'`, `FILM.ink`). Vorlage für Aufbau eines Films: `engine-ink/films/emu-war/` (`build_film.py` erzeugt `film.json` aus Wortzeiten, `cast.json`, `encode.sh`, `audio/mix.py`), Sets in `src/sets/`. PLAYBOOK.md vorher lesen (Workflow, Auto-Aim, `tools/shot_preflight.py`). Neue Sets nach dem Muster der bestehenden Sets in `src/sets/` bauen; keine Fremdfiguren, keine echten Logos.
+4. **Probe-Frame** des ersten Bilds rendern, mir zeigen, Freigabe abwarten. Aussehen der Hauptfigur nach meinen Angaben/Fotos.
+5. **Lebendig, nach den Qualitätsregeln unten:** viele Einstellungen (Totale, Nah, Insert, Draufsicht), Requisiten, die die Geschichte erzählen (Strafzettel, Zähler, Pult), Gesichtsmimik auf Wörtern, Slapstick-Aktion, Statisten, Verkehr. Einblendungen nur Englisch.
 6. **Stimme** nach meiner Freigabe: ElevenLabs, Stimme eGSd0uV8dNQnZuEEX9lu, eleven_v4, schnelles Shorts-Tempo; Wortzeiten mit faster-whisper → `words.ts`. Untertitel Wort für Wort.
 7. **Render:** nach `build_film.py` erst `tools/shot_preflight.py <slug>` (dunkle/detailarme Shots beheben), dann `cd engine-ink && node render.mjs <von> <bis> out/frames` (4 Prozesse mit Teilbereichen), Kontaktbogen prüfen, `encode.sh` (BT.709 + englische SRT-Spur).
 8. **Geräusche** aus sfx-kit (CC0, Pegel nach `under_voiceover_db`), `audio/sfx_cues.json` anlegen, damit qa_short die Geräusch-Prüfung macht. **Musik zuletzt**: eigener Beat (Tone.js, `audio/beat.html` als Vorlage). Fremde Musik nur, wenn ich sie liefere und das Content-ID-Risiko kenne; nie ins Repo.
@@ -119,7 +119,6 @@ Eigene Messung Emu War (optischer Fluss): Kamera im Median ≈ 1 px/Frame bei 10
 Erlaubt: ffmpeg-skill, style-short, claude-animation-skills, threejs-game-skills (MIT); sfx-kit (CC0); librosa (ISC); three.js, Tone.js (MIT); PySceneDetect (BSD-3); Poly Haven, freesound-CC0 (in CREDITS.json). Nicht: blender-shorts-Kit (keine Lizenz), KI-Videogeneratoren, KI-Figuren, App-Repos. KI-Horizont nur im Test oben. Urteile: REPOS.md.
 
 ## Vorlagen
-- **Bike Lanes** (`engine-ink/films/bikelanes/`, 16.12.2026): Motor und Look für den neuen Short.
 - **Emu War** (`engine-ink/films/emu-war/`, 19.12.2026): gleiche Kette plus KI-Horizont, Schreibtisch-Insert-Set `src/sets/emudesk.js` (Karte, Kalender, Zähler, Zeitung, Bericht, Bauplan), Außen-Sets `src/sets/wheatbelt.js`, Emu-Figur `src/emu.js`, eigener Marsch `audio/score_tone.js`. Offene QA-Punkte stehen in `films/emu-war/QA.md` (Schnittrate über PLAYBOOK-Ziel, Kanten 11 %).
 - King Von (`engine-ink/films/king-von/`): fertig, aber schwächer (cartoon-shorts-kit, gelöscht); nur Skript-Struktur und Fakten-Regeln übernehmen, nicht den Code.
 
