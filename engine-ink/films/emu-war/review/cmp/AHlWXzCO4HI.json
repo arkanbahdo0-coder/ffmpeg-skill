@@ -1,0 +1,348 @@
+{
+  "duration_s": 129.8,
+  "shots": [
+    {
+      "start": 0.0,
+      "end": 0.8,
+      "framing": "wide",
+      "camera": "tracking",
+      "camera_speed": 2,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Rear view of loaded car hauler truck"
+    },
+    {
+      "start": 0.8,
+      "end": 2.8,
+      "framing": "medium",
+      "camera": "tracking",
+      "camera_speed": 2,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Side tracking shot of car hauler on highway"
+    },
+    {
+      "start": 2.8,
+      "end": 5.6,
+      "framing": "wide",
+      "camera": "tracking",
+      "camera_speed": 2,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Front view of green car hauler truck driving"
+    },
+    {
+      "start": 5.6,
+      "end": 7.8,
+      "framing": "pov",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Driver POV looking into rear-view mirror at truck"
+    },
+    {
+      "start": 7.8,
+      "end": 9.6,
+      "framing": "medium",
+      "camera": "tracking",
+      "camera_speed": 2,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Driver securing wheel straps on truck deck"
+    },
+    {
+      "start": 9.6,
+      "end": 12.8,
+      "framing": "wide",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Empty car hauler parked outside dealership"
+    },
+    {
+      "start": 12.8,
+      "end": 15.6,
+      "framing": "medium",
+      "camera": "tracking",
+      "camera_speed": 2,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Loading white sedan onto upper front deck"
+    },
+    {
+      "start": 15.6,
+      "end": 18.5,
+      "framing": "close",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "White car parked next to steel post"
+    },
+    {
+      "start": 18.5,
+      "end": 22.3,
+      "framing": "close",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Driver exiting car window due to frame post"
+    },
+    {
+      "start": 22.3,
+      "end": 27.8,
+      "framing": "medium",
+      "camera": "tracking",
+      "camera_speed": 2,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Strapping wheels and hydraulic ramp tilting deck"
+    },
+    {
+      "start": 27.8,
+      "end": 32.7,
+      "framing": "wide",
+      "camera": "slow-push",
+      "camera_speed": 1,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "White car nose angled down over windshield"
+    },
+    {
+      "start": 32.7,
+      "end": 38.8,
+      "framing": "insert",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Rulebook diagram explaining car hauler regulations"
+    },
+    {
+      "start": 38.8,
+      "end": 40.2,
+      "framing": "medium",
+      "camera": "tracking",
+      "camera_speed": 2,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Side view of cab driving under overhang"
+    },
+    {
+      "start": 40.2,
+      "end": 46.1,
+      "framing": "top-down",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 3,
+      "transition_in": "hard-cut",
+      "what": "Timelapse of multiple cars filling both decks"
+    },
+    {
+      "start": 46.1,
+      "end": 49.0,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Driver standing next to partially loaded hauler"
+    },
+    {
+      "start": 49.0,
+      "end": 53.0,
+      "framing": "wide",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Red SUV arriving at the loading lot"
+    },
+    {
+      "start": 53.0,
+      "end": 56.6,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "White SUV loaded on rear upper deck"
+    },
+    {
+      "start": 56.6,
+      "end": 62.0,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Anxious customer handing keys to truck driver"
+    },
+    {
+      "start": 62.0,
+      "end": 66.0,
+      "framing": "medium",
+      "camera": "tracking",
+      "camera_speed": 2,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Red SUV driving onto bottom deck ramp"
+    },
+    {
+      "start": 66.0,
+      "end": 69.0,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Driver using measuring stick against top deck"
+    },
+    {
+      "start": 69.0,
+      "end": 73.0,
+      "framing": "close",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Measuring stick rubber tip touching SUV roof"
+    },
+    {
+      "start": 73.0,
+      "end": 75.0,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Height marker showing load over legal limit"
+    },
+    {
+      "start": 75.0,
+      "end": 81.0,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Diagram showing height issue when tilting deck"
+    },
+    {
+      "start": 81.0,
+      "end": 83.0,
+      "framing": "insert",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Close-up of hydraulic arm adjusting ramp height"
+    },
+    {
+      "start": 83.0,
+      "end": 86.0,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Diagram showing tall-on-tall roof height conflict"
+    },
+    {
+      "start": 86.0,
+      "end": 89.0,
+      "framing": "wide",
+      "camera": "tracking",
+      "camera_speed": 2,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Overheight car hauler approaching low bridge"
+    },
+    {
+      "start": 89.0,
+      "end": 94.0,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Customer dropping shoebox in distress"
+    },
+    {
+      "start": 94.0,
+      "end": 100.0,
+      "framing": "close",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Shoebox opening showing shoes packed heel-to-toe"
+    },
+    {
+      "start": 100.0,
+      "end": 111.0,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Diagram showing SUV reversed like heel-to-toe shoes"
+    },
+    {
+      "start": 111.0,
+      "end": 118.0,
+      "framing": "medium",
+      "camera": "tracking",
+      "camera_speed": 2,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Reversing red SUV backwards onto truck deck"
+    },
+    {
+      "start": 118.0,
+      "end": 120.0,
+      "framing": "close",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Driver opening door freely on lower deck"
+    },
+    {
+      "start": 120.0,
+      "end": 125.0,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Measuring height under legal limit successfully"
+    },
+    {
+      "start": 125.0,
+      "end": 127.0,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Customer impressed by solved loading puzzle"
+    },
+    {
+      "start": 127.0,
+      "end": 129.8,
+      "framing": "wide",
+      "camera": "tracking",
+      "camera_speed": 2,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Car hauler driving on highway with backward car"
+    }
+  ],
+  "editing_notes": "Fast-paced educational narrative editing timed tightly to voiceover. Uses quick cuts between real-time loading scenes, height measuring inserts, and animated 2D/3D technical diagrams.",
+  "camera_notes": "Stylized 3D camera setup using tracking shots on highways, orthographic side profile diagrams, and clear medium/close shots for character interactions and mechanical details.",
+  "image_quality_notes": "Cel-shaded 3D cartoon style featuring blocky characters, vibrant color palette, crisp line work, clear visual overlays, and expressive animated storytelling."
+}

@@ -1,0 +1,14 @@
+{"duration_s": 47.8,
+ "shots": [
+   {"start": 0.0, "end": 5.5, "framing": "medium", "camera": "static", "camera_speed": 0, "motion_in_frame": 2, "transition_in": "hard-cut", "what": "Samurai cuts bamboo effortlessly in one try"},
+   {"start": 5.5, "end": 12.7, "framing": "medium", "camera": "static", "camera_speed": 0, "motion_in_frame": 2, "transition_in": "hard-cut", "what": "Blacksmiths forge and polish ultra-sharp katana"},
+   {"start": 12.7, "end": 16.8, "framing": "medium", "camera": "static", "camera_speed": 0, "motion_in_frame": 2, "transition_in": "hard-cut", "what": "Strong man swings sharp katana, gets stuck in bamboo"},
+   {"start": 16.8, "end": 22.5, "framing": "medium", "camera": "static", "camera_speed": 0, "motion_in_frame": 2, "transition_in": "hard-cut", "what": "Smiths remake heavy sword, fails again, think bamboo cursed"},
+   {"start": 22.5, "end": 32.5, "framing": "medium", "camera": "static", "camera_speed": 0, "motion_in_frame": 2, "transition_in": "hard-cut", "what": "Gus cuts bamboo cleanly using standard samurai sword"},
+   {"start": 32.5, "end": 38.8, "framing": "insert", "camera": "static", "camera_speed": 0, "motion_in_frame": 1, "transition_in": "hard-cut", "what": "Cross-section diagram of straight chop getting pinched"},
+   {"start": 38.8, "end": 44.8, "framing": "insert", "camera": "static", "camera_speed": 0, "motion_in_frame": 1, "transition_in": "hard-cut", "what": "Cross-section diagram of slicing motion effortlessly cutting bamboo"},
+   {"start": 44.8, "end": 47.8, "framing": "medium", "camera": "static", "camera_speed": 0, "motion_in_frame": 2, "transition_in": "hard-cut", "what": "Gus cuts multiple bamboo stalks with slicing motion"}
+ ],
+ "editing_notes": "Rapid narrative cuts synced to voiceover, moving cleanly between storytelling scenes and visual physics diagrams.",
+ "camera_notes": "Static, level framing throughout scene changes and diagram overlays, giving clear focus to character action.",
+ "image_quality_notes": "Minimalist stick-figure characters set over styled 3D Japanese traditional backgrounds with high visual clarity."}

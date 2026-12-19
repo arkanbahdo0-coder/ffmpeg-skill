@@ -1,0 +1,370 @@
+```json
+{
+  "duration_s": 64.6,
+  "shots": [
+    {
+      "start": 0.0,
+      "end": 1.8,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Major Meredith next to machine gun and emu head."
+    },
+    {
+      "start": 1.8,
+      "end": 3.2,
+      "framing": "close",
+      "camera": "fast-push",
+      "camera_speed": 2,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Close up of Major Meredith explaining."
+    },
+    {
+      "start": 3.2,
+      "end": 4.2,
+      "framing": "close",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Emu looking directly into machine gun barrel."
+    },
+    {
+      "start": 4.2,
+      "end": 5.1,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Meredith standing next to emu in wheat field."
+    },
+    {
+      "start": 5.1,
+      "end": 6.8,
+      "framing": "top-down",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Map of Australia highlighting Western Australia wheatbelt."
+    },
+    {
+      "start": 6.8,
+      "end": 8.8,
+      "framing": "wide",
+      "camera": "tracking",
+      "camera_speed": 1,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Flock of 20,000 emus running through wheat field."
+    },
+    {
+      "start": 8.8,
+      "end": 10.8,
+      "framing": "wide",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Emus surrounding a rural Australian farmhouse."
+    },
+    {
+      "start": 10.8,
+      "end": 12.1,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Farmer calling the army on radio."
+    },
+    {
+      "start": 12.1,
+      "end": 13.6,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Meredith standing with two soldiers."
+    },
+    {
+      "start": 13.6,
+      "end": 15.6,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Ammo crate showing 10,000 bullets count."
+    },
+    {
+      "start": 15.6,
+      "end": 17.5,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Day 1: Meredith firing at 50 emus."
+    },
+    {
+      "start": 17.5,
+      "end": 19.0,
+      "framing": "close",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Emus ducking out of range in tall wheat."
+    },
+    {
+      "start": 19.0,
+      "end": 20.0,
+      "framing": "insert",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Calendar card transition to Day 3."
+    },
+    {
+      "start": 20.0,
+      "end": 22.0,
+      "framing": "wide",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "1000 emus charging towards machine gun position."
+    },
+    {
+      "start": 22.0,
+      "end": 23.2,
+      "framing": "insert",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Tally card marking 12 killed emus."
+    },
+    {
+      "start": 23.2,
+      "end": 24.3,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Meredith looking dismayed as machine gun jams."
+    },
+    {
+      "start": 24.3,
+      "end": 25.7,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Soldier mounting gun to truck with hammer."
+    },
+    {
+      "start": 25.7,
+      "end": 27.1,
+      "framing": "wide",
+      "camera": "tracking",
+      "camera_speed": 2,
+      "motion_in_frame": 3,
+      "transition_in": "hard-cut",
+      "what": "Truck attempting to chase fast running emus."
+    },
+    {
+      "start": 27.1,
+      "end": 28.9,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Meredith losing to emu once again."
+    },
+    {
+      "start": 28.9,
+      "end": 30.8,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Meredith looking distressed as war campaign fails."
+    },
+    {
+      "start": 30.8,
+      "end": 32.8,
+      "framing": "insert",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Summary card showing 6 days and 2500 bullets."
+    },
+    {
+      "start": 32.8,
+      "end": 34.6,
+      "framing": "insert",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Newspaper headline mocking army failure in Emu War."
+    },
+    {
+      "start": 34.6,
+      "end": 35.8,
+      "framing": "wide",
+      "camera": "tracking",
+      "camera_speed": 1,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Military truck retreating down outback road."
+    },
+    {
+      "start": 35.8,
+      "end": 37.3,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Farmer asking if the army gave up."
+    },
+    {
+      "start": 37.3,
+      "end": 39.9,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Meredith returning five days later with guns."
+    },
+    {
+      "start": 39.9,
+      "end": 41.8,
+      "framing": "close",
+      "camera": "zoom-punch",
+      "camera_speed": 3,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Meredith shocked that guns cannot hit emus."
+    },
+    {
+      "start": 41.8,
+      "end": 44.7,
+      "framing": "top-down",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "High angle diagram showing emus dispersing in groups."
+    },
+    {
+      "start": 44.7,
+      "end": 46.0,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Emu lookout guarding scattered flock."
+    },
+    {
+      "start": 46.0,
+      "end": 47.8,
+      "framing": "insert",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Target reticle overlay on scattering colorful marbles."
+    },
+    {
+      "start": 47.8,
+      "end": 50.6,
+      "framing": "insert",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Official Meredith report showing 986 birds killed."
+    },
+    {
+      "start": 50.6,
+      "end": 53.0,
+      "framing": "insert",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Graphic depicting 10 bullets per bird ratio."
+    },
+    {
+      "start": 53.0,
+      "end": 54.6,
+      "framing": "wide",
+      "camera": "tracking",
+      "camera_speed": 1,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Military truck departing in December."
+    },
+    {
+      "start": 54.6,
+      "end": 56.0,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Victorious emu standing proud in wheat field."
+    },
+    {
+      "start": 56.0,
+      "end": 57.3,
+      "framing": "insert",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Blueprint schematic of Emu Mk I with feather armor."
+    },
+    {
+      "start": 57.3,
+      "end": 100.6,
+      "framing": "insert",
+      "camera": "slow-push",
+      "camera_speed": 1,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Blueprint quote detailing emu tank-like invulnerability."
+    },
+    {
+      "start": 100.6,
+      "end": 104.6,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Return to opening scene with Meredith and emu."
+    }
+  ],
+  "editing_notes": "Rapid short-form narrative pacing. Cuts sync precisely with voiceover key phrases, numbers, and punchlines.",
+  "camera_notes": "Mostly static framing with occasional snappy punch-ins and linear tracks for vehicular movement.",
+  "image_quality_notes": "Clean vector 2.5D animation aesthetic, vibrant golden wheat fields, expressive simplified character designs."
+}
+```

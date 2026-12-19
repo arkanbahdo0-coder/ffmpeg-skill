@@ -74,6 +74,20 @@ Jede Regel vor dem Probe-Frame und vor dem Vollrender abhaken; im Kontaktbogen p
 24. Stimme dynamisch: Betonung auf Schlüsselwörtern, kurze Pausen vor der Pointe, wörtliche Rede mit anderer Färbung; kein gleichmäßiger Vortrag.
 25. Gags und Impact-Frames landen exakt auf dem Wort (Frame des Wortbeginns aus den Wortzeiten).
 
+**Schnitt und Kamera nach Vergleich Emu War gegen 5 Vorbilder (Gemini-Shotlisten, 19.12.2026)** – verbindlich, gilt vor Regel 18
+Messwerte (Gemini, Rohdaten und Skript in `engine-ink/films/emu-war/review/cmp/`):
+
+| | Schnitte/min | Shot-Median | Shots mit Kamerabewegung | Bewegung im Bild (0–3) |
+|---|---|---|---|---|
+| Emu War | 32,5 | 1,75 s | 19 % | 1,25 |
+| 4 von 5 Vorbildern | 9–17 | 3,1–5,9 s | 0–65 % | 1,6–1,85 |
+
+Eigene Messung Emu War (optischer Fluss): Kamera im Median ≈ 1 px/Frame bei 1080 px, knapp jede zweite Einstellung praktisch still. Unsere „Fahrten“ (0,3–0,7 Einheiten in 1,7 s) sieht man nicht.
+26. **Weniger schneiden:** Ziel 14–18 Schnitte/min, Shot-Median ≥ 2,8 s, kein Shot < 1,2 s außer Impact-Inserts (höchstens 3 pro Film). Ein Shot trägt 2–3 Sätze. In `build_film.py` nicht pro Satz schneiden, sondern pro Story-Beat.
+27. **Bewegung im Bild statt Schnitt:** Innerhalb eines Shots wechselt der Inhalt durch Aktion (Figur läuft rein, Requisit fällt, Zähler springt, Emu rennt durch). Jeder Shot hat mindestens eine Aktion auf einem Schlüsselwort.
+28. **Kamera sichtbar oder ganz still:** Entweder klar sichtbare Fahrt (Push-in ≥ 25 % Bildgröße über den Shot, Tracking mit dem Objekt, Zoom-Punch auf dem Wort) oder bewusst ruhig. Keine Mini-Drifts. Ziel: 35–60 % der Shots mit sichtbarer Bewegung.
+29. **Vor dem Rendern prüfen:** Planwerte aus `film.json` (Schnitte/min, Shot-Median) ausgeben und mit Regel 26 abgleichen; erst dann rendern. qa_short-Fehler „Schnitte/min“ ist ernst zu nehmen, nicht als Messfehler abtun.
+
 **Vorbilder des Nutzers** (Stil gefällt; vor dem Skript ansehen, wenn möglich): 
 - https://youtube.com/shorts/v_34pSNZHxY (besonders)
 - https://youtube.com/shorts/sdmj29cC3lY

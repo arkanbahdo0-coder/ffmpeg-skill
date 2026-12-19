@@ -1,0 +1,168 @@
+{
+  "duration_s": 59.8,
+  "shots": [
+    {
+      "start": 0.0,
+      "end": 1.9,
+      "framing": "close",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "French character disgusted by potato"
+    },
+    {
+      "start": 1.9,
+      "end": 3.7,
+      "framing": "insert",
+      "camera": "slow-push",
+      "camera_speed": 1,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Book page turning showing history"
+    },
+    {
+      "start": 3.7,
+      "end": 7.0,
+      "framing": "medium",
+      "camera": "slow-push",
+      "camera_speed": 1,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Starving French peasants at table"
+    },
+    {
+      "start": 7.0,
+      "end": 9.1,
+      "framing": "insert",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Cobwebs on empty dinner plate"
+    },
+    {
+      "start": 9.1,
+      "end": 11.0,
+      "framing": "insert",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Full crate of potatoes outside"
+    },
+    {
+      "start": 11.0,
+      "end": 14.2,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Peasant rejecting offered potato"
+    },
+    {
+      "start": 14.2,
+      "end": 18.8,
+      "framing": "close",
+      "camera": "slow-push",
+      "camera_speed": 1,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Evil potato depicted as disease virus"
+    },
+    {
+      "start": 18.8,
+      "end": 22.9,
+      "framing": "medium",
+      "camera": "fast-push",
+      "camera_speed": 2,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Parliament official declaring ban"
+    },
+    {
+      "start": 22.9,
+      "end": 28.6,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Scientist proposing potato superfood to King"
+    },
+    {
+      "start": 28.6,
+      "end": 34.0,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Peasants viewing potato as poison"
+    },
+    {
+      "start": 34.0,
+      "end": 41.5,
+      "framing": "wide",
+      "camera": "pan",
+      "camera_speed": 1,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Planted potato field guarded by soldiers"
+    },
+    {
+      "start": 41.5,
+      "end": 45.8,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Armed guards protecting estate entrance"
+    },
+    {
+      "start": 45.8,
+      "end": 49.3,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Peasant stealing potato under moonlight"
+    },
+    {
+      "start": 49.3,
+      "end": 55.0,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Owner instructing guards to allow theft"
+    },
+    {
+      "start": 55.0,
+      "end": 56.9,
+      "framing": "close",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "French character celebrating French fries"
+    },
+    {
+      "start": 56.9,
+      "end": 59.8,
+      "framing": "wide",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Guillotine end screen with call to action"
+    }
+  ],
+  "editing_notes": "Paced rapidly to match voiceover narrative. Frequent hard cuts drive visual storytelling and comedic punchlines.",
+  "camera_notes": "Primarily static framing with tactical zooms and subtle pushes to emphasize key dramatic beats.",
+  "image_quality_notes": "Bold 2D vector character art, expressive animations, and clear color-coded background environments."
+}
