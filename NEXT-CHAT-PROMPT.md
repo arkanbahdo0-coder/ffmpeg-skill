@@ -101,6 +101,10 @@ Eigene Messung Emu War (optischer Fluss): Kamera im Median ≈ 1 px/Frame bei 10
 - https://youtube.com/shorts/OC1PUNLbcHM
 - https://youtube.com/shorts/mvdD6aMkxyE
 - „The Woman Who Kept Turning Off the Lighthouse“ (vom Nutzer hochgeladen, 18.12.)
+- **Hochgeladen 19.12.2026, lokal als Datei** (MP4 nicht im Repo; Transkript und Gemini-Shotlisten im Repo unter `engine-ink/films/emu-war/review/refs/video/`):
+  - „The Samurai Who Can Cut Everything“ (`samurai_*`, 47,9 s, **Format: Erklärung**, ruhig, ca. 12 Shots, Hook „This samurai could cut anything in one try.“). Hinweis: unter 61 s, für unsere Shorts gilt trotzdem mindestens 61 s.
+  - „The Man Who Painted His Gold Grey“ (`gold-grey_*`, 63,0 s, **Format: Story mit Pointen**, ca. 29 Shots, Refrain „Real money needs a real safe.“ → Schleife „Real money needs a real barbecue.“).
+  - Vor dem Skript: Transkript und Shotliste lesen. Die MP4 liegen lokal im selben Ordner; falls nicht vorhanden, den Nutzer bitten, sie neu hochzuladen.
 
 ## Technische Lehren (18.12.2026)
 - **Transkription lokal:** faster-whisper „small“, int8 auf CPU. Audio vorher mit ffmpeg nach 16 kHz mono WAV, mit `soundfile` als Array laden und übergeben (Dateipfad scheitert an der installierten `av`-Version).
