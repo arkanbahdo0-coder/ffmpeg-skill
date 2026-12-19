@@ -111,10 +111,10 @@ Eigene Messung Emu War (optischer Fluss): Kamera im Median ≈ 1 px/Frame bei 10
 Handwerk übernehmen, keine Figuren, Sets oder Logos kopieren (Regel 2 PLAYBOOK).
 30. **Konturen:** dicke, saubere schwarze Linien an Figuren und Requisiten. Kantenanteil Ziel ca. 15 % (Emu War: 11 %, zu wenig). Test pro Film in `qa_short`.
 31. **Licht und Schatten:** eine starke Hauptlichtquelle mit Schlagschatten, warmer Randlicht-Akzent, Bodenkontakt-Schatten bei jeder Figur.
-32. **Tiefe:** drei Ebenen (vorn, Mitte, hinten), hinten leicht unscharf, damit Kamerabewegung sichtbar wird.
+32. **Tiefe:** drei Ebenen (vorn, Mitte, hinten), damit Kamerabewegung sichtbar wird. Tiefenunschärfe nur in Makro- und Großaufnahmen, nicht als Standard (Renderzeit, PLAYBOOK Look-Test).
 33. **Kamera sichtbar bewegen:** Ziel mindestens 25 % Bildgrößenänderung pro Shot, sanft ein- und ausgefahren (ease). Emu War bewegte sich im Median nur etwa 1 px pro Frame: das ist zu still.
 34. **Figuren leben:** Mund-Flattern beim Sprechen, Blinzeln, Gewichtsverlagerung. Keine stehenden Figuren über mehr als 2 s, außer bewusst.
-35. **Übergänge über Bewegung:** Whip-Pan oder Match-Cut statt hartem Schnitt, wo der Inhalt passt. Bewegungsunschärfe bei schnellen Bewegungen.
+35. **Übergänge über Bewegung:** Whip-Pan oder Match-Cut statt hartem Schnitt, wo der Inhalt passt. Bewegungsunschärfe nur bei Whip und Snap, und erst nach dem Renderzeit-Test (noch nicht umgesetzt, PLAYBOOK Abschnitt Noch offen).
 36. **Impact-Frames:** kurzer Zoom oder Shake auf Schlüsselwörtern, mit dem Geräusch synchron.
 37. **Gemini auf Zwischenstand:** nach dem ersten vollständigen Render Qualitätsprüfung gegen das Vorbild, nicht erst am Ende.
 
