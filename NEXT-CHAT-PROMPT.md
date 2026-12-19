@@ -118,6 +118,9 @@ Handwerk übernehmen, keine Figuren, Sets oder Logos kopieren (Regel 2 PLAYBOOK)
 36. **Impact-Frames:** kurzer Zoom oder Shake auf Schlüsselwörtern, mit dem Geräusch synchron.
 37. **Gemini auf Zwischenstand:** nach dem ersten vollständigen Render Qualitätsprüfung gegen das Vorbild, nicht erst am Ende.
 
+## Übergabe an ChatGPT (Nutzer, 19.12.2026)
+Die Ideenpartner-Rolle für ChatGPT steht in `CHATGPT-HANDOVER.md` (Repo-Root). Wenn der Nutzer sie anfordert oder ChatGPT neu einführt, diese Datei zum Einfügen ausgeben. Vorher prüfen, ob Abschnitt 3 (bisherige Videos) und Abschnitt 5 (Regeln) noch zum Stand passen.
+
 ## Prozess-Optimierung (Nutzer, 19.12.2026) – gilt ab jetzt
 - **Vorbilder nur einmal analysieren.** Ergebnis in `engine-ink/films/<thema>/review/refs/` ablegen; der nächste Chat liest nur. Neue Videos: Nutzer lädt die MP4 hoch (YouTube-Download wird geblockt).
 - **Gemini frei nutzen**, auch mehrfach. Parallel laufen lassen (4 Prozesse), mit Wiederholschleife (503 = Überlast). Ergebnis als JSON speichern, Prompt aus `engine-ink/films/emu-war/review/cmp/gemini_shotlist.py` wiederverwenden.
