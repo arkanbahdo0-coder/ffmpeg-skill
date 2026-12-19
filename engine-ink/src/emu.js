@@ -81,5 +81,6 @@ export function makeFlock(G,{n=60,x0=-20,x1=20,z0=-40,z1=-30,seed=7,ink='#4e3a32
   const L=[];for(let i=0;i<n;i++){const x=x0+r()*(x1-x0),z=z0+r()*(z1-z0);const e=makeEmu(G,{x,z,s:s*(.9+r()*.2),ink,dir:r()<.5?-1:1,pose:r()<.25?'duck':'stand'});L.push({e,x,z,ph:r()*6.28,sp:.8+r()*.5,pose:r()<.25?'duck':'stand',dir:r()<.5?-1:1})}
   return {list:L,update(t,{mode='graze',dir=1,speed=6,from=0}={}){for(const b of L){
     if(mode==='run'){const d=(t-from)*speed*b.sp;b.e.set({pose:'run',phase:t*9*b.sp+b.ph,dir,x:b.x+dir*d})}
+    else if(mode==='charge'){const d=(t-from)*speed*.35*b.sp;b.e.set({pose:'run',phase:t*5*b.sp+b.ph,dir:b.dir,x:b.x,z:b.z+d})}   // laufen auf die Kamera zu (+z), gemächlich
     else if(mode==='scatter'){const a=b.ph,d=(t-from)*speed*b.sp;b.e.set({pose:'run',phase:t*9*b.sp+b.ph,dir:Math.cos(a)<0?-1:1,x:b.x+Math.cos(a)*d,z:b.z+Math.sin(a)*d*.6})}
     else{const peck=Math.sin(t*b.sp+b.ph)>.6;b.e.set({pose:b.pose==='duck'||peck?'duck':'stand',x:b.x,z:b.z,dir:b.dir})}}}}}
