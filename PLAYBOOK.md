@@ -9,6 +9,8 @@ Es fasst alles zusammen, was bei Cheval (Short), Stace (Short) und Köpenick (Lo
 
 - **Short-Länge: jeder Short mindestens 61 s (YouTube zeigt 1:01).** Vorgabe des Nutzers wegen Monetarisierung, gilt ab Dezember 2026 und hat Vorrang vor allen älteren Längenangaben (auch SPEC).
 
+- **Schnitt und Kamera (Nutzer, 19.12.2026, gilt für jeden Chat):** höchstens 14–18 Schnitte/min, Shot-Median ≥ 2,8 s, ein Shot trägt 2–3 Sätze; Abwechslung durch Aktion im Bild statt Schnitt; Kamera entweder klar sichtbar fahren oder bewusst ruhig, keine Mini-Drifts. Planwerte aus `film.json` vor dem Rendern prüfen. Begründung und Messwerte: Abschnitt „Bestätigung 19.12.2026“ am Ende.
+
 - **Rolle:** Claude ist Regisseur, Animator und Ingenieur.
 - **Sprache:** Mit dem Nutzer Deutsch. Skript, Stimme, Untertitel, Titel, Beschreibung und Hashtags auf **Englisch**.
 - **Feste Regeln:**
@@ -589,3 +591,9 @@ Für uns: Konturfarbe der Blobs dunkelbraun (z. B. #2b1d16) statt Schwarz testen
 - **Einschränkung:** Nur drei Vergleichsvideos, davon einer mit Schnittrate über 15. Die Regel ist eine begründete Arbeitsannahme und wird am nächsten Short gemessen. Ergibt die Messung nichts, wird sie zurückgenommen.
 - **Umgesetzt:** `tools/qa_short.py` misst jetzt getrennt Hook (0–30 s) und Rest aus den Schnittzeiten der PySceneDetect-CSV (`Start Time (seconds)`); getestet an Gus Tales: Hook 18,0/min, Rest 13,5/min. NEXT-CHAT-PROMPT.md, Punkt G und die Liste der Regeln, angepasst.
 - **Nicht getestet:** Die volle `qa_short.py`-Prüfung braucht ein fertiges Short mit `film.json` und `ffmpeg-skill` unter `/home/user/ffmpeg-skill`; das gab es in dieser Session nicht.
+
+
+## Bestätigung 19.12.2026: Schnitt und Kamera (Emu War gegen 5 Vorbilder)
+- **Messung (Gemini-Shotlisten, Rohdaten in `engine-ink/films/emu-war/review/cmp/`):** Emu War 32,5 Schnitte/min, Shot-Median 1,75 s, 19 % der Shots mit Kamerabewegung, Bewegung im Bild 1,25 von 3. Vier von fünf Vorbildern: 9–17 Schnitte/min, Median 3,1–5,9 s, Bewegung im Bild 1,6–1,85. Eigene Messung (optischer Fluss): Kamera in Emu War im Median ≈ 1 px/Frame bei 1080 px, knapp jeder zweite Shot praktisch still.
+- **Folge:** Die Regel vom 18.12. ist bestätigt und wird verschärft (siehe §0 und NEXT-CHAT-PROMPT.md, Regeln 26–29). Ein Schnitt pro Satz ist zu viel.
+- **Einschränkung:** Die Vorbilder hat nur Gemini gezählt (YouTube blockt den Download). Ein Vorbild (sdmj29cC3lY) liegt bei 31 Schnitten/min.
