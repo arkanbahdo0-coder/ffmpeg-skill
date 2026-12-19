@@ -83,7 +83,28 @@
     0,
     0,
     0
-   ]
+   ],
+   "opts": {
+    "bg": {
+     "url": "films/emu-war/bg/wheat_horizon.png",
+     "horizon": 0.52,
+     "sun": [
+      0.191,
+      0.113
+     ]
+    },
+    "toLight": [
+     -0.3,
+     0.55,
+     -0.78
+    ],
+    "fog": [
+     15983526,
+     60,
+     240
+    ],
+    "ambI": 1.9
+   }
   }
  ],
  "grade": {
@@ -124,7 +145,7 @@
    "t0": 0,
    "t1": 6.435,
    "set": "wb",
-   "lighting": "hot-noon",
+   "lighting": "toy-day",
    "size": "medium",
    "transitionIn": "cut",
    "camera": {

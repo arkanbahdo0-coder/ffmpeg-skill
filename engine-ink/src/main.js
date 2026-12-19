@@ -34,6 +34,7 @@ const camera=new THREE.PerspectiveCamera(45,W/H,.05,200);
 const DUST=makeDust(scene);const SETS={},LIGHTS={};const FEAT=q.has('feat')||!!FILM.featureEdges;const FW=+(q.get('featw')||0);const ML=FW?await import('meshline'):null;const MERGE=FW?(await import('three/addons/utils/BufferGeometryUtils.js')).mergeGeometries:null;
 FILM.sets.forEach((sd,i)=>{const o=new THREE.Vector3(...(sd.origin||[i*60,0,0]));const s=BUILDERS[sd.type](scene,o,sd.opts||{});if(FEAT)featureEdges(s.G,{angle:+(q.get('feat'))||30,op:+(q.get('featop')||.5),width:FW,ML,merge:MERGE,res:new THREE.Vector2(W,H)});s.G.visible=false;SETS[sd.id]=s;
   for(const [pr,lo] of Object.entries(s.lighting)){LIGHTS[sd.id+'|'+pr]=makeLighting(scene,pr,{origin:o,...lo})}});
+await Promise.all(Object.values(SETS).map(s=>s.ready).filter(Boolean));   // asynchrone Set-Bilder (z. B. KI-Horizont) vor dem ersten Frame
 // ---- Figuren-Pool ----
 const POOL=[];for(let i=0;i<6;i++){const c=makeCharacter(scene,{name:'a'+i});const b=blob(.7,.28,.5);scene.add(b);c.blob=b;c.show(false);b.visible=false;POOL.push(c)}
 const HAS_TOON=Object.values(FILM.cast).some(c=>c.body==='toon');const TPOOL=[];if(HAS_TOON)for(let i=0;i<6;i++){const c=makeToon(scene,{name:'t'+i});c.blob=POOL[i].blob;c.show(false);TPOOL.push(c)}

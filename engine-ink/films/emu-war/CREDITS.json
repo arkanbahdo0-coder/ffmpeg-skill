@@ -1,0 +1,6 @@
+{
+ "film": "emu-war",
+ "assets": [
+  {"file": "bg/wheat_horizon.png", "use": "Fernkulisse Weizenfeld-Set (Himmel, Sonne, Hügel)", "source": "AI-generated horizon (ChatGPT), prompt in BG_PROMPTS.md", "by": "Nutzer, 19.12.2026"}
+ ]
+}

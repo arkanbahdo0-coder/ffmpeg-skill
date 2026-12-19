@@ -20,7 +20,7 @@ function wheatTex(seed){return tex(256,256,(x,W,H)=>{x.clearRect(0,0,W,H);const 
 function wheatField(G,{x0,x1,z0,z1,step,h=.95,seed=5,skip=null}){const r=rng(seed);const P=[];
   for(let z=z0;z<z1;z+=step)for(let x=x0;x<x1;x+=step){const px=x+(r()-.5)*step*.8,pz=z+(r()-.5)*step*.8;if(skip&&skip(px,pz))continue;P.push([px,pz,r()])}
   const geo=new THREE.PlaneGeometry(1.1,h);geo.translate(0,h/2,0);const g2=geo.clone().rotateY(Math.PI/2);
-  const mat=new THREE.MeshStandardMaterial({map:wheatTex(seed),alphaTest:.45,side:THREE.DoubleSide,roughness:.85});
+  const wt=wheatTex(seed);const mat=new THREE.MeshStandardMaterial({map:wt,alphaTest:.45,side:THREE.DoubleSide,roughness:.85,emissive:'#ffffff',emissiveMap:wt,emissiveIntensity:.42}); // Gegenlicht: Halme leuchten durch
   for(const gg of [geo,g2]){const im=new THREE.InstancedMesh(gg,mat,P.length);const M=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3();
     P.forEach(([px,pz,k],i)=>{q.setFromAxisAngle(new THREE.Vector3(0,1,0),k*3);const sc=.8+k*.45;s.set(sc,sc*(.85+k*.3),sc);M.compose(new THREE.Vector3(px,0,pz),q,s);im.setMatrixAt(i,M)});
     im.castShadow=false;im.receiveShadow=true;G.add(im)}}
@@ -81,10 +81,28 @@ function ammoCrate(G,label){const g=new THREE.Group();G.add(g);put(g,rbox(.7,.42
   const p=new THREE.Mesh(new THREE.PlaneGeometry(.6,.3),new THREE.MeshStandardMaterial({map:t,transparent:true,alphaTest:.3,roughness:.7}));p.position.set(0,.22,.213);p.userData.noAO=true;g.add(p);
   g.traverse(o=>{if(o.isMesh&&o!==p)o.castShadow=true});return g}
 
+// Fernbild-Kulisse: Ebene im Abstand D vor der Kamera, Bild-Horizont (opts.horizon, Anteil von oben) immer auf Augenhöhe;
+// Sonnenstrahlen als additive, langsam drehende Strahlen-Scheibe über der gemalten Sonne (opts.sun = [u,v] im Bild).
+function backdrop(G,{url,horizon=.5,sun=null,D=140,H=150,aspect=941/1672}){
+  const t=new THREE.TextureLoader().load(url);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
+  const ready=new Promise(res=>{const i=new Image();i.onload=res;i.onerror=res;i.src=url});
+  const W=H*aspect;const g=new THREE.Group();G.add(g);
+  const pl=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshBasicMaterial({map:t,fog:false,toneMapped:false,depthWrite:false}));pl.renderOrder=-10;pl.userData.noAO=true;g.add(pl);
+  let rays=null;if(sun){const rt=tex(512,512,(x,w,h)=>{x.clearRect(0,0,w,h);x.translate(w/2,h/2);
+      for(let k=0;k<24;k++){const a=k/24*Math.PI*2,da=Math.PI/24*(k%2?.55:.9);const gr=x.createRadialGradient(0,0,10,0,0,w/2);gr.addColorStop(0,'rgba(255,240,190,.75)');gr.addColorStop(1,'rgba(255,220,140,0)');
+        x.fillStyle=gr;x.beginPath();x.moveTo(0,0);x.arc(0,0,w/2,a-da/2,a+da/2);x.closePath();x.fill()}});
+    rays=new THREE.Mesh(new THREE.PlaneGeometry(H*.42,H*.42),new THREE.MeshBasicMaterial({map:rt,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,toneMapped:false}));
+    rays.position.set((sun[0]-.5)*W,(.5-sun[1])*H,.5);rays.renderOrder=-9;rays.userData.noAO=true;g.add(rays)}
+  return {ready,update(cam,t){const cp=cam.position.clone().sub(G.position);const f=new THREE.Vector3();cam.getWorldDirection(f);f.y=0;f.normalize();
+    g.position.set(cp.x+f.x*D,cp.y-(.5-horizon)*H,cp.z+f.z*D);g.rotation.set(0,Math.atan2(-f.x,-f.z),0);
+    if(rays){rays.rotation.z=t*.06;rays.material.opacity=.75+.25*Math.sin(t*1.7)}}}}
+
 export function buildWheat(scene,origin,opts={}){
   const G=new THREE.Group();G.position.copy(origin);scene.add(G);const r=rng(1932);
-  skyDome(G,{seed:32,clouds:12,sun:[.3,.2],zen:'#2a6fe0',mid:'#6fb0f6',hor:'#cfe6f7'});
-  horizon(G,{R:150,seed:33,hills:true,layers:[['#8f9a5a',.55,1],['#9fb0a0',.4,1.12],['#a9bfd8',.3,1.25]]});
+  // KI-Horizont (Test 18.12.2026): gemaltes Fernbild als Kulisse, die mit der Kamera mitwandert; sonst 3D-Himmel + Hügel
+  const BG=opts.bg?backdrop(G,opts.bg):null;
+  if(!BG){skyDome(G,{seed:32,clouds:12,sun:[.3,.2],zen:'#2a6fe0',mid:'#6fb0f6',hor:'#cfe6f7'});
+    horizon(G,{R:150,seed:33,hills:true,layers:[['#8f9a5a',.55,1],['#9fb0a0',.4,1.12],['#a9bfd8',.3,1.25]]})}
   // rote Erde, Feldweg mit Fahrspuren
   const dirt=new THREE.Mesh(new THREE.PlaneGeometry(400,400).rotateX(-Math.PI/2),earthMat({base:'#b8653c',wet:'#9a5232',seed:34,tile:6,ruts:false}));dirt.receiveShadow=true;G.add(dirt);
   const track=new THREE.Mesh(new THREE.PlaneGeometry(300,3.2).rotateX(-Math.PI/2),earthMat({base:'#c97a4a',wet:'#a85e38',seed:35,tile:4,ruts:true}));track.position.set(0,.004,0);track.receiveShadow=true;G.add(track);
@@ -110,14 +128,15 @@ export function buildWheat(scene,origin,opts={}){
   const HERO=makeEmu(G,{x:1,z:-2,ink,pose:'peek',eyes:'wide'});
   const WALL=makeFlock(G,{n:110,x0:-26,x1:26,z0:-30,z1:-20,seed:11,ink,s:1});
   G.traverse(o=>{if(o.isMesh&&o.castShadow===undefined)o.castShadow=true});
-  const L0={toLight:[-.55,.62,.55],extent:12};
+  const L0={toLight:opts.toLight||[-.55,.62,.55],extent:12,...(opts.ambI?{ambI:opts.ambI}:{})};
   return {G,origin,outdoor:true,
-    fog:{'toy-day':[0xcfe2f0,80,280],'hot-noon':[0xcfe2f0,80,280],'golden-hour':[0xf0c890,70,260]},
+    ready:BG&&BG.ready,
+    fog:opts.fog?{'toy-day':opts.fog,'hot-noon':opts.fog,'golden-hour':opts.fog}:{'toy-day':[0xcfe2f0,80,280],'hot-noon':[0xcfe2f0,80,280],'golden-hour':[0xf0c890,70,260]},
     lighting:{'toy-day':{...L0,center:[0,1,-1]},'hot-noon':{...L0,center:[0,1,-1]},'golden-hour':{toLight:[-.7,.42,.45],extent:12,center:[0,1,-1]}},
     apply(o,t,preset,cam,lt){
       const gs=o.guns||[];GUNS.forEach((gn,i)=>{const p=gs[i];gn.g.visible=!!p;if(p){gn.g.position.set(p[0],0,p[1]);gn.g.rotation.y=p[2]||0}});
       CR.visible=!!o.crate;if(o.crate){CR.position.set(o.crate[0],0,o.crate[1]);CR.rotation.y=o.crate[2]||0}
       const h=o.hero;HERO.g.visible=!!h;if(h)HERO.set({x:h.x,z:h.z,pose:h.pose||'stand',eyes:h.eyes||'dot',dir:h.dir||1,phase:(h.run?t*9:0)});
       WALL.list.forEach(b=>b.e.g.visible=!!o.wall);if(o.wall)WALL.update(t,{mode:o.flock||'graze',from:o.flockT||0});
-      wheel.rotation.z=t*1.6}};
+      wheel.rotation.z=t*1.6;if(BG)BG.update(cam,t)}};
 }
