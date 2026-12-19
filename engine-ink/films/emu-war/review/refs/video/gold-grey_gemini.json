@@ -1,0 +1,300 @@
+```json
+{
+  "duration_s": 63.0,
+  "shots": [
+    {
+      "start": 0.0,
+      "end": 2.1,
+      "framing": "close",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Spray painting gold bar grey"
+    },
+    {
+      "start": 2.1,
+      "end": 3.2,
+      "framing": "close",
+      "camera": "fast-push",
+      "camera_speed": 3,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Pushing into stack of painted gold bars"
+    },
+    {
+      "start": 3.2,
+      "end": 4.2,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Man cooking sausages at grey brick grill"
+    },
+    {
+      "start": 4.2,
+      "end": 5.4,
+      "framing": "wide",
+      "camera": "pull",
+      "camera_speed": 2,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Wide overview of house and yard"
+    },
+    {
+      "start": 5.4,
+      "end": 7.3,
+      "framing": "wide",
+      "camera": "tracking",
+      "camera_speed": 2,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Pan across suburban street neighborhood"
+    },
+    {
+      "start": 7.3,
+      "end": 10.7,
+      "framing": "medium",
+      "camera": "slow-push",
+      "camera_speed": 1,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Rich neighbor laughing by pool losing glasses"
+    },
+    {
+      "start": 10.7,
+      "end": 13.5,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Neighbor bragging about safes"
+    },
+    {
+      "start": 13.5,
+      "end": 16.3,
+      "framing": "wide",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Steel safe drops next to pool"
+    },
+    {
+      "start": 16.3,
+      "end": 18.8,
+      "framing": "wide",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Larger container safe drops beside pool"
+    },
+    {
+      "start": 18.8,
+      "end": 22.0,
+      "framing": "medium",
+      "camera": "slow-push",
+      "camera_speed": 1,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Massive bank vault embedded in house"
+    },
+    {
+      "start": 22.0,
+      "end": 24.5,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Neighbor with pigeons on head bragging"
+    },
+    {
+      "start": 24.5,
+      "end": 28.0,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Quiet man grilling sausages calmly"
+    },
+    {
+      "start": 28.0,
+      "end": 29.5,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Quiet man offering sausage over fence"
+    },
+    {
+      "start": 29.5,
+      "end": 30.7,
+      "framing": "top-down",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "High aerial shot of both yards at dawn"
+    },
+    {
+      "start": 30.7,
+      "end": 32.8,
+      "framing": "wide",
+      "camera": "tracking",
+      "camera_speed": 2,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Crane truck driving up street"
+    },
+    {
+      "start": 32.8,
+      "end": 34.6,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Three burglars scanning targets"
+    },
+    {
+      "start": 34.6,
+      "end": 36.1,
+      "framing": "insert",
+      "camera": "zoom-punch",
+      "camera_speed": 3,
+      "motion_in_frame": 1,
+      "transition_in": "smash",
+      "what": "Shiny vault reflecting light"
+    },
+    {
+      "start": 36.1,
+      "end": 37.8,
+      "framing": "medium",
+      "camera": "slow-push",
+      "camera_speed": 1,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Burglar leader pointing to shiny vault"
+    },
+    {
+      "start": 37.8,
+      "end": 41.0,
+      "framing": "wide",
+      "camera": "tracking",
+      "camera_speed": 2,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Crane pulling entire vault through roof"
+    },
+    {
+      "start": 41.0,
+      "end": 42.6,
+      "framing": "medium",
+      "camera": "whip",
+      "camera_speed": 3,
+      "motion_in_frame": 3,
+      "transition_in": "whip",
+      "what": "Fast whip cut showing burglars waiting"
+    },
+    {
+      "start": 42.6,
+      "end": 44.5,
+      "framing": "medium",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Burglars sitting on grill eating sausages"
+    },
+    {
+      "start": 44.5,
+      "end": 46.5,
+      "framing": "wide",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "House alarm sounding"
+    },
+    {
+      "start": 46.5,
+      "end": 48.8,
+      "framing": "medium",
+      "camera": "fast-push",
+      "camera_speed": 3,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Burglar throwing grey brick to break alarm"
+    },
+    {
+      "start": 48.8,
+      "end": 49.8,
+      "framing": "insert",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Glass window shattering"
+    },
+    {
+      "start": 49.8,
+      "end": 53.0,
+      "framing": "wide",
+      "camera": "tracking",
+      "camera_speed": 2,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Truck driving away with stolen vault"
+    },
+    {
+      "start": 53.0,
+      "end": 54.3,
+      "framing": "top-down",
+      "camera": "pull",
+      "camera_speed": 1,
+      "motion_in_frame": 0,
+      "transition_in": "hard-cut",
+      "what": "Top down shot of roofless house"
+    },
+    {
+      "start": 54.3,
+      "end": 57.5,
+      "framing": "medium",
+      "camera": "slow-push",
+      "camera_speed": 1,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Neighbor holding heavy grey brick"
+    },
+    {
+      "start": 57.5,
+      "end": 59.5,
+      "framing": "close",
+      "camera": "slow-push",
+      "camera_speed": 1,
+      "motion_in_frame": 1,
+      "transition_in": "hard-cut",
+      "what": "Scratch revealing gold under grey paint"
+    },
+    {
+      "start": 59.5,
+      "end": 63.0,
+      "framing": "wide",
+      "camera": "static",
+      "camera_speed": 0,
+      "motion_in_frame": 2,
+      "transition_in": "hard-cut",
+      "what": "Neighbor realizing grill is made of solid gold"
+    }
+  ],
+  "editing_notes": "Snappy narrative pacing synced to voiceover punchlines. Uses quick zoom-punches and whip cuts for comedic emphasis.",
+  "camera_notes": "Dynamic blend of static wide shots, rapid tracking moves, aerial perspectives, and punchy zooms.",
+  "image_quality_notes": "Vibrant 3D environment paired with stylized 2D stick figure characters, strong color contrast, and clean vector lines."
+}
+```

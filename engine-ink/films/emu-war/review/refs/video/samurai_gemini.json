@@ -1,0 +1,18 @@
+{"duration_s": 47.9,
+ "shots": [
+  {"start": 0.0, "end": 5.5, "framing": "medium", "camera": "tracking", "camera_speed": 2, "motion_in_frame": 2, "transition_in": "hard-cut", "what": "Samurai cuts bamboo effortlessly"},
+  {"start": 5.5, "end": 13.0, "framing": "medium", "camera": "static", "camera_speed": 0, "motion_in_frame": 2, "transition_in": "hard-cut", "what": "Blacksmiths forge sharp katana"},
+  {"start": 13.0, "end": 16.7, "framing": "medium", "camera": "static", "camera_speed": 0, "motion_in_frame": 2, "transition_in": "hard-cut", "what": "Villager's strike gets stuck"},
+  {"start": 16.7, "end": 18.2, "framing": "medium", "camera": "static", "camera_speed": 0, "motion_in_frame": 2, "transition_in": "hard-cut", "what": "Blacksmiths remake heavier sword"},
+  {"start": 18.2, "end": 22.3, "framing": "medium", "camera": "static", "camera_speed": 0, "motion_in_frame": 2, "transition_in": "hard-cut", "what": "Sword gets stuck even deeper"},
+  {"start": 22.3, "end": 24.8, "framing": "medium", "camera": "tracking", "camera_speed": 2, "motion_in_frame": 2, "transition_in": "hard-cut", "what": "Samurai slice technique highlight"},
+  {"start": 24.8, "end": 27.2, "framing": "medium", "camera": "static", "camera_speed": 0, "motion_in_frame": 1, "transition_in": "hard-cut", "what": "Gus picks ordinary sword"},
+  {"start": 27.2, "end": 32.2, "framing": "medium", "camera": "static", "camera_speed": 0, "motion_in_frame": 2, "transition_in": "hard-cut", "what": "Gus slices bamboo cleanly"},
+  {"start": 32.2, "end": 36.3, "framing": "insert", "camera": "static", "camera_speed": 0, "motion_in_frame": 2, "transition_in": "hard-cut", "what": "Diagram of direct chop friction"},
+  {"start": 36.3, "end": 38.8, "framing": "medium", "camera": "static", "camera_speed": 0, "motion_in_frame": 2, "transition_in": "hard-cut", "what": "Villagers struggling with stuck blade"},
+  {"start": 38.8, "end": 44.9, "framing": "insert", "camera": "static", "camera_speed": 0, "motion_in_frame": 2, "transition_in": "hard-cut", "what": "Diagram of slicing physics"},
+  {"start": 44.9, "end": 47.9, "framing": "medium", "camera": "static", "camera_speed": 0, "motion_in_frame": 2, "transition_in": "hard-cut", "what": "Gus cuts multiple bamboo stalks"}
+ ],
+ "editing_notes": "Fast storytelling cuts synched to voiceover beats. Alternates between story events and technical cross-section diagrams.",
+ "camera_notes": "Mostly static wide-medium framing with occasional smooth tracking on action beats. Diagram inserts use locked positions.",
+ "image_quality_notes": "3D stylized cartoon render with clean outlines, vibrant autumnal Japanese village setting, and explicit visual diagrams."}

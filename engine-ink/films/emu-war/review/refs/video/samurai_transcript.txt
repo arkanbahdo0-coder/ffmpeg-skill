@@ -1,0 +1,12 @@
+  0.0-  3.8 This samurai could cut anything in one try. Whatever got in his way, he cut right through.
+  3.8-  7.1 The village blacksmiths were sure the secret was in that sword, so they set out to make the
+  7.1- 11.4 sharpest katana in the world. They folded the steel again and again. They polished it for seven
+ 11.4- 15.3 days until it could split a single hair. Then, the strongest man in the village swung it at the
+ 15.3- 19.2 bamboo. The blade stopped halfway. They sharpened it again. Stuck again. They made it heavier.
+ 19.2- 23.1 Stuck even deeper. The bamboo is cursed. The old smith whispered. All this time,
+ 23.1- 26.6 Gus had been watching the samurai's hands. Not his sword. He picked up a standard samurai
+ 26.9- 31.0 sword. With that, the smith's laughed. He swung. The bamboo slid apart in one try.
+ 31.0- 34.9 The smiths dropped their hammers. You see, a straight hit only presses the edge in
+ 34.9- 38.9 until the bamboo grips it. That's why the sharpest katana in the world is still stuck in that bamboo.
+ 38.9- 42.6 But swing the blade down and pull it backwards at the same time, and the edge slides across
+ 42.6- 47.7 the bamboo. And a sliding edge cuts with far less force, so even an ordinary blade goes right through.
