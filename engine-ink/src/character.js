@@ -293,6 +293,17 @@ export function drawProp(x,p,hl,hr,rot,s){x.save();x.strokeStyle=INK;x.lineWidth
     x.beginPath();x.moveTo(-70,-150);x.lineTo(70,-150);x.lineTo(54,40);x.quadraticCurveTo(0,56,-54,40);x.closePath();x.fill();x.stroke();
     x.fillStyle='#7fd8ff';x.beginPath();x.ellipse(0,-150,70,16,0,0,7);x.fill();x.stroke();x.strokeStyle='#ffffff';x.lineWidth=6;x.beginPath();x.moveTo(-46,-120);x.lineTo(-38,10);x.stroke();
     x.fillStyle='#f2c230';x.strokeStyle=INK;x.lineWidth=5;for(const [dx,dy] of [[-22,-70],[20,-40],[-4,-10]]){x.beginPath();x.arc(dx,dy,9,0,7);x.fill();x.stroke()}}
+  else if(p==='mouthwash'){x.translate(hr[0],hr[1]);x.rotate(rot);x.lineWidth=8;x.strokeStyle=INK;x.fillStyle='#3fc77a';
+    x.beginPath();x.moveTo(-50,60);x.lineTo(-50,-120);x.quadraticCurveTo(-50,-160,-20,-170);x.lineTo(20,-170);x.quadraticCurveTo(50,-160,50,-120);x.lineTo(50,60);x.closePath();x.fill();x.stroke();
+    x.fillStyle='#f4f1ea';x.beginPath();x.roundRect(-26,-215,52,48,8);x.fill();x.stroke();x.fillStyle='#ffffff';x.fillRect(-38,-95,76,90);x.strokeRect(-38,-95,76,90);
+    x.fillStyle='#1c1614';x.font='800 26px Poppins';x.textAlign='center';x.fillText('MINT',0,-60);x.fillStyle='#3fc77a';x.beginPath();x.moveTo(0,-45);x.quadraticCurveTo(22,-30,0,-14);x.quadraticCurveTo(-22,-30,0,-45);x.fill()}
+  else if(p==='shower'){x.translate(hr[0],hr[1]);x.rotate(rot);x.lineWidth=8;x.strokeStyle=INK;x.fillStyle='#c9d3dc';x.beginPath();x.roundRect(-14,-40,28,150,12);x.fill();x.stroke();
+    x.beginPath();x.ellipse(0,-80,62,44,0,0,7);x.fill();x.stroke();x.fillStyle='#5a6472';for(let k=-2;k<=2;k++)for(let j=-1;j<=1;j++){x.beginPath();x.arc(k*20,-80+j*18,5,0,7);x.fill()}
+    x.strokeStyle='#7fd8ff';x.lineWidth=7;for(let k=-3;k<=3;k++){x.beginPath();x.moveTo(k*16,-124);x.lineTo(k*34,-300);x.stroke()}
+    x.strokeStyle=INK;x.lineWidth=8;x.beginPath();x.moveTo(0,110);x.bezierCurveTo(40,200,-60,240,0,320);x.stroke()}
+  else if(p==='hose'){x.translate(hr[0],hr[1]);x.rotate(rot);x.lineWidth=8;x.strokeStyle=INK;x.fillStyle='#e8262b';x.beginPath();x.roundRect(-18,-60,36,120,10);x.fill();x.stroke();
+    x.fillStyle='#f2c230';x.beginPath();x.roundRect(-14,-110,28,52,6);x.fill();x.stroke();x.strokeStyle='#3fae4f';x.lineWidth=22;x.beginPath();x.moveTo(0,60);x.bezierCurveTo(60,180,-80,220,-20,340);x.stroke();
+    x.strokeStyle='#7fd8ff';x.lineWidth=9;for(let k=-2;k<=2;k++){x.beginPath();x.moveTo(0,-112);x.lineTo(k*30,-330);x.stroke()}}
   else if(p==='whistle'){x.translate(hr[0],hr[1]);x.rotate(rot);x.lineWidth=7;x.strokeStyle=INK;x.fillStyle='#d9dde3';x.beginPath();x.roundRect(-20,-40,90,46,14);x.fill();x.stroke();
     x.beginPath();x.arc(-10,-17,30,0,7);x.fill();x.stroke();x.fillStyle=INK;x.fillRect(46,-34,14,18)}
   else if(p==='pane'){const cx=(hl[0]+hr[0])/2,cy=(hl[1]+hr[1])/2;x.translate(cx,cy);x.rotate(rot);x.lineWidth=10;x.strokeStyle=INK;

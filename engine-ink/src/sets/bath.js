@@ -36,9 +36,9 @@ export function buildBath(scene,origin,opts={}){
   const rim=new THREE.Mesh(new THREE.TorusGeometry(.26,.018,8,40),paint('#ffffff',{seed:820}));rim.rotation.x=-Math.PI/2;rim.scale.set(1,.7,1);rim.position.set(SINK.x,SINK.y+.006,SINK.z+.03);ol(rim,1.08);
   const drain=new THREE.Mesh(new THREE.CircleGeometry(.03,20),paint('#3a3f48',{seed:821}));drain.rotation.x=-Math.PI/2;drain.position.set(SINK.x,SINK.y+.008,SINK.z+.03);G.add(drain);
   // Strudel (Zustand swirl): Spirale aus Wasser
-  const swT=tex(512,512,(c,w,h)=>{c.clearRect(0,0,w,h);c.translate(w/2,h/2);for(let k=0;k<3;k++){c.strokeStyle=['rgba(90,200,255,.95)','rgba(200,240,255,.95)','rgba(40,140,220,.9)'][k];c.lineWidth=18-k*4;c.beginPath();
+  const swT=tex(512,512,(c,w,h)=>{c.clearRect(0,0,w,h);c.translate(w/2,h/2);const g=c.createRadialGradient(0,0,10,0,0,250);g.addColorStop(0,'rgba(20,90,170,.95)');g.addColorStop(.7,'rgba(70,170,235,.8)');g.addColorStop(1,'rgba(120,210,255,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,250,0,7);c.fill();for(let k=0;k<3;k++){c.strokeStyle=['rgba(90,200,255,.95)','rgba(200,240,255,.95)','rgba(40,140,220,.9)'][k];c.lineWidth=18-k*4;c.beginPath();
       for(let a=0;a<14;a+=.08){const rr=8+a*16;c.lineTo(Math.cos(a+k*2.1)*rr,Math.sin(a+k*2.1)*rr)}c.stroke()}});
-  const swirl=new THREE.Mesh(new THREE.PlaneGeometry(.48,.34),new THREE.MeshBasicMaterial({map:swT,transparent:true,depthWrite:false,toneMapped:false}));swirl.rotation.x=-Math.PI/2;swirl.position.set(SINK.x,SINK.y+.012,SINK.z+.03);swirl.userData.noAO=true;G.add(swirl);
+  const swirl=new THREE.Mesh(new THREE.PlaneGeometry(.48,.34),new THREE.MeshBasicMaterial({map:swT,transparent:true,depthWrite:false,toneMapped:false}));swirl.rotation.x=-Math.PI/2;swirl.position.set(SINK.x,SINK.y+.026,SINK.z+.03);swirl.userData.noAO=true;G.add(swirl);
   // Wasserhahn (Chrom, Metall ≤ .45)
   const chrome=paint('#c9d3dc',{seed:822,metal:.4,rough:.25});const fb=cyl(.03,.035,.18,chrome,14);at(fb,SINK.x,SINK.y+.09,SINK.z-.22);ol(fb,1.08);
   const sp=box(.04,.04,.16,chrome,{bevel:.015});at(sp,SINK.x,SINK.y+.17,SINK.z-.15);ol(sp,1.08);

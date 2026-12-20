@@ -1,0 +1,68 @@
+[
+ {
+  "shot": "s02",
+  "set": "ba",
+  "size": "insert",
+  "frame": 66,
+  "luma": 0.462,
+  "black": 1.0,
+  "edges": 1.17,
+  "flags": [
+   "detailarm"
+  ]
+ },
+ {
+  "shot": "s05",
+  "set": "ba",
+  "size": "insert",
+  "frame": 245,
+  "luma": 0.592,
+  "black": 1.4,
+  "edges": 2.26,
+  "flags": []
+ },
+ {
+  "shot": "s15",
+  "set": "de",
+  "size": "insert",
+  "frame": 921,
+  "luma": 0.355,
+  "black": 0.6,
+  "edges": 1.86,
+  "flags": [
+   "detailarm"
+  ]
+ },
+ {
+  "shot": "s16",
+  "set": "de",
+  "size": "close",
+  "frame": 981,
+  "luma": 0.397,
+  "black": 0.5,
+  "edges": 2.43,
+  "flags": []
+ },
+ {
+  "shot": "s19",
+  "set": "ba",
+  "size": "insert",
+  "frame": 1281,
+  "luma": 0.525,
+  "black": 1.7,
+  "edges": 1.52,
+  "flags": [
+   "detailarm"
+  ]
+ },
+ {
+  "shot": "s21",
+  "set": "ba",
+  "size": "insert",
+  "frame": 1417,
+  "luma": 0.475,
+  "black": 2.2,
+  "edges": 2.06,
+  "flags": []
+ }
+]

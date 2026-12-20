@@ -1,0 +1,814 @@
+{
+"words": [
+{
+"text": "Dave",
+"start": 0.0,
+"end": 0.321
+},
+{
+"text": "brushes",
+"start": 0.321,
+"end": 0.625
+},
+{
+"text": "twice",
+"start": 0.625,
+"end": 1.036
+},
+{
+"text": "a",
+"start": 1.036,
+"end": 1.25
+},
+{
+"text": "day,",
+"start": 1.25,
+"end": 1.482
+},
+{
+"text": "2",
+"start": 1.641,
+"end": 1.837
+},
+{
+"text": "full",
+"start": 1.837,
+"end": 2.212
+},
+{
+"text": "minutes.",
+"start": 2.212,
+"end": 2.569
+},
+{
+"text": "Then",
+"start": 2.937,
+"end": 3.241
+},
+{
+"text": "he",
+"start": 3.241,
+"end": 3.33
+},
+{
+"text": "throws",
+"start": 3.33,
+"end": 3.544
+},
+{
+"text": "away",
+"start": 3.544,
+"end": 3.776
+},
+{
+"text": "the",
+"start": 3.776,
+"end": 3.901
+},
+{
+"text": "best",
+"start": 3.901,
+"end": 4.187
+},
+{
+"text": "part.",
+"start": 4.187,
+"end": 4.491
+},
+{
+"text": "Every",
+"start": 4.891,
+"end": 5.141
+},
+{
+"text": "night,",
+"start": 5.141,
+"end": 5.373
+},
+{
+"text": "he",
+"start": 5.537,
+"end": 5.59
+},
+{
+"text": "finishes",
+"start": 5.59,
+"end": 5.93
+},
+{
+"text": "with",
+"start": 5.93,
+"end": 6.18
+},
+{
+"text": "a",
+"start": 6.18,
+"end": 6.287
+},
+{
+"text": "big",
+"start": 6.287,
+"end": 6.555
+},
+{
+"text": "rinse.",
+"start": 6.555,
+"end": 6.912
+},
+{
+"text": "Glass",
+"start": 7.255,
+"end": 7.397
+},
+{
+"text": "of",
+"start": 7.397,
+"end": 7.594
+},
+{
+"text": "water,",
+"start": 7.594,
+"end": 7.844
+},
+{
+"text": "swish,",
+"start": 8.089,
+"end": 8.446
+},
+{
+"text": "gone.",
+"start": 8.625,
+"end": 8.88
+},
+{
+"text": "Clean",
+"start": 9.274,
+"end": 9.524
+},
+{
+"text": "teeth",
+"start": 9.524,
+"end": 9.81
+},
+{
+"text": "need",
+"start": 9.81,
+"end": 10.113
+},
+{
+"text": "a",
+"start": 10.113,
+"end": 10.203
+},
+{
+"text": "big",
+"start": 10.203,
+"end": 10.453
+},
+{
+"text": "rinse.",
+"start": 10.453,
+"end": 10.881
+},
+{
+"text": "Then",
+"start": 11.232,
+"end": 11.357
+},
+{
+"text": "he",
+"start": 11.357,
+"end": 11.446
+},
+{
+"text": "upgrades.",
+"start": 11.446,
+"end": 11.785
+},
+{
+"text": "Minty",
+"start": 12.287,
+"end": 12.591
+},
+{
+"text": "mouthwash,",
+"start": 12.591,
+"end": 13.108
+},
+{
+"text": "straight",
+"start": 13.269,
+"end": 13.537
+},
+{
+"text": "after",
+"start": 13.537,
+"end": 13.787
+},
+{
+"text": "brushing.",
+"start": 13.787,
+"end": 14.108
+},
+{
+"text": "Still",
+"start": 14.464,
+"end": 14.732
+},
+{
+"text": "gone.",
+"start": 14.732,
+"end": 15.036
+},
+{
+"text": "Then",
+"start": 15.517,
+"end": 15.785
+},
+{
+"text": "the",
+"start": 15.785,
+"end": 15.964
+},
+{
+"text": "deluxe",
+"start": 15.964,
+"end": 16.446
+},
+{
+"text": "rinse.",
+"start": 16.446,
+"end": 16.785
+},
+{
+"text": "Gone,",
+"start": 17.231,
+"end": 17.481
+},
+{
+"text": "gone,",
+"start": 17.66,
+"end": 17.856
+},
+{
+"text": "gone!",
+"start": 18.071,
+"end": 18.374
+},
+{
+"text": "Clean",
+"start": 18.833,
+"end": 18.993
+},
+{
+"text": "teeth",
+"start": 18.993,
+"end": 19.279
+},
+{
+"text": "need",
+"start": 19.279,
+"end": 19.583
+},
+{
+"text": "a",
+"start": 19.583,
+"end": 19.708
+},
+{
+"text": "big",
+"start": 19.708,
+"end": 19.976
+},
+{
+"text": "rinse.",
+"start": 19.976,
+"end": 20.422
+},
+{
+"text": "Then",
+"start": 20.664,
+"end": 20.914
+},
+{
+"text": "his",
+"start": 20.914,
+"end": 21.111
+},
+{
+"text": "dentist",
+"start": 21.111,
+"end": 21.468
+},
+{
+"text": "looked",
+"start": 21.468,
+"end": 21.771
+},
+{
+"text": "at",
+"start": 21.771,
+"end": 21.932
+},
+{
+"text": "the",
+"start": 21.932,
+"end": 22.021
+},
+{
+"text": "sink",
+"start": 22.021,
+"end": 22.307
+},
+{
+"text": "and",
+"start": 22.307,
+"end": 22.973
+},
+{
+"text": "sighed.",
+"start": 22.973,
+"end": 24.026
+},
+{
+"text": "Dave,",
+"start": 24.151,
+"end": 24.526
+},
+{
+"text": "stop",
+"start": 24.896,
+"end": 25.253
+},
+{
+"text": "rinsing.",
+"start": 25.253,
+"end": 25.878
+},
+{
+"text": "Just",
+"start": 26.146,
+"end": 26.325
+},
+{
+"text": "spit.",
+"start": 26.325,
+"end": 26.771
+},
+{
+"text": "Toothpaste",
+"start": 27.201,
+"end": 27.701
+},
+{
+"text": "leaves",
+"start": 27.701,
+"end": 27.933
+},
+{
+"text": "concentrated",
+"start": 27.933,
+"end": 28.469
+},
+{
+"text": "fluoride",
+"start": 28.469,
+"end": 29.255
+},
+{
+"text": "on",
+"start": 29.255,
+"end": 29.362
+},
+{
+"text": "your",
+"start": 29.362,
+"end": 29.487
+},
+{
+"text": "teeth.",
+"start": 29.487,
+"end": 29.737
+},
+{
+"text": "That's",
+"start": 29.996,
+"end": 30.362
+},
+{
+"text": "the",
+"start": 30.362,
+"end": 30.469
+},
+{
+"text": "part",
+"start": 30.469,
+"end": 30.666
+},
+{
+"text": "that",
+"start": 30.666,
+"end": 30.791
+},
+{
+"text": "protects",
+"start": 30.791,
+"end": 31.112
+},
+{
+"text": "them.",
+"start": 31.112,
+"end": 31.362
+},
+{
+"text": "Rinsing",
+"start": 31.594,
+"end": 32.04
+},
+{
+"text": "dilutes",
+"start": 32.04,
+"end": 32.487
+},
+{
+"text": "it,",
+"start": 32.487,
+"end": 32.683
+},
+{
+"text": "and",
+"start": 32.774,
+"end": 32.899
+},
+{
+"text": "washes",
+"start": 32.899,
+"end": 33.256
+},
+{
+"text": "it",
+"start": 33.256,
+"end": 33.435
+},
+{
+"text": "away.",
+"start": 33.435,
+"end": 33.685
+},
+{
+"text": "Like",
+"start": 33.982,
+"end": 34.143
+},
+{
+"text": "painting",
+"start": 34.143,
+"end": 34.429
+},
+{
+"text": "a",
+"start": 34.429,
+"end": 34.643
+},
+{
+"text": "fence,",
+"start": 34.643,
+"end": 34.875
+},
+{
+"text": "then",
+"start": 35.036,
+"end": 35.125
+},
+{
+"text": "hosing",
+"start": 35.125,
+"end": 35.446
+},
+{
+"text": "it",
+"start": 35.446,
+"end": 35.607
+},
+{
+"text": "down",
+"start": 35.607,
+"end": 35.857
+},
+{
+"text": "while",
+"start": 35.857,
+"end": 36.054
+},
+{
+"text": "it's",
+"start": 36.054,
+"end": 36.286
+},
+{
+"text": "still",
+"start": 36.286,
+"end": 36.447
+},
+{
+"text": "wet.",
+"start": 36.447,
+"end": 36.714
+},
+{
+"text": "So",
+"start": 37.148,
+"end": 37.398
+},
+{
+"text": "brush",
+"start": 37.398,
+"end": 37.743
+},
+{
+"text": "twice",
+"start": 37.743,
+"end": 38.047
+},
+{
+"text": "a",
+"start": 38.047,
+"end": 38.261
+},
+{
+"text": "day,",
+"start": 38.261,
+"end": 38.475
+},
+{
+"text": "about",
+"start": 38.654,
+"end": 38.832
+},
+{
+"text": "2",
+"start": 38.832,
+"end": 39.077
+},
+{
+"text": "minutes.",
+"start": 39.077,
+"end": 39.345
+},
+{
+"text": "Last",
+"start": 39.669,
+"end": 39.955
+},
+{
+"text": "thing",
+"start": 39.955,
+"end": 40.187
+},
+{
+"text": "at",
+"start": 40.187,
+"end": 40.294
+},
+{
+"text": "night.",
+"start": 40.294,
+"end": 40.491
+},
+{
+"text": "Use",
+"start": 40.738,
+"end": 40.952
+},
+{
+"text": "toothpaste",
+"start": 40.952,
+"end": 41.327
+},
+{
+"text": "with",
+"start": 41.327,
+"end": 41.649
+},
+{
+"text": "at",
+"start": 41.649,
+"end": 41.774
+},
+{
+"text": "least",
+"start": 41.774,
+"end": 41.917
+},
+{
+"text": "1,350",
+"start": 41.917,
+"end": 43.149
+},
+{
+"text": "ppm",
+"start": 43.149,
+"end": 44.015
+},
+{
+"text": "fluoride.",
+"start": 44.015,
+"end": 44.675
+},
+{
+"text": "It's",
+"start": 44.85,
+"end": 44.993
+},
+{
+"text": "on",
+"start": 44.993,
+"end": 45.1
+},
+{
+"text": "the",
+"start": 45.1,
+"end": 45.189
+},
+{
+"text": "tube.",
+"start": 45.189,
+"end": 45.422
+},
+{
+"text": "Spit",
+"start": 45.422,
+"end": 45.825
+},
+{
+"text": "out",
+"start": 45.825,
+"end": 46.021
+},
+{
+"text": "the",
+"start": 46.021,
+"end": 46.182
+},
+{
+"text": "extra.",
+"start": 46.182,
+"end": 46.485
+},
+{
+"text": "Don't",
+"start": 46.829,
+"end": 47.115
+},
+{
+"text": "rinse.",
+"start": 47.115,
+"end": 47.402
+},
+{
+"text": "Love",
+"start": 47.819,
+"end": 48.016
+},
+{
+"text": "mouthwash?",
+"start": 48.016,
+"end": 48.551
+},
+{
+"text": "Use",
+"start": 48.88,
+"end": 48.987
+},
+{
+"text": "it",
+"start": 48.987,
+"end": 49.13
+},
+{
+"text": "at",
+"start": 49.13,
+"end": 49.219
+},
+{
+"text": "a",
+"start": 49.219,
+"end": 49.309
+},
+{
+"text": "different",
+"start": 49.309,
+"end": 49.523
+},
+{
+"text": "time,",
+"start": 49.523,
+"end": 49.88
+},
+{
+"text": "like",
+"start": 49.969,
+"end": 50.094
+},
+{
+"text": "after",
+"start": 50.094,
+"end": 50.344
+},
+{
+"text": "lunch.",
+"start": 50.344,
+"end": 50.594
+},
+{
+"text": "So",
+"start": 50.908,
+"end": 51.141
+},
+{
+"text": "yes,",
+"start": 51.141,
+"end": 51.444
+},
+{
+"text": "Dave",
+"start": 51.818,
+"end": 51.979
+},
+{
+"text": "still",
+"start": 51.979,
+"end": 52.301
+},
+{
+"text": "brushes",
+"start": 52.301,
+"end": 52.658
+},
+{
+"text": "twice",
+"start": 52.658,
+"end": 52.997
+},
+{
+"text": "a",
+"start": 52.997,
+"end": 53.193
+},
+{
+"text": "day,",
+"start": 53.193,
+"end": 53.426
+},
+{
+"text": "2",
+"start": 53.522,
+"end": 53.701
+},
+{
+"text": "full",
+"start": 53.701,
+"end": 54.094
+},
+{
+"text": "minutes.",
+"start": 54.094,
+"end": 54.433
+},
+{
+"text": "Because",
+"start": 54.805,
+"end": 55.091
+},
+{
+"text": "clean",
+"start": 55.091,
+"end": 55.412
+},
+{
+"text": "teeth",
+"start": 55.412,
+"end": 55.734
+},
+{
+"text": "need",
+"start": 55.734,
+"end": 56.127
+},
+{
+"text": "a",
+"start": 56.127,
+"end": 56.252
+},
+{
+"text": "big",
+"start": 56.252,
+"end": 56.519
+},
+{
+"text": "spit.",
+"start": 56.519,
+"end": 56.894
+}
+]
+}
