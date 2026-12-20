@@ -1,4 +1,6 @@
-# Upload-Paket: Sahara-Staub (Pilot #2)
+# Upload-Paket: Sahara-Staub (Pilot #2), FINAL
+
+Video: pilot-02-sahara-FINAL.mp4 (4 Mbit/s, 33 MB, 64,2 s, 1080x1920, englische Untertitelspur). Von Aj freigegeben am 20.12.2026.
 
 ## Titel
 A Dead Lake Feeds the Amazon
