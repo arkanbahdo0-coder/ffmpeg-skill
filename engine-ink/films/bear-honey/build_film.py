@@ -16,7 +16,7 @@ HUT,HILL='hu','hl'
 def cam(fr,to,look,fov=46,ease='ios',**k):
     c={'from':fr,'to':to,'look':look,'fov':fov,'ease':ease};c.update(k);return c
 W=cam([0,1.45,4.6],[0,1.45,4.3],[-.2,1.05,.4],fov=56)
-GUS_C=cam([.6,1.25,1.6],[.6,1.25,1.3],[.6,1.0,.1],fov=40)
+GUS_C=cam([.6,1.25,1.9],[.6,1.25,1.6],[.6,1.0,.1],fov=44)
 MAB_C=cam([-.9,1.25,2.0],[-.9,1.25,1.7],[-.9,1.1,.9],fov=40)
 SHELF=cam([.2,1.45,2.0],[.2,1.45,1.7],[.2,1.5,-2.0],fov=40)
 DOOR=cam([1.3,1.35,1.9],[1.1,1.35,1.6],[2.2,1.2,.6],fov=46)
@@ -39,7 +39,7 @@ shot(3,HUT,GUS_C,dict(G0,gusPose='hip'),[])
 shot(5,HUT,MAB_C,dict(G0,door=0),[A('mabel',MAB,'hold','happy','smile','raised')])
 # 2 SETUP (4,2–9,0): hill, Thistlebrook
 shot(14,HILL,cam(P([-1.2,1.6,5.4]),P([-1.2,1.6,5.1]),P([-1.0,1.2,-3.0]),fov=56),dict(gusPose='stand',gusEyes='smug'))
-shot(23,HILL,cam(P([-1.6,1.1,1.6]),P([-1.6,1.1,1.3]),P([-1.6,1.0,-2.6]),fov=42),dict(gusPose='hold',gusEyes='wide'))
+shot(23,HILL,cam(P([-1.6,1.1,2.1]),P([-1.6,1.1,1.8]),P([-1.6,1.0,-2.6]),fov=46),dict(gusPose='hold',gusEyes='wide'))
 shot(27,HUT,DOOR,dict(G0,door=0),[A('mabel',[1.6,0,.3],'point','smile','smile','raised')])
 # 3 DEAL (10,6–14,0)
 shot(32,HUT,W,dict(G0,gusPose='stand',gusEyes='angry'),[A('mabel',MAB,'point','smile','smile','raised')])
@@ -75,6 +75,24 @@ shot(136,HILL,cam(P([-.8,1.6,5.8]),P([-.8,1.6,5.5]),P([-.8,1.2,-3.0]),fov=56),di
 # 11 LOOP (58,5–63)
 shot(141,HUT,W,dict(G0,sign=True),[A('mabel',MAB,'hold','happy','smile','raised')])
 shot(149,HUT,W,dict(G0,sign=True),[A('mabel',MAB,'hold','happy','smile','raised')])
+# Kamerbewegung: Push-in, Pull-out, Bogen, Zoom-Punch (Vorbild: Push-in und Punch auf Schlüsselwörtern)
+def mv(c,kind):
+    c=dict(c);f=c['from'];L=c['look'];fov=c['fov']
+    if kind=='push':c['to']=[f[i]+(L[i]-f[i])*.1 for i in range(3)];c['fovTo']=fov*.93
+    elif kind=='pull':c['from']=[f[i]+(f[i]-L[i])*.15 for i in range(3)];c['to']=list(f);c['fovTo']=fov*1.06
+    elif kind=='punch':c['snap']={'at':0.0,'fov':fov*.9,'frames':8}
+    elif kind=='arc':c['arc']=14
+    return c
+MOT=['push','pull','arc','punch']
+for k,s in enumerate(S):s['cam0']=s['camera'];s['camera']=mv(s['cam0'],MOT[k%4])
+# lange Shots (>=6 Wörter, ohne laufende Figur) in der Mitte teilen: kürzere Schnitte wie im Vorbild
+out=[]
+for k,s in enumerate(S):
+    n=(S[k+1]['wi'] if k+1<len(S) else s['wi']+12)-s['wi']
+    out.append(s)
+    if n>=6 and not any('walk' in a for a in s['actors']):
+        d=dict(s);d['wi']=s['wi']+n//2;d['camera']=mv(s['cam0'],'pull' if MOT[k%4]!='pull' else 'push');out.append(d)
+S=out
 # Shot-Grenzen aus Wortzeiten
 for s in S:s['t0']=round(max(0.0,w(s['wi'])-LEAD),3)
 for k,s in enumerate(S):
