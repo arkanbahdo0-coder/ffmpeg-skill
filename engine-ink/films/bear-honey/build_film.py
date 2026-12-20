@@ -15,7 +15,7 @@ HUT,HILL='hu','hl'
 # Kameras (Hut lokal, Hill lokal -> P())
 def cam(fr,to,look,fov=46,ease='ios',**k):
     c={'from':fr,'to':to,'look':look,'fov':fov,'ease':ease};c.update(k);return c
-W=cam([0,1.45,4.6],[0,1.45,4.3],[-.2,1.05,.4],fov=56)
+W=cam([0,1.45,4.6],[0,1.45,4.3],[.25,1.05,.4],fov=56)
 GUS_C=cam([.4,1.25,1.9],[.4,1.25,1.6],[.4,1.0,.1],fov=44)
 MAB_C=cam([-.9,1.25,2.0],[-.9,1.25,1.7],[-.9,1.1,.9],fov=40)
 SHELF=cam([.2,1.45,2.0],[.2,1.45,1.7],[.2,1.3,-1.0],fov=40)
