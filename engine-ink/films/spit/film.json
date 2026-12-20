@@ -3,7 +3,7 @@
  "fps": 30,
  "width": 1080,
  "height": 1920,
- "duration": 2.0,
+ "duration": 4.0,
  "words": [],
  "cast": {
   "dave": {
@@ -67,6 +67,15 @@
     0,
     0,
     0
+   ]
+  },
+  {
+   "id": "de",
+   "type": "dentist",
+   "origin": [
+    0,
+    0,
+    100
    ]
   }
  ],
@@ -154,6 +163,95 @@
        "mouth": "grin",
        "brows": "raised",
        "at": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "set": "de",
+   "lighting": "toy-interior",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 2.0,
+   "t1": 4.0,
+   "camera": {
+    "from": [
+     0.15,
+     1.5,
+     2.7
+    ],
+    "to": [
+     0.05,
+     1.45,
+     1.95
+    ],
+    "look": [
+     0.05,
+     1.05,
+     -0.9
+    ],
+    "lookTo": [
+     0.05,
+     1.1,
+     -0.9
+    ],
+    "fov": 46,
+    "ease": "ios"
+   },
+   "noAim": true,
+   "state": {
+    "fluor": 1,
+    "drop": 0,
+    "sign": {
+     "pos": [
+      0.3,
+      1.0,
+      0
+     ]
+    }
+   },
+   "actors": [
+    {
+     "id": "d1",
+     "pos": [
+      0.15,
+      0,
+      -0.3
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "holdUp"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "smug",
+       "mouth": "line",
+       "brows": "worried"
+      }
+     ]
+    },
+    {
+     "id": "dave",
+     "pos": [
+      -0.55,
+      0.12,
+      -0.62
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "sit"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "wide",
+       "mouth": "o",
+       "brows": "raised"
       }
      ]
     }
