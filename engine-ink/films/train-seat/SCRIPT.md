@@ -64,3 +64,11 @@ MP4 fehlen in dieser Sitzung (`/mnt/project-files/vorbilder/`); Vergleich nach T
 - Jeder Satz ergibt Sinn (vorlesen): ja, offen für deine Prüfung.
 - Zahlen/Behauptungen: alle erfunden, als Fiktion gekennzeichnet; keine Quellen nötig.
 - Schnittband festgelegt: Story 20–35/min.
+
+## Stimme (Take 1)
+- ElevenLabs eleven_v4, Stimme eGSd0uV8dNQnZuEEX9lu, ein Take (949 Credits), Rohlänge 67,2 s (`vo/take1.mp3`, `vo/raw.flac`). Regie-Tags: [shouting] vor „Wrong way, Dave!“, [flatly] vor dem letzten Refrain.
+- Wortzeiten: faster-whisper small int8 (`vo/words_raw.json`), an den Skripttext angeglichen (`vo/words_fixed.json`, 173 Wörter, 163 direkt erkannt, nur Zahlwörter zusammengefasst).
+- `tools/tighten_short.py vo/raw.flac vo/words_fixed.json vo/vo 1.05 16,37,46,60,78,109,146,161` → 57,4 s, 3,03 Wörter/s (`vo/vo.flac`, `vo/vo_words.json`).
+- Untertitel: Zahlen als Ziffern („300“, „200“, „2,000“, „Line 7“, „301.“).
+- Plan mit echten Zeiten: 21 Shots, 58,1 s, 20,7 Schnitte/min, Median 2,69 s.
+- Gemini-Hörprobe: nicht gelaufen.

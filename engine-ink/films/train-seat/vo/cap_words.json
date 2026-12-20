@@ -3,867 +3,837 @@
 {
 "text": "Dave",
 "start": 0.0,
-"end": 0.29
+"end": 0.248
 },
 {
 "text": "hasn't",
-"start": 0.323,
-"end": 0.613
+"start": 0.248,
+"end": 0.648
 },
 {
 "text": "stood",
-"start": 0.645,
-"end": 0.935
+"start": 0.648,
+"end": 0.819
 },
 {
 "text": "on",
-"start": 0.968,
-"end": 1.258
+"start": 0.819,
+"end": 0.99
 },
 {
 "text": "a",
-"start": 1.29,
-"end": 1.581
+"start": 0.99,
+"end": 1.124
 },
 {
 "text": "train",
-"start": 1.613,
-"end": 1.903
+"start": 1.124,
+"end": 1.41
 },
 {
 "text": "in",
-"start": 1.935,
-"end": 2.226
+"start": 1.41,
+"end": 1.657
 },
 {
-"text": "3",
-"start": 2.258,
-"end": 2.548
-},
-{
-"text": "hundred",
-"start": 2.581,
-"end": 2.871
+"text": "300",
+"start": 1.657,
+"end": 2.362
 },
 {
 "text": "days.",
-"start": 2.903,
-"end": 3.194
+"start": 2.362,
+"end": 2.933
 },
 {
 "text": "Rush",
-"start": 3.226,
-"end": 3.516
+"start": 3.319,
+"end": 3.585
 },
 {
 "text": "hour.",
-"start": 3.548,
-"end": 3.839
+"start": 3.585,
+"end": 3.871
 },
 {
 "text": "Every",
-"start": 3.871,
-"end": 4.161
+"start": 4.144,
+"end": 4.487
 },
 {
 "text": "seat",
-"start": 4.194,
-"end": 4.484
+"start": 4.487,
+"end": 4.792
 },
 {
 "text": "taken.",
-"start": 4.516,
-"end": 4.806
+"start": 4.792,
+"end": 5.211
 },
 {
 "text": "Except",
-"start": 4.839,
-"end": 5.129
+"start": 5.454,
+"end": 5.796
 },
 {
 "text": "Dave's.",
-"start": 5.161,
-"end": 5.452
+"start": 5.796,
+"end": 6.387
 },
 {
 "text": "And",
-"start": 5.484,
-"end": 5.774
+"start": 6.684,
+"end": 6.894
 },
 {
 "text": "nobody",
-"start": 5.806,
-"end": 6.097
+"start": 6.894,
+"end": 7.313
 },
 {
 "text": "on",
-"start": 6.129,
-"end": 6.419
+"start": 7.313,
+"end": 7.579
 },
 {
 "text": "Line",
-"start": 6.452,
-"end": 6.742
+"start": 7.579,
+"end": 7.751
 },
 {
-"text": "Seven",
-"start": 6.774,
-"end": 7.065
+"text": "7",
+"start": 7.751,
+"end": 8.094
 },
 {
 "text": "knows",
-"start": 7.097,
-"end": 7.387
+"start": 8.094,
+"end": 8.398
 },
 {
 "text": "how",
-"start": 7.419,
-"end": 7.71
+"start": 8.398,
+"end": 8.608
 },
 {
 "text": "he",
-"start": 7.742,
-"end": 8.032
+"start": 8.608,
+"end": 8.722
 },
 {
 "text": "does",
-"start": 8.065,
-"end": 8.355
+"start": 8.722,
+"end": 8.951
 },
 {
 "text": "it.",
-"start": 8.387,
-"end": 8.677
+"start": 8.951,
+"end": 9.122
 },
 {
 "text": "Greg",
-"start": 8.71,
-"end": 9.0
+"start": 9.371,
+"end": 9.6
 },
 {
 "text": "tries",
-"start": 9.032,
-"end": 9.323
+"start": 9.6,
+"end": 9.885
 },
 {
 "text": "sprinting.",
-"start": 9.355,
-"end": 9.645
+"start": 9.885,
+"end": 10.476
 },
 {
-"text": "Two",
-"start": 9.677,
-"end": 9.968
-},
-{
-"text": "hundred",
-"start": 10.0,
-"end": 10.29
+"text": "200",
+"start": 10.698,
+"end": 11.003
 },
 {
 "text": "people",
-"start": 10.323,
-"end": 10.613
+"start": 11.003,
+"end": 11.555
 },
 {
 "text": "sprint",
-"start": 10.645,
-"end": 10.935
+"start": 11.555,
+"end": 11.86
 },
 {
 "text": "with",
-"start": 10.968,
-"end": 11.258
+"start": 11.86,
+"end": 12.222
 },
 {
 "text": "him.",
-"start": 11.29,
-"end": 11.581
+"start": 12.222,
+"end": 12.393
 },
 {
 "text": "Greg",
-"start": 11.613,
-"end": 11.903
+"start": 12.654,
+"end": 12.787
 },
 {
 "text": "stands.",
-"start": 11.935,
-"end": 12.226
+"start": 12.787,
+"end": 13.092
 },
 {
 "text": "Tina",
-"start": 12.258,
-"end": 12.548
+"start": 13.825,
+"end": 13.996
 },
 {
 "text": "brings",
-"start": 12.581,
-"end": 12.871
+"start": 13.996,
+"end": 14.301
 },
 {
 "text": "her",
-"start": 12.903,
-"end": 13.194
+"start": 14.301,
+"end": 14.492
 },
 {
 "text": "own",
-"start": 13.226,
-"end": 13.516
+"start": 14.492,
+"end": 14.644
 },
 {
 "text": "chair.",
-"start": 13.548,
-"end": 13.839
+"start": 14.644,
+"end": 14.93
 },
 {
 "text": "The",
-"start": 13.871,
-"end": 14.161
+"start": 15.269,
+"end": 15.365
 },
 {
 "text": "doors",
-"start": 14.194,
-"end": 14.484
+"start": 15.365,
+"end": 15.746
 },
 {
 "text": "eat",
-"start": 14.516,
-"end": 14.806
+"start": 15.746,
+"end": 16.082
 },
 {
 "text": "it.",
-"start": 14.839,
-"end": 15.129
+"start": 16.082,
+"end": 16.272
 },
 {
 "text": "Bob",
-"start": 15.161,
-"end": 15.452
+"start": 16.747,
+"end": 16.937
 },
 {
 "text": "sleeps",
-"start": 15.484,
-"end": 15.774
+"start": 16.937,
+"end": 17.223
 },
 {
 "text": "on",
-"start": 15.806,
-"end": 16.097
+"start": 17.223,
+"end": 17.489
 },
 {
 "text": "the",
-"start": 16.129,
-"end": 16.419
+"start": 17.489,
+"end": 17.604
 },
 {
 "text": "train",
-"start": 16.452,
-"end": 16.742
+"start": 17.604,
+"end": 17.889
 },
 {
 "text": "overnight.",
-"start": 16.774,
-"end": 17.065
+"start": 17.889,
+"end": 18.327
 },
 {
 "text": "He",
-"start": 17.097,
-"end": 17.387
+"start": 18.765,
+"end": 18.86
 },
 {
 "text": "wakes",
-"start": 17.419,
-"end": 17.71
+"start": 18.86,
+"end": 19.051
 },
 {
 "text": "up",
-"start": 17.742,
-"end": 18.032
+"start": 19.051,
+"end": 19.222
 },
 {
 "text": "in",
-"start": 18.065,
-"end": 18.355
+"start": 19.222,
+"end": 19.336
 },
 {
 "text": "the",
-"start": 18.387,
-"end": 18.677
+"start": 19.336,
+"end": 19.432
 },
 {
 "text": "depot.",
-"start": 18.71,
-"end": 19.0
+"start": 19.432,
+"end": 19.832
 },
 {
 "text": "Locked",
-"start": 19.032,
-"end": 19.323
+"start": 20.125,
+"end": 20.392
 },
 {
 "text": "in.",
-"start": 19.355,
-"end": 19.645
+"start": 20.392,
+"end": 20.678
 },
 {
 "text": "Every",
-"start": 19.677,
-"end": 19.968
+"start": 20.982,
+"end": 21.268
 },
 {
 "text": "seat",
-"start": 20.0,
-"end": 20.29
+"start": 21.268,
+"end": 21.611
 },
 {
 "text": "taken.",
-"start": 20.323,
-"end": 20.613
+"start": 21.611,
+"end": 22.087
 },
 {
 "text": "Except",
-"start": 20.645,
-"end": 20.935
+"start": 22.296,
+"end": 22.677
 },
 {
 "text": "Dave's.",
-"start": 20.968,
-"end": 21.258
+"start": 22.677,
+"end": 23.306
 },
 {
 "text": "So",
-"start": 21.29,
-"end": 21.581
+"start": 23.306,
+"end": 23.541
 },
 {
 "text": "Greg",
-"start": 21.613,
-"end": 21.903
+"start": 23.541,
+"end": 23.75
 },
 {
 "text": "follows",
-"start": 21.935,
-"end": 22.226
+"start": 23.75,
+"end": 24.15
 },
 {
 "text": "him.",
-"start": 22.258,
-"end": 22.548
+"start": 24.15,
+"end": 24.398
 },
 {
 "text": "And",
-"start": 22.581,
-"end": 22.871
+"start": 24.584,
+"end": 24.755
 },
 {
 "text": "that's",
-"start": 22.903,
-"end": 23.194
+"start": 24.755,
+"end": 25.079
 },
 {
 "text": "where",
-"start": 23.226,
-"end": 23.516
+"start": 25.079,
+"end": 25.212
 },
 {
 "text": "it",
-"start": 23.548,
-"end": 23.839
+"start": 25.212,
+"end": 25.346
 },
 {
 "text": "all",
-"start": 23.871,
-"end": 24.161
+"start": 25.346,
+"end": 25.593
 },
 {
 "text": "starts",
-"start": 24.194,
-"end": 24.484
+"start": 25.593,
+"end": 25.936
 },
 {
 "text": "to",
-"start": 24.516,
-"end": 24.806
+"start": 25.936,
+"end": 26.146
 },
 {
 "text": "fall",
-"start": 24.839,
-"end": 25.129
+"start": 26.146,
+"end": 26.355
 },
 {
 "text": "apart.",
-"start": 25.161,
-"end": 25.452
+"start": 26.355,
+"end": 26.698
 },
 {
 "text": "Dave",
-"start": 25.484,
-"end": 25.774
+"start": 27.132,
+"end": 27.399
 },
 {
 "text": "doesn't",
-"start": 25.806,
-"end": 26.097
+"start": 27.399,
+"end": 27.722
 },
 {
 "text": "take",
-"start": 26.129,
-"end": 26.419
+"start": 27.722,
+"end": 27.894
 },
 {
 "text": "the",
-"start": 26.452,
-"end": 26.742
+"start": 27.894,
+"end": 28.046
 },
 {
 "text": "train",
-"start": 26.774,
-"end": 27.065
+"start": 28.046,
+"end": 28.256
 },
 {
 "text": "to",
-"start": 27.097,
-"end": 27.387
+"start": 28.256,
+"end": 28.408
 },
 {
 "text": "work.",
-"start": 27.419,
-"end": 27.71
+"start": 28.408,
+"end": 28.675
 },
 {
 "text": "He",
-"start": 27.742,
-"end": 28.032
+"start": 28.991,
+"end": 29.106
 },
 {
 "text": "takes",
-"start": 28.065,
-"end": 28.355
+"start": 29.106,
+"end": 29.315
 },
 {
 "text": "the",
-"start": 28.387,
-"end": 28.677
+"start": 29.315,
+"end": 29.487
 },
 {
 "text": "one",
-"start": 28.71,
-"end": 29.0
+"start": 29.487,
+"end": 29.658
 },
 {
 "text": "going",
-"start": 29.032,
-"end": 29.323
+"start": 29.658,
+"end": 29.887
 },
 {
 "text": "home.",
-"start": 29.355,
-"end": 29.645
+"start": 29.887,
+"end": 30.249
 },
 {
 "text": "Wrong",
-"start": 29.677,
-"end": 29.968
+"start": 30.596,
+"end": 30.92
 },
 {
 "text": "way,",
-"start": 30.0,
-"end": 30.29
+"start": 30.92,
+"end": 31.168
 },
 {
 "text": "Dave!",
-"start": 30.323,
-"end": 30.613
+"start": 31.301,
+"end": 31.549
 },
 {
 "text": "One",
-"start": 30.645,
-"end": 30.935
+"start": 31.889,
+"end": 32.167
 },
 {
 "text": "stop",
-"start": 30.968,
-"end": 31.258
+"start": 32.167,
+"end": 32.395
 },
 {
 "text": "back",
-"start": 31.29,
-"end": 31.581
+"start": 32.395,
+"end": 32.738
 },
 {
 "text": "is",
-"start": 31.613,
-"end": 31.903
+"start": 32.738,
+"end": 32.986
 },
 {
 "text": "the",
-"start": 31.935,
-"end": 32.226
+"start": 32.986,
+"end": 33.119
 },
 {
 "text": "end",
-"start": 32.258,
-"end": 32.548
+"start": 33.119,
+"end": 33.367
 },
 {
 "text": "of",
-"start": 32.581,
-"end": 32.871
+"start": 33.367,
+"end": 33.462
 },
 {
 "text": "the",
-"start": 32.903,
-"end": 33.194
+"start": 33.462,
+"end": 33.557
 },
 {
 "text": "line.",
-"start": 33.226,
-"end": 33.516
+"start": 33.557,
+"end": 33.862
 },
 {
 "text": "And",
-"start": 33.548,
-"end": 33.839
+"start": 34.124,
+"end": 34.315
 },
 {
 "text": "every",
-"start": 33.871,
-"end": 34.161
+"start": 34.315,
+"end": 34.665
 },
 {
 "text": "train",
-"start": 34.194,
-"end": 34.484
+"start": 34.665,
+"end": 35.008
 },
 {
 "text": "starts",
-"start": 34.516,
-"end": 34.806
+"start": 35.008,
+"end": 35.37
 },
 {
 "text": "there.",
-"start": 34.839,
-"end": 35.129
+"start": 35.37,
+"end": 35.751
 },
 {
 "text": "Empty.",
-"start": 35.161,
-"end": 35.452
+"start": 35.961,
+"end": 36.265
 },
 {
 "text": "Dave",
-"start": 35.484,
-"end": 35.774
+"start": 36.753,
+"end": 37.057
 },
 {
 "text": "picks",
-"start": 35.806,
-"end": 36.097
+"start": 37.057,
+"end": 37.267
 },
 {
 "text": "a",
-"start": 36.129,
-"end": 36.419
+"start": 37.267,
+"end": 37.534
 },
 {
 "text": "seat,",
-"start": 36.452,
-"end": 36.742
+"start": 37.534,
+"end": 37.686
 },
 {
 "text": "rides",
-"start": 36.774,
-"end": 37.065
+"start": 37.862,
+"end": 38.072
 },
 {
 "text": "straight",
-"start": 37.097,
-"end": 37.387
+"start": 38.072,
+"end": 38.415
 },
 {
 "text": "back",
-"start": 37.419,
-"end": 37.71
+"start": 38.415,
+"end": 38.7
 },
 {
 "text": "through",
-"start": 37.742,
-"end": 38.032
+"start": 38.7,
+"end": 38.91
 },
 {
 "text": "his",
-"start": 38.065,
-"end": 38.355
+"start": 38.91,
+"end": 39.062
 },
 {
 "text": "own",
-"start": 38.387,
-"end": 38.677
+"start": 39.062,
+"end": 39.234
 },
 {
 "text": "station,",
-"start": 38.71,
-"end": 39.0
+"start": 39.234,
+"end": 39.615
 },
 {
 "text": "and",
-"start": 39.032,
-"end": 39.323
+"start": 39.904,
+"end": 40.0
 },
 {
 "text": "waves.",
-"start": 39.355,
-"end": 39.645
+"start": 40.0,
+"end": 40.285
 },
 {
 "text": "Greg",
-"start": 39.677,
-"end": 39.968
+"start": 40.708,
+"end": 40.956
 },
 {
 "text": "tells",
-"start": 40.0,
-"end": 40.29
+"start": 40.956,
+"end": 41.241
 },
 {
 "text": "one",
-"start": 40.323,
-"end": 40.613
+"start": 41.241,
+"end": 41.508
 },
 {
 "text": "friend.",
-"start": 40.645,
-"end": 40.935
+"start": 41.508,
+"end": 41.794
 },
 {
 "text": "By",
-"start": 40.968,
-"end": 41.258
+"start": 42.132,
+"end": 42.266
 },
 {
 "text": "morning,",
-"start": 41.29,
-"end": 41.581
+"start": 42.266,
+"end": 42.609
 },
 {
 "text": "all",
-"start": 41.613,
-"end": 41.903
+"start": 42.817,
+"end": 43.046
 },
 {
 "text": "of",
-"start": 41.935,
-"end": 42.226
+"start": 43.046,
+"end": 43.198
 },
 {
 "text": "Line",
-"start": 42.258,
-"end": 42.548
+"start": 43.198,
+"end": 43.427
 },
 {
-"text": "Seven",
-"start": 42.581,
-"end": 42.871
+"text": "7",
+"start": 43.427,
+"end": 43.77
 },
 {
 "text": "knows.",
-"start": 42.903,
-"end": 43.194
+"start": 43.77,
+"end": 44.17
 },
 {
-"text": "Two",
-"start": 43.226,
-"end": 43.516
-},
-{
-"text": "thousand",
-"start": 43.548,
-"end": 43.839
+"text": "2,000",
+"start": 44.17,
+"end": 45.021
 },
 {
 "text": "people",
-"start": 43.871,
-"end": 44.161
+"start": 45.021,
+"end": 45.344
 },
 {
 "text": "ride",
-"start": 44.194,
-"end": 44.484
+"start": 45.344,
+"end": 45.687
 },
 {
 "text": "the",
-"start": 44.516,
-"end": 44.806
+"start": 45.687,
+"end": 45.878
 },
 {
 "text": "wrong",
-"start": 44.839,
-"end": 45.129
+"start": 45.878,
+"end": 46.125
 },
 {
 "text": "way.",
-"start": 45.161,
-"end": 45.452
+"start": 46.125,
+"end": 46.411
 },
 {
 "text": "The",
-"start": 45.484,
-"end": 45.774
+"start": 46.772,
+"end": 46.829
 },
 {
 "text": "end",
-"start": 45.806,
-"end": 46.097
+"start": 46.829,
+"end": 47.096
 },
 {
 "text": "of",
-"start": 46.129,
-"end": 46.419
+"start": 47.096,
+"end": 47.21
 },
 {
 "text": "the",
-"start": 46.452,
-"end": 46.742
+"start": 47.21,
+"end": 47.305
 },
 {
 "text": "line",
-"start": 46.774,
-"end": 47.065
+"start": 47.305,
+"end": 47.629
 },
 {
 "text": "explodes.",
-"start": 47.097,
-"end": 47.387
+"start": 47.629,
+"end": 48.277
 },
 {
 "text": "Back",
-"start": 47.419,
-"end": 47.71
+"start": 49.09,
+"end": 49.185
 },
 {
 "text": "at",
-"start": 47.742,
-"end": 48.032
+"start": 49.185,
+"end": 49.337
 },
 {
 "text": "Maple",
-"start": 48.065,
-"end": 48.355
+"start": 49.337,
+"end": 49.528
 },
 {
 "text": "Street:",
-"start": 48.387,
-"end": 48.677
+"start": 49.528,
+"end": 49.871
 },
 {
 "text": "one",
-"start": 48.71,
-"end": 49.0
+"start": 50.032,
+"end": 50.269
 },
 {
 "text": "train,",
-"start": 49.032,
-"end": 49.323
+"start": 50.269,
+"end": 50.593
 },
 {
 "text": "one",
-"start": 49.355,
-"end": 49.645
+"start": 50.86,
+"end": 51.089
 },
 {
 "text": "man.",
-"start": 49.677,
-"end": 49.968
+"start": 51.089,
+"end": 51.393
 },
 {
 "text": "Every",
-"start": 50.0,
-"end": 50.29
+"start": 51.702,
+"end": 52.026
 },
 {
 "text": "seat",
-"start": 50.323,
-"end": 50.613
+"start": 52.026,
+"end": 52.312
 },
 {
 "text": "taken.",
-"start": 50.645,
-"end": 50.935
+"start": 52.312,
+"end": 52.75
 },
 {
 "text": "Except",
-"start": 50.968,
-"end": 51.258
+"start": 52.981,
+"end": 53.247
 },
 {
 "text": "all",
-"start": 51.29,
-"end": 51.581
+"start": 53.247,
+"end": 53.571
 },
 {
 "text": "of",
-"start": 51.613,
-"end": 51.903
+"start": 53.571,
+"end": 53.685
 },
 {
 "text": "them.",
-"start": 51.935,
-"end": 52.226
+"start": 53.685,
+"end": 53.838
 },
 {
 "text": "So",
-"start": 52.258,
-"end": 52.548
+"start": 54.215,
+"end": 54.406
 },
 {
 "text": "Dave",
-"start": 52.581,
-"end": 52.871
+"start": 54.406,
+"end": 54.672
 },
 {
 "text": "rides",
-"start": 52.903,
-"end": 53.194
+"start": 54.672,
+"end": 55.053
 },
 {
 "text": "the",
-"start": 53.226,
-"end": 53.516
+"start": 55.053,
+"end": 55.244
 },
 {
 "text": "right",
-"start": 53.548,
-"end": 53.839
+"start": 55.244,
+"end": 55.453
 },
 {
 "text": "way.",
-"start": 53.871,
-"end": 54.161
+"start": 55.453,
+"end": 55.758
 },
 {
 "text": "Day",
-"start": 54.194,
-"end": 54.484
+"start": 56.005,
+"end": 56.234
 },
 {
-"text": "3",
-"start": 54.516,
-"end": 54.806
-},
-{
-"text": "hundred",
-"start": 54.839,
-"end": 55.129
-},
-{
-"text": "and",
-"start": 55.161,
-"end": 55.452
-},
-{
-"text": "one.",
-"start": 55.484,
-"end": 55.774
+"text": "301.",
+"start": 56.234,
+"end": 57.186
 }
 ]
 }

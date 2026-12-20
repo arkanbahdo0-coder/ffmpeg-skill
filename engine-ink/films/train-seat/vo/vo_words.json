@@ -1,0 +1,870 @@
+{
+"tempo": 1.05,
+"words": [
+{
+"text": "Dave",
+"start": 0.0,
+"end": 0.248
+},
+{
+"text": "hasn't",
+"start": 0.248,
+"end": 0.648
+},
+{
+"text": "stood",
+"start": 0.648,
+"end": 0.819
+},
+{
+"text": "on",
+"start": 0.819,
+"end": 0.99
+},
+{
+"text": "a",
+"start": 0.99,
+"end": 1.124
+},
+{
+"text": "train",
+"start": 1.124,
+"end": 1.41
+},
+{
+"text": "in",
+"start": 1.41,
+"end": 1.657
+},
+{
+"text": "three",
+"start": 1.657,
+"end": 2.01
+},
+{
+"text": "hundred",
+"start": 2.01,
+"end": 2.362
+},
+{
+"text": "days.",
+"start": 2.362,
+"end": 2.933
+},
+{
+"text": "Rush",
+"start": 3.319,
+"end": 3.585
+},
+{
+"text": "hour.",
+"start": 3.585,
+"end": 3.871
+},
+{
+"text": "Every",
+"start": 4.144,
+"end": 4.487
+},
+{
+"text": "seat",
+"start": 4.487,
+"end": 4.792
+},
+{
+"text": "taken.",
+"start": 4.792,
+"end": 5.211
+},
+{
+"text": "Except",
+"start": 5.454,
+"end": 5.796
+},
+{
+"text": "Dave's.",
+"start": 5.796,
+"end": 6.387
+},
+{
+"text": "And",
+"start": 6.684,
+"end": 6.894
+},
+{
+"text": "nobody",
+"start": 6.894,
+"end": 7.313
+},
+{
+"text": "on",
+"start": 7.313,
+"end": 7.579
+},
+{
+"text": "Line",
+"start": 7.579,
+"end": 7.751
+},
+{
+"text": "Seven",
+"start": 7.751,
+"end": 8.094
+},
+{
+"text": "knows",
+"start": 8.094,
+"end": 8.398
+},
+{
+"text": "how",
+"start": 8.398,
+"end": 8.608
+},
+{
+"text": "he",
+"start": 8.608,
+"end": 8.722
+},
+{
+"text": "does",
+"start": 8.722,
+"end": 8.951
+},
+{
+"text": "it.",
+"start": 8.951,
+"end": 9.122
+},
+{
+"text": "Greg",
+"start": 9.371,
+"end": 9.6
+},
+{
+"text": "tries",
+"start": 9.6,
+"end": 9.885
+},
+{
+"text": "sprinting.",
+"start": 9.885,
+"end": 10.476
+},
+{
+"text": "Two",
+"start": 10.698,
+"end": 10.851
+},
+{
+"text": "hundred",
+"start": 10.851,
+"end": 11.003
+},
+{
+"text": "people",
+"start": 11.003,
+"end": 11.555
+},
+{
+"text": "sprint",
+"start": 11.555,
+"end": 11.86
+},
+{
+"text": "with",
+"start": 11.86,
+"end": 12.222
+},
+{
+"text": "him.",
+"start": 12.222,
+"end": 12.393
+},
+{
+"text": "Greg",
+"start": 12.654,
+"end": 12.787
+},
+{
+"text": "stands.",
+"start": 12.787,
+"end": 13.092
+},
+{
+"text": "Tina",
+"start": 13.825,
+"end": 13.996
+},
+{
+"text": "brings",
+"start": 13.996,
+"end": 14.301
+},
+{
+"text": "her",
+"start": 14.301,
+"end": 14.492
+},
+{
+"text": "own",
+"start": 14.492,
+"end": 14.644
+},
+{
+"text": "chair.",
+"start": 14.644,
+"end": 14.93
+},
+{
+"text": "The",
+"start": 15.269,
+"end": 15.365
+},
+{
+"text": "doors",
+"start": 15.365,
+"end": 15.746
+},
+{
+"text": "eat",
+"start": 15.746,
+"end": 16.082
+},
+{
+"text": "it.",
+"start": 16.082,
+"end": 16.272
+},
+{
+"text": "Bob",
+"start": 16.747,
+"end": 16.937
+},
+{
+"text": "sleeps",
+"start": 16.937,
+"end": 17.223
+},
+{
+"text": "on",
+"start": 17.223,
+"end": 17.489
+},
+{
+"text": "the",
+"start": 17.489,
+"end": 17.604
+},
+{
+"text": "train",
+"start": 17.604,
+"end": 17.889
+},
+{
+"text": "overnight.",
+"start": 17.889,
+"end": 18.327
+},
+{
+"text": "He",
+"start": 18.765,
+"end": 18.86
+},
+{
+"text": "wakes",
+"start": 18.86,
+"end": 19.051
+},
+{
+"text": "up",
+"start": 19.051,
+"end": 19.222
+},
+{
+"text": "in",
+"start": 19.222,
+"end": 19.336
+},
+{
+"text": "the",
+"start": 19.336,
+"end": 19.432
+},
+{
+"text": "depot.",
+"start": 19.432,
+"end": 19.832
+},
+{
+"text": "Locked",
+"start": 20.125,
+"end": 20.392
+},
+{
+"text": "in.",
+"start": 20.392,
+"end": 20.678
+},
+{
+"text": "Every",
+"start": 20.982,
+"end": 21.268
+},
+{
+"text": "seat",
+"start": 21.268,
+"end": 21.611
+},
+{
+"text": "taken.",
+"start": 21.611,
+"end": 22.087
+},
+{
+"text": "Except",
+"start": 22.296,
+"end": 22.677
+},
+{
+"text": "Dave's.",
+"start": 22.677,
+"end": 23.306
+},
+{
+"text": "So",
+"start": 23.306,
+"end": 23.541
+},
+{
+"text": "Greg",
+"start": 23.541,
+"end": 23.75
+},
+{
+"text": "follows",
+"start": 23.75,
+"end": 24.15
+},
+{
+"text": "him.",
+"start": 24.15,
+"end": 24.398
+},
+{
+"text": "And",
+"start": 24.584,
+"end": 24.755
+},
+{
+"text": "that's",
+"start": 24.755,
+"end": 25.079
+},
+{
+"text": "where",
+"start": 25.079,
+"end": 25.212
+},
+{
+"text": "it",
+"start": 25.212,
+"end": 25.346
+},
+{
+"text": "all",
+"start": 25.346,
+"end": 25.593
+},
+{
+"text": "starts",
+"start": 25.593,
+"end": 25.936
+},
+{
+"text": "to",
+"start": 25.936,
+"end": 26.146
+},
+{
+"text": "fall",
+"start": 26.146,
+"end": 26.355
+},
+{
+"text": "apart.",
+"start": 26.355,
+"end": 26.698
+},
+{
+"text": "Dave",
+"start": 27.132,
+"end": 27.399
+},
+{
+"text": "doesn't",
+"start": 27.399,
+"end": 27.722
+},
+{
+"text": "take",
+"start": 27.722,
+"end": 27.894
+},
+{
+"text": "the",
+"start": 27.894,
+"end": 28.046
+},
+{
+"text": "train",
+"start": 28.046,
+"end": 28.256
+},
+{
+"text": "to",
+"start": 28.256,
+"end": 28.408
+},
+{
+"text": "work.",
+"start": 28.408,
+"end": 28.675
+},
+{
+"text": "He",
+"start": 28.991,
+"end": 29.106
+},
+{
+"text": "takes",
+"start": 29.106,
+"end": 29.315
+},
+{
+"text": "the",
+"start": 29.315,
+"end": 29.487
+},
+{
+"text": "one",
+"start": 29.487,
+"end": 29.658
+},
+{
+"text": "going",
+"start": 29.658,
+"end": 29.887
+},
+{
+"text": "home.",
+"start": 29.887,
+"end": 30.249
+},
+{
+"text": "Wrong",
+"start": 30.596,
+"end": 30.92
+},
+{
+"text": "way,",
+"start": 30.92,
+"end": 31.168
+},
+{
+"text": "Dave!",
+"start": 31.301,
+"end": 31.549
+},
+{
+"text": "One",
+"start": 31.889,
+"end": 32.167
+},
+{
+"text": "stop",
+"start": 32.167,
+"end": 32.395
+},
+{
+"text": "back",
+"start": 32.395,
+"end": 32.738
+},
+{
+"text": "is",
+"start": 32.738,
+"end": 32.986
+},
+{
+"text": "the",
+"start": 32.986,
+"end": 33.119
+},
+{
+"text": "end",
+"start": 33.119,
+"end": 33.367
+},
+{
+"text": "of",
+"start": 33.367,
+"end": 33.462
+},
+{
+"text": "the",
+"start": 33.462,
+"end": 33.557
+},
+{
+"text": "line.",
+"start": 33.557,
+"end": 33.862
+},
+{
+"text": "And",
+"start": 34.124,
+"end": 34.315
+},
+{
+"text": "every",
+"start": 34.315,
+"end": 34.665
+},
+{
+"text": "train",
+"start": 34.665,
+"end": 35.008
+},
+{
+"text": "starts",
+"start": 35.008,
+"end": 35.37
+},
+{
+"text": "there.",
+"start": 35.37,
+"end": 35.751
+},
+{
+"text": "Empty.",
+"start": 35.961,
+"end": 36.265
+},
+{
+"text": "Dave",
+"start": 36.753,
+"end": 37.057
+},
+{
+"text": "picks",
+"start": 37.057,
+"end": 37.267
+},
+{
+"text": "a",
+"start": 37.267,
+"end": 37.534
+},
+{
+"text": "seat,",
+"start": 37.534,
+"end": 37.686
+},
+{
+"text": "rides",
+"start": 37.862,
+"end": 38.072
+},
+{
+"text": "straight",
+"start": 38.072,
+"end": 38.415
+},
+{
+"text": "back",
+"start": 38.415,
+"end": 38.7
+},
+{
+"text": "through",
+"start": 38.7,
+"end": 38.91
+},
+{
+"text": "his",
+"start": 38.91,
+"end": 39.062
+},
+{
+"text": "own",
+"start": 39.062,
+"end": 39.234
+},
+{
+"text": "station,",
+"start": 39.234,
+"end": 39.615
+},
+{
+"text": "and",
+"start": 39.904,
+"end": 40.0
+},
+{
+"text": "waves.",
+"start": 40.0,
+"end": 40.285
+},
+{
+"text": "Greg",
+"start": 40.708,
+"end": 40.956
+},
+{
+"text": "tells",
+"start": 40.956,
+"end": 41.241
+},
+{
+"text": "one",
+"start": 41.241,
+"end": 41.508
+},
+{
+"text": "friend.",
+"start": 41.508,
+"end": 41.794
+},
+{
+"text": "By",
+"start": 42.132,
+"end": 42.266
+},
+{
+"text": "morning,",
+"start": 42.266,
+"end": 42.609
+},
+{
+"text": "all",
+"start": 42.817,
+"end": 43.046
+},
+{
+"text": "of",
+"start": 43.046,
+"end": 43.198
+},
+{
+"text": "Line",
+"start": 43.198,
+"end": 43.427
+},
+{
+"text": "Seven",
+"start": 43.427,
+"end": 43.77
+},
+{
+"text": "knows.",
+"start": 43.77,
+"end": 44.17
+},
+{
+"text": "Two",
+"start": 44.17,
+"end": 44.44
+},
+{
+"text": "thousand",
+"start": 44.44,
+"end": 45.021
+},
+{
+"text": "people",
+"start": 45.021,
+"end": 45.344
+},
+{
+"text": "ride",
+"start": 45.344,
+"end": 45.687
+},
+{
+"text": "the",
+"start": 45.687,
+"end": 45.878
+},
+{
+"text": "wrong",
+"start": 45.878,
+"end": 46.125
+},
+{
+"text": "way.",
+"start": 46.125,
+"end": 46.411
+},
+{
+"text": "The",
+"start": 46.772,
+"end": 46.829
+},
+{
+"text": "end",
+"start": 46.829,
+"end": 47.096
+},
+{
+"text": "of",
+"start": 47.096,
+"end": 47.21
+},
+{
+"text": "the",
+"start": 47.21,
+"end": 47.305
+},
+{
+"text": "line",
+"start": 47.305,
+"end": 47.629
+},
+{
+"text": "explodes.",
+"start": 47.629,
+"end": 48.277
+},
+{
+"text": "Back",
+"start": 49.09,
+"end": 49.185
+},
+{
+"text": "at",
+"start": 49.185,
+"end": 49.337
+},
+{
+"text": "Maple",
+"start": 49.337,
+"end": 49.528
+},
+{
+"text": "Street:",
+"start": 49.528,
+"end": 49.871
+},
+{
+"text": "one",
+"start": 50.032,
+"end": 50.269
+},
+{
+"text": "train,",
+"start": 50.269,
+"end": 50.593
+},
+{
+"text": "one",
+"start": 50.86,
+"end": 51.089
+},
+{
+"text": "man.",
+"start": 51.089,
+"end": 51.393
+},
+{
+"text": "Every",
+"start": 51.702,
+"end": 52.026
+},
+{
+"text": "seat",
+"start": 52.026,
+"end": 52.312
+},
+{
+"text": "taken.",
+"start": 52.312,
+"end": 52.75
+},
+{
+"text": "Except",
+"start": 52.981,
+"end": 53.247
+},
+{
+"text": "all",
+"start": 53.247,
+"end": 53.571
+},
+{
+"text": "of",
+"start": 53.571,
+"end": 53.685
+},
+{
+"text": "them.",
+"start": 53.685,
+"end": 53.838
+},
+{
+"text": "So",
+"start": 54.215,
+"end": 54.406
+},
+{
+"text": "Dave",
+"start": 54.406,
+"end": 54.672
+},
+{
+"text": "rides",
+"start": 54.672,
+"end": 55.053
+},
+{
+"text": "the",
+"start": 55.053,
+"end": 55.244
+},
+{
+"text": "right",
+"start": 55.244,
+"end": 55.453
+},
+{
+"text": "way.",
+"start": 55.453,
+"end": 55.758
+},
+{
+"text": "Day",
+"start": 56.005,
+"end": 56.234
+},
+{
+"text": "three",
+"start": 56.234,
+"end": 56.472
+},
+{
+"text": "hundred",
+"start": 56.472,
+"end": 56.71
+},
+{
+"text": "and",
+"start": 56.71,
+"end": 56.948
+},
+{
+"text": "one.",
+"start": 56.948,
+"end": 57.186
+}
+]
+}

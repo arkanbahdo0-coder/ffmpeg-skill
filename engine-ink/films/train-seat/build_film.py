@@ -212,7 +212,14 @@ for s in S:
             if pr is None:WARN.append(f"{s['id']} u={u} {a['id']} hinter Kamera");continue
             x,y=pr
             if not(.1<x<.9 and .12<y<.66):WARN.append(f"{s['id']} u={u} {a['id']} Gesicht bei x={x:.2f} y={y:.2f}")
-cap=[dict(x,text={'three':'3','hundred':'hundred'}.get(x['text'],x['text'])) for x in WORDS]
+# Untertitel: Zahlwörter als Ziffern, mehrteilige Zahlen zu einem Wort zusammengezogen
+NUMS=[(['three','hundred','and','one.'],'301.'),(['three','hundred'],'300'),(['Two','hundred'],'200'),(['Two','thousand'],'2,000'),(['Seven'],'7'),(['Seven.'],'7.')]
+cap=[];i=0
+while i<len(WORDS):
+    for seq,rep in NUMS:
+        if [w['text'] for w in WORDS[i:i+len(seq)]]==seq:
+            cap.append(dict(WORDS[i],text=rep,end=WORDS[i+len(seq)-1]['end']));i+=len(seq);break
+    else:cap.append(dict(WORDS[i]));i+=1
 json.dump({'words':cap},open(f'{D_}/vo/cap_words.json','w'),indent=0)
 BG=lambda f:dict(url=f'films/train-seat/bg/{f}') if os.path.exists(f'{D_}/bg/{f}') else None
 film=dict(slug='train-seat',fps=30,width=1080,height=1920,duration=END,wordsFile='vo/cap_words.json',vo='vo/vo.flac',cast=CAST,smaa=True,dof=4,look='toy',ink='#1c1614',
