@@ -51,8 +51,10 @@ export function makeBear(G,{x=0,z=0,s=1,ink='#3a2616',pose='stand',eyes='dot',di
   const mesh=new THREE.Mesh(GEO,m);g.add(mesh);
   const shm=new THREE.Mesh(GEO,new THREE.MeshBasicMaterial({alphaTest:.5,colorWrite:false,depthWrite:false}));shm.castShadow=true;
   shm.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,alphaTest:.5});shm.userData.noAO=true;g.add(shm);
+  const mk=new THREE.Mesh(GEO,new THREE.ShaderMaterial({uniforms:{map:{value:null}},side:THREE.DoubleSide,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D map;varying vec2 vUv;void main(){if(texture2D(map,vUv).a<.5)discard;gl_FragColor=vec4(1.);}'}));
+  mk.layers.set(2);mk.userData.noAO=true;mesh.add(mk);
   const st={pose,eyes,dir};
-  const apply=()=>{const t=texFor(st,ink);m.map=t;m.needsUpdate=true;shm.material.map=t;shm.customDepthMaterial.map=t;shm.material.needsUpdate=true;shm.customDepthMaterial.needsUpdate=true;
+  const apply=()=>{const t=texFor(st,ink);m.map=t;m.needsUpdate=true;mk.material.uniforms.map.value=t;shm.material.map=t;shm.customDepthMaterial.map=t;shm.material.needsUpdate=true;shm.customDepthMaterial.needsUpdate=true;
     for(const o of [mesh,shm])o.scale.x=st.dir<0?-1:1};
   apply();
   return {g,set(o){let ch=false;for(const k of ['pose','eyes','dir'])if(o[k]!=null&&o[k]!==st[k]){st[k]=o[k];ch=true}

@@ -44,8 +44,16 @@ const GeoInk={uniforms:{tDiffuse:{value:null},tN:{value:null},tD:{value:null},tM
     float e=max(smoothstep(.02,.06,dd/max(-d0,.1)),smoothstep(.35,.8,nd));
     float m=texture2D(tMask,vUv).r;e*=1.-smoothstep(.02,.3,m);
     if(dbg>0.){gl_FragColor=vec4(e,abs(n0.x),dd/max(-d0,.1)*10.,1.);return;}gl_FragColor=vec4(mix(c,ink,e*amt),1.);}`};
+// Hintergrund-Unschärfe: alles außerhalb der Figuren-Maske wird weichgezeichnet, Figuren bleiben scharf.
+const DofMix={uniforms:{tDiffuse:{value:null},tMask:{value:null},px:{value:new THREE.Vector2()},amt:{value:0}},
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform sampler2D tDiffuse,tMask;uniform vec2 px;uniform float amt;varying vec2 vUv;
+  void main(){vec3 s=texture2D(tDiffuse,vUv).rgb;if(amt<=0.){gl_FragColor=vec4(s,1.);return;}
+    vec3 b=vec3(0.);float w=0.;
+    for(int i=0;i<16;i++){float a=float(i)*2.39996;float r=sqrt((float(i)+.5)/16.)*amt;vec2 o=vec2(cos(a),sin(a))*r*px;float k=1.-.5*float(i)/16.;b+=texture2D(tDiffuse,vUv+o).rgb*k;w+=k;}
+    b/=w;float m=texture2D(tMask,vUv).r;gl_FragColor=vec4(mix(b,s,m),1.);}`};
 export const MASK_LAYER=2;
-export function makePost(renderer,scene,camera,W,H,{ao=true,bloom=.45,geo=0,n8ao=null,n8cfg={}}={}){
+export function makePost(renderer,scene,camera,W,H,{ao=true,bloom=.45,geo=0,dof=0,n8ao=null,n8cfg={}}={}){
   const comp=new EffectComposer(renderer);comp.setSize(W,H);comp.addPass(new RenderPass(scene,camera));
   const maskRT=new THREE.WebGLRenderTarget(W/2,H/2,{type:THREE.HalfFloatType});let save=null,mm=null;
   if(ao){save=new SavePass(new THREE.WebGLRenderTarget(W,H,{type:THREE.HalfFloatType}));comp.addPass(save)}
@@ -60,6 +68,7 @@ export function makePost(renderer,scene,camera,W,H,{ao=true,bloom=.45,geo=0,n8ao
     comp.addPass(gtao);mm=new ShaderPass(MaskMix);mm.uniforms.tBeauty.value=save.renderTarget.texture;mm.uniforms.tMask.value=maskRT.texture;comp.addPass(mm)}
   const bl=new UnrealBloomPass(new THREE.Vector2(W/2,H/2),bloom,.5,1.6);comp.addPass(bl);
   comp.addPass(new OutputPass());
+  if(dof>0&&mm){const dp=new ShaderPass(DofMix);dp.uniforms.tMask.value=maskRT.texture;dp.uniforms.px.value.set(1/W,1/H);dp.uniforms.amt.value=dof;comp.addPass(dp)}
   let gi=null,nRT=null;const nM=new THREE.MeshNormalMaterial();
   if(geo>0){nRT=new THREE.WebGLRenderTarget(W,H,{type:THREE.HalfFloatType,depthTexture:new THREE.DepthTexture(W,H)});
     gi=new ShaderPass(GeoInk);const u=gi.uniforms;u.tN.value=nRT.texture;u.tD.value=nRT.depthTexture;u.tMask.value=maskRT.texture;u.px.value.set(1/W,1/H);u.amt.value=geo;comp.addPass(gi)}
