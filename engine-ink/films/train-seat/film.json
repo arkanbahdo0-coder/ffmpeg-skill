@@ -160,6 +160,7 @@
   }
  },
  "smaa": true,
+ "dof": 4,
  "look": "toy",
  "ink": "#1c1614",
  "sets": [

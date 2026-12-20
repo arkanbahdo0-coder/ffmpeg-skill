@@ -215,7 +215,7 @@ for s in S:
 cap=[dict(x,text={'three':'3','hundred':'hundred'}.get(x['text'],x['text'])) for x in WORDS]
 json.dump({'words':cap},open(f'{D_}/vo/cap_words.json','w'),indent=0)
 BG=lambda f:dict(url=f'films/train-seat/bg/{f}') if os.path.exists(f'{D_}/bg/{f}') else None
-film=dict(slug='train-seat',fps=30,width=1080,height=1920,duration=END,wordsFile='vo/cap_words.json',vo='vo/vo.flac',cast=CAST,smaa=True,look='toy',ink='#1c1614',
+film=dict(slug='train-seat',fps=30,width=1080,height=1920,duration=END,wordsFile='vo/cap_words.json',vo='vo/vo.flac',cast=CAST,smaa=True,dof=4,look='toy',ink='#1c1614',
   sets=[dict(id=PL,type='platform',origin=O[PL],opts=dict(bg=BG('platform_horizon.png'))),dict(id=TC,type='traincar',origin=O[TC],opts=dict(bg=BG('platform_horizon.png'))),
         dict(id=TN,type='traincar',origin=O[TN],opts=dict(bg=BG('depot_night_horizon.png'),night=True)),dict(id=ES,type='endstation',origin=O[ES],opts=dict(bg=BG('endstation_horizon.png'))),dict(id=LM,type='linemap',origin=O[LM])],
   grade=dict(exposure=1.0,sat=1.0,charSat=1.0,contrast=1.0,scurve=0,ink=0,gamma=1.06),

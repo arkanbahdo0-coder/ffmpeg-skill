@@ -18,6 +18,14 @@ const Grade={uniforms:{tDiffuse:{value:null},lift:{value:new THREE.Vector3(.012,
     c+=(h(vUv*1000.)-.5)*grain;gl_FragColor=vec4(c,1.);}`};
 // Figuren-Maske: Figuren sind im AO-Pass ausgeblendet; ohne Maske liegt die AO des Hintergrunds auf ihnen (Kanten scheinen durch).
 // Lösung: Bild vor dem AO sichern, Figuren-Maske (Layer 2) rendern, nach dem AO dort das ungesicherte Bild zurückmischen.
+// Leichte Hintergrund-Unschärfe: alles außer Figuren (Maske) weich, Figuren bleiben scharf. amt = Radius in Pixeln.
+const BgBlur={uniforms:{tDiffuse:{value:null},tMask:{value:null},px:{value:new THREE.Vector2()},amt:{value:0}},
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform sampler2D tDiffuse,tMask;uniform vec2 px;uniform float amt;varying vec2 vUv;
+  void main(){vec4 c0=texture2D(tDiffuse,vUv);if(amt<=0.){gl_FragColor=c0;return;}
+    float m=0.;for(int i=0;i<8;i++){float a=float(i)*.785;m=max(m,texture2D(tMask,vUv+vec2(cos(a),sin(a))*px*amt*.6).r);}m=max(m,texture2D(tMask,vUv).r);
+    vec4 s=c0;float w=1.;for(int r=1;r<=3;r++){for(int i=0;i<8;i++){float a=float(i)*.785+float(r)*.4;vec2 o=vec2(cos(a),sin(a))*px*amt*float(r)/3.;s+=texture2D(tDiffuse,vUv+o);w+=1.;}}
+    gl_FragColor=mix(s/w,c0,smoothstep(.2,.6,m));}`};
 const MaskMix={uniforms:{tDiffuse:{value:null},tBeauty:{value:null},tMask:{value:null}},
   vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
   fragmentShader:`uniform sampler2D tDiffuse,tBeauty,tMask;varying vec2 vUv;void main(){float m=texture2D(tMask,vUv).r;gl_FragColor=mix(texture2D(tDiffuse,vUv),texture2D(tBeauty,vUv),m);}`};
@@ -64,6 +72,7 @@ export function makePost(renderer,scene,camera,W,H,{ao=true,bloom=.45,geo=0,n8ao
   if(geo>0){nRT=new THREE.WebGLRenderTarget(W,H,{type:THREE.HalfFloatType,depthTexture:new THREE.DepthTexture(W,H)});
     gi=new ShaderPass(GeoInk);const u=gi.uniforms;u.tN.value=nRT.texture;u.tD.value=nRT.depthTexture;u.tMask.value=maskRT.texture;u.px.value.set(1/W,1/H);u.amt.value=geo;comp.addPass(gi)}
   const ink=new ShaderPass(Ink);ink.uniforms.px.value.set(1/W,1/H);comp.addPass(ink);
+  const bgb=new ShaderPass(BgBlur);bgb.uniforms.tMask.value=maskRT.texture;bgb.uniforms.px.value.set(1/W,1/H);comp.addPass(bgb);
   const grade=new ShaderPass(Grade);grade.uniforms.tMask.value=maskRT.texture;comp.addPass(grade);
   const fx=new ShaderPass(FXAAShader);fx.material.uniforms.resolution.value.set(1/W,1/H);comp.addPass(fx);
   const black=new THREE.Color(0);const occM=new THREE.MeshBasicMaterial({color:0x000000});
@@ -82,6 +91,6 @@ export function makePost(renderer,scene,camera,W,H,{ao=true,bloom=.45,geo=0,n8ao
   let pp=null;const copyQ=new FullScreenQuad(new THREE.MeshBasicMaterial());
   function useSMAA(PP){fx.enabled=false;comp.renderToScreen=false;const c2=new PP.EffectComposer(renderer,{frameBufferType:THREE.HalfFloatType});
     c2.setSize(W,H);c2.addPass(new PP.EffectPass(camera,new PP.SMAAEffect({preset:PP.SMAAPreset.ULTRA,edgeDetectionMode:PP.EdgeDetectionMode.COLOR})));pp=c2}
-  return {comp,grade,ink,geoInk:gi,bloom:bl,gtao,useSMAA,render(){renderMask();comp.render();
+  return {comp,grade,ink,bgBlur:bgb,geoInk:gi,bloom:bl,gtao,useSMAA,render(){renderMask();comp.render();
     if(pp){copyQ.material.map=comp.readBuffer.texture;renderer.setRenderTarget(pp.inputBuffer);copyQ.render(renderer);renderer.setRenderTarget(null);const oc=renderer.outputColorSpace;renderer.outputColorSpace=THREE.LinearSRGBColorSpace;pp.render();renderer.outputColorSpace=oc}}};
 }

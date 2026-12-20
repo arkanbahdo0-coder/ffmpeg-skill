@@ -143,6 +143,7 @@ function renderShot(s,t,extra={}){const set=SETS[s.set];const lig=LIGHTS[s.set+'
   setupActors(s,t,lig,set);setPOV(s,t,lig);DUST.update(s,t,set,camera);
   if(set.fog){const f=set.fog[s.lighting]||set.fog[s.lighting.split('@')[0]]||(s.lighting==='golden-hour'?set.fog.gold:set.fog.day);if(!scene.fog)scene.fog=new THREE.Fog(f[0],f[1],f[2]);scene.fog.color.set(f[0]);scene.fog.near=f[1];scene.fog.far=f[2]}else scene.fog=null;
   const P=lig.P;const FG=FILM.grade||{};renderer.toneMappingExposure=(s.exposure||P.exposure)*(FG.exposure||1);scene.background=new THREE.Color(P.bg);
+  post.bgBlur.uniforms.amt.value=s.dof??FILM.dof??0;
   post.bloom.strength=s.bloom??P.bloom;const gu=post.grade.uniforms;const g=P.grade;
   gu.lift.value.set(...g.lift);gu.gain.value.set(...g.gain);gu.sat.value=g.sat*(FG.sat||1);gu.contrast.value=FG.contrast||1;gu.scurve.value=FG.scurve||0;gu.charSat.value=FG.charSat!=null?g.sat*FG.charSat:-1;gu.gamma.value.setScalar(FG.gamma||1);post.ink.uniforms.amt.value=FG.ink||0;gu.warm.value.set(...g.warm);gu.cool.value.set(...g.cool);gu.vig.value=g.vig;
   if(TOY){gu.grain.value=0}post.render();}
