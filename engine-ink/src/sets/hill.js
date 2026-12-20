@@ -19,9 +19,14 @@ export function buildHill(scene,origin){
   const sun=new THREE.Mesh(new THREE.CircleGeometry(2.2,32),new THREE.MeshBasicMaterial({color:'#fff6b0',fog:false}));sun.position.set(-12,16,-30);sun.lookAt(0,0,0);G.add(sun);
   // Boden: Wiese mit Textur, dunkler Waldrand
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,60),paint('#6fb84f',{seed:9101}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;G.add(ground);
-  // Hügel in mehreren Schichten
-  for(const [x,z,rr,col] of [[0,-17,10,'#4caf50'],[-9,-14,7,'#66c95a'],[10,-15,8,'#3f9e4a'],[-22,-22,12,'#3c8f47'],[24,-24,13,'#43a34f']]){
-    const h=new THREE.Mesh(new THREE.SphereGeometry(rr,24,12,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:col,roughness:.9}));h.position.set(x,0,z);G.add(h)}
+  // Unregelmäßige Hügel (Kuppen mit Zacken, kein Kugelsegment) und Bergkette hinten, flach schattiert
+  const jag=(geo,amp,seed)=>{const q=rng(seed),P=geo.attributes.position;const ph=[q()*6,q()*6,q()*6];
+    for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);const n=1+amp*(Math.sin(x*.9+ph[0])*.5+Math.sin(z*1.3+ph[1])*.3+Math.sin((x+z)*2.7+ph[2])*.2);
+      P.setY(i,y*n);P.setX(i,x*(1+amp*.25*Math.sin(z*1.7+ph[1])));}
+    geo.computeVertexNormals();return geo};
+  for(const [x,z,rr,col,sd] of [[0,-17,10,'#4caf50',9120],[-9,-14,7,'#66c95a',9121],[10,-15,8,'#3f9e4a',9122],[-22,-22,12,'#3c8f47',9123],[24,-24,13,'#43a34f',9124]]){
+    const h=new THREE.Mesh(jag(new THREE.SphereGeometry(rr,40,18,0,Math.PI*2,0,Math.PI/2),.22,sd),new THREE.MeshStandardMaterial({color:col,roughness:.9,flatShading:true}));h.position.set(x,0,z);h.scale.y=.55;G.add(h)}
+  for(let i=0;i<3;i++){const w=60/3;const m=new THREE.Mesh(jag(new THREE.ConeGeometry(9+r()*5,18+r()*10,5,1,false),.12,9200+i),new THREE.MeshStandardMaterial({color:['#7fb3c9','#6fa3bd','#8ec2d6'][i],roughness:1,flatShading:true}));m.position.set(-20+i*20+r()*4,0,-40-r()*4);G.add(m)}
   // Höhle und Felsen
   const cave=new THREE.Mesh(new THREE.CircleGeometry(1.1,24,0,Math.PI),new THREE.MeshBasicMaterial({color:'#3a2616'}));cave.position.set(-1.6,1.0,-5.0);G.add(noAO(cave));
   const rock=box(3.4,2.0,1.6,paint('#9a8f85',{seed:9102}),{bevel:.2});at(rock,-1.6,.9,-5.5);G.add(outline(rock,1.02,.85,{boil:false}));

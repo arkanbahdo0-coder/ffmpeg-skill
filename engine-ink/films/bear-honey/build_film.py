@@ -102,6 +102,25 @@ for k,s in enumerate(S):
 S=out
 # Shot-Grenzen aus Wortzeiten
 for s in S:s['t0']=round(max(0.0,w(s['wi'])-LEAD),3)
+# Leben in den Figuren: Mimik und Gesten wechseln mit jedem Satz, Mund bewegt sich beim Sprechen, kleine Stauchung am Satzende
+SENT_END=lambda i:i>0 and WORDS[i-1]['text'][-1:] in '.?!'
+FACES_M=[('smile','dot','raised'),('grin','happy','raised'),('line','squint','flat'),('smirk','smug','raised'),('o','wide','raised'),('frown','dot','worried'),('smile','happy','flat')]
+POSES_M=['point','hold','think','shrug','give','hip','holdUp','thumb','wave','raise']
+for k,s in enumerate(S):
+    nxt=S[k+1]['wi'] if k+1<len(S) else s['wi']+12
+    t0=max(0.0,w(s['wi'])-LEAD)
+    for a in s['actors']:
+        if a['id'] not in ('mabel','vil1','vil2') or 'walk' in a:continue
+        faces=[{'at':0.0,**a['faces'][0]}];poses=[{'at':0.0,'pose':a['poses'][0]['pose']}];pops=[]
+        for i in range(s['wi'],min(nxt,len(WORDS))):
+            if not SENT_END(i):continue
+            at=round(max(0.0,WORDS[i]['start']-t0),3)
+            m_,e_,b_=FACES_M[(i+len(a['id']))%len(FACES_M)]
+            faces.append({'at':at,'mouth':m_,'eyes':e_,'brows':b_})
+            poses.append({'at':at,'pose':POSES_M[(i*3+len(a['id']))%len(POSES_M)],'frames':6})
+            pops.append(at)
+        a['faces']=faces;a['poses']=poses
+        if a['id']=='mabel':a['talk']=[(0.0,99.0)];a['pops']=pops
 for k,s in enumerate(S):
     s['t1']=round(S[k+1]['t0'],3) if k+1<len(S) else END+.5
     s['id']=f's{k+1:02d}'
