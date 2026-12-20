@@ -15,8 +15,8 @@ export function drawBear(x,{pose='stand',eyes='dot',ink='#3a2616',fur='#b8702f',
   x.fillStyle=fur;x.strokeStyle=ink;x.lineWidth=13;
   for(const lx of [300,500]){x.beginPath();x.ellipse(lx,760,90,130,0,0,Math.PI*2);x.fill();x.stroke();x.beginPath();x.ellipse(lx,850,100,40,0,0,Math.PI*2);x.fillStyle=belly;x.fill();x.stroke();x.fillStyle=fur}
   // Körper: großer runder Bauch
-  x.beginPath();x.ellipse(cx,560,265,235,0,0,Math.PI*2);x.fill();x.stroke();
-  x.fillStyle=belly;x.beginPath();x.ellipse(cx,600,130,140,0,0,Math.PI*2);x.fill();x.stroke();x.fillStyle=fur;
+  x.beginPath();x.ellipse(cx,560,215,225,0,0,Math.PI*2);x.fill();x.stroke();
+  x.fillStyle=belly;x.beginPath();x.ellipse(cx,600,105,125,0,0,Math.PI*2);x.fill();x.stroke();x.fillStyle=fur;
   // Arme
   const armR=pose==='hold';
   x.beginPath();x.ellipse(180,560,60,130,0.25,0,Math.PI*2);x.fill();x.stroke();
