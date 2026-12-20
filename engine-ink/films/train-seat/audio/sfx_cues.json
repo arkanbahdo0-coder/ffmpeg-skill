@@ -1,0 +1,386 @@
+[
+ {
+  "t": 0,
+  "file": "clock",
+  "db": -34,
+  "dur": 3.25,
+  "event": "Bahnhofsuhr tickt",
+  "kind": "bed"
+ },
+ {
+  "t": 1.12,
+  "file": "cup",
+  "db": -20,
+  "dur": 0.4,
+  "event": "Tasse",
+  "kind": "hit"
+ },
+ {
+  "t": 1.66,
+  "file": "paper",
+  "db": -24,
+  "dur": 0.6,
+  "event": "DAY 300",
+  "kind": "hit"
+ },
+ {
+  "t": 3.25,
+  "file": "rumble",
+  "db": -30,
+  "dur": 6.05,
+  "event": "Zug rollt",
+  "kind": "bed"
+ },
+ {
+  "t": 3.25,
+  "file": "whooshS",
+  "db": -24,
+  "dur": 0.8,
+  "event": "Kamerafahrt",
+  "kind": "hit"
+ },
+ {
+  "t": 5.8,
+  "file": "popS",
+  "db": -19,
+  "dur": 0.25,
+  "event": "Dave's",
+  "kind": "hit"
+ },
+ {
+  "t": 9.3,
+  "file": "slider",
+  "db": -19,
+  "dur": 1.0,
+  "event": "T\u00fcren auf",
+  "kind": "hit"
+ },
+ {
+  "t": 9.88,
+  "file": "whoosh",
+  "db": -17,
+  "dur": 0.6,
+  "event": "Sprint",
+  "kind": "hit"
+ },
+ {
+  "t": 11.0,
+  "file": "whoosh",
+  "db": -19,
+  "dur": 0.7,
+  "event": "200 Leute",
+  "kind": "hit"
+ },
+ {
+  "t": 12.59,
+  "file": "rumble",
+  "db": -30,
+  "dur": 1.17,
+  "event": "Zug rollt",
+  "kind": "bed"
+ },
+ {
+  "t": 12.79,
+  "file": "deflate",
+  "db": -19,
+  "dur": 0.8,
+  "event": "stands",
+  "kind": "hit"
+ },
+ {
+  "t": 14.0,
+  "file": "ratchet",
+  "db": -20,
+  "dur": 0.6,
+  "event": "Stuhl aufklappen",
+  "kind": "hit"
+ },
+ {
+  "t": 15.37,
+  "file": "slider",
+  "db": -19,
+  "dur": 0.8,
+  "event": "T\u00fcren zu",
+  "kind": "hit"
+ },
+ {
+  "t": 15.75,
+  "file": "clonk",
+  "db": -15,
+  "dur": 0.6,
+  "event": "KLONK",
+  "kind": "hit"
+ },
+ {
+  "t": 16.68,
+  "file": "rumble",
+  "db": -34,
+  "dur": 4.23,
+  "event": "Depot brummt",
+  "kind": "bed"
+ },
+ {
+  "t": 18.86,
+  "file": "popS",
+  "db": -19,
+  "dur": 0.25,
+  "event": "wacht auf",
+  "kind": "hit"
+ },
+ {
+  "t": 19.43,
+  "file": "hitM",
+  "db": -17,
+  "dur": 0.5,
+  "event": "Depot",
+  "kind": "hit"
+ },
+ {
+  "t": 20.12,
+  "file": "lock",
+  "db": -16,
+  "dur": 0.6,
+  "event": "Locked in",
+  "kind": "hit"
+ },
+ {
+  "t": 20.91,
+  "file": "rumble",
+  "db": -30,
+  "dur": 2.32,
+  "event": "Zug rollt",
+  "kind": "bed"
+ },
+ {
+  "t": 21.27,
+  "file": "paper",
+  "db": -24,
+  "dur": 0.6,
+  "event": "Kalenderblatt",
+  "kind": "hit"
+ },
+ {
+  "t": 22.68,
+  "file": "popS",
+  "db": -19,
+  "dur": 0.25,
+  "event": "Dave's",
+  "kind": "hit"
+ },
+ {
+  "t": 23.54,
+  "file": "swish",
+  "db": -25,
+  "dur": 0.6,
+  "event": "schleicht",
+  "kind": "hit"
+ },
+ {
+  "t": 26.15,
+  "file": "wobble",
+  "db": -21,
+  "dur": 0.9,
+  "event": "fall apart",
+  "kind": "hit"
+ },
+ {
+  "t": 27.07,
+  "file": "whooshS",
+  "db": -23,
+  "dur": 0.8,
+  "event": "andere Seite",
+  "kind": "hit"
+ },
+ {
+  "t": 29.89,
+  "file": "slider",
+  "db": -20,
+  "dur": 0.8,
+  "event": "T\u00fcr Gegenzug",
+  "kind": "hit"
+ },
+ {
+  "t": 30.6,
+  "file": "hitM",
+  "db": -15,
+  "dur": 0.5,
+  "event": "Wrong way",
+  "kind": "hit"
+ },
+ {
+  "t": 31.3,
+  "file": "pop",
+  "db": -19,
+  "dur": 0.3,
+  "event": "Dave!",
+  "kind": "hit"
+ },
+ {
+  "t": 31.82,
+  "file": "paper",
+  "db": -24,
+  "dur": 0.7,
+  "event": "Tafel",
+  "kind": "hit"
+ },
+ {
+  "t": 32.4,
+  "file": "swish",
+  "db": -22,
+  "dur": 0.6,
+  "event": "roter Pfeil",
+  "kind": "hit"
+ },
+ {
+  "t": 35.01,
+  "file": "popS",
+  "db": -20,
+  "dur": 0.25,
+  "event": "Zug-Symbol",
+  "kind": "hit"
+ },
+ {
+  "t": 35.96,
+  "file": "shimmer",
+  "db": -18,
+  "dur": 0.6,
+  "event": "Empty",
+  "kind": "hit"
+ },
+ {
+  "t": 36.69,
+  "file": "whooshS",
+  "db": -24,
+  "dur": 0.8,
+  "event": "Endstation",
+  "kind": "hit"
+ },
+ {
+  "t": 37.06,
+  "file": "pop",
+  "db": -20,
+  "dur": 0.3,
+  "event": "Sitz gew\u00e4hlt",
+  "kind": "hit"
+ },
+ {
+  "t": 37.8,
+  "file": "rumble",
+  "db": -30,
+  "dur": 2.85,
+  "event": "Zug rollt",
+  "kind": "bed"
+ },
+ {
+  "t": 40.0,
+  "file": "popS",
+  "db": -19,
+  "dur": 0.25,
+  "event": "winkt",
+  "kind": "hit"
+ },
+ {
+  "t": 40.96,
+  "file": "swish",
+  "db": -26,
+  "dur": 0.5,
+  "event": "fl\u00fcstert",
+  "kind": "hit"
+ },
+ {
+  "t": 42.27,
+  "file": "keypad",
+  "db": -24,
+  "dur": 0.8,
+  "event": "Handys",
+  "kind": "hit"
+ },
+ {
+  "t": 43.77,
+  "file": "swish",
+  "db": -24,
+  "dur": 0.5,
+  "event": "alle wissen",
+  "kind": "hit"
+ },
+ {
+  "t": 44.1,
+  "file": "whoosh",
+  "db": -20,
+  "dur": 0.6,
+  "event": "Draufsicht",
+  "kind": "hit"
+ },
+ {
+  "t": 45.02,
+  "file": "whoosh",
+  "db": -19,
+  "dur": 0.7,
+  "event": "2,000",
+  "kind": "hit"
+ },
+ {
+  "t": 47.63,
+  "file": "slam",
+  "db": -13,
+  "dur": 1.4,
+  "event": "explodes",
+  "kind": "hit"
+ },
+ {
+  "t": 47.68,
+  "file": "boom",
+  "db": -16,
+  "dur": 1.0,
+  "event": "Prellbock",
+  "kind": "hit"
+ },
+ {
+  "t": 49.09,
+  "file": "whooshS",
+  "db": -24,
+  "dur": 0.8,
+  "event": "zur\u00fcck",
+  "kind": "hit"
+ },
+ {
+  "t": 49.09,
+  "file": "clock",
+  "db": -34,
+  "dur": 2.61,
+  "event": "Uhr tickt",
+  "kind": "bed"
+ },
+ {
+  "t": 50.27,
+  "file": "slider",
+  "db": -20,
+  "dur": 0.8,
+  "event": "Zug f\u00e4hrt ein",
+  "kind": "hit"
+ },
+ {
+  "t": 53.69,
+  "file": "success",
+  "db": -21,
+  "dur": 0.6,
+  "event": "all of them",
+  "kind": "hit"
+ },
+ {
+  "t": 54.15,
+  "file": "paper",
+  "db": -22,
+  "dur": 0.6,
+  "event": "Blatt abrei\u00dfen",
+  "kind": "hit"
+ },
+ {
+  "t": 56.01,
+  "file": "pop",
+  "db": -19,
+  "dur": 0.3,
+  "event": "DAY 301",
+  "kind": "hit"
+ }
+]
