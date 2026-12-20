@@ -42,7 +42,7 @@
  {
   "t": 5.93,
   "file": "popXS",
-  "db": -24,
+  "db": -15,
   "dur": 0.25,
   "event": "Blubb",
   "kind": "hit"
@@ -50,7 +50,7 @@
  {
   "t": 6.29,
   "file": "popXS",
-  "db": -24,
+  "db": -15,
   "dur": 0.25,
   "event": "Blubb",
   "kind": "hit"
@@ -90,7 +90,7 @@
  {
   "t": 12.29,
   "file": "bottle",
-  "db": -19,
+  "db": -17,
   "dur": 0.4,
   "event": "Flasche",
   "kind": "hit"
@@ -338,7 +338,7 @@
  {
   "t": 48.99,
   "file": "bottle",
-  "db": -21,
+  "db": -17,
   "dur": 0.4,
   "event": "Flasche",
   "kind": "hit"

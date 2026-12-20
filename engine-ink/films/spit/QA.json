@@ -1,0 +1,213 @@
+{
+ "check": {
+  "fails": 0,
+  "warns": 0,
+  "lufs": -14.1,
+  "tp": -2.0
+ },
+ "analyze2": "spit.mp4               Bewegung Median  2.7 | stehend   2% | Hell 142 S\u00e4tt 159 | Kontrast 56.7 | Kanten 21.1% | Schwarz 0.9% | Schnitte 68",
+ "detail": "/home/user/koepenick-film/engine-ink/out/spit_frames/spit.mp4: edge pixels median 3.19% (p10 1.64, p90 4.50), laplacian median 203 (p10 108, p90 331), 58 frames",
+ "look": "0- 3s luma 0.433 black 0.088 white 0.830  dark 0/12\n 3- 6s luma 0.359 black 0.048 white 0.799  dark 0/12\n 6- 9s luma 0.484 black 0.144 white 0.878  dark 0/12\n 9-12s luma 0.401 black 0.070 white 0.828  dark 0/12\n12-15s luma 0.414 black 0.076 white 0.837  dark 0/12\n15-18s luma 0.484 black 0.083 white 0.802  dark 0/12\n18-21s luma 0.428 black 0.055 white 0.842  dark 0/12\n21-24s luma 0.390 black 0.121 white 0.789  dark 0/12\n24-27s luma 0.399 black 0.064 white 0.913  dark 0/12\n27-30s luma 0.350 black 0.118 white 0.779  dark 0/12\n30-33s luma 0.362 black 0.120 white 0.811  dark 0/12\n33-36s luma 0.334 black 0.103 white 0.725  dark 0/12\n36-39s luma 0.375 black 0.096 white 0.837  dark 0/12\n39-42s luma 0.408 black 0.079 white 0.851  dark 0/12\n42-45s luma 0.516 black 0.091 white 0.847  dark 0/12\n45-48s luma 0.399 black 0.076 white 0.836  dark 0/12\n48-51s luma 0.345 black 0.064 white 0.814  dark 0/12\n51-54s luma 0.416 black 0.114 white 0.839  dark 0/12\n54-57s luma 0.373 black 0.048 white 0.795  dark 0/12\n57-60s luma 0.330 black 0.020 white 0.758  dark 0/3\nALL brightness 0.403 black 0.088 white 0.822 dark 0.0% light 0.0%",
+ "shots": [
+  {
+   "shot": "s01",
+   "set": "ba",
+   "luma": 0.41,
+   "edges": 4.34
+  },
+  {
+   "shot": "s02",
+   "set": "ba",
+   "luma": 0.45,
+   "edges": 1.15
+  },
+  {
+   "shot": "s03",
+   "set": "ba",
+   "luma": 0.37,
+   "edges": 3.34
+  },
+  {
+   "shot": "s04",
+   "set": "ba",
+   "luma": 0.35,
+   "edges": 3.47
+  },
+  {
+   "shot": "s05",
+   "set": "ba",
+   "luma": 0.59,
+   "edges": 1.98
+  },
+  {
+   "shot": "s06",
+   "set": "ba",
+   "luma": 0.38,
+   "edges": 3.05
+  },
+  {
+   "shot": "s07",
+   "set": "ba",
+   "luma": 0.39,
+   "edges": 4.25
+  },
+  {
+   "shot": "s08",
+   "set": "ba",
+   "luma": 0.58,
+   "edges": 2.21
+  },
+  {
+   "shot": "s09",
+   "set": "ba",
+   "luma": 0.42,
+   "edges": 5.22
+  },
+  {
+   "shot": "s10",
+   "set": "ba",
+   "luma": 0.58,
+   "edges": 2.17
+  },
+  {
+   "shot": "s11",
+   "set": "ba",
+   "luma": 0.37,
+   "edges": 3.16
+  },
+  {
+   "shot": "s12",
+   "set": "de",
+   "luma": 0.39,
+   "edges": 4.03
+  },
+  {
+   "shot": "s13",
+   "set": "de",
+   "luma": 0.4,
+   "edges": 2.14
+  },
+  {
+   "shot": "s14",
+   "set": "de",
+   "luma": 0.34,
+   "edges": 2.23
+  },
+  {
+   "shot": "s15",
+   "set": "de",
+   "luma": 0.34,
+   "edges": 1.85
+  },
+  {
+   "shot": "s16",
+   "set": "de",
+   "luma": 0.39,
+   "edges": 2.45
+  },
+  {
+   "shot": "s17",
+   "set": "ga",
+   "luma": 0.31,
+   "edges": 3.16
+  },
+  {
+   "shot": "s18",
+   "set": "ba",
+   "luma": 0.4,
+   "edges": 4.14
+  },
+  {
+   "shot": "s19",
+   "set": "ba",
+   "luma": 0.49,
+   "edges": 1.58
+  },
+  {
+   "shot": "s20",
+   "set": "ba",
+   "luma": 0.38,
+   "edges": 3.44
+  },
+  {
+   "shot": "s21",
+   "set": "ba",
+   "luma": 0.46,
+   "edges": 2.05
+  },
+  {
+   "shot": "s22",
+   "set": "of",
+   "luma": 0.34,
+   "edges": 2.93
+  },
+  {
+   "shot": "s23",
+   "set": "ba",
+   "luma": 0.41,
+   "edges": 4.32
+  },
+  {
+   "shot": "s24",
+   "set": "ba",
+   "luma": 0.35,
+   "edges": 2.71
+  }
+ ],
+ "cuts": {
+  "detected": 22,
+  "per_min": 22.8,
+  "planned_per_min": 23.9,
+  "hook_per_min": 28.0,
+  "rest_per_min": 17.3,
+  "hook_s": 30
+ },
+ "sfx": {
+  "hits": 39,
+  "found": 37,
+  "missing": [
+   [
+    1.64,
+    "chalk"
+   ],
+   [
+    26.32,
+    "popS"
+   ]
+  ],
+  "quietest": [
+   [
+    -23.7,
+    6.29,
+    "popXS"
+   ],
+   [
+    -23.6,
+    5.93,
+    "popXS"
+   ],
+   [
+    -23.3,
+    41.92,
+    "popS"
+   ],
+   [
+    -21.8,
+    7.59,
+    "splash"
+   ],
+   [
+    -21.1,
+    17.66,
+    "fall"
+   ]
+  ]
+ },
+ "audio_proof": {
+  "corr": 0.9997,
+  "order_ok": true,
+  "mix_raw": "17:44:37",
+  "mix": "17:44:43",
+  "mp4": "17:46:08"
+ }
+}

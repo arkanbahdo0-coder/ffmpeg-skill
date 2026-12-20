@@ -26,7 +26,7 @@ M=M*np.repeat(s,hop)[:N][:,None]
 sh={x['id']:x['t0'] for x in FILM['shots']};se={x['id']:x['t1'] for x in FILM['shots']}
 L=lambda i:se[i]-sh[i];seg=lambda a,b:se[b]-sh[a]
 FILES={'pop':'pops/pop-large-bubble.wav','popS':'pops/pop-medium-bubble.wav','popXS':'pops/pop-small-bubble.wav','cup':'foley/foley-glass-touch.wav','cupSlide':'foley/foley-glass-slide.wav',
-  'bottle':'foley/foley-plastic-touch.wav','thudS':'impacts/impact-light-soft.wav','deflate':'notifications/notification-failure-deflate.wav','spring':'bounce-spin-zoom/move-spring.wav',
+  'bottle':'foley/foley-glass-touch.wav','thudS':'impacts/impact-light-soft.wav','deflate':'notifications/notification-failure-deflate.wav','spring':'bounce-spin-zoom/move-spring.wav',
   'whoosh':'whooshes/whoosh-fast-medium.wav','whooshS':'whooshes/whoosh-slow-soft.wav','swish':'swishes-and-zips/swish-medium.wav','shimmer':'shimmers/shimmer-short-sparkle.wav',
   'shimmerL':'shimmers/shimmer-medium-soft.wav','drip':'everyday-props/props-drip.wav','splash':'everyday-props/props-splash.wav','fall':'risers-and-fallers/faller-1s-soft.wav',
   'scrub':'writing-and-drawing/writing-scribble.wav','paint':'writing-and-drawing/writing-marker-draw.wav','chalk':'writing-and-drawing/writing-chalk-tick.wav',
@@ -35,11 +35,11 @@ path=lambda f:f'{KIT}/{FILES[f]}'
 SFX=[
  # 1 Hook: Putzen, „2 MIN“, Pokal-Becher, Gurgeln
  (0,'scrub',-34,w(8)-.1,'Zähne putzen'),(w(5),'chalk',-24,.4,'2-MIN-Schild'),(w(10),'cup',-19,.5,'Becher hoch'),(w(13),'pop',-19,.3,'Zoom auf „best part“'),
- (w(17),'drip',-34,w(23)-w(17),'Gurgeln'),(w(19),'popXS',-24,.25,'Blubb'),(w(21),'popXS',-24,.25,'Blubb'),
+ (w(17),'drip',-34,w(23)-w(17),'Gurgeln'),(w(19),'popXS',-15,.25,'Blubb'),(w(21),'popXS',-15,.25,'Blubb'),
  # 2 Stufe 1: Glas Wasser, Strudel, weg
  (w(25),'splash',-21,.8,'Swish'),(w(26),'whooshS',-24,1.0,'Strudel'),(w(27),'fall',-21,.8,'Gone'),(w(32),'shimmer',-21,.5,'Refrain'),
  # 3 Stufe 2: Mundspülung
- (w(37),'bottle',-19,.4,'Flasche'),(w(39),'drip',-34,w(42)-w(39),'Gurgeln'),(w(42),'splash',-22,.7,'ausspucken'),(w(43),'fall',-21,.8,'Still gone'),
+ (w(37),'bottle',-17,.4,'Flasche'),(w(39),'drip',-34,w(42)-w(39),'Gurgeln'),(w(42),'splash',-22,.7,'ausspucken'),(w(43),'fall',-21,.8,'Still gone'),
  # 4 Stufe 3: Duschkopf, Mitbewohner, dreimal weg
  (w(44),'drip',-30,w(48)-w(44),'Dusche läuft'),(w(47),'splash',-17,.8,'Wasserschwall'),(w(47)+.05,'spring',-22,.6,'Mitbewohner erschrickt'),
  (w(48),'fall',-20,.4,'Gone'),(w(49),'fall',-20,.4,'gone'),(w(50),'fall',-19,.6,'gone!'),(w(55),'shimmer',-20,.5,'Refrain'),
@@ -53,7 +53,7 @@ SFX=[
  (sh['s18'],'whooshS',-24,.8,'Ortswechsel'),(sh['s18'],'scrub',-34,w(111)-sh['s18'],'Zähne putzen'),(w(111),'success',-22,.6,'Peace'),
  (w(120),'popS',-20,.3,'Zoom 1,350'),(w(127),'splash',-24,.5,'ausspucken'),(w(131),'cupSlide',-19,.6,'Becher weg'),
  # 9 Büro
- (sh['s22'],'whoosh',-20,.6,'Whip ins Büro'),(w(136),'bottle',-21,.4,'Flasche'),(w(141),'ding',-21,.8,'Daumen hoch'),
+ (sh['s22'],'whoosh',-20,.6,'Whip ins Büro'),(w(136),'bottle',-17,.4,'Flasche'),(w(141),'ding',-21,.8,'Daumen hoch'),
  # 10 Schleife
  (sh['s23'],'whooshS',-24,.8,'zurück ins Bad'),(sh['s23'],'scrub',-34,w(155)-sh['s23'],'Zähne putzen'),(w(161),'pop',-18,.3,'spit'),(w(161)+.05,'shimmer',-19,.6,'Grinsen')]
 S=np.zeros((N,2));cache={};AMBS=np.zeros((N,2))
