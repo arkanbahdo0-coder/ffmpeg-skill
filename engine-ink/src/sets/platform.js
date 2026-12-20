@@ -49,10 +49,11 @@ export function buildPlatform(scene,origin,opts={}){
   const far2=far.clone();far2.position.z=34;far2.rotation.y=Math.PI;G.add(far2);   // Gegenblick vom Gegenbahnsteig
   // ---- eigener Bahnsteig: Fliesen + gelbe Noppen-Kante + weiße Linie ----
   const pd=P.back-P.edge;
-  const floorT=tex(1600,Math.round(1600*pd/W),(c,w,h)=>{const n=32,q=w/n;for(let i=0;i<n;i++)for(let j=0;j*q<h;j++){c.fillStyle=(i+j)%2?'#c9b48f':'#d8c6a2';c.fillRect(i*q,j*q,q,q);
+  const tileT=(d)=>tex(1600,Math.round(1600*d/W),(c,w,h)=>{const n=32,q=w/n;for(let i=0;i<n;i++)for(let j=0;j*q<h;j++){c.fillStyle=(i+j)%2?'#c9b48f':'#d8c6a2';c.fillRect(i*q,j*q,q,q);
       c.strokeStyle='rgba(40,30,25,.5)';c.lineWidth=3;c.strokeRect(i*q,j*q,q,q)}dabs(c,0,0,w,h,'#c9b48f',700,rng(9003));
     c.fillStyle='#ffd21f';c.fillRect(0,0,w,q*1.1);c.fillStyle='rgba(120,90,0,.55)';for(let i=8;i<w;i+=18)for(let j=8;j<q*1.05;j+=18){c.beginPath();c.arc(i,j,4.5,0,7);c.fill()}
     c.fillStyle='#fffaf0';c.fillRect(0,q*1.3,w,8)});
+  const floorT=tileT(pd);
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(W,pd),new THREE.MeshStandardMaterial({map:floorT,roughness:.9}));floor.rotation.x=-Math.PI/2;floor.position.set(0,0,(P.edge+P.back)/2);floor.receiveShadow=true;G.add(floor);
   // Bahnsteigkante (Stirnseite zum Gleis)
   const lip=box(W,1.1,.3,paint('#9aa0ad',{seed:9004}),{bevel:.03});at(lip,0,-.55,P.edge-.15);G.add(lip);ol(G,lip,1.005);
@@ -64,6 +65,8 @@ export function buildPlatform(scene,origin,opts={}){
     for(const dz of [-.72,.72]){const rl=box(W,.12,.08,railM,{bevel:.01,cast:false});at(rl,0,P.bed+.16,tz+dz);G.add(rl);ol(G,rl,1.01)}}
   // ---- Gegenbahnsteig + Wand mit Fliesen, Bank, Schild ----
   const fp=box(W,1.1,P.far-P.wall,paint('#d8c6a2',{seed:9008}),{bevel:.03});at(fp,0,-.55,(P.far+P.wall)/2);G.add(fp);ol(G,fp,1.004);
+  // Fliesen + gelbe Kante auch auf dem Gegenbahnsteig (Kante zeigt zum Gleis = +z)
+  {const d=P.far-P.wall,f=new THREE.Mesh(new THREE.PlaneGeometry(W,d),new THREE.MeshStandardMaterial({map:tileT(d),roughness:.9}));f.rotation.set(-Math.PI/2,0,Math.PI);f.position.set(0,.006,(P.far+P.wall)/2);f.receiveShadow=true;G.add(f)}
   const fstrip=box(W,.02,.35,paint('#ffd21f',{seed:9009}),{bevel:.005,cast:false});at(fstrip,0,.01,P.far-.2);G.add(fstrip);
   const wallT=tex(2048,420,(c,w,h)=>{c.fillStyle='#1f8f8a';c.fillRect(0,0,w,h);const q=34;for(let y=0;y<h;y+=q/2)for(let x=(y/(q/2))%2?q/2:0;x<w;x+=q){c.fillStyle=((x+y)/q)%3<1?'#27a39c':'#1f8f8a';c.fillRect(x+1,y+1,q-2,q/2-2)}
     c.fillStyle='#e8262b';c.fillRect(0,h*.62,w,26);c.fillStyle='#fffaf0';c.fillRect(0,h*.62+30,w,8);
@@ -81,6 +84,11 @@ export function buildPlatform(scene,origin,opts={}){
   const roofT=tex(1024,512,(c,w,h)=>{c.fillStyle='#2fb5a6';c.fillRect(0,0,w,h);for(let x=0;x<w;x+=24){c.fillStyle=(x/24)%2?'#279c90':'#38c4b4';c.fillRect(x,0,12,h)}dabs(c,0,0,w,h,'#2fb5a6',300,rng(9015))},{repeat:[4,1]});
   const roof=new THREE.Mesh(new THREE.PlaneGeometry(W,P.back-P.edge+.6),new THREE.MeshStandardMaterial({map:roofT,roughness:.7,side:THREE.DoubleSide}));roof.rotation.x=Math.PI/2-.08;roof.position.set(0,P.roof+.25,(P.edge+P.back)/2);G.add(roof);
   const fascia=box(W,.35,.12,paint('#ffd21f',{seed:9016}),{bevel:.03});at(fascia,0,P.roof+.05,P.edge-.25);G.add(fascia);ol(G,fascia,1.005);
+  // Dach + Schild über dem Gegenbahnsteig (füllt den Himmel im Gegenblick s11)
+  {const d=P.far-P.wall+.5,r2=new THREE.Mesh(new THREE.PlaneGeometry(W,d),new THREE.MeshStandardMaterial({map:roofT,roughness:.7,side:THREE.DoubleSide}));r2.rotation.x=Math.PI/2+.08;r2.position.set(0,3.05,P.wall+d/2);G.add(r2);
+   const f2=box(W,.35,.12,paint('#ffd21f',{seed:9019}),{bevel:.03});at(f2,0,2.95,P.far+.45);G.add(f2);ol(G,f2,1.005);
+   const es=planeWith(tex(1024,256,(c,w,h)=>sign(c,w,h,'TO  END OF LINE  →',{bg:'#1d2b45',fg:'#fffaf0',size:.42,bd:'#ffd21f'})),2.6,.65,{emissive:.2});es.position.set(3.4,2.55,P.far+.3);es.rotation.y=Math.PI;G.add(es);
+   for(const dx of [-1.1,1.1])G.add(at(box(.03,.4,.03,paint(INK,{seed:9020})),3.4+dx,2.88,P.far+.3))}
   // Hängelampen (warm, sichtbar leuchtend)
   const lampM=new THREE.MeshStandardMaterial({color:'#fff2c8',emissive:new THREE.Color('#ffcf7a'),emissiveIntensity:2.2});
   for(const lx of [-6.5,-3.9,-1.3,1.3,3.9,6.5]){G.add(at(cyl(.012,.012,.5,paint(INK,{seed:9017}),6),lx,P.roof-.25,.6));const sh=cyl(.08,.26,.22,paint('#1d2b45',{seed:9018}),16);at(sh,lx,P.roof-.55,.6);G.add(sh);ol(G,sh,1.05);

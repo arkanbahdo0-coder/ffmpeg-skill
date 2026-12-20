@@ -94,9 +94,9 @@ shot('s10',66,PL,DAY,'wide',camera=cam([2.4,1.7,5.0],[1.4,1.6,4.3],[-.5,1.1,.4],
        ex('x3',[2.0,0,-.3],'stand','paper'),ex('x5',[1.9,0,1.6],'stand','umbrella',('dot','line','flat'))])
 # ===== 11 Wendung: Dave steigt drüben in den Zug Richtung Endstation =====
 D3=3.3                                                    # Tür von Zug 2 (train2X 0, gedreht)
-shot('s11',79,PL,DAY,'medium',camera=cam([-.6,1.6,-6.85],[.2,1.55,-6.8],[2.6,1.1,-5.6],fov=55),noAim=True,
+shot('s11',79,PL,DAY,'medium',camera=cam([-1.2,1.45,-7.0],[-.6,1.4,-6.95],[2.0,1.15,-4.9],fov=55),noAim=True,
      state=F(trainX=60,train2X=-.9,doors2=1),
-     actors=[F(id='dave',pos=[.9,0,-6.1],walk=F(**{'from':[.9,0,-6.1],'to':[D3-.9,0,-5.25]},t=['T80','T88']),poses=[F(at=0,pose='stand'),F(T=88,pose='wave',frames=3)],props=[F(at=0,**MUG)],faces=[FC('dot','smile'),FC('happy','grin','raised',T=88)])])
+     actors=[F(id='dave',pos=[.9,0,-6.1],walk=F(**{'from':[.9,0,-6.1],'to':[D3-.9,0,-5.5]},t=['T80','T88']),poses=[F(at=0,pose='stand'),F(T=88,pose='wave',frames=3)],props=[F(at=0,**MUG)],faces=[FC('dot','smile'),FC('happy','grin','raised',T=88)])])
 # ===== 12 Insert: „Wrong way, Dave!“ =====
 shot('s12',92,PL,DAY,'close',camera=cam([.5,1.6,3.0],[.45,1.6,2.6],[.1,1.45,.3],fov=48,snap=F(T=93,frames=3,fov=40)),noAim=True,
      state=F(day=300,trainX=60),
