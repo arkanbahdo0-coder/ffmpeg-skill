@@ -40,16 +40,16 @@ shot(5,HUT,MAB_C,dict(G0,door=0),[A('mabel',MAB,'hold','happy','smile','raised')
 # 2 SETUP (4,2–9,0): hill, Thistlebrook
 shot(14,HILL,cam(P([-1.2,1.6,5.4]),P([-1.2,1.6,5.1]),P([-1.0,1.2,-3.0]),fov=56),dict(gusPose='stand',gusEyes='smug'))
 shot(23,HILL,cam(P([-1.6,1.1,2.1]),P([-1.6,1.1,1.8]),P([-1.6,1.0,-2.6]),fov=46),dict(gusPose='hold',gusEyes='wide'))
-shot(27,HUT,DOOR,dict(G0,door=0),[A('mabel',[1.6,0,.3],'point','smile','smile','raised')])
+shot(27,HUT,DOOR,dict(G0,door=0),[A('mabel',[1.6,0,.3],'point','dot','smile','raised')])
 # 3 DEAL (10,6–14,0)
-shot(32,HUT,W,dict(G0,gusPose='stand',gusEyes='angry'),[A('mabel',MAB,'point','smile','smile','raised')])
+shot(32,HUT,W,dict(G0,gusPose='stand',gusEyes='angry'),[A('mabel',MAB,'point','dot','smile','raised')])
 shot(43,HUT,GUS_C,dict(G0,gusPose='hip',gusEyes='smug'),[])
 # 4 VILLAGERS (18,1–21,1)
 shot(51,HUT,DOOR,dict(G0,door=1,gusEyes='angry'),[A('vil1',[2.2,0,1.0],'listen','dot','o','raised'),A('vil2',[2.2,0,.1],'listen','dot','o','raised')])
 shot(56,HUT,GUS_C,dict(G0,door=1,gusEyes='angry'),[])
 shot(58,HUT,W,dict(G0,door=1,gusEyes='angry'),[walk('vil1',[2.2,0,1.0],[4.6,0,1.0],[0,1.5]),walk('vil2',[2.2,0,.1],[4.6,0,.1],[0,1.5])])
 # 5 COUNT (22,5–27,3)
-shot(60,HUT,SHELF,dict(G0,door=0),[A('mabel',[-1.2,0,.4],'point','smile','line','raised')])
+shot(60,HUT,SHELF,dict(G0,door=0),[A('mabel',[-1.2,0,.4],'point','dot','line','raised')])
 shot(66,HUT,W,dict(G0,door=0),[A('mabel',MAB,'shock','wide','o','raised')])
 # 6 NIGHT (27,3–33,0)
 shot(70,HUT,W,dict(G0,gusPose='stand',gusEyes='dot'),[])
@@ -61,7 +61,7 @@ shot(82,HUT,W,dict(G0,door=0),[walk('mabel',[2.0,0,.4],MAB,[0,1.2],'walk')])
 shot(87,HUT,MAB_C,dict(G0,door=0),[A('mabel',MAB,'hold','happy','grin','raised')])
 shot(92,HUT,DOOR,dict(G0,door=0,gusX=1.8,gusZ=.3,gusEyes='angry'),[A('mabel',MAB,'stand','dot','line','flat')])
 # 8 SPOON (39,0–43,0)
-shot(97,HUT,MAB_C,dict(G0,door=0),[A('mabel',MAB,'hold','smile','smile','raised')])
+shot(97,HUT,MAB_C,dict(G0,door=0),[A('mabel',MAB,'hold','dot','smile','raised')])
 shot(105,HUT,GUS_C,dict(G0,gusEyes='smug',gusPose='hip'),[])
 # 9 WINTER (43,0–50,7)
 shot(107,HUT,W,dict(G0,gusPose='hip',gusEyes='smug'),[])
@@ -69,7 +69,7 @@ shot(114,HUT,GUS_C,dict(G0,gusPose='stand',gusEyes='angry'),[])
 shot(118,HUT,GUS_C,dict(G0,gusPose='stand',gusEyes='angry'),[])
 # 10 SHARED (50,8–57,6)
 shot(123,HILL,cam(P([.4,1.6,5.2]),P([.4,1.6,4.9]),P([-.8,1.2,-2.6]),fov=56),dict(gusPose='stand',gusEyes='smug'),
-     [A('vil1',P([-.4,0,-1.1]),'hold','smile','smile','raised'),A('vil2',P([.6,0,-1.2]),'hold','smile','smile','raised')])
+     [A('vil1',P([-.4,0,-1.1]),'hold','dot','smile','raised'),A('vil2',P([.6,0,-1.2]),'hold','dot','smile','raised')])
 shot(131,HUT,SIGN,dict(G0,sign=False),[])
 shot(136,HILL,cam(P([-.8,1.6,5.8]),P([-.8,1.6,5.5]),P([-.8,1.2,-3.0]),fov=56),dict(gusPose='stand',gusEyes='smug'),[])
 # 11 LOOP (58,5–63)
@@ -77,28 +77,33 @@ shot(141,HUT,W,dict(G0,sign=True),[A('mabel',MAB,'hold','happy','smile','raised'
 shot(149,HUT,W,dict(G0,sign=True),[A('mabel',MAB,'hold','happy','smile','raised')])
 # Kamerbewegung: Push-in, Pull-out, Bogen, Zoom-Punch (Vorbild: Push-in und Punch auf Schlüsselwörtern)
 # Kamerabewegung ohne Zoom: Kamera hält Abstand, fährt seitlich am Charakter vorbei, schwenkt im Bogen, zieht auf
-def mv(c,kind,side=1,amp=1.0):
+def mv(c,kind,side=1,amp=1.0,hut=False):
     c=dict(c);f=c['from'];L=c['look'];fov=c['fov']
     dx=f[0]-L[0];dz=f[2]-L[2];d=(dx*dx+dz*dz)**.5 or 1
-    D=max(d,4.2);px,pz=L[0]+dx/d*D,L[2]+dz/d*D            # Abstand auf mindestens 3 m heben
-    p=[px,f[1],pz];nx,nz=-dz/d,dx/d                          # Querrichtung zum Blick
+    D=3.0 if hut else 4.2                                    # Hütte: Kamera bleibt im Raum
+    px,pz=L[0]+dx/d*D,L[2]+dz/d*D
+    p=[px,f[1],pz];nx,nz=-dz/d,dx/d
     if kind=='track':c['from']=[px+nx*1.2*amp*side,f[1],pz+nz*1.2*amp*side];c['to']=[px-nx*1.2*amp*side,f[1],pz-nz*1.2*amp*side]
     elif kind=='arc':c['from']=p;c['to']=p;c['arc']=32*side*amp
     elif kind=='pull':c['from']=[px+dx/d*.6,f[1]+.2,pz+dz/d*.6];c['to']=p;c['fovTo']=max(fov*1.04,56)
     else:c['from']=p;c['to']=p
-    c['fov']=max(fov,56)
+    if hut:
+        cl=lambda q:[min(1.9,max(-1.9,q[0])),q[1],min(2.0,max(-1.6,q[2]))]
+        c['from']=cl(c['from']);c['to']=cl(c['to'])
+    c['fov']=max(fov,66 if hut else 56)
+    if 'fovTo' in c:c['fovTo']=max(c['fovTo'],c['fov'])
     return c
 MOT=['track','pull','arc','track']
 for k,s in enumerate(S):
     amp=0.5 if s['set']==HUT else 1.0
-    s['cam0']=s['camera'];s['camera']=mv(s['cam0'],MOT[k%4],side=1 if k%2 else -1,amp=amp)
+    s['cam0']=s['camera'];s['camera']=mv(s['cam0'],MOT[k%4],side=1 if k%2 else -1,amp=amp,hut=s['set']==HUT)
 # lange Shots (>=6 Wörter, ohne laufende Figur) in der Mitte teilen: kürzere Schnitte wie im Vorbild
 out=[]
 for k,s in enumerate(S):
     n=(S[k+1]['wi'] if k+1<len(S) else s['wi']+12)-s['wi']
     out.append(s)
     if n>=6 and not any('walk' in a for a in s['actors']):
-        d=dict(s);d['wi']=s['wi']+n//2;d['camera']=mv(s['cam0'],'pull' if MOT[k%4]!='pull' else 'track',side=-1 if k%2 else 1,amp=0.5 if s['set']==HUT else 1.0);out.append(d)
+        d=dict(s);d['wi']=s['wi']+n//2;d['camera']=mv(s['cam0'],'pull' if MOT[k%4]!='pull' else 'track',side=-1 if k%2 else 1,amp=0.5 if s['set']==HUT else 1.0,hut=s['set']==HUT);out.append(d)
 S=out
 # Shot-Grenzen aus Wortzeiten
 for s in S:s['t0']=round(max(0.0,w(s['wi'])-LEAD),3)

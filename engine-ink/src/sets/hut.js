@@ -36,11 +36,22 @@ export function buildHut(scene,origin){
   // Tisch mit Krug
   const tbl=new THREE.Group();const top=cyl(.6,.6,.05,paint('#c79a6a',{seed:7760}),24);top.position.y=TABLE.y;tbl.add(outline(top,1.02,.85,{boil:false}));
   const leg=cyl(.06,.09,TABLE.y,paint('#6b4a2e',{seed:7761}),10);leg.position.y=TABLE.y/2;tbl.add(leg);at(tbl,TABLE.x,0,TABLE.z);G.add(tbl);
-  const krug=cyl(.14,.12,.3,paint('#2ec4b6',{seed:7762}),18);at(krug,TABLE.x,TABLE.y+.2,TABLE.z);G.add(outline(krug,1.03,.85,{boil:false}));
+  // Tellerwabe: Honigwabe mit sechseckigen Zellen auf dem Tisch, tropft am Rand
+  const comb=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.14,40),new THREE.MeshStandardMaterial({map:tex(512,512,(x,w,h)=>{
+    x.fillStyle='#8a4a00';x.fillRect(0,0,w,h);const hx=34,hy=30;
+    for(let row=-1;row<h/hy+1;row++)for(let col=-1;col<w/hx+1;col++){const cx=col*hx*1.5,cy=row*hy*2+(col%2?hy:0);
+      x.beginPath();for(let k=0;k<6;k++){const a=Math.PI/3*k+Math.PI/6;x.lineTo(cx+w/2+Math.cos(a)*15+.5,cy+h/2+Math.sin(a)*15)}x.closePath();
+      const g=x.createRadialGradient(cx+w/2,cy+h/2,2,cx+w/2,cy+h/2,15);g.addColorStop(0,'#ffd23f');g.addColorStop(1,'#d9860a');x.fillStyle=g;x.fill()}}),roughness:.35,emissive:'#5a3000',emissiveIntensity:.25}));
+  comb.position.set(TABLE.x,TABLE.y+.12,TABLE.z);G.add(comb);
+  const honeyMat=new THREE.MeshStandardMaterial({color:'#ffa000',roughness:.08,transparent:true,opacity:.95,emissive:'#4a2200',emissiveIntensity:.3});
+  const drips=[];for(let i=0;i<7;i++){const a=i/7*Math.PI*2+.3;const dg=new THREE.CylinderGeometry(.024,.016,1,10);dg.translate(0,-.5,0);const dm=new THREE.Mesh(dg,honeyMat);
+    dm.position.set(TABLE.x+Math.cos(a)*.345,TABLE.y+.15,TABLE.z+Math.sin(a)*.345);G.add(dm);drips.push({dm,ph:i*.23})}
+
   // Wanddeko: Bild mit Bär-Skizze
   frame(G,.5,.6,(x,w,h)=>{x.fillStyle='#f0dcb0';x.fillRect(0,0,w,h);x.fillStyle='#6b4a2e';x.beginPath();x.arc(w/2,h*.55,w*.3,0,7);x.fill();x.fillStyle='#ffd23f';x.beginPath();x.arc(w/2,h*.2,w*.06,0,7);x.fill()},{x:R.x0+.02,y:1.6,z:-.8,ry:Math.PI/2});
   const gus=makeBear(G,{x:.6,z:.1,s:1.1,pose:'stand',eyes:'angry'});
   return {G,R,origin,
     lighting:{'day-interior-window':{toLight:[-.35,.7,-.9],center:[0,1,0],extent:4,fillPos:[1.2,2.3,1.8],practicals:[{pos:[TABLE.x,TABLE.y+.5,TABLE.z],color:'#ffb050',intensity:1.0,distance:2.5}]}},
-    apply(o,t){doorP.rotation.y=(o.door||0)*1.5;const s=o.sign!==false;sign.visible=s;shared.visible=!s;gus.set({pose:o.gusPose||'stand',eyes:o.gusEyes||'angry',x:o.gusX??.6,z:o.gusZ??.1,t})}};
+    apply(o,t){for(const d of drips){const f=(t*.22+d.ph)%1;const L=.08+.34*f*f;d.dm.scale.y=L}
+      doorP.rotation.y=(o.door||0)*1.5;const s=o.sign!==false;sign.visible=s;shared.visible=!s;gus.set({pose:o.gusPose||'stand',eyes:o.gusEyes||'angry',x:o.gusX??.6,z:o.gusZ??.1,t})}};
 }
