@@ -8,6 +8,9 @@ export const BEAR_H=1.7;        // Höhe in Metern
 const GEO=(()=>{const w=BEAR_H*BW/BH;const g=new THREE.PlaneGeometry(w,BEAR_H);g.translate(0,BEAR_H/2-(BH-FOOT)/BH*BEAR_H,0);return g})();
 const CACHE=new Map();
 
+// Pfote mit drei Krallen an (px,py) = Mitte der Pfote; col = Fellfarbe
+function paw(x,px,py,col){x.beginPath();x.ellipse(px,py,46,40,0,0,Math.PI*2);x.fillStyle=col;x.fill();x.stroke();
+  x.fillStyle='#fff4d6';for(const dx of [-20,0,20]){x.beginPath();x.moveTo(px+dx-9,py+30);x.lineTo(px+dx+9,py+30);x.lineTo(px+dx,py+62);x.closePath();x.fill();x.stroke()}}
 export function drawBear(x,{pose='stand',eyes='dot',ink='#3a2616',fur='#b8702f',belly='#f6d29a',glass='#ffb703'}={}){
   x.clearRect(0,0,BW,BH);x.lineJoin='round';x.lineCap='round';
   const cx=400;
@@ -23,6 +26,8 @@ export function drawBear(x,{pose='stand',eyes='dot',ink='#3a2616',fur='#b8702f',
   if(armR){x.beginPath();x.ellipse(640,470,60,110,-0.9,0,Math.PI*2);x.fill();x.stroke();
     x.fillStyle=glass;x.strokeStyle=ink;x.beginPath();x.roundRect(660,300,110,150,14);x.fill();x.stroke();x.fillStyle=fur}
   else{x.beginPath();x.ellipse(620,560,60,130,-0.25,0,Math.PI*2);x.fill();x.stroke()}
+  paw(x,172,676,fur);
+  if(armR)paw(x,668,380,fur);else paw(x,636,676,fur);
   // Ohren
   for(const ex of [255,545]){x.beginPath();x.arc(ex,170,70,0,Math.PI*2);x.fill();x.stroke();x.fillStyle=belly;x.beginPath();x.arc(ex,175,38,0,Math.PI*2);x.fill();x.stroke();x.fillStyle=fur}
   // Kopf
