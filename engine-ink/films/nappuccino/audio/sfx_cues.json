@@ -1,0 +1,354 @@
+[
+ {
+  "t": 0,
+  "file": "typing",
+  "db": -40,
+  "dur": 2.37,
+  "event": "Tippen im B\u00fcro",
+  "kind": "bed"
+ },
+ {
+  "t": 1.32,
+  "file": "cup",
+  "db": -18,
+  "dur": 0.5,
+  "event": "Tasse abgestellt",
+  "kind": "hit"
+ },
+ {
+  "t": 2.59,
+  "file": "thudS",
+  "db": -17,
+  "dur": 0.5,
+  "event": "Kopf auf Tastatur",
+  "kind": "hit"
+ },
+ {
+  "t": 2.54,
+  "file": "shimmerL",
+  "db": -26,
+  "dur": 1.0,
+  "event": "Zzz",
+  "kind": "hit"
+ },
+ {
+  "t": 3.62,
+  "file": "spring",
+  "db": -16,
+  "dur": 0.8,
+  "event": "springt hoch",
+  "kind": "hit"
+ },
+ {
+  "t": 3.65,
+  "file": "pop",
+  "db": -20,
+  "dur": 0.3,
+  "event": "hellwach",
+  "kind": "hit"
+ },
+ {
+  "t": 4.94,
+  "file": "clock",
+  "db": -30,
+  "dur": 3.28,
+  "event": "Wanduhr tickt",
+  "kind": "bed"
+ },
+ {
+  "t": 5.4,
+  "file": "swish",
+  "db": -23,
+  "dur": 0.5,
+  "event": "Uhr springt",
+  "kind": "hit"
+ },
+ {
+  "t": 7.25,
+  "file": "deflate",
+  "db": -21,
+  "dur": 0.8,
+  "event": "Lider sacken",
+  "kind": "hit"
+ },
+ {
+  "t": 8.22,
+  "file": "whooshS",
+  "db": -24,
+  "dur": 0.7,
+  "event": "Ortswechsel",
+  "kind": "hit"
+ },
+ {
+  "t": 8.29,
+  "file": "swish",
+  "db": -24,
+  "dur": 0.5,
+  "event": "Strecken",
+  "kind": "hit"
+ },
+ {
+  "t": 10.09,
+  "file": "deflate",
+  "db": -19,
+  "dur": 0.8,
+  "event": "Nothing",
+  "kind": "hit"
+ },
+ {
+  "t": 11.61,
+  "file": "alarm",
+  "db": -20,
+  "dur": 0.92,
+  "event": "Wecker 1:00",
+  "kind": "hit"
+ },
+ {
+  "t": 12.24,
+  "file": "popS",
+  "db": -20,
+  "dur": 0.25,
+  "event": "Aufwachen",
+  "kind": "hit"
+ },
+ {
+  "t": 13.43,
+  "file": "wobble",
+  "db": -19,
+  "dur": 0.9,
+  "event": "groggy",
+  "kind": "hit"
+ },
+ {
+  "t": 14.33,
+  "file": "cup",
+  "db": -20,
+  "dur": 0.4,
+  "event": "Tasse",
+  "kind": "hit"
+ },
+ {
+  "t": 15.56,
+  "file": "popS",
+  "db": -19,
+  "dur": 0.25,
+  "event": "Daumen hoch",
+  "kind": "hit"
+ },
+ {
+  "t": 16.66,
+  "file": "deflate",
+  "db": -21,
+  "dur": 0.8,
+  "event": "wegd\u00f6sen",
+  "kind": "hit"
+ },
+ {
+  "t": 17.15,
+  "file": "whoosh",
+  "db": -17,
+  "dur": 0.6,
+  "event": "Whip ins Labor",
+  "kind": "hit"
+ },
+ {
+  "t": 19.41,
+  "file": "pop",
+  "db": -19,
+  "dur": 0.3,
+  "event": "weird",
+  "kind": "hit"
+ },
+ {
+  "t": 20.24,
+  "file": "cup",
+  "db": -20,
+  "dur": 0.4,
+  "event": "Tasse",
+  "kind": "hit"
+ },
+ {
+  "t": 21.49,
+  "file": "switch",
+  "db": -15,
+  "dur": 0.3,
+  "event": "Licht aus",
+  "kind": "hit"
+ },
+ {
+  "t": 22.16,
+  "file": "shimmer",
+  "db": -22,
+  "dur": 0.6,
+  "event": "Sanduhr-Schild",
+  "kind": "hit"
+ },
+ {
+  "t": 24.2,
+  "file": "whooshS",
+  "db": -23,
+  "dur": 0.8,
+  "event": "Balken f\u00e4llt",
+  "kind": "hit"
+ },
+ {
+  "t": 24.81,
+  "file": "hitM",
+  "db": -14,
+  "dur": 0.6,
+  "event": "9 %",
+  "kind": "hit"
+ },
+ {
+  "t": 24.86,
+  "file": "success",
+  "db": -22,
+  "dur": 0.6,
+  "event": "Treffer",
+  "kind": "hit"
+ },
+ {
+  "t": 27.7,
+  "file": "popS",
+  "db": -19,
+  "dur": 0.25,
+  "event": "34",
+  "kind": "hit"
+ },
+ {
+  "t": 28.04,
+  "file": "slide",
+  "db": -24,
+  "dur": 0.7,
+  "event": "Tafel",
+  "kind": "hit"
+ },
+ {
+  "t": 28.79,
+  "file": "swish",
+  "db": -26,
+  "dur": 0.8,
+  "event": "Lieferwagen",
+  "kind": "hit"
+ },
+ {
+  "t": 31.86,
+  "file": "shimmer",
+  "db": -23,
+  "dur": 0.6,
+  "event": "Kurve",
+  "kind": "hit"
+ },
+ {
+  "t": 33.16,
+  "file": "alarm",
+  "db": -21,
+  "dur": 1.2,
+  "event": "Wecker WAKE",
+  "kind": "hit"
+ },
+ {
+  "t": 33.73,
+  "file": "popS",
+  "db": -19,
+  "dur": 0.25,
+  "event": "Daumen",
+  "kind": "hit"
+ },
+ {
+  "t": 34.66,
+  "file": "keypad",
+  "db": -22,
+  "dur": 1.0,
+  "event": "Telefon",
+  "kind": "hit"
+ },
+ {
+  "t": 36.0,
+  "file": "drip",
+  "db": -24,
+  "dur": 1.03,
+  "event": "Dusche",
+  "kind": "bed"
+ },
+ {
+  "t": 37.03,
+  "file": "doorbell",
+  "db": -15,
+  "dur": 1.4,
+  "event": "Es klingelt",
+  "kind": "hit"
+ },
+ {
+  "t": 39.48,
+  "file": "slide",
+  "db": -24,
+  "dur": 0.7,
+  "event": "Tafel",
+  "kind": "hit"
+ },
+ {
+  "t": 41.08,
+  "file": "popper",
+  "db": -17,
+  "dur": 0.8,
+  "event": "Pokal",
+  "kind": "hit"
+ },
+ {
+  "t": 41.18,
+  "file": "applause",
+  "db": -26,
+  "dur": 1.5,
+  "event": "Applaus",
+  "kind": "hit"
+ },
+ {
+  "t": 43.03,
+  "file": "whooshS",
+  "db": -22,
+  "dur": 1.0,
+  "event": "Auto rollt",
+  "kind": "hit"
+ },
+ {
+  "t": 45.89,
+  "file": "thudS",
+  "db": -22,
+  "dur": 0.5,
+  "event": "h\u00e4lt",
+  "kind": "hit"
+ },
+ {
+  "t": 46.56,
+  "file": "shimmer",
+  "db": -22,
+  "dur": 0.6,
+  "event": "sicher",
+  "kind": "hit"
+ },
+ {
+  "t": 46.84,
+  "file": "typing",
+  "db": -40,
+  "dur": 3.23,
+  "event": "Tippen",
+  "kind": "bed"
+ },
+ {
+  "t": 48.2,
+  "file": "cup",
+  "db": -20,
+  "dur": 0.4,
+  "event": "Tasse",
+  "kind": "hit"
+ },
+ {
+  "t": 50.29,
+  "file": "thudS",
+  "db": -17,
+  "dur": 0.5,
+  "event": "Kopf auf Tastatur",
+  "kind": "hit"
+ }
+]

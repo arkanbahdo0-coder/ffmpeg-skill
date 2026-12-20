@@ -1,0 +1,5 @@
+{
+ "dave": {"name": "Dave (red beanie, blue tee, grey trousers, white sneakers; prop: red mug)", "body": "human", "color": "#1f5ad6", "hat": {"type": "beanie", "color": "#f01616"}, "hair": {"style": "messy", "color": "#7a4420"}},
+ "r1": {"name": "Sleep researcher 1 (white lab shirt, glasses, clipboard)", "body": "human", "color": "#f4f1ea", "pants": "#2f4f7a", "skin": "#c98a5a", "hair": {"style": "messy", "color": "#1c1614"}, "extras": {"glasses": true}},
+ "r2": {"name": "Sleep researcher 2 (purple shirt, long hair)", "body": "human", "color": "#7a3fb0", "pants": "#3a3f52", "skin": "#f2c9a0", "hair": {"style": "long", "color": "#e0a030"}}
+}
