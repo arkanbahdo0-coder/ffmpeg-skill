@@ -13,7 +13,7 @@ export function buildHut(scene,origin){
   const G=new THREE.Group();G.position.copy(origin);scene.add(G);const r=rng(7700);
   const wall=new THREE.MeshStandardMaterial({map:wallTex(R.x1-R.x0,R.h,7701,{top:'#ffe9a8',bottom:'#7fd3c4',band:.9,bricks:false,pattern:'planks'}),roughness:.9});
   const wallS=new THREE.MeshStandardMaterial({map:wallTex(R.z1-R.z0,R.h,7702,{top:'#ffe9a8',bottom:'#7fd3c4',band:.9,bricks:false,pattern:'planks'}),roughness:.9});
-  const floor=new THREE.MeshStandardMaterial({map:planksTex(R.x1-R.x0,R.z1-R.z0,7703,{base:'#f2b25c'}),roughness:.8});
+  const floor=new THREE.MeshStandardMaterial({map:planksTex(R.x1-R.x0,R.z1-R.z0,7703,{base:'#e9b878'}),roughness:.45,metalness:0});
   room(G,R,{wallMat:k=>k==='B'?wall:wallS,floorMat:floor,ceilMat:paint('#fff6dc',{seed:7704}),holes:{B:[{a0:-2.1,a1:-1.0,y0:1.0,y1:2.0}],R:[{a0:DOOR.z-.5,a1:DOOR.z+.5,y0:0,y1:2.1}]}});
   // Fenster hinten links: Hügel und Himmel
   const view=new THREE.Mesh(new THREE.PlaneGeometry(1.2,1.1),new THREE.MeshBasicMaterial({map:tex(480,440,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#8fd0ff');g.addColorStop(.6,'#d9f0ff');g.addColorStop(.61,'#6fa84f');g.addColorStop(1,'#4d8a3a');x.fillStyle=g;x.fillRect(0,0,w,h);
@@ -36,6 +36,14 @@ export function buildHut(scene,origin){
   // Tisch mit Krug
   const tbl=new THREE.Group();const top=cyl(.6,.6,.05,paint('#c79a6a',{seed:7760}),24);top.position.y=TABLE.y;tbl.add(outline(top,1.02,.85,{boil:false}));
   const leg=cyl(.06,.09,TABLE.y,paint('#6b4a2e',{seed:7761}),10);leg.position.y=TABLE.y/2;tbl.add(leg);at(tbl,TABLE.x,0,TABLE.z);G.add(tbl);
+  // Teppich unter dem Tisch, Pflanze in der Ecke, Hängelampe
+  const rug=box(1.8,.012,1.2,paint('#a8452f',{seed:7800}),{bevel:.005});at(rug,TABLE.x,.006,TABLE.z+.1);G.add(rug);
+  const rugEdge=box(1.84,.014,1.24,paint('#f2d28a',{seed:7801}),{bevel:.005});at(rugEdge,TABLE.x,.005,TABLE.z+.1);G.add(rugEdge);
+  const pot=cyl(.18,.14,.36,paint('#c0653a',{seed:7802}),16);at(pot,1.9,.18,-1.5);G.add(outline(pot,1.02,.85,{boil:false}));
+  for(let i=0;i<7;i++){const lf=sph(.2+r()*.08,paint(['#3aa76d','#4cc27a','#2e8b57'][i%3],{seed:7810+i}));lf.scale.set(.7,1.5,.7);at(lf,1.9+(r()-.5)*.25,.7+r()*.35,-1.5+(r()-.5)*.25);G.add(lf)}
+  const cord=cyl(.006,.006,.8,new THREE.MeshBasicMaterial({color:'#2a2a2a'}),4);at(cord,TABLE.x,2.4,TABLE.z);G.add(cord);
+  const shade=new THREE.Mesh(new THREE.ConeGeometry(.32,.22,20,1,true),new THREE.MeshStandardMaterial({color:'#f6e3b4',side:THREE.DoubleSide,roughness:.6}));shade.position.set(TABLE.x,2.0,TABLE.z);G.add(shade);
+  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.07,12,10),new THREE.MeshBasicMaterial({color:'#fff3c4'}));bulb.position.set(TABLE.x,1.97,TABLE.z);G.add(bulb);
   // Tellerwabe: Honigwabe mit sechseckigen Zellen auf dem Tisch, tropft am Rand
   const comb=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.14,40),new THREE.MeshStandardMaterial({map:tex(512,512,(x,w,h)=>{
     x.fillStyle='#8a4a00';x.fillRect(0,0,w,h);const hx=34,hy=30;

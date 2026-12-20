@@ -18,9 +18,9 @@ def cam(fr,to,look,fov=46,ease='ios',**k):
 W=cam([0,1.45,4.6],[0,1.45,4.3],[-.2,1.05,.4],fov=56)
 GUS_C=cam([.6,1.25,1.9],[.6,1.25,1.6],[.6,1.0,.1],fov=44)
 MAB_C=cam([-.9,1.25,2.0],[-.9,1.25,1.7],[-.9,1.1,.9],fov=40)
-SHELF=cam([.2,1.45,2.0],[.2,1.45,1.7],[.2,1.5,-2.0],fov=40)
+SHELF=cam([.2,1.45,2.0],[.2,1.45,1.7],[.2,1.3,-1.0],fov=40)
 DOOR=cam([1.3,1.35,1.9],[1.1,1.35,1.6],[2.2,1.2,.6],fov=46)
-SIGN=cam([.3,1.9,1.4],[.3,2.0,1.1],[.3,2.2,-2.0],fov=38)
+SIGN=cam([.3,1.9,1.4],[.3,2.0,1.1],[.3,2.0,-1.2],fov=38)
 HWIDE=cam([0,1.6,5.8],[0,1.6,5.5],[-.8,1.2,-3.0],fov=56)
 HGUS=cam([-1.6,1.2,1.4],[-1.6,1.2,1.1],[-1.6,1.0,-2.6],fov=42)
 def hw(p):return P(p)
@@ -90,7 +90,7 @@ def mv(c,kind,side=1,amp=1.0,hut=False):
     if hut:
         cl=lambda q:[min(1.9,max(-1.9,q[0])),q[1],min(2.0,max(-1.6,q[2]))]
         c['from']=cl(c['from']);c['to']=cl(c['to'])
-    c['fov']=max(fov,66 if hut else 56)
+    c['fov']=max(fov,74 if hut else 56)
     if 'fovTo' in c:c['fovTo']=max(c['fovTo'],c['fov'])
     return c
 MOT=['track','pull','arc','track']
