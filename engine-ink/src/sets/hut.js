@@ -3,6 +3,7 @@
 // Zustände: door (0..1 Tür öffnet), sign (true = Schild sichtbar, false = SHARED-Schild)
 import * as THREE from 'three';
 import {box,cyl,sph,at,outline,paint,tex,rng,noAO,room,wallTex,planksTex,frame,signTex} from '../common.js';
+import {makeBear} from '../bear.js';
 export const R={x0:-2.4,x1:2.4,z0:-2.0,z1:2.4,h:2.8};
 export const TABLE={x:-.5,y:.72,z:-.4};
 export const DOOR={x:R.x1,z:.6};
@@ -38,7 +39,8 @@ export function buildHut(scene,origin){
   const krug=cyl(.14,.12,.3,paint('#2ec4b6',{seed:7762}),18);at(krug,TABLE.x,TABLE.y+.2,TABLE.z);G.add(outline(krug,1.03,.85,{boil:false}));
   // Wanddeko: Bild mit Bär-Skizze
   frame(G,.5,.6,(x,w,h)=>{x.fillStyle='#f0dcb0';x.fillRect(0,0,w,h);x.fillStyle='#6b4a2e';x.beginPath();x.arc(w/2,h*.55,w*.3,0,7);x.fill();x.fillStyle='#ffd23f';x.beginPath();x.arc(w/2,h*.2,w*.06,0,7);x.fill()},{x:R.x0+.02,y:1.6,z:-.8,ry:Math.PI/2});
+  const gus=makeBear(G,{x:.45,z:.1,s:.78,pose:'stand',eyes:'smug'});
   return {G,R,origin,
     lighting:{'day-interior-window':{toLight:[-.35,.7,-.9],center:[0,1,0],extent:4,fillPos:[1.2,2.3,1.8],practicals:[{pos:[TABLE.x,TABLE.y+.5,TABLE.z],color:'#ffb050',intensity:1.0,distance:2.5}]}},
-    apply(o,t){doorP.rotation.y=(o.door||0)*1.5;const s=o.sign!==false;sign.visible=s;shared.visible=!s}};
+    apply(o,t){doorP.rotation.y=(o.door||0)*1.5;const s=o.sign!==false;sign.visible=s;shared.visible=!s;gus.set({pose:o.gusPose||'stand',eyes:o.gusEyes||'smug',x:o.gusX??.45,z:o.gusZ??.1})}};
 }

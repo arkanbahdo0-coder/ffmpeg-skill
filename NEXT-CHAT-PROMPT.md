@@ -114,6 +114,10 @@ Vor jedem Probe-Frame und Vollrender abhaken. Ein offener Punkt heißt: nicht re
 3. **Bild:** dicke Konturen, eine Hauptlichtquelle mit Schatten, keine leeren Flächen im unteren Drittel, Karten und Schilder lesbar (nichts am Rand abgeschnitten).
 4. **Schnittband** vor dem Skript festlegen (Erklärung 10–18/min, Story 20–35/min) und nach dem Render messen.
 
+## Tiere als Tiere (Nutzer, 20.12.2026) – verbindlich
+38. **Tierfiguren sind Tiere.** Ein Tier im Skript (Bär, Emu, Adler usw.) wird als Tier gezeichnet, nie als Mensch im Kostüm. Vorbild: Elefant-Referenz (flach 2D, dicke Tuschekontur, vor 3D-Hintergrund). Ein Tier wird als eigenes Billboard gebaut (Vorlage `src/emu.js`, `src/bear.js`), nicht mit der Strichfiguren-Engine.
+39. **Farben bunt und hell.** Satte Farben, Gesamtbild hell, keine monotonen Braun- oder Grautöne (Referenz: `films/bear-honey/review/refs/video/color-ref/ANALYSE.md`).
+
 ## Look und Bewegung (Nutzer, 19.12.2026) – verbindlich, Ziel: wie das Samurai-Vorbild
 Handwerk übernehmen, keine Figuren, Sets oder Logos kopieren (Regel 2 PLAYBOOK).
 30. **Konturen:** dicke, saubere schwarze Linien an Figuren und Requisiten. Kantenanteil Ziel ca. 15 % (Emu War: 11 %, zu wenig). Test pro Film in `qa_short`.

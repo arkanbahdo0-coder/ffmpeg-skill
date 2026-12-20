@@ -96,7 +96,9 @@
    },
    "state": {
     "door": 0,
-    "sign": true
+    "sign": true,
+    "gusPose": "stand",
+    "gusEyes": "smug"
    },
    "actors": [
     {
@@ -119,29 +121,10 @@
        "brows": "raised"
       }
      ]
-    },
-    {
-     "id": "gus",
-     "pos": [
-      0.7,
-      0,
-      0.2
-     ],
-     "poses": [
-      {
-       "at": 0,
-       "pose": "hip"
-      }
-     ],
-     "faces": [
-      {
-       "eyes": "smug",
-       "mouth": "grin",
-       "brows": "raised"
-      }
-     ]
     }
-   ]
+   ],
+   "gusPose": "stand",
+   "gusEyes": "smug"
   }
  ]
 }
