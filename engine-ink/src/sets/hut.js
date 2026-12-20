@@ -7,7 +7,7 @@ import {makeBear} from '../bear.js';
 export const R={x0:-2.4,x1:2.4,z0:-2.0,z1:2.4,h:2.8};
 export const TABLE={x:-.5,y:.72,z:-.4};
 export const DOOR={x:R.x1,z:.6};
-export const SHELF={x0:.2,x1:2.1,y:1.45};
+export const SHELF={x0:-.6,x1:1.2,y:1.45};
 
 export function buildHut(scene,origin){
   const G=new THREE.Group();G.position.copy(origin);scene.add(G);const r=rng(7700);
@@ -30,9 +30,9 @@ export function buildHut(scene,origin){
     const lid=cyl(.095,.095,.04,paint('#f4efe6',{seed:7740+i}),18);at(lid,jx,SHELF.y+.3,R.z0+.2);G.add(lid)}
   // Schild über dem Regal
   const sign=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.45),new THREE.MeshStandardMaterial({map:signTex([["GUS'S HONEY",150,.55,800,'#ffd23f']],{bg:'#3a2616',fg:'#ffd23f',w:1024,h:300,accent:null,seed:7750}),roughness:.8}));
-  sign.position.set(1.15,2.2,R.z0+.03);G.add(noAO(sign));
+  sign.position.set(.3,2.2,R.z0+.03);G.add(noAO(sign));
   const shared=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.45),new THREE.MeshStandardMaterial({map:signTex([['SHARED',150,.55,800,'#ffd23f']],{bg:'#3a2616',fg:'#ffd23f',w:1024,h:300,accent:null,seed:7751}),roughness:.8}));
-  shared.position.set(1.15,2.2,R.z0+.035);shared.visible=false;G.add(noAO(shared));
+  shared.position.set(.3,2.2,R.z0+.035);shared.visible=false;G.add(noAO(shared));
   // Tisch mit Krug
   const tbl=new THREE.Group();const top=cyl(.6,.6,.05,paint('#c79a6a',{seed:7760}),24);top.position.y=TABLE.y;tbl.add(outline(top,1.02,.85,{boil:false}));
   const leg=cyl(.06,.09,TABLE.y,paint('#6b4a2e',{seed:7761}),10);leg.position.y=TABLE.y/2;tbl.add(leg);at(tbl,TABLE.x,0,TABLE.z);G.add(tbl);
