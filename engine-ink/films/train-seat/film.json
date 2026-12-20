@@ -1,0 +1,428 @@
+{
+ "slug": "train-seat",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration": 56.674,
+ "wordsFile": "vo/cap_words.json",
+ "vo": "vo/vo.flac",
+ "cast": {
+  "dave": {
+   "name": "Dave (red beanie, blue tee, grey trousers, white sneakers; prop: red mug)",
+   "body": "human",
+   "color": "#1f5ad6",
+   "hat": {
+    "type": "beanie",
+    "color": "#f01616"
+   },
+   "hair": {
+    "style": "messy",
+    "color": "#7a4420"
+   }
+  },
+  "greg": {
+   "name": "Greg (stressed commuter, white shirt, navy trousers, short black hair; prop: suitcase)",
+   "body": "human",
+   "color": "#f4f1ea",
+   "pants": "#1d2b45",
+   "skin": "#c98a5a",
+   "hair": {
+    "style": "messy",
+    "color": "#1c1614"
+   }
+  },
+  "tina": {
+   "name": "Tina (determined, orange top, long red hair; prop: folding chair)",
+   "body": "human",
+   "color": "#e0713a",
+   "pants": "#2f4f7a",
+   "skin": "#f2c9a0",
+   "hair": {
+    "style": "long",
+    "color": "#b8401c"
+   }
+  },
+  "bob": {
+   "name": "Bob (sleepy, purple hoodie, glasses; prop: pillow)",
+   "body": "human",
+   "color": "#7a3fb0",
+   "pants": "#3a3f52",
+   "skin": "#e8b48a",
+   "hair": {
+    "style": "messy",
+    "color": "#e0a030"
+   },
+   "extras": {
+    "glasses": true
+   }
+  },
+  "x1": {
+   "name": "Commuter 1",
+   "body": "human",
+   "color": "#3d8f4a",
+   "pants": "#3a3f52",
+   "skin": "#8a5a3a",
+   "hair": {
+    "style": "short",
+    "color": "#1c1614"
+   }
+  },
+  "x2": {
+   "name": "Commuter 2",
+   "body": "human",
+   "color": "#d8322f",
+   "pants": "#1d2b45",
+   "skin": "#f2c9a0",
+   "hair": {
+    "style": "long",
+    "color": "#3a2418"
+   }
+  },
+  "x3": {
+   "name": "Commuter 3",
+   "body": "human",
+   "color": "#ffd21f",
+   "pants": "#5a5f70",
+   "skin": "#c98a5a",
+   "hair": {
+    "style": "messy",
+    "color": "#1c1614"
+   },
+   "extras": {
+    "glasses": true
+   }
+  },
+  "x4": {
+   "name": "Commuter 4",
+   "body": "human",
+   "color": "#2fb5a6",
+   "pants": "#2f2a26",
+   "skin": "#e8b48a",
+   "hair": {
+    "style": "short",
+    "color": "#9a9a9a"
+   }
+  },
+  "x5": {
+   "name": "Commuter 5",
+   "body": "human",
+   "color": "#e85a9a",
+   "pants": "#2f4f7a",
+   "skin": "#6b4228",
+   "hair": {
+    "style": "long",
+    "color": "#1c1614"
+   }
+  }
+ },
+ "smaa": true,
+ "look": "toy",
+ "ink": "#1c1614",
+ "sets": [
+  {
+   "id": "pl",
+   "type": "platform",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "opts": {
+    "bg": null
+   }
+  }
+ ],
+ "grade": {
+  "exposure": 1.0,
+  "sat": 1.0,
+  "charSat": 1.0,
+  "contrast": 1.0,
+  "scurve": 0,
+  "ink": 0,
+  "gamma": 1.06
+ },
+ "captions": {
+  "y": 1344,
+  "emph": []
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "set": "pl",
+   "lighting": "toy-day",
+   "size": "wide",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     0.1,
+     1.9,
+     6.2
+    ],
+    "to": [
+     0,
+     1.6,
+     3.1
+    ],
+    "look": [
+     0.3,
+     1.25,
+     -0.4
+    ],
+    "fov": 50,
+    "ease": "ios",
+    "lookTo": [
+     0.3,
+     1.25,
+     -0.4
+    ]
+   },
+   "aimAt": "dave",
+   "state": {
+    "day": 300,
+    "clock": "8:05",
+    "trainX": 40
+   },
+   "anim": [
+    {
+     "key": "trainX",
+     "from": 40,
+     "to": 1.5,
+     "ease": "out",
+     "t0": 0,
+     "t1": 2.903
+    }
+   ],
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      0.3,
+      0,
+      0.55
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "drink"
+      },
+      {
+       "pose": "stand",
+       "at": 1.935
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "mug",
+       "rot": -0.55
+      },
+      {
+       "prop": null,
+       "at": 1.935
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "happy",
+       "mouth": "closed",
+       "brows": "raised"
+      },
+      {
+       "eyes": "smug",
+       "mouth": "smirk",
+       "brows": "oneup",
+       "at": 1.613
+      }
+     ]
+    },
+    {
+     "id": "x1",
+     "pos": [
+      -1.5,
+      0,
+      0.6
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "phone"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "dot",
+       "mouth": "line",
+       "brows": "flat"
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "phone"
+      }
+     ]
+    },
+    {
+     "id": "x2",
+     "pos": [
+      -0.7,
+      0,
+      -0.4
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "dot",
+       "mouth": "frown",
+       "brows": "worried"
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "handbag"
+      }
+     ]
+    },
+    {
+     "id": "x3",
+     "pos": [
+      1.2,
+      0,
+      -0.5
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "dot",
+       "mouth": "line",
+       "brows": "flat"
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "paper"
+      }
+     ]
+    },
+    {
+     "id": "x4",
+     "pos": [
+      -1.3,
+      0,
+      1.6
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "crossArms"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "squint",
+       "mouth": "frown",
+       "brows": "worried"
+      }
+     ]
+    },
+    {
+     "id": "x5",
+     "pos": [
+      1.6,
+      0,
+      1.0
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "dot",
+       "mouth": "line",
+       "brows": "flat"
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "umbrella"
+      }
+     ]
+    },
+    {
+     "id": "greg",
+     "pos": [
+      -1.7,
+      0,
+      2.3
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "stand"
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "suitcase"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "squint",
+       "mouth": "grimace",
+       "brows": "worried"
+      }
+     ]
+    }
+   ],
+   "t0": 0.0,
+   "t1": 3.159
+  },
+  {
+   "id": "zz",
+   "set": "pl",
+   "lighting": "toy-day",
+   "size": "wide",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     0,
+     1.8,
+     5
+    ],
+    "to": [
+     0,
+     1.8,
+     5
+    ],
+    "look": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 50,
+    "ease": "ios"
+   },
+   "noAim": true,
+   "t0": 3.159,
+   "t1": 56.674
+  }
+ ]
+}

@@ -8,7 +8,7 @@ await new Promise(res=>srv.listen(0,'127.0.0.1',res));
 const br=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const pg=await br.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});
 pg.on('console',m=>{if(['error','warning'].includes(m.type()))console.log('[page]',m.text())});pg.on('pageerror',e=>console.log('[pageerror]',e.message));
-const t0=Date.now();await pg.goto(`http://127.0.0.1:${srv.address().port}/index.html?film=${film}${xq?'&'+xq:''}`);await pg.waitForFunction('window.READY===true',null,{timeout:600000});console.log('init',Date.now()-t0,'ms');
+const t0=Date.now();await pg.goto(`http://127.0.0.1:${srv.address().port}/index.html?film=${film}${xq?'&'+xq:''}`);await pg.waitForFunction('window.READY===true',null,{timeout:+(process.env.TO||600000)});console.log('init',Date.now()-t0,'ms');
 const fr=frames.split(',').map(Number);const urls=[];for(const f of fr){const s=Date.now();urls.push(await pg.evaluate(i=>window.renderFrame(i),f));console.log('frame',f,Date.now()-s,'ms',JSON.stringify(await pg.evaluate(i=>window.shotInfo(i),f)))}
 const C=+cols,TW=360,TH=640;const html=`<canvas id=c width=${C*TW} height=${Math.ceil(fr.length/C)*TH}></canvas>`;
 const p2=await br.newPage();await p2.setContent(html);
