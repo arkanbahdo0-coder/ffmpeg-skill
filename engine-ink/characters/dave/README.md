@@ -35,6 +35,8 @@ Neu erzeugen:
 - `main.js`: Actor-Schlüssel `bob:[{at,dy,tilt,frames}]` für Zusammensacken und Kippen.
 
 ## Was der Nutzer festgelegt hat (nicht zurückbauen)
+**Stand vom 20.12.2026 (Commit 83d1dacf) ist vom Nutzer freigegeben: „Perfekt, so lassen.“ Das Aussehen nicht mehr ändern, außer der Nutzer verlangt es.**
+
 - Look so nah wie möglich an `reference_pose.png`: runder Kopf ohne Nase, große Augen dicht beieinander mit dickem Oberlid, Beanie tief und breit mit Rippen, Haarbüschel seitlich unter der Mütze.
 - Torso schmal, abfallende Schultern, leichte Taille (der Nutzer wollte ihn „leicht dünner wie in der Vorlage“).
 - Arme dick, große Hände.
