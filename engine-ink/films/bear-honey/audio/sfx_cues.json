@@ -1,0 +1,51 @@
+[
+ {
+  "t": 1.596,
+  "file": "foley-glass-touch",
+  "db": -18,
+  "event": "Honig-Glas (honey)",
+  "kind": "hit"
+ },
+ {
+  "t": 10.774,
+  "file": "foley-wood-touch",
+  "db": -20,
+  "event": "Krug auf Tisch (honey is yours)",
+  "kind": "hit"
+ },
+ {
+  "t": 21.091,
+  "file": "swipe-fast-soft",
+  "db": -20,
+  "event": "Villager rennen (three run)",
+  "kind": "hit"
+ },
+ {
+  "t": 26.213,
+  "file": "foley-card-touch",
+  "db": -22,
+  "event": "Krug fehlt (missing)",
+  "kind": "hit"
+ },
+ {
+  "t": 38.12,
+  "file": "sting-bold-short",
+  "db": -16,
+  "event": "Mine. (Pointe)",
+  "kind": "hit"
+ },
+ {
+  "t": 41.69,
+  "file": "sting-playful-short",
+  "db": -20,
+  "event": "L\u00e4cheln (smiles)",
+  "kind": "hit"
+ },
+ {
+  "t": 54.774,
+  "file": "money-coin-drop",
+  "db": -20,
+  "event": "Schild SHARED (shared)",
+  "kind": "hit"
+ }
+]

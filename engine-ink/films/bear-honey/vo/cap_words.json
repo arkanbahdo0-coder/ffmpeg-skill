@@ -1,0 +1,784 @@
+{
+ "words": [
+  {
+   "text": "Mabel",
+   "start": 0.0,
+   "end": 0.28
+  },
+  {
+   "text": "Farrow",
+   "start": 0.28,
+   "end": 0.748
+  },
+  {
+   "text": "fed",
+   "start": 0.748,
+   "end": 0.991
+  },
+  {
+   "text": "the",
+   "start": 0.991,
+   "end": 1.178
+  },
+  {
+   "text": "bear",
+   "start": 1.178,
+   "end": 1.402
+  },
+  {
+   "text": "her",
+   "start": 1.402,
+   "end": 1.626
+  },
+  {
+   "text": "honey,",
+   "start": 1.626,
+   "end": 1.888
+  },
+  {
+   "text": "then",
+   "start": 2.43,
+   "end": 2.617
+  },
+  {
+   "text": "she",
+   "start": 2.617,
+   "end": 2.785
+  },
+  {
+   "text": "told",
+   "start": 2.785,
+   "end": 2.972
+  },
+  {
+   "text": "him",
+   "start": 2.972,
+   "end": 3.159
+  },
+  {
+   "text": "to",
+   "start": 3.159,
+   "end": 3.271
+  },
+  {
+   "text": "guard",
+   "start": 3.271,
+   "end": 3.495
+  },
+  {
+   "text": "it.",
+   "start": 3.495,
+   "end": 3.682
+  },
+  {
+   "text": "You",
+   "start": 4.224,
+   "end": 4.355
+  },
+  {
+   "text": "see,",
+   "start": 4.355,
+   "end": 4.542
+  },
+  {
+   "text": "Gus",
+   "start": 4.972,
+   "end": 5.103
+  },
+  {
+   "text": "lives",
+   "start": 5.103,
+   "end": 5.383
+  },
+  {
+   "text": "on",
+   "start": 5.383,
+   "end": 5.607
+  },
+  {
+   "text": "the",
+   "start": 5.607,
+   "end": 5.738
+  },
+  {
+   "text": "hill",
+   "start": 5.738,
+   "end": 5.963
+  },
+  {
+   "text": "above",
+   "start": 5.963,
+   "end": 6.224
+  },
+  {
+   "text": "Thistlebrook.",
+   "start": 6.224,
+   "end": 6.916
+  },
+  {
+   "text": "Honey",
+   "start": 7.29,
+   "end": 7.589
+  },
+  {
+   "text": "is",
+   "start": 7.589,
+   "end": 7.907
+  },
+  {
+   "text": "his",
+   "start": 7.907,
+   "end": 8.056
+  },
+  {
+   "text": "weakness,",
+   "start": 8.056,
+   "end": 8.411
+  },
+  {
+   "text": "so",
+   "start": 9.028,
+   "end": 9.215
+  },
+  {
+   "text": "Mabel",
+   "start": 9.215,
+   "end": 9.533
+  },
+  {
+   "text": "made",
+   "start": 9.533,
+   "end": 9.757
+  },
+  {
+   "text": "a",
+   "start": 9.757,
+   "end": 9.888
+  },
+  {
+   "text": "deal.",
+   "start": 9.888,
+   "end": 10.056
+  },
+  {
+   "text": "The",
+   "start": 10.636,
+   "end": 10.804
+  },
+  {
+   "text": "honey",
+   "start": 10.804,
+   "end": 11.009
+  },
+  {
+   "text": "is",
+   "start": 11.009,
+   "end": 11.215
+  },
+  {
+   "text": "yours,",
+   "start": 11.215,
+   "end": 11.514
+  },
+  {
+   "text": "she",
+   "start": 11.869,
+   "end": 11.981
+  },
+  {
+   "text": "said,",
+   "start": 11.981,
+   "end": 12.243
+  },
+  {
+   "text": "nobody",
+   "start": 12.598,
+   "end": 12.935
+  },
+  {
+   "text": "else",
+   "start": 12.935,
+   "end": 13.215
+  },
+  {
+   "text": "may",
+   "start": 13.215,
+   "end": 13.421
+  },
+  {
+   "text": "touch",
+   "start": 13.421,
+   "end": 13.664
+  },
+  {
+   "text": "it.",
+   "start": 13.664,
+   "end": 13.85
+  },
+  {
+   "text": "Gus",
+   "start": 14.467,
+   "end": 14.822
+  },
+  {
+   "text": "sits",
+   "start": 14.822,
+   "end": 15.14
+  },
+  {
+   "text": "on",
+   "start": 15.14,
+   "end": 15.364
+  },
+  {
+   "text": "the",
+   "start": 15.364,
+   "end": 15.458
+  },
+  {
+   "text": "jar,",
+   "start": 15.458,
+   "end": 15.72
+  },
+  {
+   "text": "proud,",
+   "start": 16.224,
+   "end": 16.654
+  },
+  {
+   "text": "chest",
+   "start": 17.159,
+   "end": 17.327
+  },
+  {
+   "text": "out.",
+   "start": 17.327,
+   "end": 17.626
+  },
+  {
+   "text": "Then",
+   "start": 18.131,
+   "end": 18.374
+  },
+  {
+   "text": "the",
+   "start": 18.374,
+   "end": 18.505
+  },
+  {
+   "text": "villagers",
+   "start": 18.505,
+   "end": 18.822
+  },
+  {
+   "text": "sneak",
+   "start": 18.822,
+   "end": 19.196
+  },
+  {
+   "text": "in,",
+   "start": 19.196,
+   "end": 19.514
+  },
+  {
+   "text": "he",
+   "start": 19.981,
+   "end": 20.131
+  },
+  {
+   "text": "growls,",
+   "start": 20.131,
+   "end": 20.729
+  },
+  {
+   "text": "three",
+   "start": 21.121,
+   "end": 21.402
+  },
+  {
+   "text": "run.",
+   "start": 21.402,
+   "end": 21.813
+  },
+  {
+   "text": "Every",
+   "start": 22.542,
+   "end": 22.916
+  },
+  {
+   "text": "morning",
+   "start": 22.916,
+   "end": 23.234
+  },
+  {
+   "text": "Mabel",
+   "start": 23.234,
+   "end": 23.776
+  },
+  {
+   "text": "counts",
+   "start": 23.776,
+   "end": 24.112
+  },
+  {
+   "text": "her",
+   "start": 24.112,
+   "end": 24.299
+  },
+  {
+   "text": "jars,",
+   "start": 24.299,
+   "end": 24.617
+  },
+  {
+   "text": "one",
+   "start": 25.159,
+   "end": 25.477
+  },
+  {
+   "text": "is",
+   "start": 25.477,
+   "end": 25.776
+  },
+  {
+   "text": "always",
+   "start": 25.776,
+   "end": 26.243
+  },
+  {
+   "text": "missing.",
+   "start": 26.243,
+   "end": 26.579
+  },
+  {
+   "text": "Night",
+   "start": 27.252,
+   "end": 27.551
+  },
+  {
+   "text": "after",
+   "start": 27.551,
+   "end": 27.925
+  },
+  {
+   "text": "night,",
+   "start": 27.925,
+   "end": 28.206
+  },
+  {
+   "text": "he",
+   "start": 28.449,
+   "end": 28.561
+  },
+  {
+   "text": "guards",
+   "start": 28.561,
+   "end": 28.935
+  },
+  {
+   "text": "the",
+   "start": 28.935,
+   "end": 29.14
+  },
+  {
+   "text": "jar,",
+   "start": 29.14,
+   "end": 29.421
+  },
+  {
+   "text": "eyes",
+   "start": 29.869,
+   "end": 30.168
+  },
+  {
+   "text": "open,",
+   "start": 30.168,
+   "end": 30.542
+  },
+  {
+   "text": "mostly,",
+   "start": 30.953,
+   "end": 31.271
+  },
+  {
+   "text": "he",
+   "start": 31.869,
+   "end": 31.963
+  },
+  {
+   "text": "sleeps.",
+   "start": 31.963,
+   "end": 32.299
+  },
+  {
+   "text": "Then",
+   "start": 32.953,
+   "end": 33.196
+  },
+  {
+   "text": "Mabel",
+   "start": 33.196,
+   "end": 33.495
+  },
+  {
+   "text": "comes",
+   "start": 33.495,
+   "end": 33.776
+  },
+  {
+   "text": "to",
+   "start": 33.776,
+   "end": 33.981
+  },
+  {
+   "text": "collect.",
+   "start": 33.981,
+   "end": 34.224
+  },
+  {
+   "text": "Mabel",
+   "start": 34.916,
+   "end": 35.234
+  },
+  {
+   "text": "laughs",
+   "start": 35.234,
+   "end": 35.607
+  },
+  {
+   "text": "into",
+   "start": 35.607,
+   "end": 35.888
+  },
+  {
+   "text": "her",
+   "start": 35.888,
+   "end": 36.056
+  },
+  {
+   "text": "apron,",
+   "start": 36.056,
+   "end": 36.355
+  },
+  {
+   "text": "he",
+   "start": 36.879,
+   "end": 36.991
+  },
+  {
+   "text": "blocks",
+   "start": 36.991,
+   "end": 37.252
+  },
+  {
+   "text": "the",
+   "start": 37.252,
+   "end": 37.495
+  },
+  {
+   "text": "door,",
+   "start": 37.495,
+   "end": 37.757
+  },
+  {
+   "text": "mine.",
+   "start": 38.15,
+   "end": 38.467
+  },
+  {
+   "text": "So",
+   "start": 39.047,
+   "end": 39.29
+  },
+  {
+   "text": "she",
+   "start": 39.29,
+   "end": 39.439
+  },
+  {
+   "text": "hands",
+   "start": 39.439,
+   "end": 39.701
+  },
+  {
+   "text": "him",
+   "start": 39.701,
+   "end": 39.813
+  },
+  {
+   "text": "a",
+   "start": 39.813,
+   "end": 39.907
+  },
+  {
+   "text": "spoon,",
+   "start": 39.907,
+   "end": 40.168
+  },
+  {
+   "text": "just",
+   "start": 40.692,
+   "end": 40.86
+  },
+  {
+   "text": "one,",
+   "start": 40.86,
+   "end": 41.14
+  },
+  {
+   "text": "he",
+   "start": 41.72,
+   "end": 41.832
+  },
+  {
+   "text": "smiles.",
+   "start": 41.832,
+   "end": 42.131
+  },
+  {
+   "text": "The",
+   "start": 43.047,
+   "end": 43.178
+  },
+  {
+   "text": "bear",
+   "start": 43.178,
+   "end": 43.383
+  },
+  {
+   "text": "guards",
+   "start": 43.383,
+   "end": 43.757
+  },
+  {
+   "text": "the",
+   "start": 43.757,
+   "end": 43.944
+  },
+  {
+   "text": "honey",
+   "start": 43.944,
+   "end": 44.168
+  },
+  {
+   "text": "all",
+   "start": 44.168,
+   "end": 44.579
+  },
+  {
+   "text": "winter,",
+   "start": 44.579,
+   "end": 44.953
+  },
+  {
+   "text": "honest",
+   "start": 45.458,
+   "end": 45.813
+  },
+  {
+   "text": "guard,",
+   "start": 45.813,
+   "end": 46.224
+  },
+  {
+   "text": "sticky",
+   "start": 46.673,
+   "end": 46.879
+  },
+  {
+   "text": "fur.",
+   "start": 46.879,
+   "end": 47.215
+  },
+  {
+   "text": "Nobody",
+   "start": 47.664,
+   "end": 48.168
+  },
+  {
+   "text": "steals",
+   "start": 48.168,
+   "end": 48.467
+  },
+  {
+   "text": "from",
+   "start": 48.467,
+   "end": 48.766
+  },
+  {
+   "text": "Gus,",
+   "start": 48.766,
+   "end": 48.991
+  },
+  {
+   "text": "nobody.",
+   "start": 49.514,
+   "end": 49.944
+  },
+  {
+   "text": "Thistlebrook",
+   "start": 50.841,
+   "end": 51.327
+  },
+  {
+   "text": "gets",
+   "start": 51.327,
+   "end": 51.551
+  },
+  {
+   "text": "honey",
+   "start": 51.551,
+   "end": 51.794
+  },
+  {
+   "text": "again,",
+   "start": 51.794,
+   "end": 52.131
+  },
+  {
+   "text": "from",
+   "start": 52.467,
+   "end": 52.673
+  },
+  {
+   "text": "the",
+   "start": 52.673,
+   "end": 52.822
+  },
+  {
+   "text": "bear's",
+   "start": 52.822,
+   "end": 53.215
+  },
+  {
+   "text": "stash.",
+   "start": 53.215,
+   "end": 53.514
+  },
+  {
+   "text": "Now",
+   "start": 54.093,
+   "end": 54.336
+  },
+  {
+   "text": "the",
+   "start": 54.336,
+   "end": 54.523
+  },
+  {
+   "text": "sign",
+   "start": 54.523,
+   "end": 54.804
+  },
+  {
+   "text": "says,",
+   "start": 54.804,
+   "end": 55.121
+  },
+  {
+   "text": "shared,",
+   "start": 55.346,
+   "end": 55.776
+  },
+  {
+   "text": "Thistlebrook",
+   "start": 56.449,
+   "end": 56.935
+  },
+  {
+   "text": "is",
+   "start": 56.935,
+   "end": 57.065
+  },
+  {
+   "text": "sweeter",
+   "start": 57.065,
+   "end": 57.421
+  },
+  {
+   "text": "than",
+   "start": 57.421,
+   "end": 57.645
+  },
+  {
+   "text": "ever.",
+   "start": 57.645,
+   "end": 57.888
+  },
+  {
+   "text": "So",
+   "start": 58.505,
+   "end": 58.729
+  },
+  {
+   "text": "yes,",
+   "start": 58.729,
+   "end": 59.047
+  },
+  {
+   "text": "Mabel",
+   "start": 59.57,
+   "end": 59.832
+  },
+  {
+   "text": "fed",
+   "start": 59.832,
+   "end": 60.112
+  },
+  {
+   "text": "the",
+   "start": 60.112,
+   "end": 60.28
+  },
+  {
+   "text": "bear",
+   "start": 60.28,
+   "end": 60.486
+  },
+  {
+   "text": "her",
+   "start": 60.486,
+   "end": 60.71
+  },
+  {
+   "text": "honey,",
+   "start": 60.71,
+   "end": 60.953
+  },
+  {
+   "text": "then",
+   "start": 61.458,
+   "end": 61.664
+  },
+  {
+   "text": "she",
+   "start": 61.664,
+   "end": 61.832
+  },
+  {
+   "text": "sent",
+   "start": 61.832,
+   "end": 62.075
+  },
+  {
+   "text": "him",
+   "start": 62.075,
+   "end": 62.224
+  },
+  {
+   "text": "to",
+   "start": 62.224,
+   "end": 62.336
+  },
+  {
+   "text": "guard",
+   "start": 62.336,
+   "end": 62.561
+  },
+  {
+   "text": "it.",
+   "start": 62.561,
+   "end": 62.729
+  }
+ ]
+}

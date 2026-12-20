@@ -1,0 +1,17 @@
+{
+  "film": "The Bear Who Guarded the Honey",
+  "category": "b1 Strategie/List, Fiktion (erfunden, als Fiktion gekennzeichnet)",
+  "voice": {"provider": "ElevenLabs", "voice_id": "eGSd0uV8dNQnZuEEX9lu", "voice_name": "Adam - Dominant", "model": "eleven_v4", "note": "Sprachausgabe, auf 63 s gestreckt (Faktor 1,07)"},
+  "sfx": [
+    {"file": "foley-glass-touch.wav", "source": "sfx-kit (CC0)"},
+    {"file": "foley-wood-touch.wav", "source": "sfx-kit (CC0)"},
+    {"file": "foley-card-touch.wav", "source": "sfx-kit (CC0)"},
+    {"file": "swipe-fast-soft.wav", "source": "sfx-kit (CC0)"},
+    {"file": "sting-bold-short.wav", "source": "sfx-kit (CC0)"},
+    {"file": "sting-playful-short.wav", "source": "sfx-kit (CC0)"},
+    {"file": "money-coin-drop.wav", "source": "sfx-kit (CC0)"}
+  ],
+  "engine": "engine-ink (three.js r187, MIT), eigene Sets hut.js und hill.js, eigenes Tier-Billboard bear.js",
+  "music": "keine (Musik zuletzt, noch offen)",
+  "ai_horizon": "nicht verwendet"
+}

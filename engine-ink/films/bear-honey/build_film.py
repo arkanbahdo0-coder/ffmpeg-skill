@@ -1,18 +1,92 @@
-"""Erzeugt film.json für „The Bear Who Guarded the Honey“ (Fiktion, b1). Probe-Stufe: nur Shot s01 im Set „hut“.
-Wortzeiten sind geschätzt (kein Stimmen-Take bisher); vo/ folgt nach Freigabe der Stimme."""
+"""Erzeugt film.json für „The Bear Who Guarded the Honey“ (Fiktion, b1). Vollfassung: 30 Shots, Sets hut (innen) und hill (außen).
+Schnitte liegen auf den Wortanfängen (minus LEAD), Wortzeiten aus vo/vo_words.json (Stimme: ElevenLabs, eleven_v4, auf 63 s gestreckt)."""
 import json,os
 D_=os.path.dirname(os.path.abspath(__file__))
+WORDS=json.load(open(f'{D_}/vo/vo_words.json'))['words']
+json.dump({'words':WORDS},open(f'{D_}/vo/cap_words.json','w'),indent=1)
 CAST=json.load(open(f'{D_}/cast.json'))
-EMU=json.load(open(f'{D_}/../emu-war/film.json'))           # Look-Parameter von Emu War übernehmen (Ink, Grade, Toy)
-WORDS=[{'text':t,'start':s,'end':s+.35} for t,s in [('Mabel',0.1),('Ferrow',.6),('fed',1.1),('the',1.4),('bear',1.6),('her',1.9),('honey.',2.1)]]
-json.dump({'words':WORDS},open(f'{D_}/words.json','w'),indent=1)
-S=[dict(id='s01',set='hu',lighting='day-interior-window',size='medium',transitionIn='cut',t0=0.0,t1=3.0,
-  camera={'from':[0.0,1.45,4.6],'to':[0.0,1.45,4.3],'look':[-0.2,1.05,0.4],'fov':56,'ease':'ios'},
-  state={'door':0,'sign':True,'gusPose':'stand','gusEyes':'smug'},
-  actors=[{'id':'mabel','pos':[-0.9,0,0.9],'poses':[{'at':0,'pose':'hold'}],'faces':[{'eyes':'happy','mouth':'smile','brows':'raised'}]},
-          ],gusPose='stand',gusEyes='angry')]
-film=dict(slug='bear-honey',fps=30,width=1080,height=1920,duration=3.0,wordsFile='words.json',vo=None,cast=CAST,
-  smaa=True,dof=5,look='toy',crowdStyle='stick',ink=EMU['ink'],grade=dict(EMU['grade'],exposure=1.35,sat=1.35,charSat=1.3,contrast=1.1),captions={'y':1344,'emph':[]},
-  sets=[dict(id='hu',type='hut',origin=[0,0,0],opts={})],shots=S)
+EMU=json.load(open(f'{D_}/../emu-war/film.json'))
+LEAD=2/30
+def w(i):return WORDS[i]['start']
+END=round(WORDS[-1]['end']+.6,3)
+HX=500.0                      # Versatz des Außen-Sets hill (Weltkoordinaten)
+def P(p):return list(p)   # Kameras und Akteure sind lokal zum Set; der Engine-Code addiert den Set-Ursprung
+HUT,HILL='hu','hl'
+# Kameras (Hut lokal, Hill lokal -> P())
+def cam(fr,to,look,fov=46,ease='ios',**k):
+    c={'from':fr,'to':to,'look':look,'fov':fov,'ease':ease};c.update(k);return c
+W=cam([0,1.45,4.6],[0,1.45,4.3],[-.2,1.05,.4],fov=56)
+GUS_C=cam([.6,1.25,1.6],[.6,1.25,1.3],[.6,1.0,.1],fov=40)
+MAB_C=cam([-.9,1.25,2.0],[-.9,1.25,1.7],[-.9,1.1,.9],fov=40)
+SHELF=cam([.2,1.45,2.0],[.2,1.45,1.7],[.2,1.5,-2.0],fov=40)
+DOOR=cam([1.3,1.35,1.9],[1.1,1.35,1.6],[2.2,1.2,.6],fov=46)
+SIGN=cam([.3,1.9,1.4],[.3,2.0,1.1],[.3,2.2,-2.0],fov=38)
+HWIDE=cam([0,1.6,5.8],[0,1.6,5.5],[-.8,1.2,-3.0],fov=56)
+HGUS=cam([-1.6,1.2,1.4],[-1.6,1.2,1.1],[-1.6,1.0,-2.6],fov=42)
+def hw(p):return P(p)
+def A(id,pos,pose='stand',eyes='dot',mouth='line',brows='flat',**k):
+    d={'id':id,'pos':pos,'poses':[{'at':0,'pose':pose}],'faces':[{'eyes':eyes,'mouth':mouth,'brows':brows}]};d.update(k);return d
+def walk(id,frm,to,t,pose='walk',**k):
+    d={'id':id,'pos':frm,'walk':{'from':frm,'to':to,'t':t,'ease':'lin'},'poses':[{'at':0,'pose':pose}],'faces':[{'eyes':'wide','mouth':'o','brows':'raised'}]};d.update(k);return d
+MAB=[-.9,0,.9]
+S=[]
+def shot(wi,set_,camera,state,actors=None,light=None,**k):
+    S.append(dict(wi=wi,set=set_,camera=camera,state=state,actors=actors or [],light=light or ('day-interior-window' if set_==HUT else 'toy-day'),**k))
+G0={'gusPose':'stand','gusEyes':'smug'}
+# 1 HOOK (0–4,2): Mabel, Gus, Honig
+shot(0,HUT,W,dict(G0,door=0,sign=True),[A('mabel',MAB,'hold','happy','smile','raised')])
+shot(3,HUT,GUS_C,dict(G0,gusPose='hip'),[])
+shot(5,HUT,MAB_C,dict(G0,door=0),[A('mabel',MAB,'hold','happy','smile','raised')])
+# 2 SETUP (4,2–9,0): hill, Thistlebrook
+shot(14,HILL,cam(P([-1.2,1.6,5.4]),P([-1.2,1.6,5.1]),P([-1.0,1.2,-3.0]),fov=56),dict(gusPose='stand',gusEyes='smug'))
+shot(23,HILL,cam(P([-1.6,1.1,1.6]),P([-1.6,1.1,1.3]),P([-1.6,1.0,-2.6]),fov=42),dict(gusPose='hold',gusEyes='wide'))
+shot(27,HUT,DOOR,dict(G0,door=0),[A('mabel',[1.6,0,.3],'point','smile','smile','raised')])
+# 3 DEAL (10,6–14,0)
+shot(32,HUT,W,dict(G0,gusPose='stand',gusEyes='angry'),[A('mabel',MAB,'point','smile','smile','raised')])
+shot(43,HUT,GUS_C,dict(G0,gusPose='hip',gusEyes='smug'),[])
+# 4 VILLAGERS (18,1–21,1)
+shot(51,HUT,DOOR,dict(G0,door=1,gusEyes='angry'),[A('vil1',[2.2,0,1.0],'listen','dot','o','raised'),A('vil2',[2.2,0,.1],'listen','dot','o','raised')])
+shot(56,HUT,GUS_C,dict(G0,door=1,gusEyes='angry'),[])
+shot(58,HUT,W,dict(G0,door=1,gusEyes='angry'),[walk('vil1',[2.2,0,1.0],[4.6,0,1.0],[0,1.5]),walk('vil2',[2.2,0,.1],[4.6,0,.1],[0,1.5])])
+# 5 COUNT (22,5–27,3)
+shot(60,HUT,SHELF,dict(G0,door=0),[A('mabel',[-1.2,0,.4],'point','smile','line','raised')])
+shot(66,HUT,W,dict(G0,door=0),[A('mabel',MAB,'shock','wide','o','raised')])
+# 6 NIGHT (27,3–33,0)
+shot(70,HUT,W,dict(G0,gusPose='stand',gusEyes='dot'),[])
+shot(73,HUT,GUS_C,dict(G0,gusEyes='wide'),[])
+shot(79,HUT,GUS_C,dict(G0,gusEyes='smug'),[])
+shot(80,HUT,W,dict(G0,gusPose='hip',gusEyes='dot'),[])
+# 7 COLLECT (33,0–38,1)
+shot(82,HUT,W,dict(G0,door=0),[walk('mabel',[2.0,0,.4],MAB,[0,1.2],'walk')])
+shot(87,HUT,MAB_C,dict(G0,door=0),[A('mabel',MAB,'hold','happy','grin','raised')])
+shot(92,HUT,DOOR,dict(G0,door=0,gusX=1.8,gusZ=.3,gusEyes='angry'),[A('mabel',MAB,'stand','dot','line','flat')])
+# 8 SPOON (39,0–43,0)
+shot(97,HUT,MAB_C,dict(G0,door=0),[A('mabel',MAB,'hold','smile','smile','raised')])
+shot(105,HUT,GUS_C,dict(G0,gusEyes='smug',gusPose='hip'),[])
+# 9 WINTER (43,0–50,7)
+shot(107,HUT,W,dict(G0,gusPose='hip',gusEyes='smug'),[])
+shot(114,HUT,GUS_C,dict(G0,gusPose='stand',gusEyes='angry'),[])
+shot(118,HUT,GUS_C,dict(G0,gusPose='stand',gusEyes='angry'),[])
+# 10 SHARED (50,8–57,6)
+shot(123,HILL,cam(P([.4,1.6,5.2]),P([.4,1.6,4.9]),P([-.8,1.2,-2.6]),fov=56),dict(gusPose='stand',gusEyes='smug'),
+     [A('vil1',P([-.4,0,-1.1]),'hold','smile','smile','raised'),A('vil2',P([.6,0,-1.2]),'hold','smile','smile','raised')])
+shot(131,HUT,SIGN,dict(G0,sign=False),[])
+shot(136,HILL,cam(P([-.8,1.6,5.8]),P([-.8,1.6,5.5]),P([-.8,1.2,-3.0]),fov=56),dict(gusPose='stand',gusEyes='smug'),[])
+# 11 LOOP (58,5–63)
+shot(141,HUT,W,dict(G0,sign=True),[A('mabel',MAB,'hold','happy','smile','raised')])
+shot(149,HUT,W,dict(G0,sign=True),[A('mabel',MAB,'hold','happy','smile','raised')])
+# Shot-Grenzen aus Wortzeiten
+for s in S:s['t0']=round(max(0.0,w(s['wi'])-LEAD),3)
+for k,s in enumerate(S):
+    s['t1']=round(S[k+1]['t0'],3) if k+1<len(S) else END+.5
+    s['id']=f's{k+1:02d}'
+    del s['wi']
+# Hill-Akteure bekommen Welt-Koordinaten (Versatz HX), die Hill-Kamera ist schon in P()
+film=dict(slug='bear-honey',fps=30,width=1080,height=1920,duration=S[-1]['t1'],wordsFile='vo/cap_words.json',vo='vo/vo.flac',
+  cast=CAST,smaa=True,dof=5,look='toy',crowdStyle='stick',ink=EMU['ink'],grade=dict(EMU['grade'],exposure=1.35,sat=1.35,charSat=1.3,contrast=1.1),
+  captions={'y':1344,'emph':[]},
+  sets=[dict(id=HUT,type='hut',origin=[0,0,0],opts={}),dict(id=HILL,type='hill',origin=[HX,0,0],opts={})],
+  shots=[dict(id=s['id'],set=s['set'],lighting=s['light'],size='medium',transitionIn='cut',t0=s['t0'],t1=s['t1'],camera=s['camera'],state=s['state'],actors=s['actors']) for s in S])
 json.dump(film,open(f'{D_}/film.json','w'),indent=1)
-print('ok: 1 shot, 3.0 s, words stub')
+L=[s['t1']-s['t0'] for s in film['shots']]
+print('shots',len(S),'dauer %.2f'%film['duration'],'Schnitte/min %.1f'%((len(S)-1)/film['duration']*60),'Median %.2f s'%sorted(L)[len(L)//2])

@@ -3,9 +3,9 @@
  "fps": 30,
  "width": 1080,
  "height": 1920,
- "duration": 3.0,
- "wordsFile": "words.json",
- "vo": null,
+ "duration": 63.829,
+ "wordsFile": "vo/cap_words.json",
+ "vo": "vo/vo.flac",
  "cast": {
   "mabel": {
    "name": "Mabel Ferrow (village woman, apron, bun; prop: honey jar)",
@@ -34,6 +34,33 @@
    },
    "extras": {
     "ears": "#3a2616"
+   }
+  },
+  "vil1": {
+   "name": "Villager (blue shirt, brown cap)",
+   "color": "#3f7fd6",
+   "outfit": "shirt",
+   "hair": {
+    "style": "side",
+    "color": "#5a3a22"
+   },
+   "hat": {
+    "type": "cap",
+    "color": "#7a4a2a"
+   }
+  },
+  "vil2": {
+   "name": "Villager (green coat, round hat)",
+   "color": "#4caf6a",
+   "outfit": "coat",
+   "hair": {
+    "style": "buzz",
+    "color": "#2a2a2a"
+   },
+   "hat": {
+    "type": "police",
+    "color": "#2f5f3a",
+    "band": "#b8962e"
    }
   }
  },
@@ -65,6 +92,16 @@
     0
    ],
    "opts": {}
+  },
+  {
+   "id": "hl",
+   "type": "hill",
+   "origin": [
+    500.0,
+    0,
+    0
+   ],
+   "opts": {}
   }
  ],
  "shots": [
@@ -75,15 +112,15 @@
    "size": "medium",
    "transitionIn": "cut",
    "t0": 0.0,
-   "t1": 3.0,
+   "t1": 0.924,
    "camera": {
     "from": [
-     0.0,
+     0,
      1.45,
      4.6
     ],
     "to": [
-     0.0,
+     0,
      1.45,
      4.3
     ],
@@ -96,10 +133,10 @@
     "ease": "ios"
    },
    "state": {
-    "door": 0,
-    "sign": true,
     "gusPose": "stand",
-    "gusEyes": "smug"
+    "gusEyes": "smug",
+    "door": 0,
+    "sign": true
    },
    "actors": [
     {
@@ -123,9 +160,1402 @@
       }
      ]
     }
-   ],
-   "gusPose": "stand",
-   "gusEyes": "angry"
+   ]
+  },
+  {
+   "id": "s02",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 0.924,
+   "t1": 1.335,
+   "camera": {
+    "from": [
+     0.6,
+     1.25,
+     1.6
+    ],
+    "to": [
+     0.6,
+     1.25,
+     1.3
+    ],
+    "look": [
+     0.6,
+     1.0,
+     0.1
+    ],
+    "fov": 40,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "hip",
+    "gusEyes": "smug"
+   },
+   "actors": []
+  },
+  {
+   "id": "s03",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 1.335,
+   "t1": 4.157,
+   "camera": {
+    "from": [
+     -0.9,
+     1.25,
+     2.0
+    ],
+    "to": [
+     -0.9,
+     1.25,
+     1.7
+    ],
+    "look": [
+     -0.9,
+     1.1,
+     0.9
+    ],
+    "fov": 40,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "smug",
+    "door": 0
+   },
+   "actors": [
+    {
+     "id": "mabel",
+     "pos": [
+      -0.9,
+      0,
+      0.9
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hold"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "set": "hl",
+   "lighting": "toy-day",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 4.157,
+   "t1": 7.223,
+   "camera": {
+    "from": [
+     -1.2,
+     1.6,
+     5.4
+    ],
+    "to": [
+     -1.2,
+     1.6,
+     5.1
+    ],
+    "look": [
+     -1.0,
+     1.2,
+     -3.0
+    ],
+    "fov": 56,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "smug"
+   },
+   "actors": []
+  },
+  {
+   "id": "s05",
+   "set": "hl",
+   "lighting": "toy-day",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 7.223,
+   "t1": 8.961,
+   "camera": {
+    "from": [
+     -1.6,
+     1.1,
+     1.6
+    ],
+    "to": [
+     -1.6,
+     1.1,
+     1.3
+    ],
+    "look": [
+     -1.6,
+     1.0,
+     -2.6
+    ],
+    "fov": 42,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "hold",
+    "gusEyes": "wide"
+   },
+   "actors": []
+  },
+  {
+   "id": "s06",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 8.961,
+   "t1": 10.569,
+   "camera": {
+    "from": [
+     1.3,
+     1.35,
+     1.9
+    ],
+    "to": [
+     1.1,
+     1.35,
+     1.6
+    ],
+    "look": [
+     2.2,
+     1.2,
+     0.6
+    ],
+    "fov": 46,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "smug",
+    "door": 0
+   },
+   "actors": [
+    {
+     "id": "mabel",
+     "pos": [
+      1.6,
+      0,
+      0.3
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "point"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "smile",
+       "mouth": "smile",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 10.569,
+   "t1": 14.4,
+   "camera": {
+    "from": [
+     0,
+     1.45,
+     4.6
+    ],
+    "to": [
+     0,
+     1.45,
+     4.3
+    ],
+    "look": [
+     -0.2,
+     1.05,
+     0.4
+    ],
+    "fov": 56,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "angry"
+   },
+   "actors": [
+    {
+     "id": "mabel",
+     "pos": [
+      -0.9,
+      0,
+      0.9
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "point"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "smile",
+       "mouth": "smile",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 14.4,
+   "t1": 18.064,
+   "camera": {
+    "from": [
+     0.6,
+     1.25,
+     1.6
+    ],
+    "to": [
+     0.6,
+     1.25,
+     1.3
+    ],
+    "look": [
+     0.6,
+     1.0,
+     0.1
+    ],
+    "fov": 40,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "hip",
+    "gusEyes": "smug"
+   },
+   "actors": []
+  },
+  {
+   "id": "s09",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 18.064,
+   "t1": 19.914,
+   "camera": {
+    "from": [
+     1.3,
+     1.35,
+     1.9
+    ],
+    "to": [
+     1.1,
+     1.35,
+     1.6
+    ],
+    "look": [
+     2.2,
+     1.2,
+     0.6
+    ],
+    "fov": 46,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "angry",
+    "door": 1
+   },
+   "actors": [
+    {
+     "id": "vil1",
+     "pos": [
+      2.2,
+      0,
+      1.0
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "listen"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "dot",
+       "mouth": "o",
+       "brows": "raised"
+      }
+     ]
+    },
+    {
+     "id": "vil2",
+     "pos": [
+      2.2,
+      0,
+      0.1
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "listen"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "dot",
+       "mouth": "o",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 19.914,
+   "t1": 21.054,
+   "camera": {
+    "from": [
+     0.6,
+     1.25,
+     1.6
+    ],
+    "to": [
+     0.6,
+     1.25,
+     1.3
+    ],
+    "look": [
+     0.6,
+     1.0,
+     0.1
+    ],
+    "fov": 40,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "angry",
+    "door": 1
+   },
+   "actors": []
+  },
+  {
+   "id": "s11",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 21.054,
+   "t1": 22.475,
+   "camera": {
+    "from": [
+     0,
+     1.45,
+     4.6
+    ],
+    "to": [
+     0,
+     1.45,
+     4.3
+    ],
+    "look": [
+     -0.2,
+     1.05,
+     0.4
+    ],
+    "fov": 56,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "angry",
+    "door": 1
+   },
+   "actors": [
+    {
+     "id": "vil1",
+     "pos": [
+      2.2,
+      0,
+      1.0
+     ],
+     "walk": {
+      "from": [
+       2.2,
+       0,
+       1.0
+      ],
+      "to": [
+       4.6,
+       0,
+       1.0
+      ],
+      "t": [
+       0,
+       1.5
+      ],
+      "ease": "lin"
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "wide",
+       "mouth": "o",
+       "brows": "raised"
+      }
+     ]
+    },
+    {
+     "id": "vil2",
+     "pos": [
+      2.2,
+      0,
+      0.1
+     ],
+     "walk": {
+      "from": [
+       2.2,
+       0,
+       0.1
+      ],
+      "to": [
+       4.6,
+       0,
+       0.1
+      ],
+      "t": [
+       0,
+       1.5
+      ],
+      "ease": "lin"
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "wide",
+       "mouth": "o",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 22.475,
+   "t1": 25.092,
+   "camera": {
+    "from": [
+     0.2,
+     1.45,
+     2.0
+    ],
+    "to": [
+     0.2,
+     1.45,
+     1.7
+    ],
+    "look": [
+     0.2,
+     1.5,
+     -2.0
+    ],
+    "fov": 40,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "smug",
+    "door": 0
+   },
+   "actors": [
+    {
+     "id": "mabel",
+     "pos": [
+      -1.2,
+      0,
+      0.4
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "point"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "smile",
+       "mouth": "line",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 25.092,
+   "t1": 27.185,
+   "camera": {
+    "from": [
+     0,
+     1.45,
+     4.6
+    ],
+    "to": [
+     0,
+     1.45,
+     4.3
+    ],
+    "look": [
+     -0.2,
+     1.05,
+     0.4
+    ],
+    "fov": 56,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "smug",
+    "door": 0
+   },
+   "actors": [
+    {
+     "id": "mabel",
+     "pos": [
+      -0.9,
+      0,
+      0.9
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "shock"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "wide",
+       "mouth": "o",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 27.185,
+   "t1": 28.382,
+   "camera": {
+    "from": [
+     0,
+     1.45,
+     4.6
+    ],
+    "to": [
+     0,
+     1.45,
+     4.3
+    ],
+    "look": [
+     -0.2,
+     1.05,
+     0.4
+    ],
+    "fov": 56,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "dot"
+   },
+   "actors": []
+  },
+  {
+   "id": "s15",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 28.382,
+   "t1": 30.886,
+   "camera": {
+    "from": [
+     0.6,
+     1.25,
+     1.6
+    ],
+    "to": [
+     0.6,
+     1.25,
+     1.3
+    ],
+    "look": [
+     0.6,
+     1.0,
+     0.1
+    ],
+    "fov": 40,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "wide"
+   },
+   "actors": []
+  },
+  {
+   "id": "s16",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 30.886,
+   "t1": 31.802,
+   "camera": {
+    "from": [
+     0.6,
+     1.25,
+     1.6
+    ],
+    "to": [
+     0.6,
+     1.25,
+     1.3
+    ],
+    "look": [
+     0.6,
+     1.0,
+     0.1
+    ],
+    "fov": 40,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "smug"
+   },
+   "actors": []
+  },
+  {
+   "id": "s17",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 31.802,
+   "t1": 32.886,
+   "camera": {
+    "from": [
+     0,
+     1.45,
+     4.6
+    ],
+    "to": [
+     0,
+     1.45,
+     4.3
+    ],
+    "look": [
+     -0.2,
+     1.05,
+     0.4
+    ],
+    "fov": 56,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "hip",
+    "gusEyes": "dot"
+   },
+   "actors": []
+  },
+  {
+   "id": "s18",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 32.886,
+   "t1": 34.849,
+   "camera": {
+    "from": [
+     0,
+     1.45,
+     4.6
+    ],
+    "to": [
+     0,
+     1.45,
+     4.3
+    ],
+    "look": [
+     -0.2,
+     1.05,
+     0.4
+    ],
+    "fov": 56,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "smug",
+    "door": 0
+   },
+   "actors": [
+    {
+     "id": "mabel",
+     "pos": [
+      2.0,
+      0,
+      0.4
+     ],
+     "walk": {
+      "from": [
+       2.0,
+       0,
+       0.4
+      ],
+      "to": [
+       -0.9,
+       0,
+       0.9
+      ],
+      "t": [
+       0,
+       1.2
+      ],
+      "ease": "lin"
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "wide",
+       "mouth": "o",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 34.849,
+   "t1": 36.812,
+   "camera": {
+    "from": [
+     -0.9,
+     1.25,
+     2.0
+    ],
+    "to": [
+     -0.9,
+     1.25,
+     1.7
+    ],
+    "look": [
+     -0.9,
+     1.1,
+     0.9
+    ],
+    "fov": 40,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "smug",
+    "door": 0
+   },
+   "actors": [
+    {
+     "id": "mabel",
+     "pos": [
+      -0.9,
+      0,
+      0.9
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hold"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "happy",
+       "mouth": "grin",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 36.812,
+   "t1": 38.98,
+   "camera": {
+    "from": [
+     1.3,
+     1.35,
+     1.9
+    ],
+    "to": [
+     1.1,
+     1.35,
+     1.6
+    ],
+    "look": [
+     2.2,
+     1.2,
+     0.6
+    ],
+    "fov": 46,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "angry",
+    "door": 0,
+    "gusX": 1.8,
+    "gusZ": 0.3
+   },
+   "actors": [
+    {
+     "id": "mabel",
+     "pos": [
+      -0.9,
+      0,
+      0.9
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "dot",
+       "mouth": "line",
+       "brows": "flat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 38.98,
+   "t1": 41.653,
+   "camera": {
+    "from": [
+     -0.9,
+     1.25,
+     2.0
+    ],
+    "to": [
+     -0.9,
+     1.25,
+     1.7
+    ],
+    "look": [
+     -0.9,
+     1.1,
+     0.9
+    ],
+    "fov": 40,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "smug",
+    "door": 0
+   },
+   "actors": [
+    {
+     "id": "mabel",
+     "pos": [
+      -0.9,
+      0,
+      0.9
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hold"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "smile",
+       "mouth": "smile",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 41.653,
+   "t1": 42.98,
+   "camera": {
+    "from": [
+     0.6,
+     1.25,
+     1.6
+    ],
+    "to": [
+     0.6,
+     1.25,
+     1.3
+    ],
+    "look": [
+     0.6,
+     1.0,
+     0.1
+    ],
+    "fov": 40,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "hip",
+    "gusEyes": "smug"
+   },
+   "actors": []
+  },
+  {
+   "id": "s23",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 42.98,
+   "t1": 45.391,
+   "camera": {
+    "from": [
+     0,
+     1.45,
+     4.6
+    ],
+    "to": [
+     0,
+     1.45,
+     4.3
+    ],
+    "look": [
+     -0.2,
+     1.05,
+     0.4
+    ],
+    "fov": 56,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "hip",
+    "gusEyes": "smug"
+   },
+   "actors": []
+  },
+  {
+   "id": "s24",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 45.391,
+   "t1": 47.597,
+   "camera": {
+    "from": [
+     0.6,
+     1.25,
+     1.6
+    ],
+    "to": [
+     0.6,
+     1.25,
+     1.3
+    ],
+    "look": [
+     0.6,
+     1.0,
+     0.1
+    ],
+    "fov": 40,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "angry"
+   },
+   "actors": []
+  },
+  {
+   "id": "s25",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 47.597,
+   "t1": 50.774,
+   "camera": {
+    "from": [
+     0.6,
+     1.25,
+     1.6
+    ],
+    "to": [
+     0.6,
+     1.25,
+     1.3
+    ],
+    "look": [
+     0.6,
+     1.0,
+     0.1
+    ],
+    "fov": 40,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "angry"
+   },
+   "actors": []
+  },
+  {
+   "id": "s26",
+   "set": "hl",
+   "lighting": "toy-day",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 50.774,
+   "t1": 54.026,
+   "camera": {
+    "from": [
+     0.4,
+     1.6,
+     5.2
+    ],
+    "to": [
+     0.4,
+     1.6,
+     4.9
+    ],
+    "look": [
+     -0.8,
+     1.2,
+     -2.6
+    ],
+    "fov": 56,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "smug"
+   },
+   "actors": [
+    {
+     "id": "vil1",
+     "pos": [
+      -0.4,
+      0,
+      -1.1
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hold"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "smile",
+       "mouth": "smile",
+       "brows": "raised"
+      }
+     ]
+    },
+    {
+     "id": "vil2",
+     "pos": [
+      0.6,
+      0,
+      -1.2
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hold"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "smile",
+       "mouth": "smile",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 54.026,
+   "t1": 56.382,
+   "camera": {
+    "from": [
+     0.3,
+     1.9,
+     1.4
+    ],
+    "to": [
+     0.3,
+     2.0,
+     1.1
+    ],
+    "look": [
+     0.3,
+     2.2,
+     -2.0
+    ],
+    "fov": 38,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "smug",
+    "sign": false
+   },
+   "actors": []
+  },
+  {
+   "id": "s28",
+   "set": "hl",
+   "lighting": "toy-day",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 56.382,
+   "t1": 58.438,
+   "camera": {
+    "from": [
+     -0.8,
+     1.6,
+     5.8
+    ],
+    "to": [
+     -0.8,
+     1.6,
+     5.5
+    ],
+    "look": [
+     -0.8,
+     1.2,
+     -3.0
+    ],
+    "fov": 56,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "smug"
+   },
+   "actors": []
+  },
+  {
+   "id": "s29",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 58.438,
+   "t1": 61.391,
+   "camera": {
+    "from": [
+     0,
+     1.45,
+     4.6
+    ],
+    "to": [
+     0,
+     1.45,
+     4.3
+    ],
+    "look": [
+     -0.2,
+     1.05,
+     0.4
+    ],
+    "fov": 56,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "smug",
+    "sign": true
+   },
+   "actors": [
+    {
+     "id": "mabel",
+     "pos": [
+      -0.9,
+      0,
+      0.9
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hold"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s30",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 61.391,
+   "t1": 63.829,
+   "camera": {
+    "from": [
+     0,
+     1.45,
+     4.6
+    ],
+    "to": [
+     0,
+     1.45,
+     4.3
+    ],
+    "look": [
+     -0.2,
+     1.05,
+     0.4
+    ],
+    "fov": 56,
+    "ease": "ios"
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "smug",
+    "sign": true
+   },
+   "actors": [
+    {
+     "id": "mabel",
+     "pos": [
+      -0.9,
+      0,
+      0.9
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hold"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
