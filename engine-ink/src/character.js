@@ -4,8 +4,9 @@
 import * as THREE from 'three';
 import {eagleTextures} from './eagle.js';
 import {drawBlob} from './blob.js';
+import {drawHuman,setHumanInk} from './human.js';
 let INK='#231a17';const HEAD='#fbfbf9', SHADE='#d8d9e2';
-export function setInk(c){if(c)INK=c}   // Film-Option FILM.ink (Bike Lanes: helleres Braun gegen Schwarzanteil)
+export function setInk(c){if(c){INK=c;setHumanInk(c)}}   // Film-Option FILM.ink (Bike Lanes: helleres Braun gegen Schwarzanteil)
 export const CW=1280, CH=1920, PPM=820;
 const FX=CW/2, FY=1860;
 const H=380;
@@ -30,7 +31,17 @@ export const POSES={
   swingUp:{armL:A.down,armR:m(A.swingUp)},swingDn:{armL:A.down,armR:m(A.swingDn)},
   thumb:{armL:A.down,armR:m(A.thumb)},think:{armL:A.chest,armR:m(A.chin)},talk:{armL:A.down,armR:m(A.out)},
   holdUp:{armL:A.down,armR:m(A.hold)},phone:{armL:A.down,armR:m(A.ear)},hang:{armL:A.up,armR:m(A.up)},
-  sweep:{armL:A.chest,armR:m(A.out)},sit:{armL:A.fwd,armR:m(A.fwd)},walk:{armL:A.down,armR:m(A.down)}};
+  sweep:{armL:A.chest,armR:m(A.out)},sit:{armL:A.fwd,armR:m(A.fwd)},walk:{armL:A.down,armR:m(A.down)},
+  // Mensch-Figur (Design-Sheet 20.12.2026); hand*: fist|palm|point|thumb|peace, backR: rechter Arm hinter dem Kopf
+  crossArms:{armL:[[0,0],[-34,120],[168,96]],armR:m([[0,0],[-34,104],[150,80]])},
+  shrugPalms:{armL:[[0,0],[-36,126],[-170,84]],armR:m([[0,0],[-36,126],[-170,84]]),handL:'palm',handR:'palm'},
+  thinkChin:{armL:[[0,0],[-30,124],[120,120]],armR:m([[0,0],[-20,150],[95,-90]]),handR:'fist'},
+  thumbsUp:{armL:A.down,armR:m([[0,0],[-30,150],[-96,10]]),handR:'thumb'},
+  scratch:{armL:A.down,armR:m([[0,0],[-150,-60],[-30,-300]]),backR:true},
+  peace:{armL:A.down,armR:m([[0,0],[-70,110],[-120,-70]]),handR:'peace'},
+  present:{armL:A.down,armR:m([[0,0],[-50,130],[-200,70]]),handR:'palm'},
+  pointYou:{armL:A.hip,armR:m([[0,0],[-60,120],[-120,70]]),handR:'point'},
+  pointUp:{armL:A.down,armR:m([[0,0],[-90,60],[-120,-170]]),handR:'point'}};
 
 // Figuren aus dem Zielbild des Nutzers (tools/make_target_sprites.py): Körper+Büschel+Schal als Bild, Gesicht/Arme/Beine zeichnet die Engine
 export const SPR={meta:null,img:{},filter:'saturate(.8) brightness(1.06)'};
@@ -52,6 +63,7 @@ export function drawChar(x,s){
     const off=boilCanvas();const o=off.getContext('2d');o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,CW,CH);o.setTransform(x.getTransform());
     drawBlob(o,s,c,{FX,FY,POSES,drawProp,dot,bez,drawMouth,SPR});x.restore();
     const k=Math.floor(((s.t||0)*30)/3)%3;x.save();x.setTransform(1,0,0,1,0,0);x.filter='url(#inkboil'+k+')';x.drawImage(off,0,0);x.filter='none';x.restore();return}
+  if(c.body==='human'){drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth});x.restore();return}
   if(c.body==='blob'){drawBlob(x,s,c,{FX,FY,POSES,drawProp,dot,bez,drawMouth,SPR,SPRF:SPR.filter});x.restore();return}
   const bodyH=(c.bodyH||1.05)*H, bodyW=(c.bodyW||.95)*H;
   const L=s.light||0.6;
