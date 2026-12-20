@@ -104,7 +104,7 @@ export function drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth}){
 // hochstehende Zunge, graue Schaftöffnung (Socke läuft hinein), Bogennaht Zunge→Sohle, Ferse mit Kerbe.
 // (ax,ay) = Hosensaum; darunter Hautstreifen + Socke. Lokal: Sohle y=0, Ferse x≈-78, Spitze x≈+132; Welt-x = ox + d*lx.
 // side: Seitenansicht (Halbprofil beim Laufen, länger); lift: Fuß über dem Boden (px) → Schuh kippt über den Ballen, Profil sichtbar.
-function drawShoe(x,ax,ay,d,shoes,socks,skin,side=false,lift=0){const sole=ay+188, ox=ax+d*40, K=1.16, SX=side?1.22:1;
+function drawShoe(x,ax,ay,d,shoes,socks,skin,side=false,lift=0){const sole=ay+188, ox=ax+d*34, K=1.0, SX=side?1.22:1;
   const GR='#8d91a8';const tilt=Math.min(1,Math.max(0,lift/80))*.5;
   // Knöchel (Haut) + Socke mit Bündchen
   x.fillStyle=skin;x.strokeStyle=INK;x.lineWidth=OL;x.beginPath();x.roundRect(ax-27,ay-30,54,56,4);x.fill();x.stroke();
