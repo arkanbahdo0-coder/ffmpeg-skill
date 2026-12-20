@@ -1,0 +1,6 @@
+{
+ "mabel": {"name": "Mabel Ferrow (village woman, apron, bun; prop: honey jar)", "color": "#c25a7a", "outfit": "coat",
+   "hair": {"style": "side", "color": "#6a4a2a"}, "hat": null, "extras": {"apron": "#f4efe6"}},
+ "gus": {"name": "Gus the bear (fiction; brown fur coat, round ears, sitting or standing guard; prop: honey jar, spoon)", "color": "#6b4a2e", "outfit": "coat",
+   "hair": {"style": "buzz", "color": "#3a2616"}, "hat": {"type": "cap", "color": "#3a2616"}, "extras": {"ears": "#3a2616"}}
+}

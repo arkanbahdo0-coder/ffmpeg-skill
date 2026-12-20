@@ -1,0 +1,39 @@
+{
+ "words": [
+  {
+   "text": "Mabel",
+   "start": 0.1,
+   "end": 0.44999999999999996
+  },
+  {
+   "text": "Ferrow",
+   "start": 0.6,
+   "end": 0.95
+  },
+  {
+   "text": "fed",
+   "start": 1.1,
+   "end": 1.4500000000000002
+  },
+  {
+   "text": "the",
+   "start": 1.4,
+   "end": 1.75
+  },
+  {
+   "text": "bear",
+   "start": 1.6,
+   "end": 1.9500000000000002
+  },
+  {
+   "text": "her",
+   "start": 1.9,
+   "end": 2.25
+  },
+  {
+   "text": "honey.",
+   "start": 2.1,
+   "end": 2.45
+  }
+ ]
+}

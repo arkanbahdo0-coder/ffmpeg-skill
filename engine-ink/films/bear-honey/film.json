@@ -1,0 +1,147 @@
+{
+ "slug": "bear-honey",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration": 3.0,
+ "wordsFile": "words.json",
+ "vo": null,
+ "cast": {
+  "mabel": {
+   "name": "Mabel Ferrow (village woman, apron, bun; prop: honey jar)",
+   "color": "#c25a7a",
+   "outfit": "coat",
+   "hair": {
+    "style": "side",
+    "color": "#6a4a2a"
+   },
+   "hat": null,
+   "extras": {
+    "apron": "#f4efe6"
+   }
+  },
+  "gus": {
+   "name": "Gus the bear (fiction; brown fur coat, round ears, sitting or standing guard; prop: honey jar, spoon)",
+   "color": "#6b4a2e",
+   "outfit": "coat",
+   "hair": {
+    "style": "buzz",
+    "color": "#3a2616"
+   },
+   "hat": {
+    "type": "cap",
+    "color": "#3a2616"
+   },
+   "extras": {
+    "ears": "#3a2616"
+   }
+  }
+ },
+ "smaa": true,
+ "look": "toy",
+ "crowdStyle": "stick",
+ "ink": "#4e3a32",
+ "grade": {
+  "exposure": 1.0,
+  "sat": 1.0,
+  "charSat": 1.0,
+  "contrast": 1.0,
+  "scurve": 0,
+  "ink": 0,
+  "gamma": 1.06
+ },
+ "captions": {
+  "y": 1344,
+  "emph": []
+ },
+ "sets": [
+  {
+   "id": "hu",
+   "type": "hut",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "opts": {}
+  }
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 0.0,
+   "t1": 3.0,
+   "camera": {
+    "from": [
+     0.0,
+     1.3,
+     2.6
+    ],
+    "to": [
+     0.0,
+     1.3,
+     2.35
+    ],
+    "look": [
+     0.5,
+     1.0,
+     0.2
+    ],
+    "fov": 46,
+    "ease": "ios"
+   },
+   "state": {
+    "door": 0,
+    "sign": true
+   },
+   "actors": [
+    {
+     "id": "mabel",
+     "pos": [
+      -0.6,
+      0,
+      1.0
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hold"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "raised"
+      }
+     ]
+    },
+    {
+     "id": "gus",
+     "pos": [
+      0.7,
+      0,
+      0.2
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hip"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "smug",
+       "mouth": "grin",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
