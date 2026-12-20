@@ -3,7 +3,7 @@
 Kategorie d (Life-Hack, nur belegte Fakten). Format: **Erklärung** (Regel 26: 10–18 Schnitte/min, Shot-Median ≥ 2,8 s), Ziel ca. 13 Shots.
 Dave ist eine erfundene Beispielfigur; die Fakten stammen aus den Quellen unten. Hinweis in der Beschreibung: „Dave is an illustrative character. The research is real.“
 Rund 150 Wörter. Bei ~3,1 Wörtern/s sind es etwa 48–50 s. Die Zeiten sind geschätzt; die echten Zeiten kommen aus den Wortzeiten der Stimme.
-Stand: Entwurf 1, Freigabe ausstehend.
+Stand: Skript freigegeben (20.12.2026), Probe-Frame Shot 1 freigegeben, Stimme Take 1 wartet auf Freigabe.
 
 ## Struktur
 - **Hook (0–4,5 s):** Name (Dave), seltsame Handlung (Kaffee, dann sofort schlafen), Folge (hellwach). Offene Frage: Warum macht Kaffee vor dem Schlaf wacher?
@@ -58,3 +58,10 @@ Stand: Entwurf 1, Freigabe ausstehend.
 - The Highway Code (UK), Rule 91. https://www.gov.uk/guidance/the-highway-code/rules-for-drivers-and-motorcyclists-89-to-102
 
 Gelesen: Abstracts 1–3 vollständig (Europe PMC), Volltext 4 (PMC), Regel 91 auf gov.uk. Die Volltexte von 1–3 sind nicht frei verfügbar.
+
+## Stimme (Take 1)
+- ElevenLabs eleven_v4, Stimme eGSd0uV8dNQnZuEEX9lu, ein Take (866 Credits), Rohlänge 61,0 s (`vo/take1.mp3`, `vo/raw.flac`). Regie-Tags im Text: [flatly] vor „Nothing.“, [groggy] vor „Groggy.“
+- Wortzeiten: faster-whisper small int8 (`vo/words_raw.json`); Zahlen und Satzzeichen aus dem Skript übernommen (`vo/words_fixed.json`, 146 Wörter, alle vorhanden).
+- `tools/tighten_short.py vo/raw.flac vo/words_fixed.json vo/vo 1.05 12,29,38,43,71` → 50,6 s, 2,89 Wörter/s (`vo/vo.flac`, `vo/vo_words.json`). Kunstpausen nach „up...“, „break.“, „worse.“, „Better...“, „alone?“.
+- Gegenprobe: zweiter Whisper-Lauf auf vo.flac, 140/146 Wörter zugeordnet, mittlere Abweichung 0,025 s. Spitze −1,0 dBFS, RMS −18 dB (Pegel kommt im Mix).
+- Gemini-Hörprobe: nicht gelaufen (Dienst 503 überlastet).
