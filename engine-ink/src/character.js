@@ -36,6 +36,7 @@ export const POSES={
   crossArms:{armL:[[0,0],[-34,120],[168,96]],armR:m([[0,0],[-34,104],[150,80]])},
   shrugPalms:{armL:[[0,0],[-36,126],[-170,84]],armR:m([[0,0],[-36,126],[-170,84]]),handL:'palm',handR:'palm'},
   thinkChin:{armL:[[0,0],[-30,124],[120,120]],armR:m([[0,0],[-20,150],[95,-90]]),handR:'fist'},
+  drink:{armL:[[0,0],[-60,120],[-22,225]],armR:[[0,0],[150,60],[-20,-50]]},
   thumbsUp:{armL:A.down,armR:m([[0,0],[-30,150],[-96,10]]),handR:'thumb'},
   scratch:{armL:A.down,armR:m([[0,0],[-150,-60],[-30,-300]]),backR:true},
   peace:{armL:A.down,armR:m([[0,0],[-70,110],[-120,-70]]),handR:'peace'},
@@ -281,7 +282,7 @@ export function drawProp(x,p,hl,hr,rot,s){x.save();x.strokeStyle=INK;x.lineWidth
   else if(p==='suitcase'){x.translate(hr[0],hr[1]);x.rotate(rot);x.lineWidth=9;x.strokeStyle=INK;x.beginPath();x.arc(0,24,30,Math.PI,0);x.stroke();
     x.fillStyle='#8a5a34';x.beginPath();x.roundRect(-120,24,240,170,18);x.fill();x.stroke();x.fillStyle='#6a4224';x.fillRect(-120,90,240,16);x.strokeRect(-120,90,240,16);
     x.fillStyle='#e6c04a';for(const sx of [-80,80]){x.beginPath();x.roundRect(sx-14,30,28,24,5);x.fill();x.stroke()}}
-  else if(p==='cup'){x.translate(hr[0],hr[1]);x.rotate(rot);x.lineWidth=8;x.strokeStyle=INK;x.fillStyle='#f6f1e7';x.beginPath();x.ellipse(0,26,70,14,0,0,7);x.fill();x.stroke();
+  else if(p==='cup'||p==='mug'){x.translate(hr[0],hr[1]);x.rotate(rot);if(p==='mug')x.scale(1.45,1.45);x.lineWidth=8;x.strokeStyle=INK;x.fillStyle=p==='mug'?'#e8262b':'#f6f1e7';if(p==='cup'){x.beginPath();x.ellipse(0,26,70,14,0,0,7);x.fill();x.stroke()}
     x.beginPath();x.moveTo(-44,-60);x.lineTo(44,-60);x.quadraticCurveTo(44,20,0,20);x.quadraticCurveTo(-44,20,-44,-60);x.closePath();x.fill();x.stroke();
     x.beginPath();x.arc(52,-30,18,-1.3,1.3);x.stroke();x.fillStyle='#7a4a22';x.beginPath();x.ellipse(0,-60,42,9,0,0,7);x.fill()}
   else if(p==='whistle'){x.translate(hr[0],hr[1]);x.rotate(rot);x.lineWidth=7;x.strokeStyle=INK;x.fillStyle='#d9dde3';x.beginPath();x.roundRect(-20,-40,90,46,14);x.fill();x.stroke();

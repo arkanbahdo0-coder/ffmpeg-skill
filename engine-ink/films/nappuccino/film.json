@@ -1,0 +1,11 @@
+{"slug":"nappuccino","fps":30,"width":1080,"height":1920,"duration":4.5,"words":[],"smaa":true,"look":"toy","ink":"#1c1614",
+ "cast":{"dave":{"name":"Dave (red beanie, blue tee, grey trousers, white sneakers; prop: red mug)","body":"human","color":"#1f5ad6","hat":{"type":"beanie","color":"#f01616"},"hair":{"style":"messy","color":"#7a4420"}}},
+ "sets":[{"id":"of","type":"napoffice","origin":[0,0,0],"opts":{}}],
+ "grade":{"exposure":1.0,"sat":1.0,"charSat":1.0,"contrast":1.0,"scurve":0,"ink":0,"gamma":1.06},
+ "captions":{"y":1344,"emph":[]},
+ "shots":[{"id":"s01","set":"of","lighting":"toy-interior","size":"medium","transitionIn":"cut",
+  "camera":{"from":[0.5,1.75,2.3],"to":[0.15,1.5,1.35],"look":[0.0,1.12,-0.5],"fov":50,"ease":"ios"},"noAim":true,
+  "state":{"clock":15,"zzz":0},
+  "actors":[{"id":"dave","pos":[0.0,0,-0.62],"poses":[{"at":0,"pose":"drink"}],"prop":"mug","propRot":-0.55,
+    "faces":[{"at":0,"eyes":"happy","brows":"raised","mouth":"line"}]}],
+  "t0":0.0,"t1":4.5}]}

@@ -86,7 +86,7 @@ export function drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth}){
   x.save();if(turn){x.translate(turn*RX*.28,0);x.scale(.86,1)}face(x,s.face||{},skin,ex,drawMouth);x.restore();
   if(H&&H.style!=='none')hairFront(x,H,capped);
   if(capped)beanie(x,c.hat.color||'#f01616',L);
-  if(s.rim){x.save();x.clip(hp);x.strokeStyle=s.rim;x.lineWidth=9;x.globalAlpha=.85;x.beginPath();x.ellipse(L>0?5:-5,0,RX-5,RY-5,0,L>0?-1.1:2.0,L>0?1.1:4.2);x.stroke();x.restore()}
+  // kein Kopf-Randlicht: lag als Bogen sichtbar im Gesicht (Probe-Frame Nappuccino)
   if(s.sweat!=null){const sx2=RX*.85,sy=-RY*.2+Math.min(s.sweat,40)*4;x.fillStyle='#8fd3ff';x.strokeStyle=INK;x.lineWidth=6;
     x.beginPath();x.moveTo(sx2,sy-34);x.quadraticCurveTo(sx2+24,sy+4,sx2,sy+14);x.quadraticCurveTo(sx2-24,sy+4,sx2,sy-34);x.fill();x.stroke()}
   x.restore();
