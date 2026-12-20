@@ -5,9 +5,9 @@
   "lufs": -14.1,
   "tp": -1.8
  },
- "analyze2": "train-seat.mp4         Bewegung Median  4.1 | stehend   2% | Hell 131 S\u00e4tt 151 | Kontrast 52.5 | Kanten 19.9% | Schwarz 0.6% | Schnitte 26",
- "detail": "/home/user/koepenick-film/engine-ink/out/ts/train-seat.mp4: edge pixels median 2.83% (p10 1.33, p90 3.58), laplacian median 122 (p10 58, p90 216), 59 frames",
- "look": "0- 3s luma 0.392 black 0.093 white 0.770  dark 0/12\n 3- 6s luma 0.390 black 0.095 white 0.843  dark 0/12\n 6- 9s luma 0.365 black 0.091 white 0.777  dark 0/12\n 9-12s luma 0.371 black 0.060 white 0.759  dark 0/12\n12-15s luma 0.393 black 0.044 white 0.851  dark 0/12\n15-18s luma 0.315 black 0.040 white 0.741  dark 3/12\n18-21s luma 0.260 black 0.026 white 0.782  dark 0/12\n21-24s luma 0.380 black 0.085 white 0.784  dark 0/12\n24-27s luma 0.468 black 0.107 white 0.803  dark 0/12\n27-30s luma 0.277 black 0.023 white 0.659  dark 0/12\n30-33s luma 0.379 black 0.032 white 0.883  dark 0/12\n33-36s luma 0.483 black 0.107 white 0.883  dark 0/12\n36-39s luma 0.425 black 0.086 white 0.744  dark 0/12\n39-42s luma 0.361 black 0.069 white 0.780  dark 0/12\n42-45s luma 0.427 black 0.090 white 0.780  dark 0/12\n45-48s luma 0.473 black 0.087 white 0.695  dark 0/12\n48-51s luma 0.434 black 0.093 white 0.748  dark 0/12\n51-54s luma 0.380 black 0.093 white 0.775  dark 0/12\n54-57s luma 0.388 black 0.093 white 0.739  dark 0/12\n57-60s luma 0.364 black 0.072 white 0.837  dark 0/5\nALL brightness 0.387 black 0.084 white 0.775 dark 1.3% light 0.0%",
+ "analyze2": "train-seat.mp4         Bewegung Median  4.1 | stehend   2% | Hell 133 S\u00e4tt 152 | Kontrast 53.1 | Kanten 20.3% | Schwarz 0.6% | Schnitte 27",
+ "detail": "/home/user/koepenick-film/engine-ink/out/ts/train-seat.mp4: edge pixels median 2.90% (p10 1.33, p90 3.69), laplacian median 117 (p10 58, p90 216), 59 frames",
+ "look": "0- 3s luma 0.392 black 0.093 white 0.770  dark 0/12\n 3- 6s luma 0.391 black 0.093 white 0.846  dark 0/12\n 6- 9s luma 0.369 black 0.089 white 0.780  dark 0/12\n 9-12s luma 0.397 black 0.078 white 0.763  dark 0/12\n12-15s luma 0.374 black 0.071 white 0.841  dark 0/12\n15-18s luma 0.344 black 0.039 white 0.785  dark 0/12\n18-21s luma 0.276 black 0.027 white 0.786  dark 0/12\n21-24s luma 0.385 black 0.088 white 0.780  dark 0/12\n24-27s luma 0.468 black 0.107 white 0.803  dark 0/12\n27-30s luma 0.277 black 0.023 white 0.659  dark 0/12\n30-33s luma 0.379 black 0.032 white 0.883  dark 0/12\n33-36s luma 0.483 black 0.107 white 0.883  dark 0/12\n36-39s luma 0.433 black 0.086 white 0.764  dark 0/12\n39-42s luma 0.374 black 0.068 white 0.780  dark 0/12\n42-45s luma 0.427 black 0.090 white 0.780  dark 0/12\n45-48s luma 0.473 black 0.087 white 0.695  dark 0/12\n48-51s luma 0.434 black 0.093 white 0.748  dark 0/12\n51-54s luma 0.384 black 0.093 white 0.782  dark 0/12\n54-57s luma 0.389 black 0.093 white 0.739  dark 0/12\n57-60s luma 0.364 black 0.072 white 0.837  dark 0/5\nALL brightness 0.391 black 0.086 white 0.780 dark 0.0% light 0.0%",
  "shots": [
   {
    "shot": "s01",
@@ -19,55 +19,55 @@
    "shot": "s02",
    "set": "tc",
    "luma": 0.39,
-   "edges": 2.93
+   "edges": 2.98
   },
   {
    "shot": "s03",
    "set": "tc",
    "luma": 0.36,
-   "edges": 2.95
+   "edges": 3.11
   },
   {
    "shot": "s04",
    "set": "pl",
-   "luma": 0.37,
-   "edges": 2.93
+   "luma": 0.4,
+   "edges": 2.75
   },
   {
    "shot": "s05",
    "set": "tc",
    "luma": 0.36,
-   "edges": 1.78
+   "edges": 1.86
   },
   {
    "shot": "s06",
    "set": "pl",
    "luma": 0.38,
-   "edges": 2.04
+   "edges": 1.46
   },
   {
    "shot": "s07",
    "set": "tn",
-   "luma": 0.25,
-   "edges": 0.9
+   "luma": 0.27,
+   "edges": 1.03
   },
   {
    "shot": "s08",
    "set": "tn",
-   "luma": 0.26,
-   "edges": 1.32
+   "luma": 0.28,
+   "edges": 1.4
   },
   {
    "shot": "s09",
    "set": "tc",
-   "luma": 0.36,
-   "edges": 3.45
+   "luma": 0.37,
+   "edges": 3.82
   },
   {
    "shot": "s10",
    "set": "pl",
    "luma": 0.46,
-   "edges": 2.54
+   "edges": 2.53
   },
   {
    "shot": "s11",
@@ -91,13 +91,13 @@
    "shot": "s14",
    "set": "es",
    "luma": 0.45,
-   "edges": 1.91
+   "edges": 1.92
   },
   {
    "shot": "s15",
    "set": "tc",
-   "luma": 0.32,
-   "edges": 2.54
+   "luma": 0.34,
+   "edges": 3.1
   },
   {
    "shot": "s16",
@@ -121,13 +121,13 @@
    "shot": "s19",
    "set": "pl",
    "luma": 0.41,
-   "edges": 2.8
+   "edges": 2.78
   },
   {
    "shot": "s20",
    "set": "tc",
    "luma": 0.38,
-   "edges": 3.53
+   "edges": 3.85
   },
   {
    "shot": "s21",
@@ -137,10 +137,10 @@
   }
  ],
  "cuts": {
-  "detected": 20,
-  "per_min": 20.7,
+  "detected": 21,
+  "per_min": 21.7,
   "planned_per_min": 20.7,
-  "hook_per_min": 20.0,
+  "hook_per_min": 22.0,
   "rest_per_min": 21.4,
   "hook_s": 30
  },
@@ -190,6 +190,21 @@
   "order_ok": true,
   "mix_raw": "21:02:23",
   "mix": "21:02:28",
-  "mp4": "21:03:50"
- }
+  "mp4": "21:56:43"
+ },
+ "geo": [
+  "Messwerte: stehende Figuren mit Weltbewegung 0 Frames, max. Rutschen 0.0 px; Kamera max. Beschleunigung 0.0\u00d7 Median, max. Drehung 0.00\u00b0/Frame",
+  "s04 x3 Kopf verdeckt von PlaneGeometry: 2\u00d7 (Frames 285\u2013300)",
+  "s04 x6 Kopf verdeckt von PlaneGeometry: 2\u00d7 (Frames 285\u2013300)",
+  "s04 x9 Kopf verdeckt von PlaneGeometry: 2\u00d7 (Frames 285\u2013300)",
+  "s04 x9 Kopf verdeckt von RoundedBoxGeometry: 1\u00d7 (Frames 315\u2013315)",
+  "s04 greg Kopf verdeckt von PlaneGeometry: 4\u00d7 (Frames 330\u2013375)",
+  "s07 bob F\u00fc\u00dfe nicht am Boden (y=-0.3, Boden 0): 4\u00d7 (Frames 510\u2013555)",
+  "s10 leere Welt (Mittelstrahl trifft nichts): 3\u00d7 (Frames 780\u2013810)",
+  "s18 greg Kopf verdeckt von RoundedBoxGeometry: 5\u00d7 (Frames 1410\u20131470)",
+  "s18 tina Kopf verdeckt von PlaneGeometry: 5\u00d7 (Frames 1410\u20131470)",
+  "s18 bob Kopf verdeckt von PlaneGeometry: 5\u00d7 (Frames 1410\u20131470)",
+  "s18 x1 Kopf verdeckt von PlaneGeometry: 5\u00d7 (Frames 1410\u20131470)",
+  "s18 x6 Kopf verdeckt von CylinderGeometry: 5\u00d7 (Frames 1410\u20131470)"
+ ]
 }
