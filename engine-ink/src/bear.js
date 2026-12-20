@@ -29,6 +29,7 @@ export function drawBear(x,{pose='stand',eyes='dot',ink='#3a2616',fur='#b8702f',
   paw(x,172,676,fur);
   if(armR)paw(x,668,380,fur);else paw(x,636,676,fur);
   // Ohren
+  x.fillStyle=fur;
   for(const ex of [255,545]){x.beginPath();x.arc(ex,170,70,0,Math.PI*2);x.fill();x.stroke();x.fillStyle=belly;x.beginPath();x.arc(ex,175,38,0,Math.PI*2);x.fill();x.stroke();x.fillStyle=fur}
   // Kopf
   x.beginPath();x.ellipse(cx,300,205,175,0,0,Math.PI*2);x.fill();x.stroke();
