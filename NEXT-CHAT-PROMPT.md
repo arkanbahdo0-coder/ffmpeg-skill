@@ -107,6 +107,13 @@ Eigene Messung Emu War (optischer Fluss): Kamera im Median ≈ 1 px/Frame bei 10
   - Analyse gespeichert: `engine-ink/films/emu-war/review/refs/video/ANALYSE.md` (Kontaktbögen in `sheets/`, Transkripte, Gemini-Shotlisten). Diese Analyse zuerst lesen, nicht neu erzeugen, außer der Nutzer will es.
   - Vor dem Skript: Transkript und Shotliste lesen. Die MP4 liegen lokal im selben Ordner; falls nicht vorhanden, den Nutzer bitten, sie neu hochzuladen.
 
+## Pflicht-Checks vor dem Render (Pilot „Laki“, 20.12.2026)
+Vor jedem Probe-Frame und Vollrender abhaken. Ein offener Punkt heißt: nicht rendern.
+1. **Skript:** Hook ist ein Rätsel mit benannter Hauptfigur. Jeder Satz ergibt einen Sinn (vorlesen lassen). Jede Zahl und Behauptung hat eine Quelle, sonst streichen.
+2. **Figur:** Mindestens eine Hauptfigur handelt in jedem Shot (Hände, Mimik), hat ein Erkennungs-Requisit.
+3. **Bild:** dicke Konturen, eine Hauptlichtquelle mit Schatten, keine leeren Flächen im unteren Drittel, Karten und Schilder lesbar (nichts am Rand abgeschnitten).
+4. **Schnittband** vor dem Skript festlegen (Erklärung 10–18/min, Story 20–35/min) und nach dem Render messen.
+
 ## Look und Bewegung (Nutzer, 19.12.2026) – verbindlich, Ziel: wie das Samurai-Vorbild
 Handwerk übernehmen, keine Figuren, Sets oder Logos kopieren (Regel 2 PLAYBOOK).
 30. **Konturen:** dicke, saubere schwarze Linien an Figuren und Requisiten. Kantenanteil Ziel ca. 15 % (Emu War: 11 %, zu wenig). Test pro Film in `qa_short`.
