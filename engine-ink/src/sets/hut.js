@@ -37,8 +37,8 @@ export function buildHut(scene,origin){
   const tbl=new THREE.Group();const top=cyl(.6,.6,.05,paint('#c79a6a',{seed:7760}),24);top.position.y=TABLE.y;tbl.add(outline(top,1.02,.85,{boil:false}));
   const leg=cyl(.06,.09,TABLE.y,paint('#6b4a2e',{seed:7761}),10);leg.position.y=TABLE.y/2;tbl.add(leg);at(tbl,TABLE.x,0,TABLE.z);G.add(tbl);
   // Teppich unter dem Tisch, Pflanze in der Ecke, Hängelampe
-  const rug=box(1.8,.012,1.2,paint('#a8452f',{seed:7800}),{bevel:.005});at(rug,TABLE.x,.006,TABLE.z+.1);G.add(rug);
-  const rugEdge=box(1.84,.014,1.24,paint('#f2d28a',{seed:7801}),{bevel:.005});at(rugEdge,TABLE.x,.005,TABLE.z+.1);G.add(rugEdge);
+  const rug=box(1.8,.012,1.2,paint('#a8452f',{seed:7800}),{bevel:.005});at(rug,TABLE.x,.02,TABLE.z+.1);G.add(rug);
+  const rugEdge=box(1.84,.008,1.24,paint('#f2d28a',{seed:7801}),{bevel:.005});at(rugEdge,TABLE.x,.012,TABLE.z+.1);G.add(rugEdge);
   const pot=cyl(.18,.14,.36,paint('#c0653a',{seed:7802}),16);at(pot,1.9,.18,-1.5);G.add(outline(pot,1.02,.85,{boil:false}));
   for(let i=0;i<7;i++){const lf=sph(.2+r()*.08,paint(['#3aa76d','#4cc27a','#2e8b57'][i%3],{seed:7810+i}));lf.scale.set(.7,1.5,.7);at(lf,1.9+(r()-.5)*.25,.7+r()*.35,-1.5+(r()-.5)*.25);G.add(lf)}
   const cord=cyl(.006,.006,.8,new THREE.MeshBasicMaterial({color:'#2a2a2a'}),4);at(cord,TABLE.x,2.4,TABLE.z);G.add(cord);
