@@ -153,6 +153,7 @@ Beispiel: `refs/video/montana/ANALYSE.md` (Life-Hack, Kategorie d).
 - **Harte Schnitte zählen:** `ffmpeg -i v.mp4 -vf "select='gt(scene,0.3)',showinfo" -an -f null -` (PySceneDetect zählt Einblendungen mit).
 - **Große Ausgaben** (Logs, Renders, JSON) über `ctx_execute` von context-mode laufen lassen und nur das Ergebnis ausgeben.
 - **Gemini hört kein reines Audio** („Kein Bild oder Video“): Ton in schwarzes MP4 packen (`ffmpeg -f lavfi -i color=c=black:s=360x640:r=10 -i vo.mp3 -shortest -c:v libx264 -c:a aac x.mp4`). Bei 503 mit Wiederholschleife (20 s Pause) arbeiten.
+- **Wortzeiten direkt von ElevenLabs (geprüft 20.12.2026, nocodehack/animation-engine):** Das ElevenLabs-MCP (`creative_generate_speech`) liefert keine Zeitstempel; der API-Endpunkt `with-timestamps` bräuchte einen eigenen API-Schlüssel, den die Sitzung nicht hat. Darum bleibt faster-whisper. Erst umstellen, wenn der Nutzer einen Schlüssel für api.elevenlabs.io hinterlegt (über request_credential, nie im Chat).
 - **ElevenLabs:** vor der Stimme `account_get_usage` prüfen; Text ohne Tags ≈ 1.100 Zeichen, mit Tags ≈ 1.300. Free-Tier hat 10.000/Monat.
 - **Pausen straffen:** `tools/tighten_short.py raw.flac words.json vo <tempo> <pausen-idx> <idx:sekunden>` (Emu War: SCRIPT.md, Abschnitt Stimme). Danach Whisper-Gegenprobe.
 - **Ton-Master:** `loudness.py … --overwrite` (sonst bleibt das alte mix.wav stehen und encode.sh nimmt es). MP4 > 100 MB: `-crf 21` in encode.sh.

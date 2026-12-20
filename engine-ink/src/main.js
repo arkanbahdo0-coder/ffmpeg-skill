@@ -201,7 +201,8 @@ window.qa=function(i){const t=i/FPS;const s=shotAt(t);renderShot(s,t);const set=
   const actors=(s.actors||[]).map((a,k)=>{const ch=chFor(a,k);const y=ch.mesh.position.y-set.origin.y;
     const hd=ch.mesh.position.clone().add(new THREE.Vector3(0,(FILM.cast[a.id].body==='blob'||FILM.cast[a.id].body==='toon'?.86*(FILM.cast[a.id].blobH||1)**.5:1.145)*ch.mesh.scale.y,0));const dir=hd.clone().sub(camera.position);const dist=dir.length();rc.set(camera.position,dir.normalize());rc.near=camera.near;rc.far=dist-.25;
     const hit=rc.intersectObject(set.G,true).find(solid);
-    return {id:a.id,y:+y.toFixed(3),floor:a.floorY||0,vis:ch.mesh.visible,occluder:hit?(hit.object.name||hit.object.geometry.type)+'@'+hit.distance.toFixed(2):null}});
+    const sp=ch.mesh.position.clone().project(camera);
+    return {id:a.id,y:+y.toFixed(3),floor:a.floorY||0,vis:ch.mesh.visible,w:[ch.mesh.position.x,ch.mesh.position.z],px:[(sp.x+1)*W/2,(1-sp.y)*H/2],occluder:hit?(hit.object.name||hit.object.geometry.type)+'@'+hit.distance.toFixed(2):null}});
   // leere Welt: Mittelstrahl muss etwas treffen (außen: Himmel zählt)
   rc.set(camera.position,new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion));rc.near=0;rc.far=200;const ch0=rc.intersectObject(set.G,true).find(h=>vis(h.object));
-  return {shot:s.id,inside:outdoor?true:inside,cam:p.toArray().map(v=>+v.toFixed(2)),actors,shadow:lig.key.castShadow&&lig.G.visible,center:ch0?+ch0.distance.toFixed(2):null}};
+  return {shot:s.id,inside:outdoor?true:inside,cam:p.toArray().map(v=>+v.toFixed(2)),camRaw:camera.position.toArray(),camQ:camera.quaternion.toArray(),actors,shadow:lig.key.castShadow&&lig.G.visible,center:ch0?+ch0.distance.toFixed(2):null}};
