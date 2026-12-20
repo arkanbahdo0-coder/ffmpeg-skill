@@ -1,0 +1,17 @@
+{
+ "film": "nappuccino",
+ "assets": [
+  {"file": "bg/office_window.png", "use": "Fensteraussicht Büro-Set (Stadt am Nachmittag)", "source": "AI-generated horizon (ChatGPT), prompt in BG_PROMPTS.md", "by": "Nutzer, 20.12.2026"},
+  {"file": "bg/rest_horizon.png", "use": "Fernkulisse Rastplatz-Set (Abendhimmel, Hügel)", "source": "AI-generated horizon (ChatGPT), prompt in BG_PROMPTS.md", "by": "Nutzer, 20.12.2026"}
+ ],
+ "characters": {
+  "design": "Dave nach einem KI-generierten Design-Sheet des Nutzers (Test KI-Figuren), in der Engine per Code nachgezeichnet (src/human.js)",
+  "by": "Nutzer, 20.12.2026"
+ },
+ "voice": {
+  "provider": "ElevenLabs",
+  "voice_id": "eGSd0uV8dNQnZuEEX9lu",
+  "model": "eleven_v4",
+  "note": "Free-Tier-Konto: kommerzielle Nutzung nur mit bezahltem ElevenLabs-Abo erlaubt (Free-Tier: nicht kommerziell, Namensnennung nötig)."
+ }
+}
