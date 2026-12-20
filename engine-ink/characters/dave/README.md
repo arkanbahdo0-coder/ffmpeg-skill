@@ -15,7 +15,9 @@ KI-generiert (ChatGPT), vom Nutzer geliefert. Vermerk in `CREDITS.json` jedes Fi
 - `compare_ref_vs_engine.jpg`: links Vorlage, rechts Engine (Endstand).
 - `dave_large.jpg`: Dave groß aus `tests/human_cmp.html`.
 - `pose_sheet.jpg`: alle Posen und Gesichter aus `tests/humans.html`.
-- `shoes_closeup.jpg`, `legs_check.jpg`: Schuhe und gerade Beine im Stand.
+- `shoes_closeup.jpg`: Schuhe in der freigegebenen Größe.
+
+Alle Renders am 20.12.2026 aus dem aktuellen Code neu erzeugt (Stand des fertigen Films).
 
 Neu erzeugen:
 ```
