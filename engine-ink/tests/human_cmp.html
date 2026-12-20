@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../node_modules/@fontsource/poppins/latin-700.css">
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+// Einzelfigur groß auf Weiß, Pose wie Nutzer-Referenzbild (Hand an der Hüfte, Zeigen). node tests/page.mjs tests/human_cmp.html out.png
+import {drawChar,POSES,CW,CH} from '../src/character.js';
+const dave={body:'human',hat:{type:'beanie',color:'#ee1d1d'},hair:{style:'messy',color:'#7a4420'}};
+const pose={armL:[[0,0],[-150,40],[-10,170]],armR:[[0,0],[110,40],[230,-150]],handR:'point'};
+const c=document.createElement('canvas');c.width=CW;c.height=CH;const x=c.getContext('2d');
+drawChar(x,{cast:dave,pose,face:{eyes:'smug',brows:'oneup',mouth:'smirk'},light:.6,sq:1});
+const o=document.createElement('canvas');o.width=CW;o.height=CH;const g=o.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,CW,CH);g.drawImage(c,0,0);
+window.SHOT=()=>o.toDataURL('image/png');window.READY=true;
+</script></body></html>

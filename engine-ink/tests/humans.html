@@ -4,7 +4,7 @@
 // Kontaktbogen der Mensch-Figur (body:'human'): Posen, Mimik, Laufen, Sitzen, Varianten. node tests/page.mjs tests/humans.html out.jpg
 import {drawChar,POSES,CW,CH} from '../src/character.js';
 await document.fonts.load('700 30px Poppins');
-const dave={body:'human',color:'#1f4fd6',pants:'#5a5c66',hair:{style:'messy',color:'#6b3a1e'},hat:{type:'beanie',color:'#d8242b'}};
+const dave={body:'human',hair:{style:'messy',color:'#7a4420'},hat:{type:'beanie',color:'#f01616'}};
 const nohat={...dave,hat:null};
 const woman={body:'human',color:'#e0457b',pants:'#2f3a5a',skin:'#c98a5e',hair:{style:'long',color:'#2a1a14'}};
 const T=[];
@@ -14,8 +14,8 @@ faces.forEach(([e,b,m],i)=>T.push({cast:i%2?nohat:dave,face:{eyes:e,brows:b,mout
 for(let k=0;k<4;k++)T.push({cast:dave,face:{eyes:'dot',mouth:'closed'},pose:POSES.walk,walk:{phase:k*Math.PI/2,dir:1},label:'walk '+k});
 T.push({cast:dave,face:{eyes:'dot'},pose:POSES.sit,sit:true,label:'sit'});
 T.push({cast:woman,face:{eyes:'dot',mouth:'talk-a',brows:'raised'},pose:POSES.wave,label:'variant'});
-const C=6,TW=320,TH=480,out=document.createElement('canvas');out.width=C*TW;out.height=Math.ceil(T.length/C)*TH;const o=out.getContext('2d');o.fillStyle='#6b4fc4';o.fillRect(0,0,out.width,out.height);
+const C=6,TW=320,TH=480,out=document.createElement('canvas');out.width=C*TW;out.height=Math.ceil(T.length/C)*TH;const o=out.getContext('2d');o.fillStyle='#f4f4f6';o.fillRect(0,0,out.width,out.height);
 const c=document.createElement('canvas');c.width=CW;c.height=CH;const x=c.getContext('2d');
-T.forEach((t,i)=>{drawChar(x,{...t,light:.6,sq:1});o.drawImage(c,(i%C)*TW,Math.floor(i/C)*TH,TW,TH);o.fillStyle='#fff';o.font='700 20px Poppins';o.fillText(t.label,(i%C)*TW+8,Math.floor(i/C)*TH+24)});
+T.forEach((t,i)=>{drawChar(x,{...t,light:.6,sq:1});o.drawImage(c,(i%C)*TW,Math.floor(i/C)*TH,TW,TH);o.fillStyle='#333';o.font='700 20px Poppins';o.fillText(t.label,(i%C)*TW+8,Math.floor(i/C)*TH+24)});
 window.SHOT=()=>out.toDataURL('image/jpeg',.9);window.READY=true;
 </script></body></html>
