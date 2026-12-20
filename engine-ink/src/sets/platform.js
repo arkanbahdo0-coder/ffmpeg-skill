@@ -28,8 +28,8 @@ export function makeTrain(r,{L=15,col='#2fb5a6',stripe='#e8262b'}={}){
   const openT=tex(256,420,(c,w,h)=>{c.fillStyle='#3a2f2a';c.fillRect(0,0,w,h);c.fillStyle='#d8322f';c.fillRect(0,h*.58,w,h*.12);c.fillStyle='#2fb5a6';c.fillRect(0,h*.45,w,h*.13);c.fillStyle='#ffd21f';c.fillRect(w*.45,0,20,h);c.strokeStyle='#ffd21f';c.lineWidth=16;c.strokeRect(8,8,w-16,h-16)});
   T.userData.open=[];T.userData.doorX=[];
   for(let i=0;i<Math.floor(L/2.5);i++){const x=-L/2+1.3+i*2.5;const isDoor=i%3===1;
-    const p=planeWith(isDoor?doorT:winT,isDoor?1.3:1.9,isDoor?2.2:1.0);p.position.set(x,isDoor?1.3:2.1,1.41);T.add(p);
-    if(isDoor){const o=planeWith(openT,1.3,2.2);o.position.set(x,1.3,1.42);o.visible=false;T.add(o);T.userData.open.push(o);T.userData.doorX.push(x)}}
+    const p=planeWith(isDoor?doorT:winT,isDoor?1.3:1.9,isDoor?2.2:1.0);p.position.set(x,isDoor?1.3:2.1,isDoor?1.425:1.41);T.add(p);
+    if(isDoor){const o=planeWith(openT,1.3,2.2);o.position.set(x,1.3,1.435);o.visible=false;T.add(o);T.userData.open.push(o);T.userData.doorX.push(x)}}
   for(const s of [-1,1]){const f=planeWith(tex(256,256,(c,w,h)=>{c.fillStyle='#bfe7ff';c.fillRect(0,0,w,h);c.strokeStyle=INK;c.lineWidth=16;c.strokeRect(8,8,w-16,h-16);c.fillStyle='#ffe14a';c.font='800 120px Poppins';c.textAlign='center';c.fillText('7',w/2,h*.62)}),1.6,1.1);
     f.position.set(s*(L/2+.01),2.0,0);f.rotation.y=s*Math.PI/2;T.add(f)}
   for(const x of [-L/2+2,L/2-2])for(const z of [-.9,.9]){const w=cyl(.36,.36,.2,paint(INK,{seed:9104}),16);w.rotation.x=Math.PI/2;w.position.set(x,.32,z*1.3);T.add(w)}
@@ -147,5 +147,5 @@ export function buildPlatform(scene,origin,opts={}){
     apply(o){cal.set(String(o.day??300),o.day??300);clk.set(o.clock||'8:05',o.clock||'8:05');tr1.position.x=o.trainX??60;tr2.position.x=o.train2X??60;
       tr1.userData.open.forEach(m=>m.visible=!!o.doors);tr2.userData.open.forEach(m=>m.visible=!!o.doors2);
       const c=o.chair||0;chair.visible=c>0;if(c===1){chair.position.set(o.chairX??.4,0,P.edge+.6);chair.rotation.set(0,.3,0);chair.scale.set(1,1,1)}
-      if(c===2){chair.position.set((o.trainX??0)+tr1.userData.doorX[1],.55,P.edge-.05);chair.rotation.set(.2,0,1.1);chair.scale.set(1,1,.35)}}};
+      if(c===2){chair.position.set((o.trainX??0)+tr1.userData.doorX[1]+.1,.75,P.t1+1.41+.12);chair.rotation.set(-.5,.2,.6);chair.scale.set(1,1,1)}/* in der geschlossenen Tür eingeklemmt, ragt schräg heraus */}};
 }

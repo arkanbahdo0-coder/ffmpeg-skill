@@ -34,7 +34,7 @@ export function drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth}){
     if(wk){const p=wk.phase+(sd>0?Math.PI:0),amp=wk.amp||1;
       if(turn){fx=FX+sd*16+Math.sin(p)*120*turn*amp;fy=FY-SOCK+20-Math.max(0,Math.cos(p))*70*amp;bend=-turn;fd=turn}  // Knie zeigt in Laufrichtung (vorher -turn-Fehler: Knie knickte nach hinten)
       else{fy=FY-SOCK+20-Math.max(0,Math.cos(p))*60*amp;bend=sd}}
-    if(s.sit){fx=FX+sd*70+170;fy=FY-SOCK+20-150;bend=-1;fd=1}   // Knie nach vorn-oben
+    if(s.sit){const d=s.sitDir||1;fx=FX+sd*70+170*d;fy=FY-SOCK+20-150;bend=-d;fd=d}   // Knie nach vorn-oben; sitDir -1 = Beine nach links
     legs.push({sd,hip:[hx,hipY-6],foot:[fx,fy],bend,fd})}
   // Hosenbund (unter dem Shirtsaum)
   x.fillStyle=pants;x.strokeStyle=INK;x.lineWidth=OL;x.beginPath();x.roundRect(FX-104,hipY-50,208,100,34);x.fill();x.stroke();

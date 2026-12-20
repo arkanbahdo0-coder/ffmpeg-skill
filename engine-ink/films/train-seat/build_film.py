@@ -60,19 +60,19 @@ shot('s03',17,TC,IN,'medium',camera=cam([1.5,1.55,.2],[.9,1.5,.1],[-1.0,1.05,-.5
 D1=1.5-4.2                                                # linke Tür von Zug 1 (trainX 1.5)
 shot('s04',27,PL,DAY,'wide',camera=cam([3.4,1.8,5.4],[1.2,1.55,3.6],[0,1.1,0],lookTo=[-1.6,1.05,-.6],fov=52,ease='inout'),noAim=True,
      state=F(day=300,trainX=1.5,doors=1),
-     actors=[walker('greg',[2.4,0,2.4],[D1+.2,0,-.85],['T28','T35'],('wide','grimace','worried'),props=[F(at=0,prop='suitcase')]),
-       *[walker(i,[1.2+(k%3)*.7,0,.9+(k//3)*.7],[D1+.6+(k%3)*.5,0,-.7+(k//3)*.35],['T%d'%(30+k%3),'T36'],('squint','o','worried')) for k,i in enumerate(['x1','x2','x3','x4','x5','x6','x7','x8','x9'])]])
+     actors=[walker('greg',[.6,0,1.2],[D1+.2,0,-.85],['T28','T32'],('wide','grimace','worried'),props=[F(at=0,prop='suitcase')]),
+       *[walker(i,[2.3+(k%3)*.6,0,.2+(k//3)*.6],[D1+.6+(k%3)*.5,0,-.7+(k//3)*.35],['T%d'%(29+k%3),'T36'],('squint','o','worried')) for k,i in enumerate(['x1','x2','x3','x4','x5','x6','x7','x8','x9'])]])
 # ===== 5 Pointe 1 (Insert): Greg steht eingequetscht =====
 shot('s05',36,TC,IN,'close',camera=cam([1.2,1.55,1.0],[1.0,1.55,.85],[-.2,1.3,-.1],fov=48,snap=F(T=36,frames=4,fov=40)),noAim=True,
      state=F(scroll=.6),
      actors=[GREG([-.2,0,-.1],poses=[F(at=0,pose='crossArms')],faces=[FC('squint','grimace','worried')]),ex('x3',[-.75,0,.1],'stand','paper',('dot','line','flat')),ex('x1',[.35,0,-.35],'phone','phone',('dot','line','flat')),
        ex('x4',[-.5,0,-.4],'stand',None,('sleep','line','flat'))])
 # ===== 6 Stufe 2: Tina mit Klappstuhl, die Türen fressen ihn =====
-D2=1.5+3.3
-shot('s06',38,PL,DAY,'medium',camera=cam([6.9,1.55,3.0],[5.9,1.45,2.2],[4.6,1.0,-.5],fov=50),aimAt='tina',
-     state=F(day=300,trainX=1.5,doors=1,chair=1,chairX=D2),stateKeys=[F(T=44,set=F(doors=0,chair=2))],
+D2=.1+3.8   # Tür 2 des Zugs (trainX .1) liegt zwischen den Säulen 2.6 und 5.2, Stuhl davor sichtbar
+shot('s06',38,PL,DAY,'medium',camera=cam([3.7,1.45,1.9],[3.6,1.4,1.4],[3.5,.9,-.6],fov=55),aimAt='tina',dof=1.5,
+     state=F(day=300,trainX=.1,doors=1,chair=1,chairX=D2),stateKeys=[F(T=44,set=F(doors=0,chair=2))],
      actors=[F(id='tina',pos=[D2-.75,0,-.35],poses=[F(at=0,pose='present'),F(T=44,pose='shock',frames=3)],faces=[FC('happy','grin','raised'),FC('wide','o','raised',T=44)],pops=['T44']),
-       ex('x3',[D2+1.1,0,.6],'stand','paper',('dot','smirk','flat'))])
+       ex('x3',[D2+1.0,0,-.5],'stand','paper',('dot','smirk','flat'))])
 # ===== 7 Stufe 3: Bob schläft im Zug (Depot, Nacht) =====
 shot('s07',47,TN,NIGHT,'medium',camera=cam([3.9,1.5,.6],[3.2,1.45,.5],[.4,1.0,-1.1],fov=50),aimAt='bob',
      state=F(lamp=1,signX=-.45),
@@ -85,7 +85,7 @@ shot('s08',53,TN,NIGHT,'medium',camera=cam([3.7,1.5,.6],[3.2,1.45,.5],[.4,1.1,-1
 shot('s09',61,TC,IN,'medium',camera=cam([2.4,1.55,.45],[1.0,1.45,.35],[-1.1,1.0,-.8],fov=50,ease='inout'),aimAt='dave',
      state=F(scroll=.7),anim=[F(key='scroll',T0=61,T1=66,**{'from':.7,'to':.85})],
      actors=[dave(pos=[-1.1,SY,SEAT],sit=True,poses=[F(at=0,pose='drink'),F(T=64,pose='hip',frames=3)],props=[F(at=0,**MUG),F(T=64,prop=None)],faces=[FC('happy','closed','raised'),FC('smug','smirk','oneup',T=64)]),
-       sitter('x6',.2,('dot','frown','worried')),sitter('x7',-2.4,('sleep','line')),ex('x2',[-1.5,0,.55],'stand','handbag',('squint','frown','worried')),ex('x9',[-2.4,0,.5],'stand',None,('squint','line','worried')),ex('x4',[-.1,0,.6],'crossArms',None,('dot','frown','worried'))])
+       sitter('x6',-3.3,('dot','frown','worried')),sitter('x7',-2.4,('sleep','line')),ex('x2',[-1.5,0,.55],'stand','handbag',('squint','frown','worried')),ex('x9',[-2.4,0,.5],'stand',None,('squint','line','worried')),ex('x4',[-.1,0,.6],'crossArms',None,('dot','frown','worried'))])
 # ===== 10 Brücke: Greg (Sonnenbrille) schleicht Dave nach =====
 shot('s10',66,PL,DAY,'wide',camera=cam([2.4,1.7,5.0],[1.4,1.6,4.3],[-.5,1.1,.4],lookTo=[-2.2,1.1,1.2],fov=52,ease='inout'),noAim=True,
      state=F(day=300,trainX=60),
@@ -201,6 +201,14 @@ for s in S:
     c=s['camera'];D=s['t1']-s['t0'];a=[x for x in s['actors'] if x['id']==s.get('aimAt',s['actors'][0]['id'])][0]
     c['look']=aim_one(c['from'],c['look'],c['fov'],actor_pos(a,0,D))
     c['lookTo']=aim_one(c.get('to',c['from']),c.get('lookTo',c['look']),c.get('fovTo',c['fov']),actor_pos(a,1,D))
+# Sitzende: Beine zeigen zum Gang (z=0 im Wagen). Bildseite aus der Kamera in Shot-Mitte.
+for s in S:
+    c=s['camera'];l=lerp(c['look'],c.get('lookTo',c['look']),.5);p=lerp(c['from'],c.get('to',c['from']),.5)
+    for a in s.get('actors',[]):
+        if not a.get('sit') or 'sitDir' in a:continue
+        q=a['pos'];fwd=[q[0],q[1]+.5,q[2]-(.5 if q[2]>0 else -.5)];q0=[q[0],q[1]+.5,q[2]]
+        p0=proj(p,l,c['fov'],q0);p1=proj(p,l,c['fov'],fwd)
+        if p0 and p1:a['sitDir']=1 if p1[0]>p0[0] else -1
 WARN=[]
 for s in S:
     c=s['camera'];D=s['t1']-s['t0']

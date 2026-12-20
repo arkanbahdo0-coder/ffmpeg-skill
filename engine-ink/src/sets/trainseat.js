@@ -22,7 +22,7 @@ const tileFloor=(W,D,seed)=>tex(1600,Math.round(1600*D/W),(c,w,h)=>{const n=32,q
 export const CAR={x0:-7,x1:7,z0:-1.4,z1:1.4,h:2.35,seatY:.46,seatZ:1.05};
 export function buildTrainCar(scene,origin,opts={}){
   const G=new THREE.Group();G.position.copy(origin);scene.add(G);const r=rng(9201);const R=CAR,W=R.x1-R.x0,night=!!opts.night;
-  const fr=night?.1:.22;const sky=[farPlane(G,opts.bg&&opts.bg.url,{z:-34,frac:fr}),farPlane(G,opts.bg&&opts.bg.url,{z:34,ry:Math.PI,frac:fr})];
+  const fr=night?.1:.22;const sky=[];for(const x of [-46,0,46]){sky.push(farPlane(G,opts.bg&&opts.bg.url,{x,z:-34,frac:fr}),farPlane(G,opts.bg&&opts.bg.url,{x,z:34,ry:Math.PI,frac:fr}))}   // drei nebeneinander: schräge Blicke durchs Fenster treffen immer einen Horizont
   // Fenster (Löcher) beidseitig, Türen bei x ±3.5
   const WIN=[];for(let x=R.x0+.6;x<R.x1-.6;x+=1.75){if(Math.abs(x+.35-3.5)<.9||Math.abs(x+.35+3.5)<.9)continue;WIN.push({a0:x,a1:x+1.45,y0:1.0,y1:1.85})}
   const wallT=tex(2048,360,(c,w,h)=>{c.fillStyle='#f1eadb';c.fillRect(0,0,w,h);c.fillStyle='#2fb5a6';c.fillRect(0,0,w,h*.42);c.fillStyle='#e8262b';c.fillRect(0,h*.42,w,10);
