@@ -42,7 +42,7 @@ export function buildPlatform(scene,origin,opts={}){
       c.strokeStyle='#2a1d1a';c.lineWidth=6;c.strokeRect(x0,y0,bw,h);c.fillStyle='#ffe7a6';for(let yy=y0+20;yy<h*.62;yy+=40)for(let xx=x0+12;xx<x0+bw-16;xx+=30)c.fillRect(xx,yy,12,18);x0+=bw+4}
     c.fillStyle='#3d8f4a';c.fillRect(0,h*.6,w,h*.4)});
   const FW=46,FH=FW*1672/941;const far=new THREE.Mesh(new THREE.PlaneGeometry(FW,FH),new THREE.MeshBasicMaterial({map:farT,toneMapped:false,fog:false}));
-  far.position.set(0,1.6-.42*FH+FH/2,-34);far.userData.noAO=true;G.add(far);
+  far.position.set(0,1.6-.22*FH+FH/2,-34);far.userData.noAO=true;G.add(far);
   // ---- eigener Bahnsteig: Fliesen + gelbe Noppen-Kante + weiße Linie ----
   const pd=P.back-P.edge;
   const floorT=tex(1600,Math.round(1600*pd/W),(c,w,h)=>{const n=32,q=w/n;for(let i=0;i<n;i++)for(let j=0;j*q<h;j++){c.fillStyle=(i+j)%2?'#c9b48f':'#d8c6a2';c.fillRect(i*q,j*q,q,q);

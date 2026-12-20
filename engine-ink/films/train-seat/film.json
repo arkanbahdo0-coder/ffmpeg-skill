@@ -128,7 +128,9 @@
     0
    ],
    "opts": {
-    "bg": null
+    "bg": {
+     "url": "films/train-seat/bg/platform_horizon.png"
+    }
    }
   }
  ],
