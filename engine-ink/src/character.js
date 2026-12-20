@@ -1,3 +1,4 @@
+import {drawFlat} from './flat.js';
 // Flache Tusche-Strichfigur: per Frame in eine Canvas-Textur gezeichnet, als Y-Billboard im 3D-Raum,
 // plus unsichtbare Schatten-Silhouette, die zum Licht zeigt. Erweitert: Cast-Definition (Frisur, Hut, Extras),
 // Laufzyklus, Lippen-Formen, Handrequisiten.
@@ -375,7 +376,7 @@ export function makeCharacter(scene,{name='actor'}={}){
     place(pos,cam,lightDir,scale=1){mesh.position.copy(pos);sh.position.copy(pos);mesh.scale.setScalar(scale);sh.scale.setScalar(scale);
       mesh.rotation.y=Math.atan2(cam.position.x-pos.x,cam.position.z-pos.z);
       sh.rotation.y=Math.atan2(lightDir.x,lightDir.z)},
-    draw(state){drawChar(this.ctx,state);map.needsUpdate=true}};
+    draw(state){(state.cast&&state.cast.flat?drawFlat:drawChar)(this.ctx,state);map.needsUpdate=true}};
 }
 
 // POV: Strich-Arme kommen von unten ins Bild und halten ein Requisit (für Ego-Perspektive, SPEC 4.4)

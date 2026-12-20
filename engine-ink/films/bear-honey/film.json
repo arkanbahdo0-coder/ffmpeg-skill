@@ -18,7 +18,8 @@
    "hat": null,
    "extras": {
     "apron": "#f4efe6"
-   }
+   },
+   "flat": true
   },
   "gus": {
    "name": "Gus the bear (fiction; brown fur coat, round ears, sitting or standing guard; prop: honey jar, spoon)",
@@ -47,7 +48,8 @@
    "hat": {
     "type": "cap",
     "color": "#7a4a2a"
-   }
+   },
+   "flat": true
   },
   "vil2": {
    "name": "Villager (green coat, round hat)",
@@ -61,7 +63,8 @@
     "type": "police",
     "color": "#2f5f3a",
     "band": "#b8962e"
-   }
+   },
+   "flat": true
   }
  },
  "smaa": true,
