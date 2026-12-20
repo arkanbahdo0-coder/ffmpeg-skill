@@ -1,5 +1,7 @@
 # Blob-Welt Story-Short: Figuren-SPEC
 
+> **Hinweis (20.12.2026):** Figuren-Stil abgelöst. Es gibt nur noch Menschen-Figuren im Nappuccino-Stil, siehe `PLAYBOOK.md` Abschnitt 2a und `engine-ink/characters/dave/README.md`. Dieses Dokument gilt nur noch für Format, Sets, Licht, Kamera und Ablauf.
+
 Gilt zusätzlich zu `styles/ink-stickmen/SPEC.md`. Es ändert sich nur die Figur, alles andere (Format, Länge, Sets, Licht, Kamera, Untertitel, Story-Formel) bleibt wie in der Stickmen-SPEC und im PLAYBOOK.
 
 ## Figur

@@ -97,9 +97,15 @@ Danach die storyspezifischen Teile ersetzen (siehe Abschnitt 4).
   - Tusche-Umrisse (#1B1F3B).
   - Mindestens 4 Großaufnahmen von Gegenständen mit lesbarer Schrift (Short), bei Longform viele mehr.
 
-### 2b. Short-Standard ab Dezember 2026: „Ink-Stickmen Story-Short“
+### 2a. Figuren-Stil ab 20.12.2026: nur noch Menschen im Nappuccino-Stil (verbindlich, geht allem Folgenden vor)
 
-**Das ist ab jetzt das Standard-Format für alle Shorts** (vom Nutzer so entschieden). Die vollständige Spezifikation liegt in `styles/ink-stickmen/SPEC.md`. Sie ist verbindlich, jede Zahl darin ist eine Vorgabe. Die PDF `styles/ink-stickmen/Style-Bible.pdf` enthält dieselbe Spezifikation, alle 21 Referenzbilder mit Zeitstempeln und die Transkripte der beiden Referenz-Shorts. 14 der Bilder liegen auch einzeln in `styles/ink-stickmen/refs/`.
+Nutzer, 20.12.2026: „Ich will, dass wir nur noch diesen Stil nutzen.“ Alle Figuren sind Menschen nach dem Design-Sheet des Nutzers (`cast.body='human'`, `engine-ink/src/human.js`), in gemalten 3D-Sets mit dicken Tusche-Konturen und satten Farben. Hauptfigur, Vorlagen, Renders und festgelegte Wünsche: `engine-ink/characters/dave/README.md`. Vorlage für einen ganzen Film: `engine-ink/films/nappuccino/`.
+
+Strichmännchen, Blob-Welt, Toon-Blob und Spielzeugwelt-Figuren sind abgelöst. Die Abschnitte dazu (2b, Blob-Welt, Chicago-Erkenntnisse usw.) bleiben nur als Erfahrungswerte für Kamera, Licht, Sets, Ton und QS stehen. Wo sie einen Figuren-Stil vorschreiben, gilt 2a. Die Strichfigur bleibt technisch der Fall „Cast ohne `body`“, wird aber nicht mehr genutzt.
+
+### 2b. (Abgelöst durch 2a, nur noch für Sets und Ablauf) Short-Standard ab Dezember 2026: „Ink-Stickmen Story-Short“
+
+**War bis 20.12.2026 das Standard-Format für alle Shorts.** Für die Figuren gilt jetzt 2a. Die vollständige Spezifikation liegt in `styles/ink-stickmen/SPEC.md`. Sie ist verbindlich, jede Zahl darin ist eine Vorgabe. Die PDF `styles/ink-stickmen/Style-Bible.pdf` enthält dieselbe Spezifikation, alle 21 Referenzbilder mit Zeitstempeln und die Transkripte der beiden Referenz-Shorts. 14 der Bilder liegen auch einzeln in `styles/ink-stickmen/refs/`.
 
 **Look:** flache, gezeichnete 2D-Strichfiguren in gemalten, beleuchteten 3D-Sets.
 - Figuren: weißer runder Kopf, Bohnenkörper, Gummischlauch-Glieder, Punkthände.
@@ -458,7 +464,7 @@ Anwendung ab „Vernal“: „He wrapped fifteen thousand bricks in brown paper 
 - **Musik nach Nutzer-Vorgabe:** geschützten Song nie einbauen; Tempo/Helligkeit mit librosa messen und eigenen Beat bauen (`films/vernal/audio/score_tone.js`: Kick/Snare/Hats/Sub/Keys/Pluck, Abschnitte mit Stopps auf Pointen). matchering nur mit passender CC0-Referenz.
 
 ### Fahrrad-Erkenntnisse (16.12.2026, nur für Szenen mit Fahrrad)
-- **Strichfiguren als Einmal-Stil:** Cast ohne `body` = Ink-Strichfigur (src/character.js); Komparsen mit `FILM.crowdStyle='stick'` (world.js crowdFlat). Standard bleibt Blob-Welt (Nutzerwunsch: „erstmal nur für dieses video“).
+- **Strichfiguren als Einmal-Stil:** Cast ohne `body` = Ink-Strichfigur (src/character.js); Komparsen mit `FILM.crowdStyle='stick'` (world.js crowdFlat). Standard bleibt Blob-Welt (Nutzerwunsch: „erstmal nur für dieses video“). *Abgelöst: seit 20.12.2026 nur Menschen-Figuren, siehe 2a.*
 - **Schwarzanteil bei Strichfiguren:** Konturen/Beine rendern unter Luma .06 → 7–19 % Schwarz. Neue Film-Option `FILM.ink` (character.js `setInk`), hier `#4e3a32` (dunkelbraun, passt zur Lutacyt-Regel), dazu `grade.gamma 1.06`, Feuerleitern `#56606c` → Schwarz Median 10 % → 4,5 %.
 - **Fahrrad:** `src/bike.js` (3D-Rad, Speichen drehen mit der Strecke), Actor `bike:{}` + `walk.ride` (Pedal-IK der Beine), `crash:{at,dist,h,land,dur}` (Flug, Landung auf Höhe `land`, z. B. 1,04 = Kofferraum), `dizzy`. Sturz rückwärts mit `dist<0`.
 - **Kamera-Fehler im Preflight gefunden:** `med()` mit Azimut ~180° stellt die Kamera auf die Fahrbahn (Autos vor der Linse) bzw. hinter die Loft-Wand; immer Gesichtshöhe als y übergeben (`[x,1.32,z]`), nicht 0 – sonst Kamera auf Kniehöhe, Pult verdeckt das Gesicht.
@@ -578,7 +584,8 @@ Für uns: Konturfarbe der Blobs dunkelbraun (z. B. #2b1d16) statt Schwarz testen
 |---|---|---|
 | Cheval | Short | fertig (kit/) |
 | Köpenick „The Shoemaker Who Arrested a Mayor“ | Longform 6:23 | v3 fertig und vom Nutzer hochgeladen. Quellen in `film/`, Frames nicht gesichert |
-| Ink-Stickmen-Engine (`engine-ink/`) | Short-Standard | Look-Test v1 fertig. Datengetriebener Player (`src/main.js`, film.json) mit 4 Sets, Licht-Presets, Übergängen, POV, Prüfern |
+| „He Drank Coffee, Then Took a Nap“ (`engine-ink/films/nappuccino`, Branch `projekt-nappuccino`) | Short 51,4 s, Menschen-Figuren | **Stil-Vorlage ab 20.12.2026.** Sets napoffice, lounge, lab, schema, rest; Hauptfigur Dave (`engine-ink/characters/dave/`) |
+| Ink-Stickmen-Engine (`engine-ink/`) | Short-Standard (bis 20.12.2026) | Look-Test v1 fertig. Datengetriebener Player (`src/main.js`, film.json) mit 4 Sets, Licht-Presets, Übergängen, POV, Prüfern |
 | „The Great Seal Bug“ (`engine-ink/films/great-seal`, Branch `projekt-great-seal`) | Short 58 s | erster Ink-Film, siehe Abgabe-Nachricht |
 | „The Human Ruler“ (`engine-ink/films/smoot`, Branch `projekt-smoot`) | Short 69,4 s, Blob-Welt | Sets bridge, frat, hall×2; Liegen, Halo, Figuren-Sättigung |
 | „Jack the Signalman“ (`engine-ink/films/jack`, Branch `projekt-jack`) | Short 67,5 s, Blob-Welt | erster Blob-Film. Sets rail, cabin, market, office |

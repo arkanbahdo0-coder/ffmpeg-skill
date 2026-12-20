@@ -16,6 +16,7 @@ KI-generiert (ChatGPT), vom Nutzer geliefert. Vermerk in `CREDITS.json` jedes Fi
 - `dave_large.jpg`: Dave groß aus `tests/human_cmp.html`.
 - `pose_sheet.jpg`: alle Posen und Gesichter aus `tests/humans.html`.
 - `shoes_closeup.jpg`: Schuhe in der freigegebenen Größe.
+- `cast_nappuccino.jpg`: alle Figuren des Films nebeneinander (Dave, Forscher r1, Forscherin r2). Zeigt, wie Nebenfiguren über `cast.json` entstehen (andere Haare, Haut, Kleidung, gleicher Körper).
 
 Alle Renders am 20.12.2026 aus dem aktuellen Code neu erzeugt (Stand des fertigen Films).
 
@@ -23,6 +24,7 @@ Neu erzeugen:
 ```
 /opt/node24/bin/node tests/page.mjs tests/human_cmp.html out.png
 /opt/node24/bin/node tests/page.mjs tests/humans.html out.jpg
+/opt/node24/bin/node tests/page.mjs "tests/human_cast.html?film=nappuccino" out.jpg   # Lineup eines Films
 ```
 
 ## Code

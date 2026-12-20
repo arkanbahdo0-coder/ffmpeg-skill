@@ -31,7 +31,7 @@ Arbeitsweise:
 - **Format:** 9:16, 1080×1920, 30 fps.
 - **Sprache der Videos:** Englisch. Publikum vor allem USA, UK, Australien.
 - **Inhalt:** wahre, belegbare Geschichten, die unglaublich klingen. Fantasy und What-if sind erlaubt; sie werden im Titel oder in der Beschreibung als Fiktion gekennzeichnet, damit niemand sie für wahr hält.
-- **Stil:** flache 2D-Strichfiguren in einer gerenderten, beleuchteten 3D-Welt (Licht, Schatten, Tiefe).
+- **Stil (seit 20.12.2026):** Menschen-Figuren nach dem Design-Sheet des Nutzers (Beanie, großes rundes Gesicht, dicke Tusche-Konturen, satte Farben) in einer gerenderten, beleuchteten 3D-Welt. Vorlagen: `engine-ink/characters/dave/`. Strichfiguren werden nicht mehr genutzt.
 - **Vorbilder:** nur Handwerk übernehmen (Schnitt, Kamera, Licht, Untertitel, Erzählstruktur). **Keine** Figuren, Sets, Logos oder Geschichten fremder Kanäle nachbauen.
 - **Langfristig:** eigene Figuren statt Strichmännchen.
 - **Ziel:** Monetarisierung. Daraus folgen Regeln für Musik (keine Content-ID-Risiken) und Stimme (bezahlter ElevenLabs-Tarif vor Monetarisierung).

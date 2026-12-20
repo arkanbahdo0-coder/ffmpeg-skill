@@ -1,5 +1,7 @@
 # PROMPT FOR ANTIGRAVITY (Gemini): "Flat Ink Stickmen in a Painted 3D World", a vertical story-short engine in three.js
 
+> **Hinweis (20.12.2026):** Figuren-Stil abgelöst. Es gibt nur noch Menschen-Figuren im Nappuccino-Stil, siehe `PLAYBOOK.md` Abschnitt 2a und `engine-ink/characters/dave/README.md`. Dieses Dokument gilt nur noch für Format, Sets, Licht, Kamera und Ablauf.
+
 > Paste everything below the line into Antigravity. Also attach the 21 stills in `refs/`. They are frames from the two reference shorts, and section 0 explains how to use them.
 
 ---

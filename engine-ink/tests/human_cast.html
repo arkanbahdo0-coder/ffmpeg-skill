@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../node_modules/@fontsource/poppins/latin-700.css">
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+// Alle Figuren eines Films nebeneinander (Lineup). node tests/page.mjs "tests/human_cast.html?film=nappuccino" out.jpg
+import {drawChar,POSES,CW,CH} from '../src/character.js';
+const film=new URLSearchParams(location.search).get('film')||'nappuccino';
+const cast=await (await fetch(`../films/${film}/cast.json`)).json();
+await document.fonts.load('700 40px Poppins');const ids=Object.keys(cast).filter(k=>cast[k].body==='human');
+const o=document.createElement('canvas');o.width=CW*ids.length*.6;o.height=CH*.6+60;const g=o.getContext('2d');
+g.fillStyle='#fff';g.fillRect(0,0,o.width,o.height);g.font='700 40px Poppins';g.fillStyle='#222';g.textAlign='center';
+ids.forEach((id,i)=>{const c=document.createElement('canvas');c.width=CW;c.height=CH;
+  drawChar(c.getContext('2d'),{cast:cast[id],pose:POSES.stand,face:{},light:.6,sq:1});
+  g.drawImage(c,i*CW*.6,0,CW*.6,CH*.6);g.fillText(id,i*CW*.6+CW*.3,CH*.6+45)});
+window.SHOT=()=>o.toDataURL('image/jpeg',.9);window.READY=true;
+</script></body></html>
