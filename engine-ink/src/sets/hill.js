@@ -46,16 +46,24 @@ export function buildHill(scene,origin){
     const c2=cone(.5*sc,1.2*sc,['#2e8b57','#3aa76d','#4cc27a'][(i+1)%3]);c2.position.set(x,2.7*sc,z);G.add(c2)}
   // Büsche und Gras
   for(let i=0;i<16;i++){const b=sph(.3+r()*.25,paint(GREENS[i%5],{seed:9600+i}));at(b,-8+r()*16,.25,-2.5+r()*5);G.add(outline(b,1.02,.85,{boil:false}))}
-  for(let i=0;i<120;i++){const t=cone(.05+r()*.03,.25+r()*.2,GREENS[i%5]);t.position.set(-6+r()*12,.12,-1.5+r()*7);G.add(t)}
+  for(let i=0;i<420;i++){const t=cone(.03+r()*.025,.2+r()*.45,GREENS[i%5]);t.position.set(-8+r()*16,.1,-1.5+r()*9);G.add(t)}
+  for(let i=0;i<34;i++){const x=-12+r()*24,z=-9+r()*5;const sc=.7+r()*.9;const tr=cyl(.1*sc,.14*sc,.9*sc,paint('#6b4423',{seed:9800+i}),6);at(tr,x,.45*sc,z);G.add(tr);
+    const c=cone(.6*sc,1.8*sc,GREENS[(i+2)%5]);c.position.set(x,1.7*sc,z);G.add(outline(c,1.02,.85,{boil:false}))}
+  for(let i=0;i<10;i++){const b=sph(.12,paint(['#9a8f85','#7d766f'][i%2],{seed:9850+i}));b.scale.set(1.4,.8,1);at(b,-6+r()*12,.06,2+r()*5);G.add(b)}
   // Blumen: kleine bunte Kugeln auf dem Gras
   for(let i=0;i<150;i++){const f=sph(.045,new THREE.MeshStandardMaterial({color:PAL[i%PAL.length],roughness:.7}));f.position.set(-7+r()*14,.06,-2+r()*8);G.add(f)}
   // Dorf in der Ferne: Häuser mit Giebeldach
   const HC=['#ffb3a7','#ffe08a','#a7d8ff','#c3f0a8','#ffd1ff'];
   for(let i=0;i<6;i++){const x=-8+i*3.2+r()*.8,z=-11-r()*2;const hb=box(1.6,1.0,1.4,paint(HC[i%5],{seed:9700+i}));at(hb,x,.5,z);G.add(outline(hb,1.02,.85,{boil:false}));
     const rf=new THREE.Mesh(new THREE.ConeGeometry(1.2,.8,4),new THREE.MeshStandardMaterial({color:'#c0442b',roughness:.8}));rf.rotation.y=Math.PI/4;rf.position.set(x,1.4,z);G.add(rf)}
+  // Vögel: V-Formen, ziehen langsam über den Himmel und flattern
+  const birds=[];for(let i=0;i<7;i++){const bg=new THREE.Group();const wm=new THREE.MeshBasicMaterial({color:'#2a2a2a'});
+    for(const sd of [-1,1]){const wg=box(.5,.04,.04,wm);wg.position.set(sd*.25,0,0);wg.rotation.z=sd*.35;bg.add(wg)}
+    bg.position.set(-14+r()*28,7+r()*6,-18-r()*10);bg.scale.setScalar(.8+r()*.6);G.add(bg);birds.push({bg,ph:r()*6,x0:bg.position.x})}
   // Gus vor der Höhle
   const gus=makeBear(G,{x:-1.6,z:-2.6,s:1.1,pose:'stand',eyes:'angry'});
   return {G,origin,outdoor:true,
     lighting:{'toy-day':{toLight:[.45,.9,.4],center:[0,1,-3],extent:12}},
-    apply(o,t){gus.set({pose:o.gusPose||'stand',eyes:o.gusEyes||'angry',x:o.gusX??-1.6,z:o.gusZ??-2.6,t})}};
+    apply(o,t){gus.set({pose:o.gusPose||'stand',eyes:o.gusEyes||'angry',x:o.gusX??-1.6,z:o.gusZ??-2.6,t});
+      for(const b of birds){b.bg.position.x=b.x0+Math.sin(t*.2+b.ph)*2;b.bg.rotation.z=Math.sin(t*7+b.ph)*.25}}};
 }

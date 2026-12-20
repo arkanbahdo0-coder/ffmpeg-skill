@@ -104,7 +104,7 @@ S=out
 for s in S:s['t0']=round(max(0.0,w(s['wi'])-LEAD),3)
 # Leben in den Figuren: Mimik und Gesten wechseln mit jedem Satz, Mund bewegt sich beim Sprechen, kleine Stauchung am Satzende
 SENT_END=lambda i:i>0 and WORDS[i-1]['text'][-1:] in '.?!'
-FACES_M=[('smile','dot','raised'),('grin','happy','raised'),('line','squint','flat'),('smirk','smug','raised'),('o','wide','raised'),('frown','dot','worried'),('smile','happy','flat')]
+FACES_M=[('smile','dot','raised'),('grin','happy','raised'),('line','squint','flat'),('smirk','dot','raised'),('o','wide','raised'),('frown','dot','worried'),('smile','happy','flat')]
 POSES_M=['point','hold','think','shrug','give','hip','holdUp','thumb','wave','raise']
 for k,s in enumerate(S):
     nxt=S[k+1]['wi'] if k+1<len(S) else s['wi']+12
@@ -120,7 +120,13 @@ for k,s in enumerate(S):
             poses.append({'at':at,'pose':POSES_M[(i*3+len(a['id']))%len(POSES_M)],'frames':6})
             pops.append(at)
         a['faces']=faces;a['poses']=poses
-        if a['id']=='mabel':a['talk']=[(0.0,99.0)];a['pops']=pops
+        if a['id']=='mabel':
+            seg=[];
+            for i in range(s['wi'],min(nxt,len(WORDS))):
+                st,en=WORDS[i]['start']-t0,WORDS[i]['end']-t0
+                if seg and st-seg[-1][1]<.35:seg[-1][1]=en
+                else:seg.append([st,en])
+            a['talk']=[(round(max(0,x),3),round(y+.05,3)) for x,y in seg];a['pops']=pops
 for k,s in enumerate(S):
     s['t1']=round(S[k+1]['t0'],3) if k+1<len(S) else END+.5
     s['id']=f's{k+1:02d}'
