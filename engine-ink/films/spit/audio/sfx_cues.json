@@ -1,0 +1,386 @@
+[
+ {
+  "t": 0,
+  "file": "scrub",
+  "db": -34,
+  "dur": 2.84,
+  "event": "Z\u00e4hne putzen",
+  "kind": "bed"
+ },
+ {
+  "t": 1.64,
+  "file": "chalk",
+  "db": -24,
+  "dur": 0.4,
+  "event": "2-MIN-Schild",
+  "kind": "hit"
+ },
+ {
+  "t": 3.33,
+  "file": "cup",
+  "db": -19,
+  "dur": 0.5,
+  "event": "Becher hoch",
+  "kind": "hit"
+ },
+ {
+  "t": 3.9,
+  "file": "pop",
+  "db": -19,
+  "dur": 0.3,
+  "event": "Zoom auf \u201ebest part\u201c",
+  "kind": "hit"
+ },
+ {
+  "t": 5.54,
+  "file": "drip",
+  "db": -34,
+  "dur": 1.72,
+  "event": "Gurgeln",
+  "kind": "bed"
+ },
+ {
+  "t": 5.93,
+  "file": "popXS",
+  "db": -24,
+  "dur": 0.25,
+  "event": "Blubb",
+  "kind": "hit"
+ },
+ {
+  "t": 6.29,
+  "file": "popXS",
+  "db": -24,
+  "dur": 0.25,
+  "event": "Blubb",
+  "kind": "hit"
+ },
+ {
+  "t": 7.59,
+  "file": "splash",
+  "db": -21,
+  "dur": 0.8,
+  "event": "Swish",
+  "kind": "hit"
+ },
+ {
+  "t": 8.09,
+  "file": "whooshS",
+  "db": -24,
+  "dur": 1.0,
+  "event": "Strudel",
+  "kind": "hit"
+ },
+ {
+  "t": 8.62,
+  "file": "fall",
+  "db": -21,
+  "dur": 0.8,
+  "event": "Gone",
+  "kind": "hit"
+ },
+ {
+  "t": 10.2,
+  "file": "shimmer",
+  "db": -21,
+  "dur": 0.5,
+  "event": "Refrain",
+  "kind": "hit"
+ },
+ {
+  "t": 12.29,
+  "file": "bottle",
+  "db": -19,
+  "dur": 0.4,
+  "event": "Flasche",
+  "kind": "hit"
+ },
+ {
+  "t": 13.27,
+  "file": "drip",
+  "db": -34,
+  "dur": 1.2,
+  "event": "Gurgeln",
+  "kind": "bed"
+ },
+ {
+  "t": 14.46,
+  "file": "splash",
+  "db": -22,
+  "dur": 0.7,
+  "event": "ausspucken",
+  "kind": "hit"
+ },
+ {
+  "t": 14.73,
+  "file": "fall",
+  "db": -21,
+  "dur": 0.8,
+  "event": "Still gone",
+  "kind": "hit"
+ },
+ {
+  "t": 15.52,
+  "file": "drip",
+  "db": -30,
+  "dur": 1.71,
+  "event": "Dusche l\u00e4uft",
+  "kind": "bed"
+ },
+ {
+  "t": 16.45,
+  "file": "splash",
+  "db": -17,
+  "dur": 0.8,
+  "event": "Wasserschwall",
+  "kind": "hit"
+ },
+ {
+  "t": 16.5,
+  "file": "spring",
+  "db": -22,
+  "dur": 0.6,
+  "event": "Mitbewohner erschrickt",
+  "kind": "hit"
+ },
+ {
+  "t": 17.23,
+  "file": "fall",
+  "db": -20,
+  "dur": 0.4,
+  "event": "Gone",
+  "kind": "hit"
+ },
+ {
+  "t": 17.66,
+  "file": "fall",
+  "db": -20,
+  "dur": 0.4,
+  "event": "gone",
+  "kind": "hit"
+ },
+ {
+  "t": 18.07,
+  "file": "fall",
+  "db": -19,
+  "dur": 0.6,
+  "event": "gone!",
+  "kind": "hit"
+ },
+ {
+  "t": 19.71,
+  "file": "shimmer",
+  "db": -20,
+  "dur": 0.5,
+  "event": "Refrain",
+  "kind": "hit"
+ },
+ {
+  "t": 20.6,
+  "file": "whoosh",
+  "db": -20,
+  "dur": 0.6,
+  "event": "Whip zur Praxis",
+  "kind": "hit"
+ },
+ {
+  "t": 22.31,
+  "file": "deflate",
+  "db": -21,
+  "dur": 0.8,
+  "event": "seufzt",
+  "kind": "hit"
+ },
+ {
+  "t": 26.15,
+  "file": "slide",
+  "db": -21,
+  "dur": 0.6,
+  "event": "Schild hoch",
+  "kind": "hit"
+ },
+ {
+  "t": 26.32,
+  "file": "popS",
+  "db": -19,
+  "dur": 0.3,
+  "event": "Just spit",
+  "kind": "hit"
+ },
+ {
+  "t": 27.93,
+  "file": "shimmerL",
+  "db": -20,
+  "dur": 1.0,
+  "event": "Fluorid-Schicht",
+  "kind": "hit"
+ },
+ {
+  "t": 30.0,
+  "file": "chalk",
+  "db": -23,
+  "dur": 0.4,
+  "event": "Tafel",
+  "kind": "hit"
+ },
+ {
+  "t": 31.59,
+  "file": "drip",
+  "db": -20,
+  "dur": 0.5,
+  "event": "Tropfen",
+  "kind": "bed"
+ },
+ {
+  "t": 32.9,
+  "file": "fall",
+  "db": -22,
+  "dur": 0.8,
+  "event": "Schicht weg",
+  "kind": "hit"
+ },
+ {
+  "t": 33.91,
+  "file": "whoosh",
+  "db": -20,
+  "dur": 0.6,
+  "event": "Whip in den Garten",
+  "kind": "hit"
+ },
+ {
+  "t": 34.14,
+  "file": "paint",
+  "db": -24,
+  "dur": 0.89,
+  "event": "streichen",
+  "kind": "bed"
+ },
+ {
+  "t": 35.12,
+  "file": "splash",
+  "db": -18,
+  "dur": 0.8,
+  "event": "Schlauch",
+  "kind": "hit"
+ },
+ {
+  "t": 35.12,
+  "file": "drip",
+  "db": -30,
+  "dur": 2.02,
+  "event": "Wasser l\u00e4uft",
+  "kind": "bed"
+ },
+ {
+  "t": 36.45,
+  "file": "fall",
+  "db": -21,
+  "dur": 0.8,
+  "event": "Farbe weg",
+  "kind": "hit"
+ },
+ {
+  "t": 37.08,
+  "file": "whooshS",
+  "db": -24,
+  "dur": 0.8,
+  "event": "Ortswechsel",
+  "kind": "hit"
+ },
+ {
+  "t": 37.08,
+  "file": "scrub",
+  "db": -34,
+  "dur": 2.59,
+  "event": "Z\u00e4hne putzen",
+  "kind": "bed"
+ },
+ {
+  "t": 39.67,
+  "file": "success",
+  "db": -22,
+  "dur": 0.6,
+  "event": "Peace",
+  "kind": "hit"
+ },
+ {
+  "t": 41.92,
+  "file": "popS",
+  "db": -20,
+  "dur": 0.3,
+  "event": "Zoom 1,350",
+  "kind": "hit"
+ },
+ {
+  "t": 45.42,
+  "file": "splash",
+  "db": -24,
+  "dur": 0.5,
+  "event": "ausspucken",
+  "kind": "hit"
+ },
+ {
+  "t": 46.83,
+  "file": "cupSlide",
+  "db": -19,
+  "dur": 0.6,
+  "event": "Becher weg",
+  "kind": "hit"
+ },
+ {
+  "t": 47.75,
+  "file": "whoosh",
+  "db": -20,
+  "dur": 0.6,
+  "event": "Whip ins B\u00fcro",
+  "kind": "hit"
+ },
+ {
+  "t": 48.99,
+  "file": "bottle",
+  "db": -21,
+  "dur": 0.4,
+  "event": "Flasche",
+  "kind": "hit"
+ },
+ {
+  "t": 49.97,
+  "file": "ding",
+  "db": -21,
+  "dur": 0.8,
+  "event": "Daumen hoch",
+  "kind": "hit"
+ },
+ {
+  "t": 50.84,
+  "file": "whooshS",
+  "db": -24,
+  "dur": 0.8,
+  "event": "zur\u00fcck ins Bad",
+  "kind": "hit"
+ },
+ {
+  "t": 50.84,
+  "file": "scrub",
+  "db": -34,
+  "dur": 3.96,
+  "event": "Z\u00e4hne putzen",
+  "kind": "bed"
+ },
+ {
+  "t": 56.52,
+  "file": "pop",
+  "db": -18,
+  "dur": 0.3,
+  "event": "spit",
+  "kind": "hit"
+ },
+ {
+  "t": 56.57,
+  "file": "shimmer",
+  "db": -19,
+  "dur": 0.6,
+  "event": "Grinsen",
+  "kind": "hit"
+ }
+]

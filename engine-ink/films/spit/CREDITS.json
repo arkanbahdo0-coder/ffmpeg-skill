@@ -1,0 +1,50 @@
+{
+ "film": "spit",
+ "assets": [],
+ "characters": {
+  "design": "Dave nach einem KI-generierten Design-Sheet des Nutzers, in der Engine per Code nachgezeichnet (src/human.js); Nebenfiguren (Mitbewohner, Zahnärztin) per cast.json",
+  "by": "Nutzer, 20.12.2026"
+ },
+ "sets": "bath, dentist, garden: eigener Code (src/sets/*.js); Büro aus Nappuccino (napoffice.js). Keine Fotos, keine KI-Bilder.",
+ "music": {
+  "title": "Spit-Underscore",
+  "source": "eigene Komposition, Tone.js (MIT) offline gerendert, audio/score_tone.js"
+ },
+ "sfx": {
+  "source": "sfx-kit, CC0 (/home/user/arkanbahdo0-coder/sfx-kit)",
+  "files": [
+   "foley/foley-plastic-touch.wav",
+   "writing-and-drawing/writing-chalk-tick.wav",
+   "foley/foley-glass-touch.wav",
+   "foley/foley-glass-slide.wav",
+   "notifications/notification-failure-deflate.wav",
+   "notifications/notification-success-ding-ding.wav",
+   "everyday-props/props-drip.wav",
+   "risers-and-fallers/faller-1s-soft.wav",
+   "writing-and-drawing/writing-marker-draw.wav",
+   "pops/pop-large-bubble.wav",
+   "pops/pop-medium-bubble.wav",
+   "pops/pop-small-bubble.wav",
+   "writing-and-drawing/writing-scribble.wav",
+   "shimmers/shimmer-short-sparkle.wav",
+   "shimmers/shimmer-medium-soft.wav",
+   "foley/foley-paper-slide.wav",
+   "everyday-props/props-splash.wav",
+   "bounce-spin-zoom/move-spring.wav",
+   "notifications/notification-success-bubble.wav",
+   "whooshes/whoosh-fast-medium.wav",
+   "whooshes/whoosh-slow-soft.wav"
+  ]
+ },
+ "voice": {
+  "provider": "ElevenLabs",
+  "voice_id": "eGSd0uV8dNQnZuEEX9lu",
+  "model": "eleven_v4",
+  "take": "vo/take1.mp3, gekürzt mit tools/tighten_short.py (Tempo 1,12)",
+  "note": "Free-Tier-Konto: kommerzielle Nutzung nur mit bezahltem ElevenLabs-Abo erlaubt (Free-Tier: nicht kommerziell, Namensnennung nötig)."
+ },
+ "sources": [
+  "NHS: How to keep your teeth clean (last reviewed 30 June 2025)",
+  "OHID/GOV.UK: Delivering better oral health, chapters 2, 8, 9 (updated 10 Sept 2025)"
+ ]
+}
