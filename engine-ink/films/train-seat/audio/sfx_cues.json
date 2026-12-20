@@ -202,7 +202,7 @@
  {
   "t": 30.6,
   "file": "hitM",
-  "db": -15,
+  "db": -5,
   "dur": 0.5,
   "event": "Wrong way",
   "kind": "hit"

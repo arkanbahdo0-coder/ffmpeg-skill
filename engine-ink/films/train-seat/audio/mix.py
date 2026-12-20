@@ -48,7 +48,7 @@ SFX=[
  (sh['s09'],'rumble',-30,L('s09'),'Zug rollt'),(w(62),'paper',-24,.6,'Kalenderblatt'),(w(65),'popS',-19,.25,"Dave's"),
  # 8 Greg schleicht, Wendung
  (w(67),'swish',-25,.6,'schleicht'),(w(77),'wobble',-21,.9,'fall apart'),(sh['s11'],'whooshS',-23,.8,'andere Seite'),(w(91),'slider',-20,.8,'Tür Gegenzug'),
- (w(92),'hitM',-15,.5,'Wrong way'),(w(94),'pop',-19,.3,'Dave!'),
+ (w(92),'hitM',-5,.5,'Wrong way'),(w(94),'pop',-19,.3,'Dave!'),
  # 9 Linienplan
  (sh['s13'],'paper',-24,.7,'Tafel'),(w(97),'swish',-22,.6,'roter Pfeil'),(w(107),'popS',-20,.25,'Zug-Symbol'),(w(109),'shimmer',-18,.6,'Empty'),
  # 10 leerer Zug, Dave winkt
