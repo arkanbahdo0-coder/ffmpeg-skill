@@ -107,6 +107,9 @@ Eigene Messung Emu War (optischer Fluss): Kamera im Median ≈ 1 px/Frame bei 10
   - Analyse gespeichert: `engine-ink/films/emu-war/review/refs/video/ANALYSE.md` (Kontaktbögen in `sheets/`, Transkripte, Gemini-Shotlisten). Diese Analyse zuerst lesen, nicht neu erzeugen, außer der Nutzer will es.
   - Vor dem Skript: Transkript und Shotliste lesen. Die MP4 liegen lokal im selben Ordner; falls nicht vorhanden, den Nutzer bitten, sie neu hochzuladen.
 
+## Vorbild-Vergleich (Nutzer, 20.12.2026, Projekt „Yt“) – verbindlich
+Vorbild-MP4: `/mnt/project-files/vorbilder/gold-grey-sdmj29cC3lY.mp4` (63,5 s, 1080×1920) und `/mnt/project-files/vorbilder/samurai-v_34pSNZHxY.mp4` (47,8 s, 720×1280). Jedes Video, das du bearbeitest oder bewertest, mit beiden vergleichen: **Hook, Farben, Bild, Schnitt**. Den Vergleich nennen, bevor du etwas freigibst (Skript, Probe-Frame, Render). Fehlt der Ordner, die Kontaktbögen, Transkripte und Gemini-Shotlisten in `engine-ink/films/emu-war/review/refs/video/` nehmen und das dem Nutzer sagen.
+
 ## Pflicht-Checks vor dem Render (Pilot „Laki“, 20.12.2026)
 Vor jedem Probe-Frame und Vollrender abhaken. Ein offener Punkt heißt: nicht rendern.
 1. **Skript:** Hook ist ein Rätsel mit benannter Hauptfigur. Jeder Satz ergibt einen Sinn (vorlesen lassen). Jede Zahl und Behauptung hat eine Quelle, sonst streichen.
