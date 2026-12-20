@@ -25,8 +25,11 @@ export function makeTrain(r,{L=15,col='#2fb5a6',stripe='#e8262b'}={}){
     c.strokeStyle='#5a5f70';c.lineWidth=6;c.beginPath();c.moveTo(0,40);c.lineTo(w,40);c.stroke();for(let x=50;x<w;x+=70){c.beginPath();c.moveTo(x,40);c.lineTo(x,80);c.stroke();c.beginPath();c.arc(x,92,12,0,7);c.stroke()}c.strokeStyle=INK;c.lineWidth=18;c.strokeRect(9,9,w-18,h-18)});
   const doorT=tex(256,512,(c,w,h)=>{c.fillStyle='#e9e4d8';c.fillRect(0,0,w,h);c.fillStyle='#bfe7ff';c.fillRect(30,40,w-60,h*.42);c.strokeStyle=INK;c.lineWidth=12;c.strokeRect(30,40,w-60,h*.42);
     c.strokeRect(6,6,w-12,h-12);c.beginPath();c.moveTo(w/2,0);c.lineTo(w/2,h);c.stroke();c.fillStyle='#ffe14a';c.fillRect(20,h-40,w-40,22)});
+  const openT=tex(256,420,(c,w,h)=>{c.fillStyle='#3a2f2a';c.fillRect(0,0,w,h);c.fillStyle='#d8322f';c.fillRect(0,h*.58,w,h*.12);c.fillStyle='#2fb5a6';c.fillRect(0,h*.45,w,h*.13);c.fillStyle='#ffd21f';c.fillRect(w*.45,0,20,h);c.strokeStyle='#ffd21f';c.lineWidth=16;c.strokeRect(8,8,w-16,h-16)});
+  T.userData.open=[];T.userData.doorX=[];
   for(let i=0;i<Math.floor(L/2.5);i++){const x=-L/2+1.3+i*2.5;const isDoor=i%3===1;
-    const p=planeWith(isDoor?doorT:winT,isDoor?1.3:1.9,isDoor?2.2:1.0);p.position.set(x,isDoor?1.3:2.1,1.41);T.add(p)}
+    const p=planeWith(isDoor?doorT:winT,isDoor?1.3:1.9,isDoor?2.2:1.0);p.position.set(x,isDoor?1.3:2.1,1.41);T.add(p);
+    if(isDoor){const o=planeWith(openT,1.3,2.2);o.position.set(x,1.3,1.42);o.visible=false;T.add(o);T.userData.open.push(o);T.userData.doorX.push(x)}}
   for(const s of [-1,1]){const f=planeWith(tex(256,256,(c,w,h)=>{c.fillStyle='#bfe7ff';c.fillRect(0,0,w,h);c.strokeStyle=INK;c.lineWidth=16;c.strokeRect(8,8,w-16,h-16);c.fillStyle='#ffe14a';c.font='800 120px Poppins';c.textAlign='center';c.fillText('7',w/2,h*.62)}),1.6,1.1);
     f.position.set(s*(L/2+.01),2.0,0);f.rotation.y=s*Math.PI/2;T.add(f)}
   for(const x of [-L/2+2,L/2-2])for(const z of [-.9,.9]){const w=cyl(.36,.36,.2,paint(INK,{seed:9104}),16);w.rotation.x=Math.PI/2;w.position.set(x,.32,z*1.3);T.add(w)}
@@ -124,8 +127,16 @@ export function buildPlatform(scene,origin,opts={}){
   // ---- Züge ----
   const tr1=makeTrain(r);tr1.position.set(60,P.bed+.25,P.t1);G.add(tr1);
   const tr2=makeTrain(r,{col:'#f0b429',stripe:'#1d2b45'});tr2.rotation.y=Math.PI;tr2.position.set(60,P.bed+.25,P.t2);G.add(tr2);
+  // Klappstuhl (Tina): chair 0 weg, 1 steht an der Kante, 2 von der Tür „gefressen“ (eingeklemmt, schief)
+  const chair=new THREE.Group();const chM=paint('#e0713a',{seed:9030}),legM=paint('#5a5f70',{seed:9031,metal:.4});
+  const cs=box(.46,.06,.42,chM,{bevel:.02});cs.position.y=.46;chair.add(cs);ol(chair,cs,1.04);const cb=box(.46,.4,.05,chM,{bevel:.02});cb.position.set(0,.78,-.2);chair.add(cb);ol(chair,cb,1.04);
+  for(const sx of [-.2,.2])for(const [rz,dz] of [[.35,.12],[-.35,-.12]]){const lg=box(.04,.56,.04,legM,{bevel:.005});lg.position.set(sx,.24,dz);lg.rotation.x=rz;chair.add(lg)}
+  chair.visible=false;G.add(chair);
   return {G,P,origin,
     lighting:{'toy-day':{toLight:[.45,.8,.55],center:[0,1,0],extent:8,practicals:[{pos:[-1.3,P.roof-.75,.6],color:'#ffd59a',intensity:.8,distance:4},{pos:[1.3,P.roof-.75,.6],color:'#ffd59a',intensity:.8,distance:4}]},
               'golden-hour':{toLight:[-.6,.5,-.6],center:[0,1,0],extent:8}},
-    apply(o){cal.set(String(o.day??300),o.day??300);clk.set(o.clock||'8:05',o.clock||'8:05');tr1.position.x=o.trainX??60;tr2.position.x=o.train2X??60}};
+    apply(o){cal.set(String(o.day??300),o.day??300);clk.set(o.clock||'8:05',o.clock||'8:05');tr1.position.x=o.trainX??60;tr2.position.x=o.train2X??60;
+      tr1.userData.open.forEach(m=>m.visible=!!o.doors);tr2.userData.open.forEach(m=>m.visible=!!o.doors2);
+      const c=o.chair||0;chair.visible=c>0;if(c===1){chair.position.set(o.chairX??.4,0,P.edge+.6);chair.rotation.set(0,.3,0);chair.scale.set(1,1,1)}
+      if(c===2){chair.position.set((o.trainX??0)+tr1.userData.doorX[1],.55,P.edge-.05);chair.rotation.set(.2,0,1.1);chair.scale.set(1,1,.35)}}};
 }

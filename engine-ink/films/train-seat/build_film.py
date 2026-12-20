@@ -22,26 +22,125 @@ S=[]
 def shot(id,wi,set,light,size,tr='cut',**k):S.append(dict(id=id,wi=wi,set=set,lighting=light,size=size,transitionIn=tr,**k))
 F=lambda **k:k
 FC=lambda e,m,b='flat',**k:F(eyes=e,mouth=m,brows=b,**k)
-PL='pl';DAY='toy-day'
-O={PL:[0,0,0]}
-DV=[.3,0,.55]
+PL,TC,TN,ES,LM='pl','tc','tn','es','lm';DAY,IN,NIGHT='toy-day','toy-interior','night-lamp'
+O={PL:[0,0,0],TC:[0,0,100],TN:[0,0,200],ES:[0,0,300],LM:[0,0,400]}
+DV=[.3,0,.55]                     # Daves Platz am Bahnsteig (neben Kalender-Säule x -.3)
+SEAT=-.78;SY=0                   # Bank im Wagen (z), Höhe für sitzende Figuren
 def dave(pos=DV,**k):return F(id='dave',pos=pos,**k)
 def ex(id,pos,pose='stand',prop=None,face=('dot','line','flat'),**k):
     a=F(id=id,pos=pos,poses=[F(at=0,pose=pose)],faces=[FC(*face)],**k)
     if prop:a['props']=[F(at=0,prop=prop)]
     return a
+def sitter(id,x,face=('dot','line','flat'),pose='stand',prop=None,z=SEAT):return ex(id,[x,SY,z],pose,prop,face,sit=True)
+def walker(id,fr,to,t,face=('squint','grimace','worried'),**k):return F(id=id,pos=fr,walk=F(**{'from':fr,'to':to},t=t),poses=[F(at=0,pose='stand')],faces=[FC(*face)],**k)
 MUG=F(prop='mug',rot=-.55)
+GREG=lambda pos,**k:F(id='greg',pos=pos,**k)
+CROWD_STAND=[('x1',[.9,0,-.25],'phone','phone'),('x2',[.3,0,.3],'stand','handbag'),('x3',[-.4,0,-.1],'stand','paper'),('x4',[-.9,0,.35],'crossArms',None),('x5',[1.5,0,.25],'stand','umbrella')]
 
-# ===== 1 HOOK (0–3,5): Rush Hour, Push-in auf Dave, Kalender DAY 300, Zug fährt ein =====
+# ===== 1 HOOK (0–3,2): Rush Hour am Bahnsteig, Push-in auf Dave, Kalender DAY 300, Zug fährt ein =====
 shot('s01',0,PL,DAY,'wide',camera=cam([.1,1.9,6.2],[0,1.6,3.1],[.3,1.25,-.4],fov=50),aimAt='dave',
      state=F(day=300,clock='8:05',trainX=40),anim=[F(key='trainX',T0=0,T1=9,**{'from':40,'to':1.5},ease='out')],
      actors=[dave(poses=[F(at=0,pose='drink'),F(T=6,pose='stand')],props=[F(at=0,**MUG),F(T=6,prop=None)],faces=[FC('happy','closed','raised'),FC('smug','smirk','oneup',T=5)]),
        ex('x1',[-1.5,0,.6],'phone','phone'),ex('x2',[-.7,0,-.4],'stand','handbag',('dot','frown','worried')),ex('x3',[1.2,0,-.5],'stand','paper'),
        ex('x4',[-1.3,0,1.6],'crossArms',None,('squint','frown','worried')),ex('x5',[1.6,0,1.0],'stand','umbrella'),
-       F(id='greg',pos=[-1.7,0,2.3],poses=[F(at=0,pose='stand')],props=[F(at=0,prop='suitcase')],faces=[FC('squint','grimace','worried')])])
-
-# Platzhalter bis zum Bau weiterer Shots (Ende von s01 = Wort 10)
-shot('zz',10,PL,DAY,'wide',camera=cam([0,1.8,5],[0,1.8,5],[0,1.2,0],fov=50),noAim=True)
+       GREG([-1.7,0,2.3],poses=[F(at=0,pose='stand')],props=[F(at=0,prop='suitcase')],faces=[FC('squint','grimace','worried')])])
+# ===== 2 Wagen voll, Fahrt den Gang entlang bis Dave (Refrain) =====
+shot('s02',10,TC,IN,'medium',camera=cam([4.6,1.6,-.1],[1.6,1.5,-.2],[-1.8,1.05,-.7],fov=52,ease='inout'),aimAt='dave',
+     state=F(scroll=0),anim=[F(key='scroll',T0=10,T1=17,**{'from':0,'to':.25})],
+     actors=[*[ex(i,[p[0]-1.0,0,.5+(k%2)*.25],po,pr,('squint','frown','worried')) for k,(i,p,po,pr) in enumerate(CROWD_STAND)],
+       sitter('x6',-3.6,('sleep','line')),sitter('x7',-2.6,('dot','frown','worried'),'phone','phone'),sitter('x8',-3.2,('squint','line')),
+       dave(pos=[-1.5,SY,SEAT],sit=True,poses=[F(at=0,pose='drink'),F(T=15,pose='thumbsUp',frames=3)],props=[F(at=0,**MUG),F(T=15,prop=None)],faces=[FC('happy','closed','raised'),FC('smug','smirk','oneup',T=15)])])
+# ===== 3 Alle starren Dave an, Greg kneift die Augen zusammen =====
+shot('s03',17,TC,IN,'medium',camera=cam([1.5,1.55,.2],[.9,1.5,.1],[-1.0,1.05,-.5],fov=50),noAim=True,
+     state=F(scroll=.25),anim=[F(key='scroll',T0=17,T1=27,**{'from':.25,'to':.5})],
+     actors=[GREG([.0,0,.55],poses=[F(at=0,pose='stand'),F(T=22,pose='thinkChin')],props=[F(at=0,prop='suitcase'),F(T=22,prop=None)],faces=[FC('squint','frown','worried'),FC('squint','grimace','worried',T=23)]),
+       dave(pos=[-1.4,SY,SEAT],sit=True,poses=[F(at=0,pose='drink')],props=[F(at=0,**MUG)],faces=[FC('happy','closed','raised')]),
+       ex('x2',[-.9,0,.55],'stand','handbag',('squint','frown','worried')),ex('x5',[-2.2,0,.5],'stand',None,('squint','line','worried'))])
+# ===== 4 Stufe 1: Greg sprintet, 200 Leute sprinten mit =====
+D1=1.5-4.2                                                # linke Tür von Zug 1 (trainX 1.5)
+shot('s04',27,PL,DAY,'wide',camera=cam([3.4,1.8,5.4],[1.2,1.55,3.6],[0,1.1,0],lookTo=[-1.6,1.05,-.6],fov=52,ease='inout'),noAim=True,
+     state=F(day=300,trainX=1.5,doors=1),
+     actors=[walker('greg',[2.4,0,2.4],[D1+.2,0,-.85],['T28','T35'],('wide','grimace','worried'),props=[F(at=0,prop='suitcase')]),
+       *[walker(i,[1.2+(k%3)*.7,0,.9+(k//3)*.7],[D1+.6+(k%3)*.5,0,-.7+(k//3)*.35],['T%d'%(30+k%3),'T36'],('squint','o','worried')) for k,i in enumerate(['x1','x2','x3','x4','x5','x6','x7','x8','x9'])]])
+# ===== 5 Pointe 1 (Insert): Greg steht eingequetscht =====
+shot('s05',36,TC,IN,'close',camera=cam([1.2,1.55,1.0],[1.0,1.55,.85],[-.2,1.3,-.1],fov=48,snap=F(T=36,frames=4,fov=40)),noAim=True,
+     state=F(scroll=.6),
+     actors=[GREG([-.2,0,-.1],poses=[F(at=0,pose='crossArms')],faces=[FC('squint','grimace','worried')]),ex('x3',[-.75,0,.1],'stand','paper',('dot','line','flat')),ex('x1',[.35,0,-.35],'phone','phone',('dot','line','flat')),
+       ex('x4',[-.5,0,-.4],'stand',None,('sleep','line','flat'))])
+# ===== 6 Stufe 2: Tina mit Klappstuhl, die Türen fressen ihn =====
+D2=1.5+3.3
+shot('s06',38,PL,DAY,'medium',camera=cam([6.9,1.55,3.0],[5.9,1.45,2.2],[4.6,1.0,-.5],fov=50),aimAt='tina',
+     state=F(day=300,trainX=1.5,doors=1,chair=1,chairX=D2),stateKeys=[F(T=44,set=F(doors=0,chair=2))],
+     actors=[F(id='tina',pos=[D2-.75,0,-.35],poses=[F(at=0,pose='present'),F(T=44,pose='shock',frames=3)],faces=[FC('happy','grin','raised'),FC('wide','o','raised',T=44)],pops=['T44']),
+       ex('x3',[D2+1.1,0,.6],'stand','paper',('dot','smirk','flat'))])
+# ===== 7 Stufe 3: Bob schläft im Zug (Depot, Nacht) =====
+shot('s07',47,TN,NIGHT,'medium',camera=cam([2.4,1.15,.6],[1.6,1.1,.5],[-.2,.45,-.9],fov=50),noAim=True,
+     state=F(lamp=1,signX=40),
+     actors=[F(id='bob',pos=[-.2,.52,-1.0],lieDir=-1,lie=[F(at=0,v=1)],poses=[F(at=0,pose='stand')],faces=[FC('sleep','closed')])])
+# ===== 8 Bob wacht auf: Depot (Zoom), Licht aus: eingeschlossen =====
+shot('s08',53,TN,NIGHT,'medium',camera=cam([.9,1.45,.6],[.6,1.4,.5],[-.3,1.15,-1.3],fov=50,snap=F(T=58,frames=4,fov=36)),noAim=True,
+     state=F(lamp=1,signX=-1.6),stateKeys=[F(T=59,set=F(lamp=.05))],
+     actors=[F(id='bob',pos=[-.2,SY,SEAT],sit=True,poses=[F(at=0,pose='stand'),F(T=58,pose='shock',frames=3)],faces=[FC('squint','line','worried'),FC('wide','o','raised',T=54),FC('wide','grimace','worried',T=59)],pops=['T58'])])
+# ===== 9 Refrain: Wagen voll, Dave sitzt =====
+shot('s09',61,TC,IN,'medium',camera=cam([2.4,1.55,.45],[1.0,1.45,.35],[-1.1,1.0,-.8],fov=50,ease='inout'),aimAt='dave',
+     state=F(scroll=.7),anim=[F(key='scroll',T0=61,T1=66,**{'from':.7,'to':.85})],
+     actors=[dave(pos=[-1.1,SY,SEAT],sit=True,poses=[F(at=0,pose='drink'),F(T=64,pose='hip',frames=3)],props=[F(at=0,**MUG),F(T=64,prop=None)],faces=[FC('happy','closed','raised'),FC('smug','smirk','oneup',T=64)]),
+       sitter('x6',.2,('dot','frown','worried')),sitter('x7',-2.4,('sleep','line')),ex('x2',[-1.5,0,.55],'stand','handbag',('squint','frown','worried')),ex('x9',[-2.4,0,.5],'stand',None,('squint','line','worried')),ex('x4',[-.1,0,.6],'crossArms',None,('dot','frown','worried'))])
+# ===== 10 Brücke: Greg (Sonnenbrille) schleicht Dave nach =====
+shot('s10',66,PL,DAY,'wide',camera=cam([2.4,1.7,5.0],[1.4,1.6,4.3],[-.5,1.1,.4],lookTo=[-2.2,1.1,1.2],fov=52,ease='inout'),noAim=True,
+     state=F(day=300,trainX=60),
+     actors=[F(id='dave',pos=DV,walk=F(**{'from':DV,'to':[-4.2,0,2.0]},t=['T68','T78']),poses=[F(at=0,pose='stand')],props=[F(at=0,**MUG)],faces=[FC('dot','smile')]),
+       F(id='greg',pos=[1.4,0,1.4],walk=F(**{'from':[1.4,0,1.4],'to':[-1.4,0,2.3]},t=['T70','T78']),poses=[F(at=0,pose='stand')],faces=[FC('shades','smirk','flat')]),
+       ex('x3',[2.0,0,-.3],'stand','paper'),ex('x5',[1.9,0,1.6],'stand','umbrella',('dot','line','flat'))])
+# ===== 11 Wendung: Dave steigt drüben in den Zug Richtung Endstation =====
+D3=3.3                                                    # Tür von Zug 2 (train2X 0, gedreht)
+shot('s11',79,PL,DAY,'medium',camera=cam([-.6,1.6,-6.85],[.2,1.55,-6.8],[2.6,1.1,-5.6],fov=55),noAim=True,
+     state=F(trainX=60,train2X=-.9,doors2=1),
+     actors=[F(id='dave',pos=[.9,0,-6.1],walk=F(**{'from':[.9,0,-6.1],'to':[D3-.9,0,-5.25]},t=['T80','T88']),poses=[F(at=0,pose='stand'),F(T=88,pose='wave',frames=3)],props=[F(at=0,**MUG)],faces=[FC('dot','smile'),FC('happy','grin','raised',T=88)])])
+# ===== 12 Insert: „Wrong way, Dave!“ =====
+shot('s12',92,PL,DAY,'close',camera=cam([.3,1.55,2.1],[.25,1.55,1.8],[0,1.35,.3],fov=46,snap=F(T=93,frames=3,fov=38)),noAim=True,
+     state=F(day=300,trainX=60),
+     actors=[GREG([0,0,.3],poses=[F(at=0,pose='shock')],faces=[FC('wide','o','raised')],pops=['T92'])])
+# ===== 13 Auflösung: Linienplan (Pfeil zurück, leerer Zug, Pfeil vor) =====
+shot('s13',95,LM,IN,'close',camera=cam([0,1.5,6.9],[0,1.5,5.3],[0,1.5,0],fov=55),noAim=True,
+     state=F(stage=0),stateKeys=[F(T=96,set=F(stage=1)),F(T=104,set=F(stage=2)),F(T=109,set=F(stage=3))])
+# ===== 14 Endstation: leerer Zug, Dave sucht sich einen Platz aus =====
+DE=-3.6
+shot('s14',110,ES,DAY,'wide',camera=cam([1.6,1.7,4.6],[.4,1.55,3.2],[-2.2,1.1,-.6],fov=52),noAim=True,
+     actors=[F(id='dave',pos=[.2,0,1.6],walk=F(**{'from':[.2,0,1.6],'to':[DE,0,-.85]},t=['T110','T114']),poses=[F(at=0,pose='present')],props=[F(at=0,**MUG)],faces=[FC('happy','grin','raised')])])
+# ===== 15 Dave fährt durch seine Station zurück und winkt =====
+shot('s15',114,TC,IN,'medium',camera=cam([1.4,1.45,.5],[.9,1.4,.4],[-.8,1.15,-1.2],fov=52),noAim=True,
+     state=F(scroll=0,signX=14),anim=[F(key='scroll',T0=114,T1=123,**{'from':0,'to':.6}),F(key='signX',T0=117,T1=122,**{'from':12,'to':-1.0})],
+     actors=[dave(pos=[-.7,SY,SEAT],sit=True,poses=[F(at=0,pose='drink'),F(T=121,pose='wave',frames=3)],props=[F(at=0,**MUG),F(T=121,prop=None)],faces=[FC('happy','closed','raised'),FC('happy','grin','raised',T=121)])])
+# ===== 16 Umkehr: Greg flüstert, ganze Linie weiß es =====
+shot('s16',123,PL,DAY,'wide',camera=cam([1.0,1.75,4.6],[-.6,1.65,4.4],[.4,1.15,.2],lookTo=[-1.2,1.15,.4],fov=54,ease='inout'),noAim=True,
+     state=F(day=300,trainX=60),
+     actors=[GREG([.9,0,.6],poses=[F(at=0,pose='pointYou')],faces=[FC('squint','smirk','oneup')]),ex('x2',[.3,0,.3],'stand','handbag',('wide','o','raised')),
+       F(id='x1',pos=[-.6,0,.2],poses=[F(at=0,pose='stand'),F(T=127,pose='phone')],props=[F(T=127,prop='phone')],faces=[FC('dot','line'),FC('wide','o','raised',T=127)]),
+       F(id='x3',pos=[-1.4,0,.7],poses=[F(at=0,pose='stand'),F(T=129,pose='phone')],props=[F(T=129,prop='phone')],faces=[FC('dot','line'),FC('wide','grin','raised',T=129)]),
+       F(id='x4',pos=[-2.2,0,.1],poses=[F(at=0,pose='stand'),F(T=131,pose='phone')],props=[F(T=131,prop='phone')],faces=[FC('dot','line'),FC('wide','o','raised',T=131)]),
+       F(id='x5',pos=[1.8,0,1.2],poses=[F(at=0,pose='phone')],props=[F(at=0,prop='phone')],faces=[FC('wide','o','raised')])])
+# ===== 17 Alle fahren falsch herum: Masse strömt zur Endstation (Draufsicht) =====
+CR=['greg','tina','bob','x1','x2','x3','x4','x5','x6','x7','x8','x9']
+shot('s17',134,ES,DAY,'wide',camera=cam([-1.0,7.5,5.6],[-1.6,6.6,4.2],[-2.0,0,.6],fov=52),noAim=True,
+     actors=[walker(i,[-.6+(k%4)*.7,0,1.6+(k//4)*.8],[DE+(k%4)*.35-.4,0,-.9+(k//4)*.35],['T%d'%(134+k//3),'T141'],('squint','grimace','worried')) for k,i in enumerate(CR)])
+# ===== 18 Die Endstation platzt =====
+shot('s18',141,ES,DAY,'medium',camera=cam([0,2.6,3.0],[-.6,2.2,2.2],[DE,1.0,-.9],fov=50,snap=F(T=146,frames=4,fov=40)),noAim=True,
+     state=F(shake=0),stateKeys=[F(T=145,set=F(shake=1))],
+     actors=[ex(i,[DE+(k%4)*.42-.6,0,-.85+(k//4)*.4],'shock',None,('wide','o','raised')) for k,i in enumerate(CR)])
+# ===== 19 Maple St leer: ein Zug, ein Mann =====
+shot('s19',147,PL,DAY,'wide',camera=cam([.1,1.9,6.2],[.05,1.75,4.6],[.3,1.25,-.4],fov=50),aimAt='dave',
+     state=F(day=300,clock='8:05',trainX=40),anim=[F(key='trainX',T0=148,T1=153,**{'from':40,'to':1.5},ease='out')],
+     actors=[dave(poses=[F(at=0,pose='stand'),F(T=153,pose='hip')],props=[F(at=0,**MUG)],faces=[FC('dot','smile'),FC('smug','smirk','oneup',T=153)])])
+# ===== 20 Refrain gedreht: alle Sitze frei =====
+shot('s20',155,TC,IN,'wide',camera=cam([.2,1.45,.4],[3.8,1.65,.45],[-1.6,1.0,-.8],lookTo=[-1.2,1.0,-.6],fov=52,ease='inout'),noAim=True,
+     state=F(scroll=0),anim=[F(key='scroll',T0=155,T1=162,**{'from':0,'to':.2})],
+     actors=[dave(pos=[-1.4,SY,SEAT],sit=True,poses=[F(at=0,pose='drink'),F(T=158,pose='shrugPalms',frames=3)],props=[F(at=0,**MUG),F(T=158,prop=None)],faces=[FC('happy','closed','raised'),FC('happy','grin','raised',T=158)])])
+# ===== 21 Schleife: Kalender springt auf DAY 301, Push-in wie Bild 1 =====
+shot('s21',162,PL,DAY,'wide',camera=cam([.1,1.9,6.2],[0,1.6,3.1],[.3,1.25,-.4],fov=50),aimAt='dave',
+     state=F(day=300,clock='8:05',trainX=1.5),stateKeys=[F(T=168,set=F(day=301))],
+     actors=[dave(poses=[F(at=0,pose='stand'),F(T=167,pose='pointUp',frames=3)],props=[F(at=0,**MUG)],faces=[FC('dot','smile'),FC('smug','smirk','oneup',T=168)],pops=['T168']),
+       ex('x3',[1.2,0,-.5],'stand','paper'),ex('x5',[1.6,0,1.0],'stand','umbrella')])
 
 # ---- Umrechnen: T<n> -> relative Zeit ----
 def rel(v,t0):
@@ -65,6 +164,8 @@ for s in S:
     for an in s.get('anim',[]):
         an['t0']=round(max(0,w(an.pop('T0'))-t0),3);an['t1']=round(w(an.pop('T1'))-t0,3)
         if an['t1']<=an['t0']:an['t1']=round(an['t0']+.5,3)
+    sn=s['camera'].get('snap')
+    if sn and 'T' in sn:sn['at']=max(0,rel('T%d'%sn.pop('T'),t0))
     s.pop('wi')
 
 # ---- Kadrier-Check + Auto-Aim (wie Emu War) ----
@@ -113,7 +214,8 @@ cap=[dict(x,text={'three':'3','hundred':'hundred'}.get(x['text'],x['text'])) for
 json.dump({'words':cap},open(f'{D_}/vo/cap_words.json','w'),indent=0)
 BG=lambda f:dict(url=f'films/train-seat/bg/{f}') if os.path.exists(f'{D_}/bg/{f}') else None
 film=dict(slug='train-seat',fps=30,width=1080,height=1920,duration=END,wordsFile='vo/cap_words.json',vo='vo/vo.flac',cast=CAST,smaa=True,look='toy',ink='#1c1614',
-  sets=[dict(id=PL,type='platform',origin=O[PL],opts=dict(bg=BG('platform_horizon.png')))],
+  sets=[dict(id=PL,type='platform',origin=O[PL],opts=dict(bg=BG('platform_horizon.png'))),dict(id=TC,type='traincar',origin=O[TC],opts=dict(bg=BG('platform_horizon.png'))),
+        dict(id=TN,type='traincar',origin=O[TN],opts=dict(bg=BG('depot_night_horizon.png'),night=True)),dict(id=ES,type='endstation',origin=O[ES],opts=dict(bg=BG('endstation_horizon.png'))),dict(id=LM,type='linemap',origin=O[LM])],
   grade=dict(exposure=1.0,sat=1.0,charSat=1.0,contrast=1.0,scurve=0,ink=0,gamma=1.06),
   captions=dict(y=1344,emph=[]),
   shots=S)

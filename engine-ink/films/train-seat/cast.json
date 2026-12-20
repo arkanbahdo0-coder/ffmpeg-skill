@@ -1,11 +1,18 @@
 {
- "dave": {"name": "Dave (red beanie, blue tee, grey trousers, white sneakers; prop: red mug)", "body": "human", "color": "#1f5ad6", "hat": {"type": "beanie", "color": "#f01616"}, "hair": {"style": "messy", "color": "#7a4420"}},
+ "dave": {"name": "Dave (red beanie, blue tee, grey trousers, white sneakers; prop: red mug)", "body": "human", "color": "#1f5ad6", "hat": {"type": "beanie", "color": "#f01616"},
+ "hair": {"style": "messy", "color": "#7a4420"}},
  "greg": {"name": "Greg (stressed commuter, white shirt, navy trousers, short black hair; prop: suitcase)", "body": "human", "color": "#f4f1ea", "pants": "#1d2b45", "skin": "#c98a5a", "hair": {"style": "messy", "color": "#1c1614"}},
  "tina": {"name": "Tina (determined, orange top, long red hair; prop: folding chair)", "body": "human", "color": "#e0713a", "pants": "#2f4f7a", "skin": "#f2c9a0", "hair": {"style": "long", "color": "#b8401c"}},
- "bob": {"name": "Bob (sleepy, purple hoodie, glasses; prop: pillow)", "body": "human", "color": "#7a3fb0", "pants": "#3a3f52", "skin": "#e8b48a", "hair": {"style": "messy", "color": "#e0a030"}, "extras": {"glasses": true}},
+ "bob": {"name": "Bob (sleepy, purple hoodie, glasses; prop: pillow)", "body": "human", "color": "#7a3fb0", "pants": "#3a3f52", "skin": "#e8b48a", "hair": {"style": "messy", "color": "#e0a030"},
+ "extras": {"glasses": true}},
  "x1": {"name": "Commuter 1", "body": "human", "color": "#3d8f4a", "pants": "#3a3f52", "skin": "#8a5a3a", "hair": {"style": "short", "color": "#1c1614"}},
  "x2": {"name": "Commuter 2", "body": "human", "color": "#d8322f", "pants": "#1d2b45", "skin": "#f2c9a0", "hair": {"style": "long", "color": "#3a2418"}},
- "x3": {"name": "Commuter 3", "body": "human", "color": "#ffd21f", "pants": "#5a5f70", "skin": "#c98a5a", "hair": {"style": "messy", "color": "#1c1614"}, "extras": {"glasses": true}},
+ "x3": {"name": "Commuter 3", "body": "human", "color": "#ffd21f", "pants": "#5a5f70", "skin": "#c98a5a", "hair": {"style": "messy", "color": "#1c1614"},
+ "extras": {"glasses": true}},
  "x4": {"name": "Commuter 4", "body": "human", "color": "#2fb5a6", "pants": "#2f2a26", "skin": "#e8b48a", "hair": {"style": "short", "color": "#9a9a9a"}},
- "x5": {"name": "Commuter 5", "body": "human", "color": "#e85a9a", "pants": "#2f4f7a", "skin": "#6b4228", "hair": {"style": "long", "color": "#1c1614"}}
+ "x5": {"name": "Commuter 5", "body": "human", "color": "#e85a9a", "pants": "#2f4f7a", "skin": "#6b4228", "hair": {"style": "long", "color": "#1c1614"}},
+ "x6": {"name": "Commuter 6", "body": "human", "color": "#7a3fb0", "pants": "#2f2a26", "skin": "#f2c9a0", "hair": {"style": "messy", "color": "#7a4420"}},
+ "x7": {"name": "Commuter 7", "body": "human", "color": "#e0713a", "pants": "#1d2b45", "skin": "#8a5a3a", "hair": {"style": "messy", "color": "#1c1614"}},
+ "x8": {"name": "Commuter 8", "body": "human", "color": "#3fb3a8", "pants": "#3a3f52", "skin": "#e8b48a", "hair": {"style": "long", "color": "#e0a030"}},
+ "x9": {"name": "Commuter 9", "body": "human", "color": "#f4f1ea", "pants": "#2f4f7a", "skin": "#c98a5a", "hair": {"style": "short", "color": "#3a2418"}}
 }
