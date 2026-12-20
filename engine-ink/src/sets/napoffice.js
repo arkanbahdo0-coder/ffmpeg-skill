@@ -23,7 +23,8 @@ export function buildNapOffice(scene,origin,opts={}){
     const bl=[[0,.5,.14],[.12,.38,.12],[.26,.46,.16],[.44,.3,.13],[.6,.42,.15],[.78,.34,.12],[.9,.48,.1]];for(const [x0,y0,bw] of bl){c.fillStyle='#e58a5c';c.fillRect(x0*w,y0*h,bw*w,h);c.strokeStyle='#2a1d1a';c.lineWidth=8;c.strokeRect(x0*w,y0*h,bw*w,h);
       c.fillStyle='#ffe7a6';for(let yy=y0*h+30;yy<h;yy+=60)for(let xx=x0*w+18;xx<(x0+bw)*w-24;xx+=44)c.fillRect(xx,yy,18,26)}
     c.fillStyle='#3d8f4a';c.fillRect(0,h*.82,w,h*.18)});
-  const out=new THREE.Mesh(new THREE.PlaneGeometry(6,8.2),new THREE.MeshBasicMaterial({map:outT,toneMapped:false,fog:false}));out.position.set((WIN.a0+WIN.a1)/2,1.9,R.z0-2.6);out.userData.noAO=true;G.add(out);
+  const OW=3.6,OH=OW*1672/941;const out=new THREE.Mesh(new THREE.PlaneGeometry(OW,OH),new THREE.MeshBasicMaterial({map:outT,toneMapped:false,fog:false}));out.position.set(1.6,1.75-.42*OH+OH/2,R.z0-2.6);// Dächer (42 % von unten) auf Augenhöhe
+  out.userData.noAO=true;G.add(out);
   const fr=paint('#f4f1ea',{seed:716,rough:.5});const wx=(WIN.a0+WIN.a1)/2,ww=WIN.a1-WIN.a0,wh=WIN.y1-WIN.y0;
   for(const y of [WIN.y0,WIN.y1]){const b=box(ww+.12,.08,.16,fr,{bevel:.015});at(b,wx,y,R.z0,0);G.add(outline(b,1.02,.9,{boil:false}))}
   for(const x of [WIN.a0,wx,WIN.a1]){const b=box(.08,wh,.16,fr,{bevel:.015});at(b,x,(WIN.y0+WIN.y1)/2,R.z0);G.add(b)}
