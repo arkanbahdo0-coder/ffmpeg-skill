@@ -1,6 +1,6 @@
 // Mensch-Figur nach dem Nutzer-Referenzbild (Dave, 20.12.2026): Beanie tief bis auf die Brauen, breites Gesicht,
 // eng stehende große Augen mit dickem Oberlid, keine Nase, Haarbüschel unter der Mütze, kastiges T-Shirt mit kurzen Ärmeln,
-// dicke Arme mit weichen Ellbogen-Kreisen, große Fäuste, dicke Hosenbeine mit Knie-Scheiben, sehr große weiße Sneaker.
+// dicke Arme, große Fäuste, dicke Hosenbeine, Ellbogen und Knie ohne sichtbare Gelenk-Scheiben, sehr große weiße Sneaker.
 // Wird von drawChar() aufgerufen, wenn cast.body==='human'. Gleiche Canvas-Geometrie wie die Strichfiguren
 // (Fuß bei FY, Gesichtsmitte ≈ 939 px = 1,145 m über dem Fuß), damit Kadrierung (med()) und Schatten unverändert gelten.
 // Maße aus dem Referenzbild (Höhe 1175 px) auf 1230 px Figurhöhe skaliert (Faktor 1,047).
@@ -42,7 +42,6 @@ export function drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth}){
     {const lx=g.foot[0]-k[0],ly=g.foot[1]-k[1],ll=Math.hypot(lx,ly)||1;drawShoe(x,g.foot[0],g.foot[1],g.fd,shoes,socks,skin,!!turn&&!s.sit,(FY-SOCK+20)-g.foot[1])}
     limb(x,[g.hip,k],88,pants);limb(x,[k,g.foot],78,pants,'butt');x.fillStyle=pants;x.beginPath();x.arc(k[0],k[1],40,0,7);x.fill();
     x.strokeStyle=shade(pants,.8);x.lineWidth=4;x.lineCap='round';x.beginPath();x.moveTo(g.hip[0]-g.sd*26,g.hip[1]+40);x.lineTo(k[0]-g.sd*22,k[1]-50);x.stroke();
-    disc(x,k,38,shade(pants,.84),8);
     // Saum, Socke, Schuh
     const [ax,ay]=g.foot;const lx=(g.foot[0]-k[0]),ly=(g.foot[1]-k[1]),ll=Math.hypot(lx,ly)||1;const nx=-ly/ll,ny=lx/ll;
     x.strokeStyle=INK;x.lineWidth=OL;x.beginPath();x.moveTo(ax+nx*50,ay+ny*50);x.lineTo(ax-nx*50,ay-ny*50);x.stroke()}
@@ -51,8 +50,7 @@ export function drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth}){
   const arm=(sh,pp)=>{const a=pp.map(p=>[sh[0]+p[0]*ARMSCALE,sh[1]+p[1]*ARMSCALE]);
     const cr=(a[2][0]-a[0][0])*(a[1][1]-a[0][1])-(a[2][1]-a[0][1])*(a[1][0]-a[0][0]);return [a[0],joint(a[0],a[2],134,124,cr>0?1:-1),a[2]]};
   const aL=arm(shL,P.armL),aR=arm(shR,P.armR);
-  const drawArm=a=>{limb(x,a,62,skin);x.fillStyle=shade(skin,.9);x.beginPath();x.arc(a[1][0],a[1][1],27,0,7);x.fill();   // weicher Ellbogen ohne Kontur
-    x.strokeStyle='rgba(200,110,60,.35)';x.lineWidth=4;x.beginPath();x.arc(a[1][0],a[1][1],27,0,7);x.stroke()};
+  const drawArm=a=>{limb(x,a,62,skin);};   // keine sichtbaren Gelenke (Nutzer, 20.12.2026)
   const drawSleeve=a=>{const dx=a[1][0]-a[0][0],dy=a[1][1]-a[0][1],dl=Math.hypot(dx,dy)||1,ux=dx/dl,uy=dy/dl,nx=-uy,ny=ux;
     const e=[a[0][0]+ux*Math.min(96,dl*.6),a[0][1]+uy*Math.min(96,dl*.6)];const p=new Path2D();
     p.moveTo(a[0][0]+nx*44-ux*30,a[0][1]+ny*44-uy*30);p.lineTo(e[0]+nx*50,e[1]+ny*50);p.lineTo(e[0]-nx*50,e[1]-ny*50);p.lineTo(a[0][0]-nx*44-ux*30,a[0][1]-ny*44-uy*30);p.closePath();

@@ -37,7 +37,8 @@ Neu erzeugen:
 ## Was der Nutzer festgelegt hat (nicht zurückbauen)
 - Look so nah wie möglich an `reference_pose.png`: runder Kopf ohne Nase, große Augen dicht beieinander mit dickem Oberlid, Beanie tief und breit mit Rippen, Haarbüschel seitlich unter der Mütze.
 - Torso schmal, abfallende Schultern, leichte Taille (der Nutzer wollte ihn „leicht dünner wie in der Vorlage“).
-- Arme dick mit runden Ellbogen, große Hände.
+- Arme dick, große Hände.
+- **Keine sichtbaren Gelenke** (Nutzer, 20.12.2026): keine Ellbogen-Kreise, keine Knie-Scheiben. Weicht hier bewusst vom Design-Sheet ab.
 - **Knie im Stand gerade.** Nur beim Laufen und Sitzen gebeugt (immer gebeugt sah „goofy“ aus).
 - **Schuhe** nach `shoe_sheet.png`: klobige Sneaker, runde Kappe außen, Sohlenkante mit grauer Linie, kleine Zunge, Schaftöffnung grau, weiße Socke mit grauem Bündchen. Größe: nach dem letzten Wunsch etwa 14 % kleiner als die erste Fassung („gut, aber leicht kleiner“). So lassen.
 - Hosensaum gerade, Hautstreifen am Knöchel sichtbar.
