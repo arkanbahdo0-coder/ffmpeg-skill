@@ -285,6 +285,14 @@ export function drawProp(x,p,hl,hr,rot,s){x.save();x.strokeStyle=INK;x.lineWidth
   else if(p==='cup'||p==='mug'){x.translate(hr[0],hr[1]);x.rotate(rot);if(p==='mug')x.scale(1.45,1.45);x.lineWidth=8;x.strokeStyle=INK;x.fillStyle=p==='mug'?'#e8262b':'#f6f1e7';if(p==='cup'){x.beginPath();x.ellipse(0,26,70,14,0,0,7);x.fill();x.stroke()}
     x.beginPath();x.moveTo(-44,-60);x.lineTo(44,-60);x.quadraticCurveTo(44,20,0,20);x.quadraticCurveTo(-44,20,-44,-60);x.closePath();x.fill();x.stroke();
     x.beginPath();x.arc(52,-30,18,-1.3,1.3);x.stroke();x.fillStyle='#7a4a22';x.beginPath();x.ellipse(0,-60,42,9,0,0,7);x.fill()}
+  else if(p==='toothbrush'){x.translate(hr[0],hr[1]);x.rotate(rot);x.lineWidth=7;x.strokeStyle=INK;x.fillStyle='#3fae4f';x.beginPath();x.roundRect(-12,-150,24,190,12);x.fill();x.stroke();
+    x.fillStyle='#ffffff';x.beginPath();x.roundRect(-16,-196,32,48,6);x.fill();x.stroke();x.lineWidth=3;for(let k=-8;k<=8;k+=8){x.beginPath();x.moveTo(k,-194);x.lineTo(k,-152);x.stroke()}
+    x.fillStyle='#eaf6ff';x.lineWidth=5;for(const [fx,fy,fr] of [[-14,-200,16],[8,-210,18],[20,-192,12]]){x.beginPath();x.arc(fx,fy,fr,0,7);x.fill();x.stroke()}
+    x.fillStyle='#7fd0ff';x.fillRect(-4,-120,8,60)}
+  else if(p==='rinsecup'){x.translate(hr[0],hr[1]);x.rotate(rot);x.lineWidth=9;x.strokeStyle=INK;x.fillStyle='#2fb5a6';
+    x.beginPath();x.moveTo(-70,-150);x.lineTo(70,-150);x.lineTo(54,40);x.quadraticCurveTo(0,56,-54,40);x.closePath();x.fill();x.stroke();
+    x.fillStyle='#7fd8ff';x.beginPath();x.ellipse(0,-150,70,16,0,0,7);x.fill();x.stroke();x.strokeStyle='#ffffff';x.lineWidth=6;x.beginPath();x.moveTo(-46,-120);x.lineTo(-38,10);x.stroke();
+    x.fillStyle='#f2c230';x.strokeStyle=INK;x.lineWidth=5;for(const [dx,dy] of [[-22,-70],[20,-40],[-4,-10]]){x.beginPath();x.arc(dx,dy,9,0,7);x.fill();x.stroke()}}
   else if(p==='whistle'){x.translate(hr[0],hr[1]);x.rotate(rot);x.lineWidth=7;x.strokeStyle=INK;x.fillStyle='#d9dde3';x.beginPath();x.roundRect(-20,-40,90,46,14);x.fill();x.stroke();
     x.beginPath();x.arc(-10,-17,30,0,7);x.fill();x.stroke();x.fillStyle=INK;x.fillRect(46,-34,14,18)}
   else if(p==='pane'){const cx=(hl[0]+hr[0])/2,cy=(hl[1]+hr[1])/2;x.translate(cx,cy);x.rotate(rot);x.lineWidth=10;x.strokeStyle=INK;

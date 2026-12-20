@@ -1,0 +1,163 @@
+{
+ "slug": "spit",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration": 2.0,
+ "words": [],
+ "cast": {
+  "dave": {
+   "name": "Dave (red beanie, blue tee, grey trousers, white sneakers; prop: green toothbrush + rinse cup)",
+   "body": "human",
+   "color": "#1f5ad6",
+   "hat": {
+    "type": "beanie",
+    "color": "#f01616"
+   },
+   "hair": {
+    "style": "messy",
+    "color": "#7a4420"
+   }
+  },
+  "m1": {
+   "name": "Roommate (yellow tee, curly black hair)",
+   "body": "human",
+   "color": "#f2c230",
+   "pants": "#2f4f7a",
+   "skin": "#8a5a3a",
+   "hair": {
+    "style": "messy",
+    "color": "#1c1614"
+   }
+  },
+  "d1": {
+   "name": "Dentist (white coat, head lamp, glasses; prop: big tooth model)",
+   "body": "human",
+   "color": "#f4f1ea",
+   "pants": "#1f6f78",
+   "skin": "#f2c9a0",
+   "hair": {
+    "style": "long",
+    "color": "#5a2e1a"
+   },
+   "extras": {
+    "glasses": true
+   }
+  },
+  "a1": {
+   "name": "Dental assistant (teal scrubs)",
+   "body": "human",
+   "color": "#2fb5a6",
+   "pants": "#1f6f78",
+   "skin": "#c98a5a",
+   "hair": {
+    "style": "short",
+    "color": "#1c1614"
+   }
+  }
+ },
+ "smaa": true,
+ "look": "toy",
+ "ink": "#1c1614",
+ "sets": [
+  {
+   "id": "ba",
+   "type": "bath",
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "grade": {
+  "exposure": 1.0,
+  "sat": 0.72,
+  "charSat": 1.0,
+  "contrast": 1.0,
+  "scurve": 0,
+  "ink": 0,
+  "gamma": 0.97
+ },
+ "captions": {
+  "y": 1344,
+  "emph": []
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "set": "ba",
+   "lighting": "toy-interior",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 0.0,
+   "t1": 2.0,
+   "camera": {
+    "from": [
+     0.35,
+     1.55,
+     2.2
+    ],
+    "to": [
+     0.2,
+     1.45,
+     1.25
+    ],
+    "look": [
+     0,
+     1.25,
+     -0.75
+    ],
+    "lookTo": [
+     -0.05,
+     1.28,
+     -0.7
+    ],
+    "fov": 52,
+    "ease": "ios"
+   },
+   "noAim": true,
+   "state": {
+    "night": 0.15,
+    "swirl": 0,
+    "bigCup": 1
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      -0.2,
+      0,
+      -0.5
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "drink"
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "toothbrush",
+       "rot": -1.45
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "squint",
+       "mouth": "grin",
+       "brows": "raised"
+      },
+      {
+       "eyes": "happy",
+       "mouth": "grin",
+       "brows": "raised",
+       "at": 1.2
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

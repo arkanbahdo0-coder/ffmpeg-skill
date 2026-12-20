@@ -1,0 +1,6 @@
+{
+ "dave": {"name": "Dave (red beanie, blue tee, grey trousers, white sneakers; prop: green toothbrush + rinse cup)", "body": "human", "color": "#1f5ad6", "hat": {"type": "beanie", "color": "#f01616"}, "hair": {"style": "messy", "color": "#7a4420"}},
+ "m1": {"name": "Roommate (yellow tee, curly black hair)", "body": "human", "color": "#f2c230", "pants": "#2f4f7a", "skin": "#8a5a3a", "hair": {"style": "messy", "color": "#1c1614"}},
+ "d1": {"name": "Dentist (white coat, head lamp, glasses; prop: big tooth model)", "body": "human", "color": "#f4f1ea", "pants": "#1f6f78", "skin": "#f2c9a0", "hair": {"style": "long", "color": "#5a2e1a"}, "extras": {"glasses": true}},
+ "a1": {"name": "Dental assistant (teal scrubs)", "body": "human", "color": "#2fb5a6", "pants": "#1f6f78", "skin": "#c98a5a", "hair": {"style": "short", "color": "#1c1614"}}
+}
