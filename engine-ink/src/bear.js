@@ -15,7 +15,7 @@ export function drawBear(x,{pose='stand',eyes='dot',ink='#3a2616',fur='#b8702f',
   x.fillStyle=fur;x.strokeStyle=ink;x.lineWidth=13;
   for(const lx of [300,500]){x.beginPath();x.ellipse(lx,760,90,130,0,0,Math.PI*2);x.fill();x.stroke();x.beginPath();x.ellipse(lx,850,100,40,0,0,Math.PI*2);x.fillStyle=belly;x.fill();x.stroke();x.fillStyle=fur}
   // Körper: großer runder Bauch
-  x.beginPath();x.ellipse(cx,560,230,220,0,0,Math.PI*2);x.fill();x.stroke();
+  x.beginPath();x.ellipse(cx,560,265,235,0,0,Math.PI*2);x.fill();x.stroke();
   x.fillStyle=belly;x.beginPath();x.ellipse(cx,600,130,140,0,0,Math.PI*2);x.fill();x.stroke();x.fillStyle=fur;
   // Arme
   const armR=pose==='hold';
@@ -26,14 +26,16 @@ export function drawBear(x,{pose='stand',eyes='dot',ink='#3a2616',fur='#b8702f',
   // Ohren
   for(const ex of [255,545]){x.beginPath();x.arc(ex,170,70,0,Math.PI*2);x.fill();x.stroke();x.fillStyle=belly;x.beginPath();x.arc(ex,175,38,0,Math.PI*2);x.fill();x.stroke();x.fillStyle=fur}
   // Kopf
-  x.beginPath();x.ellipse(cx,300,190,165,0,0,Math.PI*2);x.fill();x.stroke();
+  x.beginPath();x.ellipse(cx,300,205,175,0,0,Math.PI*2);x.fill();x.stroke();
   // Schnauze
   x.fillStyle=belly;x.beginPath();x.ellipse(cx,355,95,70,0,0,Math.PI*2);x.fill();x.stroke();
   x.fillStyle=ink;x.beginPath();x.ellipse(cx,322,34,24,0,0,Math.PI*2);x.fill();
-  x.strokeStyle=ink;x.lineWidth=10;x.beginPath();x.moveTo(cx,334);x.lineTo(cx,362);x.moveTo(cx-40,372);x.quadraticCurveTo(cx,392,cx+40,372);x.stroke();
+  x.strokeStyle=ink;x.lineWidth=10;x.beginPath();x.moveTo(cx,334);x.lineTo(cx,362);if(eyes==='angry'){x.moveTo(cx-44,380);x.lineTo(cx+44,380);x.stroke()}else{x.moveTo(cx-40,372);x.quadraticCurveTo(cx,392,cx+40,372);x.stroke()}
   // Augen
   x.fillStyle=ink;
-  if(eyes==='smug'){x.lineWidth=12;for(const ex of [330,470]){x.beginPath();x.moveTo(ex-34,282);x.lineTo(ex+34,276);x.stroke();x.beginPath();x.arc(ex,292,16,0,Math.PI*2);x.fill()}}
+  if(eyes==='angry'){x.lineWidth=16;x.beginPath();x.moveTo(296,240);x.lineTo(364,270);x.moveTo(504,240);x.lineTo(436,270);x.stroke();
+    x.lineWidth=10;for(const ex of [330,470]){x.beginPath();x.ellipse(ex,292,24,14,0,0,Math.PI*2);x.fill()}}
+  else if(eyes==='smug'){x.lineWidth=12;for(const ex of [330,470]){x.beginPath();x.moveTo(ex-34,282);x.lineTo(ex+34,276);x.stroke();x.beginPath();x.arc(ex,292,16,0,Math.PI*2);x.fill()}}
   else{const r=eyes==='wide'?30:22;for(const ex of [330,470]){if(eyes==='wide'){x.fillStyle='#fff';x.beginPath();x.arc(ex,285,r+8,0,Math.PI*2);x.fill();x.strokeStyle=ink;x.lineWidth=8;x.stroke();x.fillStyle=ink}
     x.beginPath();x.arc(ex,285,r,0,Math.PI*2);x.fill()}}
 }

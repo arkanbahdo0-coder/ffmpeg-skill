@@ -10,7 +10,7 @@ S=[dict(id='s01',set='hu',lighting='day-interior-window',size='medium',transitio
   camera={'from':[0.0,1.45,4.6],'to':[0.0,1.45,4.3],'look':[-0.2,1.05,0.4],'fov':56,'ease':'ios'},
   state={'door':0,'sign':True,'gusPose':'stand','gusEyes':'smug'},
   actors=[{'id':'mabel','pos':[-0.9,0,0.9],'poses':[{'at':0,'pose':'hold'}],'faces':[{'eyes':'happy','mouth':'smile','brows':'raised'}]},
-          ],gusPose='stand',gusEyes='smug')]
+          ],gusPose='stand',gusEyes='angry')]
 film=dict(slug='bear-honey',fps=30,width=1080,height=1920,duration=3.0,wordsFile='words.json',vo=None,cast=CAST,
   smaa=True,look='toy',crowdStyle='stick',ink=EMU['ink'],grade=dict(EMU['grade'],exposure=1.35,sat=1.35,charSat=1.3,contrast=1.1),captions={'y':1344,'emph':[]},
   sets=[dict(id='hu',type='hut',origin=[0,0,0],opts={})],shots=S)
