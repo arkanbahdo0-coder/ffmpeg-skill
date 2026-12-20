@@ -38,7 +38,7 @@
   }
  },
  "smaa": true,
- "dof": 2.5,
+ "dof": 5,
  "look": "toy",
  "crowdStyle": "stick",
  "ink": "#4e3a32",
