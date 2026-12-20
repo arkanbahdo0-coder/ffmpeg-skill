@@ -34,7 +34,7 @@ FILES={'spring':'bounce-spin-zoom/move-spring.wav','pop':'pops/pop-large-bubble.
 path=lambda f:f'{KIT}/{FILES[f]}'
 SFX=[
  # 1 Hook: Tasse, Kopf auf die Tastatur, hellwach
- (0,'typing',-40,w(8),'Tippen im Büro'),(w(4),'cup',-18,.5,'Tasse abgestellt'),(w(8)+.22,'thudS',-17,.5,'Kopf auf Tastatur'),(w(9),'shimmerL',-26,1.0,'Zzz'),
+ (0,'typing',-40,w(8),'Tippen im Büro'),(w(4),'cup',-18,.5,'Tasse abgestellt'),(w(8)+.22,'thudS',-17,.5,'Kopf auf Tastatur'),(w(9),'shimmerL',-21,1.0,'Zzz'),
  (w(13),'spring',-16,.8,'springt hoch'),(w(13)+.03,'pop',-20,.3,'hellwach'),
  # 2 Nachmittagstief
  (sh['s02'],'clock',-30,L('s02'),'Wanduhr tickt'),(w(18),'swish',-23,.5,'Uhr springt'),(w(22),'deflate',-21,.8,'Lider sacken'),
@@ -47,17 +47,17 @@ SFX=[
  # 6 Labor
  (sh['s06']-.12,'whoosh',-17,.6,'Whip ins Labor'),(w(53),'pop',-19,.3,'weird'),
  # 7 Kaffee, dann schlafen
- (w(54)+.1,'cup',-20,.4,'Tasse'),(w(57),'switch',-15,.3,'Licht aus'),(w(58),'shimmer',-22,.6,'Sanduhr-Schild'),
+ (w(54)+.1,'cup',-20,.4,'Tasse'),(w(57),'switch',-15,.3,'Licht aus'),(w(58),'shimmer',-18,.6,'Sanduhr-Schild'),
  # 8 Ergebnis
  (w(64),'whooshS',-23,.8,'Balken fällt'),(w(66),'hitM',-14,.6,'9 %'),(w(66)+.05,'success',-22,.6,'Treffer'),(w(72),'popS',-19,.25,'34'),
  # 9–10 Schema
- (sh['s09'],'slide',-24,.7,'Tafel'),(w(74),'swish',-26,.8,'Lieferwagen'),(w(84),'shimmer',-23,.6,'Kurve'),(w(89),'alarm',-21,1.2,'Wecker WAKE'),(w(92),'popS',-19,.25,'Daumen'),
+ (sh['s09'],'slide',-24,.7,'Tafel'),(w(74),'swish',-26,.8,'Lieferwagen'),(w(84),'shimmer',-18,.6,'Kurve'),(w(89),'alarm',-21,1.2,'Wecker WAKE'),(w(92),'popS',-19,.25,'Daumen'),
  # 11 Pizza
  (w(95),'keypad',-22,1.0,'Telefon'),(w(99),'drip',-24,w(103)-w(99),'Dusche'),(w(103),'doorbell',-15,1.4,'Es klingelt'),
  # 12 zweite Studie
- (w(111),'slide',-24,.7,'Tafel'),(w(116),'popper',-17,.8,'Pokal'),(w(116)+.1,'applause',-26,1.5,'Applaus'),
+ (w(111),'slide',-24,.7,'Tafel'),(w(116),'popper',-17,.8,'Pokal'),(w(116)+.1,'applause',-21,1.5,'Applaus'),
  # 13 Rastplatz
- (sh['s13'],'whooshS',-22,1.0,'Auto rollt'),(w(131),'thudS',-22,.5,'hält'),(w(133),'shimmer',-22,.6,'sicher'),
+ (sh['s13'],'whooshS',-22,1.0,'Auto rollt'),(w(131),'thudS',-22,.5,'hält'),(w(133),'shimmer',-18,.6,'sicher'),
  # 14 Schleife
  (sh['s14'],'typing',-40,w(144)-sh['s14'],'Tippen'),(w(137)+.1,'cup',-20,.4,'Tasse'),(w(144)+.22,'thudS',-17,.5,'Kopf auf Tastatur')]
 S=np.zeros((N,2));cache={};AMBS=np.zeros((N,2))

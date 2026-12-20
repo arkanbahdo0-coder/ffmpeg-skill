@@ -26,7 +26,7 @@
  {
   "t": 2.54,
   "file": "shimmerL",
-  "db": -26,
+  "db": -21,
   "dur": 1.0,
   "event": "Zzz",
   "kind": "hit"
@@ -178,7 +178,7 @@
  {
   "t": 22.16,
   "file": "shimmer",
-  "db": -22,
+  "db": -18,
   "dur": 0.6,
   "event": "Sanduhr-Schild",
   "kind": "hit"
@@ -234,7 +234,7 @@
  {
   "t": 31.86,
   "file": "shimmer",
-  "db": -23,
+  "db": -18,
   "dur": 0.6,
   "event": "Kurve",
   "kind": "hit"
@@ -298,7 +298,7 @@
  {
   "t": 41.18,
   "file": "applause",
-  "db": -26,
+  "db": -21,
   "dur": 1.5,
   "event": "Applaus",
   "kind": "hit"
@@ -322,7 +322,7 @@
  {
   "t": 46.56,
   "file": "shimmer",
-  "db": -22,
+  "db": -18,
   "dur": 0.6,
   "event": "sicher",
   "kind": "hit"

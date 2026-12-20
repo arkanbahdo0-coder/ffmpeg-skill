@@ -1,0 +1,144 @@
+{
+ "check": {
+  "fails": 0,
+  "warns": 0,
+  "lufs": -14.1,
+  "tp": -1.8
+ },
+ "analyze2": "nappuccino.mp4         Bewegung Median  1.6 | stehend   7% | Hell 134 S\u00e4tt 171 | Kontrast 55.7 | Kanten 12.3% | Schwarz 0.4% | Schnitte 19",
+ "detail": "/home/user/koepenick-film/engine-ink/out/nap/nappuccino.mp4: edge pixels median 1.78% (p10 1.20, p90 2.82), laplacian median 172 (p10 81, p90 397), 52 frames",
+ "look": "0- 3s luma 0.358 black 0.086 white 0.829  dark 0/12\n 3- 6s luma 0.363 black 0.063 white 0.886  dark 0/12\n 6- 9s luma 0.399 black 0.057 white 0.902  dark 0/12\n 9-12s luma 0.417 black 0.102 white 0.806  dark 0/12\n12-15s luma 0.355 black 0.086 white 0.776  dark 0/12\n15-18s luma 0.346 black 0.062 white 0.781  dark 1/12\n18-21s luma 0.468 black 0.077 white 0.899  dark 0/12\n21-24s luma 0.432 black 0.069 white 0.760  dark 0/12\n24-27s luma 0.418 black 0.073 white 0.912  dark 0/12\n27-30s luma 0.354 black 0.093 white 0.786  dark 0/12\n30-33s luma 0.316 black 0.088 white 0.843  dark 0/12\n33-36s luma 0.302 black 0.080 white 0.767  dark 0/12\n36-39s luma 0.308 black 0.095 white 0.562  dark 0/12\n39-42s luma 0.392 black 0.083 white 0.805  dark 0/12\n42-45s luma 0.347 black 0.075 white 0.664  dark 0/12\n45-48s luma 0.339 black 0.077 white 0.670  dark 0/12\n48-51s luma 0.372 black 0.073 white 0.836  dark 0/12\n51-54s luma 0.388 black 0.059 white 0.899  dark 0/2\nALL brightness 0.370 black 0.080 white 0.814 dark 0.5% light 0.0%",
+ "shots": [
+  {
+   "shot": "s01",
+   "set": "of",
+   "luma": 0.36,
+   "edges": 2.95
+  },
+  {
+   "shot": "s02",
+   "set": "of",
+   "luma": 0.37,
+   "edges": 1.49
+  },
+  {
+   "shot": "s03",
+   "set": "lo",
+   "luma": 0.45,
+   "edges": 2.01
+  },
+  {
+   "shot": "s04",
+   "set": "lo",
+   "luma": 0.36,
+   "edges": 1.84
+  },
+  {
+   "shot": "s05",
+   "set": "of",
+   "luma": 0.33,
+   "edges": 2.25
+  },
+  {
+   "shot": "s06",
+   "set": "lb",
+   "luma": 0.46,
+   "edges": 2.09
+  },
+  {
+   "shot": "s07",
+   "set": "lb",
+   "luma": 0.45,
+   "edges": 1.68
+  },
+  {
+   "shot": "s08",
+   "set": "lb",
+   "luma": 0.42,
+   "edges": 1.35
+  },
+  {
+   "shot": "s09",
+   "set": "sc",
+   "luma": 0.31,
+   "edges": 1.18
+  },
+  {
+   "shot": "s10",
+   "set": "sc",
+   "luma": 0.31,
+   "edges": 1.49
+  },
+  {
+   "shot": "s11",
+   "set": "lo",
+   "luma": 0.3,
+   "edges": 1.52
+  },
+  {
+   "shot": "s12",
+   "set": "lb",
+   "luma": 0.39,
+   "edges": 1.99
+  },
+  {
+   "shot": "s13",
+   "set": "rs",
+   "luma": 0.33,
+   "edges": 1.17
+  },
+  {
+   "shot": "s14",
+   "set": "of",
+   "luma": 0.37,
+   "edges": 2.71
+  }
+ ],
+ "cuts": {
+  "detected": 13,
+  "per_min": 15.2,
+  "planned_per_min": 15.2,
+  "hook_per_min": 16.0,
+  "rest_per_min": 14.0,
+  "hook_s": 30
+ },
+ "sfx": {
+  "hits": 40,
+  "found": 40,
+  "missing": [],
+  "quietest": [
+   [
+    -24.8,
+    41.18,
+    "applause"
+   ],
+   [
+    -23.9,
+    15.56,
+    "popS"
+   ],
+   [
+    -23.4,
+    27.7,
+    "popS"
+   ],
+   [
+    -23.1,
+    41.08,
+    "popper"
+   ],
+   [
+    -22.7,
+    50.29,
+    "thudS"
+   ]
+  ]
+ },
+ "audio_proof": {
+  "corr": 0.9997,
+  "order_ok": true,
+  "mix_raw": "14:50:24",
+  "mix": "14:50:29",
+  "mp4": "14:51:41"
+ }
+}
