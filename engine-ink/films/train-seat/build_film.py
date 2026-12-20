@@ -228,6 +228,8 @@ film=dict(slug='train-seat',fps=30,width=1080,height=1920,duration=END,wordsFile
   grade=dict(exposure=1.0,sat=1.0,charSat=1.0,contrast=1.0,scurve=0,ink=0,gamma=1.06),
   captions=dict(y=1344,emph=[]),
   shots=S)
+# Unschärfe nach Einstellungsgröße: weite Bilder wenig (wie echte Schärfentiefe), Nahe mehr
+for sh in film['shots']:sh.setdefault('dof',{'wide':1.5,'medium':3,'close':4}.get(sh['size'],4))
 json.dump(film,open(f'{D_}/film.json','w'),indent=1)
 lens=[s['t1']-s['t0'] for s in S]
 print('shots',len(S),'dauer',END,'median %.2f min %.2f max %.2f'%(statistics.median(lens),min(lens),max(lens)),'Schnitte/min %.1f'%((len(S)-1)/END*60))
