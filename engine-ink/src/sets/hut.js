@@ -10,10 +10,10 @@ export const SHELF={x0:.2,x1:2.1,y:1.45};
 
 export function buildHut(scene,origin){
   const G=new THREE.Group();G.position.copy(origin);scene.add(G);const r=rng(7700);
-  const wall=new THREE.MeshStandardMaterial({map:wallTex(R.x1-R.x0,R.h,7701,{top:'#c79a6a',bottom:'#8a5a33',band:.9,bricks:false,pattern:'planks'}),roughness:.9});
-  const wallS=new THREE.MeshStandardMaterial({map:wallTex(R.z1-R.z0,R.h,7702,{top:'#c79a6a',bottom:'#8a5a33',band:.9,bricks:false,pattern:'planks'}),roughness:.9});
-  const floor=new THREE.MeshStandardMaterial({map:planksTex(R.x1-R.x0,R.z1-R.z0,7703,{base:'#a8703f'}),roughness:.8});
-  room(G,R,{wallMat:k=>k==='B'?wall:wallS,floorMat:floor,ceilMat:paint('#e8d9b8',{seed:7704}),holes:{B:[{a0:-2.1,a1:-1.0,y0:1.0,y1:2.0}],R:[{a0:DOOR.z-.5,a1:DOOR.z+.5,y0:0,y1:2.1}]}});
+  const wall=new THREE.MeshStandardMaterial({map:wallTex(R.x1-R.x0,R.h,7701,{top:'#ffe9a8',bottom:'#7fd3c4',band:.9,bricks:false,pattern:'planks'}),roughness:.9});
+  const wallS=new THREE.MeshStandardMaterial({map:wallTex(R.z1-R.z0,R.h,7702,{top:'#ffe9a8',bottom:'#7fd3c4',band:.9,bricks:false,pattern:'planks'}),roughness:.9});
+  const floor=new THREE.MeshStandardMaterial({map:planksTex(R.x1-R.x0,R.z1-R.z0,7703,{base:'#f2b25c'}),roughness:.8});
+  room(G,R,{wallMat:k=>k==='B'?wall:wallS,floorMat:floor,ceilMat:paint('#fff6dc',{seed:7704}),holes:{B:[{a0:-2.1,a1:-1.0,y0:1.0,y1:2.0}],R:[{a0:DOOR.z-.5,a1:DOOR.z+.5,y0:0,y1:2.1}]}});
   // Fenster hinten links: Hügel und Himmel
   const view=new THREE.Mesh(new THREE.PlaneGeometry(1.2,1.1),new THREE.MeshBasicMaterial({map:tex(480,440,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#8fd0ff');g.addColorStop(.6,'#d9f0ff');g.addColorStop(.61,'#6fa84f');g.addColorStop(1,'#4d8a3a');x.fillStyle=g;x.fillRect(0,0,w,h);
     x.fillStyle='#3d6b45';x.beginPath();x.arc(w*.7,h*.6,h*.3,Math.PI,0);x.fill();x.fillStyle='#fff';x.beginPath();x.ellipse(w*.3,h*.25,50,22,0,0,7);x.fill()}),fog:false}));
@@ -24,8 +24,8 @@ export function buildHut(scene,origin){
   const knob=sph(.04,paint('#e0b04a',{seed:7707,metal:.6,rough:.25}));knob.position.set(-.05,1.0,.88);doorP.add(knob);
   const outside=new THREE.Mesh(new THREE.PlaneGeometry(1.0,2.1),new THREE.MeshBasicMaterial({color:'#fff2c8',fog:false}));outside.rotation.y=-Math.PI/2;outside.position.set(DOOR.x+.2,1.05,DOOR.z);G.add(noAO(outside));
   // Honigregal hinten rechts mit sechs Gläsern
-  const shelfM=paint('#6b4a2e',{seed:7708});const sh=box(SHELF.x1-SHELF.x0,.08,.32,shelfM,{bevel:.01});at(sh,(SHELF.x0+SHELF.x1)/2,SHELF.y,R.z0+.2);G.add(outline(sh,1.02,.85,{boil:false}));
-  const jars=[];for(let i=0;i<6;i++){const jx=SHELF.x0+.2+i*.3;const j=cyl(.1,.1,.24,paint('#e8a020',{seed:7720+i,rough:.25}),18);at(j,jx,SHELF.y+.16,R.z0+.2);G.add(outline(j,1.03,.85,{boil:false}));jars.push(j);
+  const shelfM=paint('#e0566b',{seed:7708});const sh=box(SHELF.x1-SHELF.x0,.08,.32,shelfM,{bevel:.01});at(sh,(SHELF.x0+SHELF.x1)/2,SHELF.y,R.z0+.2);G.add(outline(sh,1.02,.85,{boil:false}));
+  const jars=[];for(let i=0;i<6;i++){const jx=SHELF.x0+.2+i*.3;const j=cyl(.1,.1,.24,paint(['#ffb703','#ff6f91','#8ecae6','#ffd23f','#b8f2a0','#ff9f1c'][i],{seed:7720+i,rough:.25}),18);at(j,jx,SHELF.y+.16,R.z0+.2);G.add(outline(j,1.03,.85,{boil:false}));jars.push(j);
     const lid=cyl(.095,.095,.04,paint('#f4efe6',{seed:7740+i}),18);at(lid,jx,SHELF.y+.3,R.z0+.2);G.add(lid)}
   // Schild über dem Regal
   const sign=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.45),new THREE.MeshStandardMaterial({map:signTex([["GUS'S HONEY",150,.55,800,'#ffd23f']],{bg:'#3a2616',fg:'#ffd23f',w:1024,h:300,accent:null,seed:7750}),roughness:.8}));
@@ -35,7 +35,7 @@ export function buildHut(scene,origin){
   // Tisch mit Krug
   const tbl=new THREE.Group();const top=cyl(.6,.6,.05,paint('#c79a6a',{seed:7760}),24);top.position.y=TABLE.y;tbl.add(outline(top,1.02,.85,{boil:false}));
   const leg=cyl(.06,.09,TABLE.y,paint('#6b4a2e',{seed:7761}),10);leg.position.y=TABLE.y/2;tbl.add(leg);at(tbl,TABLE.x,0,TABLE.z);G.add(tbl);
-  const krug=cyl(.14,.12,.3,paint('#d8a040',{seed:7762}),18);at(krug,TABLE.x,TABLE.y+.2,TABLE.z);G.add(outline(krug,1.03,.85,{boil:false}));
+  const krug=cyl(.14,.12,.3,paint('#2ec4b6',{seed:7762}),18);at(krug,TABLE.x,TABLE.y+.2,TABLE.z);G.add(outline(krug,1.03,.85,{boil:false}));
   // Wanddeko: Bild mit Bär-Skizze
   frame(G,.5,.6,(x,w,h)=>{x.fillStyle='#f0dcb0';x.fillRect(0,0,w,h);x.fillStyle='#6b4a2e';x.beginPath();x.arc(w/2,h*.55,w*.3,0,7);x.fill();x.fillStyle='#ffd23f';x.beginPath();x.arc(w/2,h*.2,w*.06,0,7);x.fill()},{x:R.x0+.02,y:1.6,z:-.8,ry:Math.PI/2});
   return {G,R,origin,
