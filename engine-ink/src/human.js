@@ -13,13 +13,13 @@ export function setHumanInk(c){if(c)INK=c}
 const shade=(hex,f)=>{const c=new THREE.Color(hex);c.multiplyScalar(f);return '#'+c.getHexString()};
 const OL=12;                                   // Konturbreite
 // Höhen über FY in px (PPM 820)
-const HIP=523, SHO=800, CHIN=830, HEADC=966, RX=154, RY=136, SOCK=147;
+const HIP=523, SHO=800, CHIN=830, HEADC=966, RX=154, RY=136, SOCK=208;
 const ARMSCALE=1.12;
 
 function joint(a,b,L1,L2,bend){const dx=b[0]-a[0],dy=b[1]-a[1];const d=Math.max(1,Math.hypot(dx,dy));const dd=Math.min(d,L1+L2-1);
   const p=(L1*L1-L2*L2+dd*dd)/(2*dd),h=Math.sqrt(Math.max(0,L1*L1-p*p));const ux=dx/d,uy=dy/d;
   return [a[0]+ux*p-uy*h*bend,a[1]+uy*p+ux*h*bend]}
-function limb(x,pts,w,col){x.lineCap='round';x.lineJoin='round';
+function limb(x,pts,w,col,cap='round'){x.lineCap=cap;x.lineJoin='round';
   for(const [lw,st] of [[w+OL*2,INK],[w,col]]){x.lineWidth=lw;x.strokeStyle=st;x.beginPath();x.moveTo(...pts[0]);for(const p of pts.slice(1))x.lineTo(...p);x.stroke()}}
 function disc(x,p,r,fill,lw=OL){x.fillStyle=fill;x.strokeStyle=INK;x.lineWidth=lw;x.beginPath();x.arc(p[0],p[1],r,0,7);x.fill();if(lw)x.stroke()}
 
@@ -30,30 +30,24 @@ export function drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth}){
   const drop=wk?(1-Math.abs(Math.cos(wk.phase)))*12:0;const hipY=FY-HIP+drop;
   // ---- Beine ----
   const legs=[];
-  for(const sd of [-1,1]){const hx=FX+sd*(turn?24:52);let fx=FX+sd*132,fy=FY-SOCK+20,bend=sd*.3,fd=sd;
+  for(const sd of [-1,1]){const hx=FX+sd*(turn?24:46);let fx=FX+sd*132,fy=FY-SOCK+20,bend=sd*.3,fd=sd;
     if(wk){const p=wk.phase+(sd>0?Math.PI:0),amp=wk.amp||1;
       if(turn){fx=FX+sd*16+Math.sin(p)*120*turn*amp;fy=FY-SOCK+20-Math.max(0,Math.cos(p))*70*amp;bend=turn;fd=turn}
       else{fy=FY-SOCK+20-Math.max(0,Math.cos(p))*60*amp;bend=sd}}
     if(s.sit){fx=FX+sd*70+170;fy=FY-SOCK+20-150;bend=1;fd=1}
     legs.push({sd,hip:[hx,hipY-6],foot:[fx,fy],bend,fd})}
   // Hosenbund (unter dem Shirtsaum)
-  x.fillStyle=pants;x.strokeStyle=INK;x.lineWidth=OL;x.beginPath();x.roundRect(FX-118,hipY-50,236,100,34);x.fill();x.stroke();
+  x.fillStyle=pants;x.strokeStyle=INK;x.lineWidth=OL;x.beginPath();x.roundRect(FX-104,hipY-50,208,100,34);x.fill();x.stroke();
   for(const g of legs){const k=joint(g.hip,g.foot,200,200,g.bend);
-    limb(x,[g.hip,k],88,pants);limb(x,[k,g.foot],78,pants);x.fillStyle=pants;x.beginPath();x.arc(k[0],k[1],40,0,7);x.fill();
+    {const lx=g.foot[0]-k[0],ly=g.foot[1]-k[1],ll=Math.hypot(lx,ly)||1;drawShoe(x,g.foot[0],g.foot[1],g.fd,shoes,socks,skin,-ly/ll,lx/ll)}
+    limb(x,[g.hip,k],88,pants);limb(x,[k,g.foot],78,pants,'butt');x.fillStyle=pants;x.beginPath();x.arc(k[0],k[1],40,0,7);x.fill();
     x.strokeStyle=shade(pants,.8);x.lineWidth=4;x.lineCap='round';x.beginPath();x.moveTo(g.hip[0]-g.sd*26,g.hip[1]+40);x.lineTo(k[0]-g.sd*22,k[1]-50);x.stroke();
     disc(x,k,38,shade(pants,.84),8);
     // Saum, Socke, Schuh
     const [ax,ay]=g.foot;const lx=(g.foot[0]-k[0]),ly=(g.foot[1]-k[1]),ll=Math.hypot(lx,ly)||1;const nx=-ly/ll,ny=lx/ll;
-    x.strokeStyle=INK;x.lineWidth=OL;x.beginPath();x.moveTo(ax+nx*51,ay+ny*51);x.lineTo(ax-nx*51,ay-ny*51);x.stroke();
-    x.fillStyle=socks;x.beginPath();x.roundRect(ax-34,ay+2,68,34,6);x.fill();x.lineWidth=7;x.stroke();
-    const d=g.fd;const sx=ax+d*38,sy=ay+86;const sp=new Path2D();
-    sp.moveTo(sx-98-d*12,sy+30);sp.quadraticCurveTo(sx-108-d*12,sy-46,sx-56,sy-66);sp.lineTo(sx-4,sy-70);
-    sp.quadraticCurveTo(sx+30,sy-60,sx+46+d*6,sy-30);sp.quadraticCurveTo(sx+110+d*12,sy-26,sx+106+d*12,sy+30);sp.closePath();
-    x.fillStyle=shoes;x.fill(sp);x.save();x.clip(sp);x.fillStyle='rgba(120,130,160,.16)';x.fillRect(sx-110,sy+8,230,30);x.restore();
-    x.lineWidth=OL;x.strokeStyle=INK;x.stroke(sp);
-    x.lineWidth=5;x.beginPath();x.moveTo(sx+18*d,sy-40);x.quadraticCurveTo(sx+4*d,sy-6,sx+42*d,sy+4);x.stroke()}
+    x.strokeStyle=INK;x.lineWidth=OL;x.beginPath();x.moveTo(ax+nx*50,ay+ny*50);x.lineTo(ax-nx*50,ay-ny*50);x.stroke()}
   // ---- Arme (Pose-Kurve der Strichfigur, skaliert) ----
-  const shL=[FX-122,FY-SHO+26],shR=[FX+122,FY-SHO+26];const P=s.pose||POSES.stand;
+  const shL=[FX-106,FY-SHO+30],shR=[FX+106,FY-SHO+30];const P=s.pose||POSES.stand;
   const arm=(sh,pp)=>{const a=pp.map(p=>[sh[0]+p[0]*ARMSCALE,sh[1]+p[1]*ARMSCALE]);
     const cr=(a[2][0]-a[0][0])*(a[1][1]-a[0][1])-(a[2][1]-a[0][1])*(a[1][0]-a[0][0]);return [a[0],joint(a[0],a[2],134,124,cr>0?1:-1),a[2]]};
   const aL=arm(shL,P.armL),aR=arm(shR,P.armR);
@@ -67,11 +61,11 @@ export function drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth}){
   // ---- Hals + Shirt ----
   x.fillStyle=skin;x.strokeStyle=INK;x.lineWidth=OL;x.beginPath();x.roundRect(FX-34,FY-CHIN-30,68,90,14);x.fill();x.stroke();
   const top=FY-SHO, bot=hipY+14;const tp=new Path2D();
-  tp.moveTo(FX-70,top-4);tp.quadraticCurveTo(FX-128,top,FX-132,top+40);tp.lineTo(FX-126,bot-6);tp.quadraticCurveTo(FX-126,bot+4,FX-114,bot+4);
-  tp.lineTo(FX+114,bot+4);tp.quadraticCurveTo(FX+126,bot+4,FX+126,bot-6);tp.lineTo(FX+132,top+40);tp.quadraticCurveTo(FX+128,top,FX+70,top-4);tp.closePath();
+  tp.moveTo(FX-60,top-4);tp.quadraticCurveTo(FX-108,top+4,FX-114,top+46);tp.quadraticCurveTo(FX-104,(top+bot)/2,FX-110,bot-6);tp.quadraticCurveTo(FX-110,bot+4,FX-98,bot+4);
+  tp.lineTo(FX+98,bot+4);tp.quadraticCurveTo(FX+110,bot+4,FX+110,bot-6);tp.quadraticCurveTo(FX+104,(top+bot)/2,FX+114,top+46);tp.quadraticCurveTo(FX+108,top+4,FX+60,top-4);tp.closePath();
   x.fillStyle=shirt;x.fill(tp);x.save();x.clip(tp);
-  x.fillStyle=L>0?'rgba(10,20,60,.16)':'rgba(255,255,255,.08)';x.fillRect(FX-140,top-10,60,bot-top+30);
-  x.fillStyle=L>0?'rgba(255,255,255,.08)':'rgba(10,20,60,.16)';x.fillRect(FX+80,top-10,60,bot-top+30);
+  x.fillStyle=L>0?'rgba(10,20,60,.16)':'rgba(255,255,255,.08)';x.fillRect(FX-120,top-10,50,bot-top+30);
+  x.fillStyle=L>0?'rgba(255,255,255,.08)':'rgba(10,20,60,.16)';x.fillRect(FX+70,top-10,50,bot-top+30);
   x.strokeStyle=shade(shirt,.72);x.lineWidth=5;x.lineCap='round';
   x.beginPath();x.moveTo(FX-60,top+110);x.quadraticCurveTo(FX-40,top+170,FX-58,top+220);x.moveTo(FX+40,bot-80);x.quadraticCurveTo(FX+20,bot-40,FX+34,bot-8);x.stroke();
   if(ex.tag){x.save();x.translate(FX+48,top+120);x.rotate(-.05);x.fillStyle='#fbf7ee';x.fillRect(-56,-24,112,48);x.lineWidth=5;x.strokeStyle=INK;x.strokeRect(-56,-24,112,48);
@@ -79,7 +73,7 @@ export function drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth}){
   if(ex.badge){x.fillStyle='#e6c04a';x.strokeStyle=INK;x.lineWidth=5;x.beginPath();x.arc(FX-58,top+100,20,0,7);x.fill();x.stroke()}
   x.restore();x.strokeStyle=INK;x.lineWidth=OL;x.lineJoin='round';x.stroke(tp);
   x.fillStyle=skin;x.beginPath();x.ellipse(FX,top-6,44,22,0,0,Math.PI);x.fill();x.lineWidth=OL-2;x.stroke();   // Rundkragen
-  if(s.rim){x.save();x.clip(tp);x.strokeStyle=s.rim;x.lineWidth=9;x.globalAlpha=.85;x.beginPath();x.moveTo(FX+(L>0?124:-124),top+30);x.lineTo(FX+(L>0?118:-118),bot);x.stroke();x.restore()}
+  if(s.rim){x.save();x.clip(tp);x.strokeStyle=s.rim;x.lineWidth=9;x.globalAlpha=.85;x.beginPath();x.moveTo(FX+(L>0?110:-110),top+40);x.lineTo(FX+(L>0?106:-106),bot);x.stroke();x.restore()}
   // ---- Kopf ----
   const hx=FX+(s.headDX||0), hy=FY-HEADC+(s.headDY||0);
   x.save();x.translate(hx,hy);x.rotate(s.headTilt||0);
@@ -105,6 +99,25 @@ export function drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth}){
   if(s.dizzy){const t=s.t||0;for(let k=0;k<3;k++){const a=t*5+k*2.09;const sx=hx+Math.cos(a)*RX*1.15,sy=hy-RY*1.6+Math.sin(a)*RY*.25;x.save();x.translate(sx,sy);x.rotate(t*4+k);
     x.fillStyle='#ffd23f';x.strokeStyle=INK;x.lineWidth=5;x.beginPath();for(let i=0;i<10;i++){const r=i%2?16:38,b=i/10*Math.PI*2-Math.PI/2;x.lineTo(Math.cos(b)*r,Math.sin(b)*r)}x.closePath();x.fill();x.stroke();x.restore()}}
 }
+
+// Sneaker nach Referenz: runde Kappe nach außen (Richtung d), gerade Ferse innen, hoher Schaftrand mit Kerbe, Knickfalte, flache Sohle.
+// (ax,ay) = Hosensaum; darunter Hautstreifen + hohe weiße Socke. Lokal: Sohle y=0, Ferse x=-72, Spitze x=+128; Welt-x = ox + d*lx.
+function drawShoe(x,ax,ay,d,shoes,socks,skin,nx,ny){const sole=ay+188, ox=ax+d*40, K=1.16;
+  const W=(lx,ly)=>[ox+d*lx*K,sole+ly*K];
+  // Knöchel (Haut) + Socke mit Bündchen
+  x.fillStyle=skin;x.strokeStyle=INK;x.lineWidth=OL;x.beginPath();x.roundRect(ax-27,ay-30,54,56,4);x.fill();x.stroke();
+  x.fillStyle=socks;x.beginPath();x.roundRect(ax-30,ay+18,60,160,6);x.fill();x.stroke();
+  x.strokeStyle='rgba(120,125,145,.55)';x.lineWidth=6;x.beginPath();x.moveTo(ax-24,ay+30);x.lineTo(ax+24,ay+30);x.stroke();
+  const P=new Path2D();const m=(lx,ly)=>P.moveTo(...W(lx,ly)),l=(lx,ly)=>P.lineTo(...W(lx,ly)),q=(cx,cy,lx,ly)=>P.quadraticCurveTo(...W(cx,cy),...W(lx,ly));
+  m(-70,-4);q(-74,-40,-74,-84);q(-74,-116,-46,-118);l(2,-112);q(18,-110,22,-94);l(30,-76);      // Ferse, Schaftrand, Kerbe
+  q(100,-126,130,-36);q(144,-2,112,0);q(20,8,-70,-4);P.closePath();                          // Kappe, Spitze, Sohle
+  x.fillStyle=shoes;x.fill(P);
+  x.save();x.clip(P);x.fillStyle='rgba(110,120,150,.14)';const [bx,by]=W(-80,-26);x.fillRect(Math.min(bx,W(150,0)[0]),by,240,40);x.restore();   // Schatten unten
+  x.lineWidth=OL;x.lineJoin='round';x.strokeStyle=INK;x.stroke(P);
+  // Schaftöffnung: Socke steckt drin (Rand-Lippe), Knickfalte von der Kerbe zur Kappe
+  x.lineWidth=7;x.lineCap='round';x.beginPath();x.moveTo(...W(-64,-102));x.quadraticCurveTo(...W(-26,-90),...W(10,-100));x.stroke();
+  x.lineWidth=6;x.beginPath();x.moveTo(...W(36,-72));x.quadraticCurveTo(...W(40,-44),...W(62,-30));x.stroke();
+  x.strokeStyle='rgba(110,120,150,.5)';x.lineWidth=4;x.beginPath();x.moveTo(...W(44,-68));x.quadraticCurveTo(...W(50,-48),...W(68,-38));x.stroke()}
 
 // Hände groß (Referenz: Faust ≈ Kopfbreite/3,5); Richtung = Unterarm
 function drawHand(x,a,type,skin){const [hx,hy]=a[2];const dx=hx-a[1][0],dy=hy-a[1][1],dl=Math.hypot(dx,dy)||1,ux=dx/dl,uy=dy/dl;const fa=Math.atan2(uy,ux);
