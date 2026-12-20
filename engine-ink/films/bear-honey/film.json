@@ -120,9 +120,9 @@
      4.6
     ],
     "to": [
-     0,
-     1.45,
-     4.3
+     -0.020000000000000004,
+     1.41,
+     4.18
     ],
     "look": [
      -0.2,
@@ -130,7 +130,8 @@
      0.4
     ],
     "fov": 56,
-    "ease": "ios"
+    "ease": "ios",
+    "fovTo": 52.080000000000005
    },
    "state": {
     "gusPose": "stand",
@@ -173,21 +174,22 @@
    "camera": {
     "from": [
      0.6,
-     1.25,
-     1.6
+     1.2875,
+     2.17
     ],
     "to": [
      0.6,
      1.25,
-     1.3
+     1.9
     ],
     "look": [
      0.6,
      1.0,
      0.1
     ],
-    "fov": 40,
-    "ease": "ios"
+    "fov": 44,
+    "ease": "ios",
+    "fovTo": 46.64
    },
    "state": {
     "gusPose": "hip",
@@ -202,7 +204,7 @@
    "size": "medium",
    "transitionIn": "cut",
    "t0": 1.335,
-   "t1": 4.157,
+   "t1": 2.718,
    "camera": {
     "from": [
      -0.9,
@@ -220,7 +222,8 @@
      0.9
     ],
     "fov": 40,
-    "ease": "ios"
+    "ease": "ios",
+    "arc": 14
    },
    "state": {
     "gusPose": "stand",
@@ -253,12 +256,69 @@
   },
   {
    "id": "s04",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 2.718,
+   "t1": 4.157,
+   "camera": {
+    "from": [
+     -0.9,
+     1.2725,
+     2.165
+    ],
+    "to": [
+     -0.9,
+     1.25,
+     2.0
+    ],
+    "look": [
+     -0.9,
+     1.1,
+     0.9
+    ],
+    "fov": 40,
+    "ease": "ios",
+    "fovTo": 42.400000000000006
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "smug",
+    "door": 0
+   },
+   "actors": [
+    {
+     "id": "mabel",
+     "pos": [
+      -0.9,
+      0,
+      0.9
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hold"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s05",
    "set": "hl",
    "lighting": "toy-day",
    "size": "medium",
    "transitionIn": "cut",
    "t0": 4.157,
-   "t1": 7.223,
+   "t1": 5.316,
    "camera": {
     "from": [
      -1.2,
@@ -276,7 +336,12 @@
      -3.0
     ],
     "fov": 56,
-    "ease": "ios"
+    "ease": "ios",
+    "snap": {
+     "at": 0.0,
+     "fov": 50.4,
+     "frames": 8
+    }
    },
    "state": {
     "gusPose": "stand",
@@ -285,7 +350,41 @@
    "actors": []
   },
   {
-   "id": "s05",
+   "id": "s06",
+   "set": "hl",
+   "lighting": "toy-day",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 5.316,
+   "t1": 7.223,
+   "camera": {
+    "from": [
+     -1.23,
+     1.6600000000000001,
+     6.66
+    ],
+    "to": [
+     -1.2,
+     1.6,
+     5.4
+    ],
+    "look": [
+     -1.0,
+     1.2,
+     -3.0
+    ],
+    "fov": 56,
+    "ease": "ios",
+    "fovTo": 59.36
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "smug"
+   },
+   "actors": []
+  },
+  {
+   "id": "s07",
    "set": "hl",
    "lighting": "toy-day",
    "size": "medium",
@@ -296,20 +395,21 @@
     "from": [
      -1.6,
      1.1,
-     1.6
+     2.1
     ],
     "to": [
      -1.6,
-     1.1,
-     1.3
+     1.09,
+     1.6300000000000001
     ],
     "look": [
      -1.6,
      1.0,
      -2.6
     ],
-    "fov": 42,
-    "ease": "ios"
+    "fov": 46,
+    "ease": "ios",
+    "fovTo": 42.78
    },
    "state": {
     "gusPose": "hold",
@@ -318,7 +418,7 @@
    "actors": []
   },
   {
-   "id": "s06",
+   "id": "s08",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
@@ -327,14 +427,14 @@
    "t1": 10.569,
    "camera": {
     "from": [
+     1.165,
+     1.3725,
+     2.0949999999999998
+    ],
+    "to": [
      1.3,
      1.35,
      1.9
-    ],
-    "to": [
-     1.1,
-     1.35,
-     1.6
     ],
     "look": [
      2.2,
@@ -342,7 +442,8 @@
      0.6
     ],
     "fov": 46,
-    "ease": "ios"
+    "ease": "ios",
+    "fovTo": 48.760000000000005
    },
    "state": {
     "gusPose": "stand",
@@ -374,13 +475,13 @@
    ]
   },
   {
-   "id": "s07",
+   "id": "s09",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
    "transitionIn": "cut",
    "t0": 10.569,
-   "t1": 14.4,
+   "t1": 11.914,
    "camera": {
     "from": [
      0,
@@ -398,7 +499,8 @@
      0.4
     ],
     "fov": 56,
-    "ease": "ios"
+    "ease": "ios",
+    "arc": 14
    },
    "state": {
     "gusPose": "stand",
@@ -429,31 +531,92 @@
    ]
   },
   {
-   "id": "s08",
+   "id": "s10",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 11.914,
+   "t1": 14.4,
+   "camera": {
+    "from": [
+     0.03,
+     1.51,
+     5.2299999999999995
+    ],
+    "to": [
+     0,
+     1.45,
+     4.6
+    ],
+    "look": [
+     -0.2,
+     1.05,
+     0.4
+    ],
+    "fov": 56,
+    "ease": "ios",
+    "fovTo": 59.36
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "angry"
+   },
+   "actors": [
+    {
+     "id": "mabel",
+     "pos": [
+      -0.9,
+      0,
+      0.9
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "point"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "smile",
+       "mouth": "smile",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s11",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
    "transitionIn": "cut",
    "t0": 14.4,
-   "t1": 18.064,
+   "t1": 15.391,
    "camera": {
     "from": [
      0.6,
      1.25,
-     1.6
+     1.9
     ],
     "to": [
      0.6,
      1.25,
-     1.3
+     1.6
     ],
     "look": [
      0.6,
      1.0,
      0.1
     ],
-    "fov": 40,
-    "ease": "ios"
+    "fov": 44,
+    "ease": "ios",
+    "snap": {
+     "at": 0.0,
+     "fov": 39.6,
+     "frames": 8
+    }
    },
    "state": {
     "gusPose": "hip",
@@ -462,7 +625,41 @@
    "actors": []
   },
   {
-   "id": "s09",
+   "id": "s12",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 15.391,
+   "t1": 18.064,
+   "camera": {
+    "from": [
+     0.6,
+     1.2875,
+     2.17
+    ],
+    "to": [
+     0.6,
+     1.25,
+     1.9
+    ],
+    "look": [
+     0.6,
+     1.0,
+     0.1
+    ],
+    "fov": 44,
+    "ease": "ios",
+    "fovTo": 46.64
+   },
+   "state": {
+    "gusPose": "hip",
+    "gusEyes": "smug"
+   },
+   "actors": []
+  },
+  {
+   "id": "s13",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
@@ -476,9 +673,9 @@
      1.9
     ],
     "to": [
-     1.1,
-     1.35,
-     1.6
+     1.3900000000000001,
+     1.335,
+     1.77
     ],
     "look": [
      2.2,
@@ -486,7 +683,8 @@
      0.6
     ],
     "fov": 46,
-    "ease": "ios"
+    "ease": "ios",
+    "fovTo": 42.78
    },
    "state": {
     "gusPose": "stand",
@@ -539,7 +737,7 @@
    ]
   },
   {
-   "id": "s10",
+   "id": "s14",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
@@ -549,21 +747,22 @@
    "camera": {
     "from": [
      0.6,
-     1.25,
-     1.6
+     1.2875,
+     2.17
     ],
     "to": [
      0.6,
      1.25,
-     1.3
+     1.9
     ],
     "look": [
      0.6,
      1.0,
      0.1
     ],
-    "fov": 40,
-    "ease": "ios"
+    "fov": 44,
+    "ease": "ios",
+    "fovTo": 46.64
    },
    "state": {
     "gusPose": "stand",
@@ -573,7 +772,7 @@
    "actors": []
   },
   {
-   "id": "s11",
+   "id": "s15",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
@@ -597,7 +796,8 @@
      0.4
     ],
     "fov": 56,
-    "ease": "ios"
+    "ease": "ios",
+    "arc": 14
    },
    "state": {
     "gusPose": "stand",
@@ -684,13 +884,13 @@
    ]
   },
   {
-   "id": "s12",
+   "id": "s16",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
    "transitionIn": "cut",
    "t0": 22.475,
-   "t1": 25.092,
+   "t1": 23.709,
    "camera": {
     "from": [
      0.2,
@@ -708,7 +908,12 @@
      -2.0
     ],
     "fov": 40,
-    "ease": "ios"
+    "ease": "ios",
+    "snap": {
+     "at": 0.0,
+     "fov": 36.0,
+     "frames": 8
+    }
    },
    "state": {
     "gusPose": "stand",
@@ -740,7 +945,64 @@
    ]
   },
   {
-   "id": "s13",
+   "id": "s17",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 23.709,
+   "t1": 25.092,
+   "camera": {
+    "from": [
+     0.2,
+     1.4425,
+     2.6
+    ],
+    "to": [
+     0.2,
+     1.45,
+     2.0
+    ],
+    "look": [
+     0.2,
+     1.5,
+     -2.0
+    ],
+    "fov": 40,
+    "ease": "ios",
+    "fovTo": 42.400000000000006
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "smug",
+    "door": 0
+   },
+   "actors": [
+    {
+     "id": "mabel",
+     "pos": [
+      -1.2,
+      0,
+      0.4
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "point"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "smile",
+       "mouth": "line",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s18",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
@@ -754,9 +1016,9 @@
      4.6
     ],
     "to": [
-     0,
-     1.45,
-     4.3
+     -0.020000000000000004,
+     1.41,
+     4.18
     ],
     "look": [
      -0.2,
@@ -764,7 +1026,8 @@
      0.4
     ],
     "fov": 56,
-    "ease": "ios"
+    "ease": "ios",
+    "fovTo": 52.080000000000005
    },
    "state": {
     "gusPose": "stand",
@@ -796,7 +1059,7 @@
    ]
   },
   {
-   "id": "s14",
+   "id": "s19",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
@@ -805,14 +1068,14 @@
    "t1": 28.382,
    "camera": {
     "from": [
-     0,
-     1.45,
-     4.6
+     0.03,
+     1.51,
+     5.2299999999999995
     ],
     "to": [
      0,
      1.45,
-     4.3
+     4.6
     ],
     "look": [
      -0.2,
@@ -820,7 +1083,8 @@
      0.4
     ],
     "fov": 56,
-    "ease": "ios"
+    "ease": "ios",
+    "fovTo": 59.36
    },
    "state": {
     "gusPose": "stand",
@@ -829,31 +1093,32 @@
    "actors": []
   },
   {
-   "id": "s15",
+   "id": "s20",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
    "transitionIn": "cut",
    "t0": 28.382,
-   "t1": 30.886,
+   "t1": 29.073,
    "camera": {
     "from": [
      0.6,
      1.25,
-     1.6
+     1.9
     ],
     "to": [
      0.6,
      1.25,
-     1.3
+     1.6
     ],
     "look": [
      0.6,
      1.0,
      0.1
     ],
-    "fov": 40,
-    "ease": "ios"
+    "fov": 44,
+    "ease": "ios",
+    "arc": 14
    },
    "state": {
     "gusPose": "stand",
@@ -862,7 +1127,41 @@
    "actors": []
   },
   {
-   "id": "s16",
+   "id": "s21",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 29.073,
+   "t1": 30.886,
+   "camera": {
+    "from": [
+     0.6,
+     1.2875,
+     2.17
+    ],
+    "to": [
+     0.6,
+     1.25,
+     1.9
+    ],
+    "look": [
+     0.6,
+     1.0,
+     0.1
+    ],
+    "fov": 44,
+    "ease": "ios",
+    "fovTo": 46.64
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "wide"
+   },
+   "actors": []
+  },
+  {
+   "id": "s22",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
@@ -873,20 +1172,25 @@
     "from": [
      0.6,
      1.25,
-     1.6
+     1.9
     ],
     "to": [
      0.6,
      1.25,
-     1.3
+     1.6
     ],
     "look": [
      0.6,
      1.0,
      0.1
     ],
-    "fov": 40,
-    "ease": "ios"
+    "fov": 44,
+    "ease": "ios",
+    "snap": {
+     "at": 0.0,
+     "fov": 39.6,
+     "frames": 8
+    }
    },
    "state": {
     "gusPose": "stand",
@@ -895,7 +1199,7 @@
    "actors": []
   },
   {
-   "id": "s17",
+   "id": "s23",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
@@ -909,9 +1213,9 @@
      4.6
     ],
     "to": [
-     0,
-     1.45,
-     4.3
+     -0.020000000000000004,
+     1.41,
+     4.18
     ],
     "look": [
      -0.2,
@@ -919,7 +1223,8 @@
      0.4
     ],
     "fov": 56,
-    "ease": "ios"
+    "ease": "ios",
+    "fovTo": 52.080000000000005
    },
    "state": {
     "gusPose": "hip",
@@ -928,7 +1233,7 @@
    "actors": []
   },
   {
-   "id": "s18",
+   "id": "s24",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
@@ -937,14 +1242,14 @@
    "t1": 34.849,
    "camera": {
     "from": [
-     0,
-     1.45,
-     4.6
+     0.03,
+     1.51,
+     5.2299999999999995
     ],
     "to": [
      0,
      1.45,
-     4.3
+     4.6
     ],
     "look": [
      -0.2,
@@ -952,7 +1257,8 @@
      0.4
     ],
     "fov": 56,
-    "ease": "ios"
+    "ease": "ios",
+    "fovTo": 59.36
    },
    "state": {
     "gusPose": "stand",
@@ -1001,7 +1307,7 @@
    ]
   },
   {
-   "id": "s19",
+   "id": "s25",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
@@ -1025,7 +1331,8 @@
      0.9
     ],
     "fov": 40,
-    "ease": "ios"
+    "ease": "ios",
+    "arc": 14
    },
    "state": {
     "gusPose": "stand",
@@ -1057,7 +1364,7 @@
    ]
   },
   {
-   "id": "s20",
+   "id": "s26",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
@@ -1081,7 +1388,12 @@
      0.6
     ],
     "fov": 46,
-    "ease": "ios"
+    "ease": "ios",
+    "snap": {
+     "at": 0.0,
+     "fov": 41.4,
+     "frames": 8
+    }
    },
    "state": {
     "gusPose": "stand",
@@ -1115,13 +1427,13 @@
    ]
   },
   {
-   "id": "s21",
+   "id": "s27",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
    "transitionIn": "cut",
    "t0": 38.98,
-   "t1": 41.653,
+   "t1": 39.746,
    "camera": {
     "from": [
      -0.9,
@@ -1130,8 +1442,8 @@
     ],
     "to": [
      -0.9,
-     1.25,
-     1.7
+     1.235,
+     1.89
     ],
     "look": [
      -0.9,
@@ -1139,7 +1451,8 @@
      0.9
     ],
     "fov": 40,
-    "ease": "ios"
+    "ease": "ios",
+    "fovTo": 37.2
    },
    "state": {
     "gusPose": "stand",
@@ -1171,7 +1484,64 @@
    ]
   },
   {
-   "id": "s22",
+   "id": "s28",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 39.746,
+   "t1": 41.653,
+   "camera": {
+    "from": [
+     -0.9,
+     1.2725,
+     2.165
+    ],
+    "to": [
+     -0.9,
+     1.25,
+     2.0
+    ],
+    "look": [
+     -0.9,
+     1.1,
+     0.9
+    ],
+    "fov": 40,
+    "ease": "ios",
+    "fovTo": 42.400000000000006
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "smug",
+    "door": 0
+   },
+   "actors": [
+    {
+     "id": "mabel",
+     "pos": [
+      -0.9,
+      0,
+      0.9
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hold"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "smile",
+       "mouth": "smile",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s29",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
@@ -1181,21 +1551,22 @@
    "camera": {
     "from": [
      0.6,
-     1.25,
-     1.6
+     1.2875,
+     2.17
     ],
     "to": [
      0.6,
      1.25,
-     1.3
+     1.9
     ],
     "look": [
      0.6,
      1.0,
      0.1
     ],
-    "fov": 40,
-    "ease": "ios"
+    "fov": 44,
+    "ease": "ios",
+    "fovTo": 46.64
    },
    "state": {
     "gusPose": "hip",
@@ -1204,13 +1575,13 @@
    "actors": []
   },
   {
-   "id": "s23",
+   "id": "s30",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
    "transitionIn": "cut",
    "t0": 42.98,
-   "t1": 45.391,
+   "t1": 43.69,
    "camera": {
     "from": [
      0,
@@ -1228,7 +1599,8 @@
      0.4
     ],
     "fov": 56,
-    "ease": "ios"
+    "ease": "ios",
+    "arc": 14
    },
    "state": {
     "gusPose": "hip",
@@ -1237,7 +1609,41 @@
    "actors": []
   },
   {
-   "id": "s24",
+   "id": "s31",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 43.69,
+   "t1": 45.391,
+   "camera": {
+    "from": [
+     0.03,
+     1.51,
+     5.2299999999999995
+    ],
+    "to": [
+     0,
+     1.45,
+     4.6
+    ],
+    "look": [
+     -0.2,
+     1.05,
+     0.4
+    ],
+    "fov": 56,
+    "ease": "ios",
+    "fovTo": 59.36
+   },
+   "state": {
+    "gusPose": "hip",
+    "gusEyes": "smug"
+   },
+   "actors": []
+  },
+  {
+   "id": "s32",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
@@ -1248,20 +1654,25 @@
     "from": [
      0.6,
      1.25,
-     1.6
+     1.9
     ],
     "to": [
      0.6,
      1.25,
-     1.3
+     1.6
     ],
     "look": [
      0.6,
      1.0,
      0.1
     ],
-    "fov": 40,
-    "ease": "ios"
+    "fov": 44,
+    "ease": "ios",
+    "snap": {
+     "at": 0.0,
+     "fov": 39.6,
+     "frames": 8
+    }
    },
    "state": {
     "gusPose": "stand",
@@ -1270,7 +1681,7 @@
    "actors": []
   },
   {
-   "id": "s25",
+   "id": "s33",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
@@ -1281,20 +1692,21 @@
     "from": [
      0.6,
      1.25,
-     1.6
+     1.9
     ],
     "to": [
      0.6,
-     1.25,
-     1.3
+     1.225,
+     1.72
     ],
     "look": [
      0.6,
      1.0,
      0.1
     ],
-    "fov": 40,
-    "ease": "ios"
+    "fov": 44,
+    "ease": "ios",
+    "fovTo": 40.92
    },
    "state": {
     "gusPose": "stand",
@@ -1303,23 +1715,23 @@
    "actors": []
   },
   {
-   "id": "s26",
+   "id": "s34",
    "set": "hl",
    "lighting": "toy-day",
    "size": "medium",
    "transitionIn": "cut",
    "t0": 50.774,
-   "t1": 54.026,
+   "t1": 52.4,
    "camera": {
     "from": [
-     0.4,
-     1.6,
-     5.2
+     0.5800000000000001,
+     1.6600000000000001,
+     6.37
     ],
     "to": [
      0.4,
      1.6,
-     4.9
+     5.2
     ],
     "look": [
      -0.8,
@@ -1327,7 +1739,8 @@
      -2.6
     ],
     "fov": 56,
-    "ease": "ios"
+    "ease": "ios",
+    "fovTo": 59.36
    },
    "state": {
     "gusPose": "stand",
@@ -1379,7 +1792,84 @@
    ]
   },
   {
-   "id": "s27",
+   "id": "s35",
+   "set": "hl",
+   "lighting": "toy-day",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 52.4,
+   "t1": 54.026,
+   "camera": {
+    "from": [
+     0.4,
+     1.6,
+     5.2
+    ],
+    "to": [
+     0.28,
+     1.56,
+     4.42
+    ],
+    "look": [
+     -0.8,
+     1.2,
+     -2.6
+    ],
+    "fov": 56,
+    "ease": "ios",
+    "fovTo": 52.080000000000005
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "smug"
+   },
+   "actors": [
+    {
+     "id": "vil1",
+     "pos": [
+      -0.4,
+      0,
+      -1.1
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hold"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "smile",
+       "mouth": "smile",
+       "brows": "raised"
+      }
+     ]
+    },
+    {
+     "id": "vil2",
+     "pos": [
+      0.6,
+      0,
+      -1.2
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hold"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "smile",
+       "mouth": "smile",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s36",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
@@ -1403,7 +1893,8 @@
      -2.0
     ],
     "fov": 38,
-    "ease": "ios"
+    "ease": "ios",
+    "arc": 14
    },
    "state": {
     "gusPose": "stand",
@@ -1413,7 +1904,7 @@
    "actors": []
   },
   {
-   "id": "s28",
+   "id": "s37",
    "set": "hl",
    "lighting": "toy-day",
    "size": "medium",
@@ -1437,7 +1928,12 @@
      -3.0
     ],
     "fov": 56,
-    "ease": "ios"
+    "ease": "ios",
+    "snap": {
+     "at": 0.0,
+     "fov": 50.4,
+     "frames": 8
+    }
    },
    "state": {
     "gusPose": "stand",
@@ -1446,13 +1942,13 @@
    "actors": []
   },
   {
-   "id": "s29",
+   "id": "s38",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
    "transitionIn": "cut",
    "t0": 58.438,
-   "t1": 61.391,
+   "t1": 60.045,
    "camera": {
     "from": [
      0,
@@ -1460,9 +1956,9 @@
      4.6
     ],
     "to": [
-     0,
-     1.45,
-     4.3
+     -0.020000000000000004,
+     1.41,
+     4.18
     ],
     "look": [
      -0.2,
@@ -1470,7 +1966,8 @@
      0.4
     ],
     "fov": 56,
-    "ease": "ios"
+    "ease": "ios",
+    "fovTo": 52.080000000000005
    },
    "state": {
     "gusPose": "stand",
@@ -1502,12 +1999,126 @@
    ]
   },
   {
-   "id": "s30",
+   "id": "s39",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 60.045,
+   "t1": 61.391,
+   "camera": {
+    "from": [
+     0.03,
+     1.51,
+     5.2299999999999995
+    ],
+    "to": [
+     0,
+     1.45,
+     4.6
+    ],
+    "look": [
+     -0.2,
+     1.05,
+     0.4
+    ],
+    "fov": 56,
+    "ease": "ios",
+    "fovTo": 59.36
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "smug",
+    "sign": true
+   },
+   "actors": [
+    {
+     "id": "mabel",
+     "pos": [
+      -0.9,
+      0,
+      0.9
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hold"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s40",
    "set": "hu",
    "lighting": "day-interior-window",
    "size": "medium",
    "transitionIn": "cut",
    "t0": 61.391,
+   "t1": 62.494,
+   "camera": {
+    "from": [
+     0.03,
+     1.51,
+     5.2299999999999995
+    ],
+    "to": [
+     0,
+     1.45,
+     4.6
+    ],
+    "look": [
+     -0.2,
+     1.05,
+     0.4
+    ],
+    "fov": 56,
+    "ease": "ios",
+    "fovTo": 59.36
+   },
+   "state": {
+    "gusPose": "stand",
+    "gusEyes": "smug",
+    "sign": true
+   },
+   "actors": [
+    {
+     "id": "mabel",
+     "pos": [
+      -0.9,
+      0,
+      0.9
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "hold"
+      }
+     ],
+     "faces": [
+      {
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s41",
+   "set": "hu",
+   "lighting": "day-interior-window",
+   "size": "medium",
+   "transitionIn": "cut",
+   "t0": 62.494,
    "t1": 63.829,
    "camera": {
     "from": [
@@ -1516,9 +2127,9 @@
      4.6
     ],
     "to": [
-     0,
-     1.45,
-     4.3
+     -0.020000000000000004,
+     1.41,
+     4.18
     ],
     "look": [
      -0.2,
@@ -1526,7 +2137,8 @@
      0.4
     ],
     "fov": 56,
-    "ease": "ios"
+    "ease": "ios",
+    "fovTo": 52.080000000000005
    },
    "state": {
     "gusPose": "stand",
