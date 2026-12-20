@@ -32,9 +32,9 @@ export function drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth}){
   const legs=[];
   for(const sd of [-1,1]){const hx=FX+sd*(turn?24:46);let fx=FX+sd*132,fy=FY-SOCK+20,bend=sd*.3,fd=sd;
     if(wk){const p=wk.phase+(sd>0?Math.PI:0),amp=wk.amp||1;
-      if(turn){fx=FX+sd*16+Math.sin(p)*120*turn*amp;fy=FY-SOCK+20-Math.max(0,Math.cos(p))*70*amp;bend=turn;fd=turn}
+      if(turn){fx=FX+sd*16+Math.sin(p)*120*turn*amp;fy=FY-SOCK+20-Math.max(0,Math.cos(p))*70*amp;bend=-turn;fd=turn}  // Knie zeigt in Laufrichtung (vorher -turn-Fehler: Knie knickte nach hinten)
       else{fy=FY-SOCK+20-Math.max(0,Math.cos(p))*60*amp;bend=sd}}
-    if(s.sit){fx=FX+sd*70+170;fy=FY-SOCK+20-150;bend=1;fd=1}
+    if(s.sit){fx=FX+sd*70+170;fy=FY-SOCK+20-150;bend=-1;fd=1}   // Knie nach vorn-oben
     legs.push({sd,hip:[hx,hipY-6],foot:[fx,fy],bend,fd})}
   // Hosenbund (unter dem Shirtsaum)
   x.fillStyle=pants;x.strokeStyle=INK;x.lineWidth=OL;x.beginPath();x.roundRect(FX-104,hipY-50,208,100,34);x.fill();x.stroke();

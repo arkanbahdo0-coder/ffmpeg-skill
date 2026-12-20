@@ -74,13 +74,13 @@ shot('s06',38,PL,DAY,'medium',camera=cam([6.9,1.55,3.0],[5.9,1.45,2.2],[4.6,1.0,
      actors=[F(id='tina',pos=[D2-.75,0,-.35],poses=[F(at=0,pose='present'),F(T=44,pose='shock',frames=3)],faces=[FC('happy','grin','raised'),FC('wide','o','raised',T=44)],pops=['T44']),
        ex('x3',[D2+1.1,0,.6],'stand','paper',('dot','smirk','flat'))])
 # ===== 7 Stufe 3: Bob schläft im Zug (Depot, Nacht) =====
-shot('s07',47,TN,NIGHT,'medium',camera=cam([2.4,1.15,.6],[1.6,1.1,.5],[-.2,.45,-.9],fov=50),noAim=True,
-     state=F(lamp=1,signX=40),
-     actors=[F(id='bob',pos=[-.2,.52,-1.0],lieDir=-1,lie=[F(at=0,v=1)],poses=[F(at=0,pose='stand')],faces=[FC('sleep','closed')])])
+shot('s07',47,TN,NIGHT,'medium',camera=cam([3.9,1.5,.6],[3.2,1.45,.5],[.4,1.0,-1.1],fov=50),aimAt='bob',
+     state=F(lamp=1,signX=-.45),
+     actors=[F(id='bob',pos=[1.3,SY,SEAT],sit=True,poses=[F(at=0,pose='stand')],faces=[FC('sleep','closed')],bob=[F(at=0,dy=-.3,tilt=.25,frames=1)])])
 # ===== 8 Bob wacht auf: Depot (Zoom), Licht aus: eingeschlossen =====
-shot('s08',53,TN,NIGHT,'medium',camera=cam([.9,1.45,.6],[.6,1.4,.5],[-.3,1.15,-1.3],fov=50,snap=F(T=58,frames=4,fov=36)),noAim=True,
-     state=F(lamp=1,signX=-1.6),stateKeys=[F(T=59,set=F(lamp=.05))],
-     actors=[F(id='bob',pos=[-.2,SY,SEAT],sit=True,poses=[F(at=0,pose='stand'),F(T=58,pose='shock',frames=3)],faces=[FC('squint','line','worried'),FC('wide','o','raised',T=54),FC('wide','grimace','worried',T=59)],pops=['T58'])])
+shot('s08',53,TN,NIGHT,'medium',camera=cam([3.7,1.5,.6],[3.2,1.45,.5],[.4,1.1,-1.1],fov=50,snap=F(T=58,frames=4,fov=40)),aimAt='bob',
+     state=F(lamp=1,signX=-.45),stateKeys=[F(T=59,set=F(lamp=.05))],
+     actors=[F(id='bob',pos=[1.3,SY,SEAT],sit=True,bob=[F(at=0,dy=-.3,tilt=.25,frames=1),F(T=54,dy=0,tilt=0,frames=4)],poses=[F(at=0,pose='stand'),F(T=58,pose='shock',frames=3)],faces=[FC('squint','line','worried'),FC('wide','o','raised',T=54),FC('wide','grimace','worried',T=59)],pops=['T58'])])
 # ===== 9 Refrain: Wagen voll, Dave sitzt =====
 shot('s09',61,TC,IN,'medium',camera=cam([2.4,1.55,.45],[1.0,1.45,.35],[-1.1,1.0,-.8],fov=50,ease='inout'),aimAt='dave',
      state=F(scroll=.7),anim=[F(key='scroll',T0=61,T1=66,**{'from':.7,'to':.85})],
@@ -98,15 +98,16 @@ shot('s11',79,PL,DAY,'medium',camera=cam([-.6,1.6,-6.85],[.2,1.55,-6.8],[2.6,1.1
      state=F(trainX=60,train2X=-.9,doors2=1),
      actors=[F(id='dave',pos=[.9,0,-6.1],walk=F(**{'from':[.9,0,-6.1],'to':[D3-.9,0,-5.25]},t=['T80','T88']),poses=[F(at=0,pose='stand'),F(T=88,pose='wave',frames=3)],props=[F(at=0,**MUG)],faces=[FC('dot','smile'),FC('happy','grin','raised',T=88)])])
 # ===== 12 Insert: „Wrong way, Dave!“ =====
-shot('s12',92,PL,DAY,'close',camera=cam([.3,1.55,2.1],[.25,1.55,1.8],[0,1.35,.3],fov=46,snap=F(T=93,frames=3,fov=38)),noAim=True,
+shot('s12',92,PL,DAY,'close',camera=cam([.5,1.6,3.0],[.45,1.6,2.6],[.1,1.45,.3],fov=48,snap=F(T=93,frames=3,fov=40)),noAim=True,
      state=F(day=300,trainX=60),
      actors=[GREG([0,0,.3],poses=[F(at=0,pose='shock')],faces=[FC('wide','o','raised')],pops=['T92'])])
 # ===== 13 Auflösung: Linienplan (Pfeil zurück, leerer Zug, Pfeil vor) =====
-shot('s13',95,LM,IN,'close',camera=cam([0,1.5,6.9],[0,1.5,5.3],[0,1.5,0],fov=55),noAim=True,
-     state=F(stage=0),stateKeys=[F(T=96,set=F(stage=1)),F(T=104,set=F(stage=2)),F(T=109,set=F(stage=3))])
+shot('s13',95,LM,IN,'close',camera=cam([0,2.0,5.6],[0,2.1,4.1],[0,2.05,0],fov=55),noAim=True,
+     state=F(stage=0),stateKeys=[F(T=96,set=F(stage=1)),F(T=104,set=F(stage=2)),F(T=109,set=F(stage=3))],
+     actors=[dave(pos=[.5,0,1.6],poses=[F(at=0,pose='pointUp'),F(T=104,pose='present',frames=3),F(T=109,pose='thumbsUp',frames=3)],props=[F(at=0,**MUG)],faces=[FC('smug','smirk','oneup'),FC('happy','grin','raised',T=109)])])
 # ===== 14 Endstation: leerer Zug, Dave sucht sich einen Platz aus =====
 DE=-3.6
-shot('s14',110,ES,DAY,'wide',camera=cam([1.6,1.7,4.6],[.4,1.55,3.2],[-2.2,1.1,-.6],fov=52),noAim=True,
+shot('s14',110,ES,DAY,'wide',camera=cam([.6,1.6,3.6],[-.6,1.5,2.4],[-2.6,1.2,-.7],fov=52),noAim=True,
      actors=[F(id='dave',pos=[.2,0,1.6],walk=F(**{'from':[.2,0,1.6],'to':[DE,0,-.85]},t=['T110','T114']),poses=[F(at=0,pose='present')],props=[F(at=0,**MUG)],faces=[FC('happy','grin','raised')])])
 # ===== 15 Dave fährt durch seine Station zurück und winkt =====
 shot('s15',114,TC,IN,'medium',camera=cam([1.4,1.45,.5],[.9,1.4,.4],[-.8,1.15,-1.2],fov=52),noAim=True,
@@ -125,7 +126,7 @@ CR=['greg','tina','bob','x1','x2','x3','x4','x5','x6','x7','x8','x9']
 shot('s17',134,ES,DAY,'wide',camera=cam([-1.0,7.5,5.6],[-1.6,6.6,4.2],[-2.0,0,.6],fov=52),noAim=True,
      actors=[walker(i,[-.6+(k%4)*.7,0,1.6+(k//4)*.8],[DE+(k%4)*.35-.4,0,-.9+(k//4)*.35],['T%d'%(134+k//3),'T141'],('squint','grimace','worried')) for k,i in enumerate(CR)])
 # ===== 18 Die Endstation platzt =====
-shot('s18',141,ES,DAY,'medium',camera=cam([0,2.6,3.0],[-.6,2.2,2.2],[DE,1.0,-.9],fov=50,snap=F(T=146,frames=4,fov=40)),noAim=True,
+shot('s18',141,ES,DAY,'medium',camera=cam([.4,2.8,3.8],[-.3,2.5,3.0],[DE+.3,1.2,-.9],fov=52,snap=F(T=146,frames=4,fov=42)),noAim=True,
      state=F(shake=0),stateKeys=[F(T=145,set=F(shake=1))],
      actors=[ex(i,[DE+(k%4)*.42-.6,0,-.85+(k//4)*.4],'shock',None,('wide','o','raised')) for k,i in enumerate(CR)])
 # ===== 19 Maple St leer: ein Zug, ein Mann =====
@@ -157,6 +158,7 @@ for s in S:
             if isinstance(a.get(key),list):
                 for kf in a[key]:
                     if 'T' in kf:kf['at']=max(0,rel('T%d'%kf.pop('T'),t0))
+                    kf.setdefault('at',0)   # keyAt() überspringt Schlüssel ohne at
         for key in ('hits','pops'):
             if key in a:a[key]=[rel(x,t0) for x in a[key]]
         if 'talk' in a:a['talk']=[[rel(x,t0),round(rel(x,t0)+y,3)] for x,y in a['talk']]

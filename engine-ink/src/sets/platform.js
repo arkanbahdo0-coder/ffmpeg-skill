@@ -14,8 +14,8 @@ export const P={x0:-8,x1:8,edge:-1.2,back:6,roof:3.3,bed:-1.1,t1:-2.05,t2:-3.75,
 // Zug (wiederverwendbar): Länge L entlang x, Mitte im Ursprung, Boden y=0
 export function makeTrain(r,{L=15,col='#2fb5a6',stripe='#e8262b'}={}){
   const T=new THREE.Group();const body=new THREE.MeshStandardMaterial({roughness:.45,metalness:.1,map:tex(2048,512,(c,w,h)=>{c.fillStyle=col;c.fillRect(0,0,w,h);dabs(c,0,0,w,h,col,500,rng(9100));
-    c.strokeStyle='rgba(28,22,20,.55)';c.lineWidth=5;for(let x=0;x<w;x+=128){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke()}c.beginPath();c.moveTo(0,h*.3);c.lineTo(w,h*.3);c.stroke();
-    c.fillStyle='rgba(28,22,20,.6)';for(let x=10;x<w;x+=32)for(const y of [h*.27,h*.33,h*.93]){c.beginPath();c.arc(x,y,3.5,0,7);c.fill()}
+    c.strokeStyle='rgba(28,22,20,.85)';c.lineWidth=9;for(let x=0;x<w;x+=128){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke()}c.beginPath();c.moveTo(0,h*.3);c.lineTo(w,h*.3);c.stroke();
+    c.fillStyle='rgba(28,22,20,.8)';for(let x=10;x<w;x+=32)for(const y of [h*.27,h*.33,h*.93]){c.beginPath();c.arc(x,y,3.5,0,7);c.fill()}
     c.fillStyle='rgba(255,255,255,.18)';c.fillRect(0,h*.06,w,10)})});
   const hull=box(L,2.7,2.8,body,{bevel:.18});hull.position.y=1.55;T.add(hull);ol(T,hull,1.01);
   const st=box(L+.02,.22,2.82,paint(stripe,{seed:9102}),{bevel:.02});st.position.y=1.05;T.add(st);
@@ -46,6 +46,7 @@ export function buildPlatform(scene,origin,opts={}){
     c.fillStyle='#3d8f4a';c.fillRect(0,h*.6,w,h*.4)});
   const FW=46,FH=FW*1672/941;const far=new THREE.Mesh(new THREE.PlaneGeometry(FW,FH),new THREE.MeshBasicMaterial({map:farT,toneMapped:false,fog:false}));
   far.position.set(0,1.6-.22*FH+FH/2,-34);far.userData.noAO=true;G.add(far);
+  const far2=far.clone();far2.position.z=34;far2.rotation.y=Math.PI;G.add(far2);   // Gegenblick vom Gegenbahnsteig
   // ---- eigener Bahnsteig: Fliesen + gelbe Noppen-Kante + weiße Linie ----
   const pd=P.back-P.edge;
   const floorT=tex(1600,Math.round(1600*pd/W),(c,w,h)=>{const n=32,q=w/n;for(let i=0;i<n;i++)for(let j=0;j*q<h;j++){c.fillStyle=(i+j)%2?'#c9b48f':'#d8c6a2';c.fillRect(i*q,j*q,q,q);
