@@ -76,22 +76,29 @@ shot(136,HILL,cam(P([-.8,1.6,5.8]),P([-.8,1.6,5.5]),P([-.8,1.2,-3.0]),fov=56),di
 shot(141,HUT,W,dict(G0,sign=True),[A('mabel',MAB,'hold','happy','smile','raised')])
 shot(149,HUT,W,dict(G0,sign=True),[A('mabel',MAB,'hold','happy','smile','raised')])
 # Kamerbewegung: Push-in, Pull-out, Bogen, Zoom-Punch (Vorbild: Push-in und Punch auf Schlüsselwörtern)
-def mv(c,kind):
+# Kamerabewegung ohne Zoom: Kamera hält Abstand, fährt seitlich am Charakter vorbei, schwenkt im Bogen, zieht auf
+def mv(c,kind,side=1,amp=1.0):
     c=dict(c);f=c['from'];L=c['look'];fov=c['fov']
-    if kind=='push':c['to']=[f[i]+(L[i]-f[i])*.1 for i in range(3)];c['fovTo']=fov*.93
-    elif kind=='pull':c['from']=[f[i]+(f[i]-L[i])*.15 for i in range(3)];c['to']=list(f);c['fovTo']=fov*1.06
-    elif kind=='punch':c['snap']={'at':0.0,'fov':fov*.9,'frames':8}
-    elif kind=='arc':c['arc']=14
+    dx=f[0]-L[0];dz=f[2]-L[2];d=(dx*dx+dz*dz)**.5 or 1
+    D=max(d,4.2);px,pz=L[0]+dx/d*D,L[2]+dz/d*D            # Abstand auf mindestens 3 m heben
+    p=[px,f[1],pz];nx,nz=-dz/d,dx/d                          # Querrichtung zum Blick
+    if kind=='track':c['from']=[px+nx*1.2*amp*side,f[1],pz+nz*1.2*amp*side];c['to']=[px-nx*1.2*amp*side,f[1],pz-nz*1.2*amp*side]
+    elif kind=='arc':c['from']=p;c['to']=p;c['arc']=32*side*amp
+    elif kind=='pull':c['from']=[px+dx/d*.6,f[1]+.2,pz+dz/d*.6];c['to']=p;c['fovTo']=max(fov*1.04,56)
+    else:c['from']=p;c['to']=p
+    c['fov']=max(fov,56)
     return c
-MOT=['push','pull','arc','punch']
-for k,s in enumerate(S):s['cam0']=s['camera'];s['camera']=mv(s['cam0'],MOT[k%4])
+MOT=['track','pull','arc','track']
+for k,s in enumerate(S):
+    amp=0.5 if s['set']==HUT else 1.0
+    s['cam0']=s['camera'];s['camera']=mv(s['cam0'],MOT[k%4],side=1 if k%2 else -1,amp=amp)
 # lange Shots (>=6 Wörter, ohne laufende Figur) in der Mitte teilen: kürzere Schnitte wie im Vorbild
 out=[]
 for k,s in enumerate(S):
     n=(S[k+1]['wi'] if k+1<len(S) else s['wi']+12)-s['wi']
     out.append(s)
     if n>=6 and not any('walk' in a for a in s['actors']):
-        d=dict(s);d['wi']=s['wi']+n//2;d['camera']=mv(s['cam0'],'pull' if MOT[k%4]!='pull' else 'push');out.append(d)
+        d=dict(s);d['wi']=s['wi']+n//2;d['camera']=mv(s['cam0'],'pull' if MOT[k%4]!='pull' else 'track',side=-1 if k%2 else 1,amp=0.5 if s['set']==HUT else 1.0);out.append(d)
 S=out
 # Shot-Grenzen aus Wortzeiten
 for s in S:s['t0']=round(max(0.0,w(s['wi'])-LEAD),3)

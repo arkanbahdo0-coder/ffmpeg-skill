@@ -64,4 +64,4 @@ export function makeBear(G,{x=0,z=0,s=1,ink='#3a2616',pose='stand',eyes='dot',di
     for(const o of [mesh,shm])o.scale.x=st.dir<0?-1:1};
   apply();
   return {g,set(o){let ch=false;for(const k of ['pose','eyes','dir'])if(o[k]!=null&&o[k]!==st[k]){st[k]=o[k];ch=true}
-    if(o.x!=null)g.position.x=o.x;if(o.z!=null)g.position.z=o.z;if(o.y!=null)g.position.y=o.y;if(o.visible!=null)g.visible=o.visible;if(ch)apply()}}}
+    if(o.x!=null)g.position.x=o.x;if(o.z!=null)g.position.z=o.z;if(o.y!=null)g.position.y=o.y;if(o.visible!=null)g.visible=o.visible;if(o.t!=null){g.rotation.z=Math.sin(o.t*1.3)*.03;g.position.y=Math.abs(Math.sin(o.t*2.2))*.025}if(ch)apply()}}}

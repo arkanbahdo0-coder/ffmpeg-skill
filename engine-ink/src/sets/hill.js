@@ -1,31 +1,56 @@
-// Set: Hügel über Thistlebrook (Fiktion, The Bear Who Guarded the Honey). Grüner Hügel, Höhle mit dunklem Eingang,
-// Weg aus der Hütte, Bäume, heller Himmel. Gus steht vor der Höhle (billboard, src/bear.js).
-// Zustände: gusPose, gusEyes, gusX, gusZ (Gus-Position und -Haltung), jars (0..1 Anteil gefüllter Krüge, nur Deko)
+// Set: Hügel über Thistlebrook (Fiktion, The Bear Who Guarded the Honey). Wiese mit Blumen und Gras, Höhle, Weg, Zaun,
+// Bäume und Büsche, kleines Dorf in der Ferne, heller Himmel mit Sonne. Gus steht vor der Höhle (billboard, src/bear.js).
+// Zustände: gusPose, gusEyes, gusX, gusZ (Gus-Position und -Haltung)
 import * as THREE from 'three';
 import {box,cyl,sph,at,outline,paint,tex,rng,noAO} from '../common.js';
 import {makeBear} from '../bear.js';
 
+const PAL=['#ff6fa8','#ffd23f','#ffffff','#b28cff','#ff9f43','#54c6ff'];
+const GREENS=['#3f9e4a','#4cae52','#5fc25a','#2f8a43','#7bd36b'];
+const cone=(r,h,col)=>{const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,8),new THREE.MeshStandardMaterial({color:col,roughness:.9}));return m};
+
 export function buildHill(scene,origin){
   const G=new THREE.Group();G.position.copy(origin);scene.add(G);const r=rng(9100);
-  // Himmel als große Kugel-Innenseite
-  const sky=new THREE.Mesh(new THREE.SphereGeometry(60,24,12),new THREE.MeshBasicMaterial({side:THREE.BackSide,fog:false,map:tex(512,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#58b8ff');g.addColorStop(.6,'#bfe9ff');g.addColorStop(1,'#fff1b8');x.fillStyle=g;x.fillRect(0,0,w,h);
+  // Himmel: Verlauf, Wolken, Sonne
+  const sky=new THREE.Mesh(new THREE.SphereGeometry(60,24,12),new THREE.MeshBasicMaterial({side:THREE.BackSide,fog:false,map:tex(512,256,(x,w,h)=>{
+    const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#3aa8ff');g.addColorStop(.6,'#bfe9ff');g.addColorStop(1,'#eaffd8');x.fillStyle=g;x.fillRect(0,0,w,h);
     x.fillStyle='#fff';for(const [cx,cy] of [[120,60],[360,40],[260,110]]){for(let k=0;k<4;k++){x.beginPath();x.ellipse(cx+k*22-30,cy+(k%2)*6,30,16,0,0,7);x.fill()}}})}));
   G.add(sky);
-  // Boden
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(40,40),paint('#6fb84f',{seed:9101}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;G.add(ground);
-  // Hügel hinten (grün, gerundet) und Hügel links
-  for(const [x,z,rr,col] of [[0,-17,10,'#4caf50'],[-9,-14,7,'#66c95a'],[10,-15,8,'#3f9e4a']]){const h=new THREE.Mesh(new THREE.SphereGeometry(rr,20,12,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:col,roughness:.9}));h.position.set(x,0,z);h.scale.y=.7;G.add(outline(h,1.02,.85,{boil:false}))}
-  // Höhle: dunkler Bogen am Hang
+  const sun=new THREE.Mesh(new THREE.CircleGeometry(2.2,32),new THREE.MeshBasicMaterial({color:'#fff6b0',fog:false}));sun.position.set(-12,16,-30);sun.lookAt(0,0,0);G.add(sun);
+  // Boden: Wiese mit Textur, dunkler Waldrand
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,60),paint('#6fb84f',{seed:9101}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;G.add(ground);
+  // Hügel in mehreren Schichten
+  for(const [x,z,rr,col] of [[0,-17,10,'#4caf50'],[-9,-14,7,'#66c95a'],[10,-15,8,'#3f9e4a'],[-22,-22,12,'#3c8f47'],[24,-24,13,'#43a34f']]){
+    const h=new THREE.Mesh(new THREE.SphereGeometry(rr,24,12,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:col,roughness:.9}));h.position.set(x,0,z);G.add(h)}
+  // Höhle und Felsen
   const cave=new THREE.Mesh(new THREE.CircleGeometry(1.1,24,0,Math.PI),new THREE.MeshBasicMaterial({color:'#3a2616'}));cave.position.set(-1.6,1.0,-5.0);G.add(noAO(cave));
   const rock=box(3.4,2.0,1.6,paint('#9a8f85',{seed:9102}),{bevel:.2});at(rock,-1.6,.9,-5.5);G.add(outline(rock,1.02,.85,{boil:false}));
-  // Weg vom Hügel zur Hütte
-  const path=new THREE.Mesh(new THREE.PlaneGeometry(1.6,12),new THREE.MeshStandardMaterial({color:'#e9c27a',roughness:1}));path.rotation.x=-Math.PI/2;path.position.set(2.5,.01,-.5);G.add(path);
-  // Bäume: Kegel auf Stamm
-  for(let i=0;i<7;i++){const x=-7+r()*14,z=-3.5-r()*3;if(Math.abs(x+1.6)<2.5&&z<-3)continue;const tr=cyl(.12,.16,1.0,paint('#7a4f2a',{seed:9110+i}),8);at(tr,x,.5,z);G.add(tr);
-    const cn=new THREE.Mesh(new THREE.ConeGeometry(.6+r()*.3,1.8,12),new THREE.MeshStandardMaterial({color:['#2e8b57','#3aa76d','#4cc27a'][i%3],roughness:.9}));cn.position.set(x,1.8,z);G.add(outline(cn,1.02,.85,{boil:false}))}
+  for(let i=0;i<12;i++){const s=0.18+r()*.35;const k=sph(s,paint(['#9a8f85','#8a8078','#b0a79d'][i%3],{seed:9200+i}));at(k,-7+r()*14,s*.5,-3+r()*3-(i%2)*2);G.add(k)}
+  // Weg von der Höhle zur Hütte, mit Steinen
+  const path=new THREE.Mesh(new THREE.PlaneGeometry(1.6,14),new THREE.MeshStandardMaterial({color:'#e9c27a',roughness:1}));path.rotation.x=-Math.PI/2;path.position.set(2.5,.01,-.5);G.add(path);
+  for(let i=0;i<22;i++){const st=sph(.09+r()*.05,paint('#c9b08a',{seed:9300+i}));st.scale.set(1.3,.5,1);at(st,1.8+r()*1.4,.02,-6+i*.6+r()*.2);G.add(st)}
+  // Zaun entlang des Wegs
+  for(let i=0;i<12;i++){const p=cyl(.04,.05,.9,paint('#8a5a34',{seed:9400+i}),6);at(p,4.1,.45,-6+i*.85);G.add(p);if(i<11){const rl=box(.05,.06,.8,paint('#a8733f',{seed:9420+i}));at(rl,4.1,.7,-5.6+i*.85);G.add(rl)}}
+  // Wegweiser
+  const post=cyl(.05,.05,1.6,paint('#7a4f2a',{seed:9500}),8);at(post,.8,.8,-2.2);G.add(post);
+  const sign=box(.7,.22,.04,paint('#f5e6c8',{seed:9501}));at(sign,.8,1.45,-2.2);G.add(outline(sign,1.02,.85,{boil:false}));
+  // Bäume: unterschiedlich groß, Stamm plus zwei Kronen
+  for(let i=0;i<18;i++){const x=-9+r()*18,z=-4-r()*6;if(Math.abs(x+1.6)<2.6&&z<-3.5)continue;const sc=.8+r()*.7;
+    const tr=cyl(.12*sc,.16*sc,1.0*sc,paint('#7a4f2a',{seed:9110+i}),8);at(tr,x,.5*sc,z);G.add(tr);
+    const c1=cone(.7*sc,1.9*sc,['#2e8b57','#3aa76d','#4cc27a'][i%3]);c1.position.set(x,1.8*sc,z);G.add(outline(c1,1.02,.85,{boil:false}));
+    const c2=cone(.5*sc,1.2*sc,['#2e8b57','#3aa76d','#4cc27a'][(i+1)%3]);c2.position.set(x,2.7*sc,z);G.add(c2)}
+  // Büsche und Gras
+  for(let i=0;i<16;i++){const b=sph(.3+r()*.25,paint(GREENS[i%5],{seed:9600+i}));at(b,-8+r()*16,.25,-2.5+r()*5);G.add(outline(b,1.02,.85,{boil:false}))}
+  for(let i=0;i<120;i++){const t=cone(.05+r()*.03,.25+r()*.2,GREENS[i%5]);t.position.set(-6+r()*12,.12,-1.5+r()*7);G.add(t)}
+  // Blumen: kleine bunte Kugeln auf dem Gras
+  for(let i=0;i<150;i++){const f=sph(.045,new THREE.MeshStandardMaterial({color:PAL[i%PAL.length],roughness:.7}));f.position.set(-7+r()*14,.06,-2+r()*8);G.add(f)}
+  // Dorf in der Ferne: Häuser mit Giebeldach
+  const HC=['#ffb3a7','#ffe08a','#a7d8ff','#c3f0a8','#ffd1ff'];
+  for(let i=0;i<6;i++){const x=-8+i*3.2+r()*.8,z=-11-r()*2;const hb=box(1.6,1.0,1.4,paint(HC[i%5],{seed:9700+i}));at(hb,x,.5,z);G.add(outline(hb,1.02,.85,{boil:false}));
+    const rf=new THREE.Mesh(new THREE.ConeGeometry(1.2,.8,4),new THREE.MeshStandardMaterial({color:'#c0442b',roughness:.8}));rf.rotation.y=Math.PI/4;rf.position.set(x,1.4,z);G.add(rf)}
   // Gus vor der Höhle
   const gus=makeBear(G,{x:-1.6,z:-2.6,s:1.1,pose:'stand',eyes:'angry'});
   return {G,origin,outdoor:true,
     lighting:{'toy-day':{toLight:[.45,.9,.4],center:[0,1,-3],extent:12}},
-    apply(o,t){gus.set({pose:o.gusPose||'stand',eyes:o.gusEyes||'angry',x:o.gusX??-1.6,z:o.gusZ??-2.6})}};
+    apply(o,t){gus.set({pose:o.gusPose||'stand',eyes:o.gusEyes||'angry',x:o.gusX??-1.6,z:o.gusZ??-2.6,t})}};
 }

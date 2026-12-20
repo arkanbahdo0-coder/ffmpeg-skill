@@ -42,5 +42,5 @@ export function buildHut(scene,origin){
   const gus=makeBear(G,{x:.6,z:.1,s:1.1,pose:'stand',eyes:'angry'});
   return {G,R,origin,
     lighting:{'day-interior-window':{toLight:[-.35,.7,-.9],center:[0,1,0],extent:4,fillPos:[1.2,2.3,1.8],practicals:[{pos:[TABLE.x,TABLE.y+.5,TABLE.z],color:'#ffb050',intensity:1.0,distance:2.5}]}},
-    apply(o,t){doorP.rotation.y=(o.door||0)*1.5;const s=o.sign!==false;sign.visible=s;shared.visible=!s;gus.set({pose:o.gusPose||'stand',eyes:o.gusEyes||'angry',x:o.gusX??.6,z:o.gusZ??.1})}};
+    apply(o,t){doorP.rotation.y=(o.door||0)*1.5;const s=o.sign!==false;sign.visible=s;shared.visible=!s;gus.set({pose:o.gusPose||'stand',eyes:o.gusEyes||'angry',x:o.gusX??.6,z:o.gusZ??.1,t})}};
 }
