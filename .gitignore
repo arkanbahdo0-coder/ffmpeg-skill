@@ -13,3 +13,4 @@ __pycache__/
 engine-ink/films/spierstest/
 engine-ink/films/*/*_1080p.mp4
 engine-ink/films/emu-war/review/refs/video/*.mp4
+out/
