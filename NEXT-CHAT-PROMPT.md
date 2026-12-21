@@ -8,7 +8,6 @@
 **Stand 21.12.2026 (vor dem Start lesen):**
 - Train Seat ist fertig (58,1 s). Die 61-s-Regel gilt dafür nicht, nur für diesen Film. Die MP4 liegt lokal unter `engine-ink/out/ts/train-seat.mp4`, nicht im Repo.
 - Kaggle-Render ist blockiert: Der Token ist gespeichert und die API antwortet, aber Kaggle sagt „Your account is too new to run notebooks“. Vor Plänen mit Kaggle einmal den Probe-Push neu versuchen. Den Token nicht neu abfragen.
-- ElevenLabs: keine neuen Aufnahmen ohne ausdrückliche Freigabe des Nutzers (21.12.: „Nix neues bei elevenlabs“). Stimme `pNInz6obpgDQGcFmaJgB`, Faktor 1,28.
 - watch (claude-video) ist unter `/home/user/.claude/skills/watch` installiert. Frames funktionieren. Für Transcript fehlt ein Whisper-Backend.
 - voicestudio ist nicht installiert: GitHub-Releases geben in dieser Umgebung 403. Nutzer: „Egal, lass es.“
 - `dave_bilder/` im Projektordner ist ein lokaler Ordner und wird nicht committet.
