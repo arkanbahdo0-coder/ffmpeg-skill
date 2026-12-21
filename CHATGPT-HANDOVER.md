@@ -225,7 +225,7 @@ Bewertung: Klingt unmöglich, ist aber wahr (oder klar als Fiktion gekennzeichne
 ## 10. Werkzeuge und Lizenzen
 
 - **Erlaubt:** alles mit Lizenz, die gewerbliche Nutzung und Monetarisierung erlaubt. Lizenz prüfen und in `CREDITS.json` eintragen. CC0 bevorzugen (Poly Haven, freesound CC0, sfx-kit).
-- **Verboten:** cartoon-shorts-kit und blender-shorts-Kit (Qualität war schlecht, nicht wegen der Lizenz). Fremdmusik mit Content-ID-Risiko.
+- **Verboten:** blender-shorts-Kit (Qualität war schlecht, nicht wegen der Lizenz). cartoon-shorts-kit nur als Technik-Vorlage für flache Figuren (22.12.2026). Fremdmusik mit Content-ID-Risiko.
 - **KI-Figuren:** noch nicht im Einsatz, Test ist für später vorgesehen. Vorher Lizenz prüfen. Tencent Hunyuan 3D schließt die EU aus und ist für Veröffentlichung in Deutschland ungeeignet.
 - **Musik:** eigener Beat aus Code (Tone.js). Wunschsongs mit Schutzrecht werden nicht eingebaut.
 - **Stimme:** ElevenLabs. Vor Monetarisierung prüfen, ob der Tarif kommerzielle Nutzung erlaubt.

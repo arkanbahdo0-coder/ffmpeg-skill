@@ -147,5 +147,5 @@ Hinweis: Das blender-shorts-Kit (Lutacyt) hat keine Lizenz. Der Prompt in NEXT-C
 Die Einsparungsangaben der Token-Sparer stammen von den Autoren, nicht nachgemessen.
 
 ## Nachtrag 18.12.2026 (Nacht)
-- **cartoon-shorts-kit: gelöscht, nicht mehr verwenden.** Laut Nutzer hat es die Videos schlechter gemacht (King Von schwächer als Bike Lanes). Aus dem Setup-Skript entfernt.
+- **cartoon-shorts-kit: Motor, Figuren und Sets nicht verwenden; seit 22.12.2026 nur Technik-Vorlage für flache Figuren.** Laut Nutzer hat es die Videos schlechter gemacht (King Von schwächer als Bike Lanes). Aus dem Setup-Skript entfernt.
 - **Gemini** (`tools/gemini_mcp/`, eigener MCP-Server, Modell gemini-3.5-flash): **nutzen** für Video-Analyse (Dateien und YouTube-Links). Getestet: YouTube-Short und hochgeladenes MP4 richtig erkannt. Im Setup-Skript (lädt `server.py` vom Branch projekt-king-von nach `/opt/gemini-mcp`).

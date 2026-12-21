@@ -103,6 +103,16 @@ Nutzer, 20.12.2026: „Ich will, dass wir nur noch diesen Stil nutzen.“ Alle F
 
 Strichmännchen, Blob-Welt, Toon-Blob und Spielzeugwelt-Figuren sind abgelöst. Die Abschnitte dazu (2b, Blob-Welt, Chicago-Erkenntnisse usw.) bleiben nur als Erfahrungswerte für Kamera, Licht, Sets, Ton und QS stehen. Wo sie einen Figuren-Stil vorschreiben, gilt 2a. Die Strichfigur bleibt technisch der Fall „Cast ohne `body`“, wird aber nicht mehr genutzt.
 
+**Tiere und Haustiere (Nutzer, 22.12.2026):** ebenfalls flache 2D-Figuren im Dave-Stil (gleiche Kontur, weiche durchgehende Kurven). Echtes 3D nur für Umgebung und einfache Gegenstände.
+
+### Viral-Vergleich (Pflicht bei jedem Video, nach den ersten Standbildern; Nutzer, 22.12.2026)
+1. Zuerst `VIRAL-REFERENZEN.md` lesen, nur Fehlendes suchen. Höchstens 3 virale Shorts mit Link und Aufrufen: gleiches Thema, ähnlicher Stil, starke VFX.
+2. Einzelbilder gibt es oft unter `https://i.ytimg.com/vi/VIDEO-ID/hq1.jpg`, `hq2.jpg` und `hq3.jpg`. Kommst du nicht an Shorts oder Bilder, sag es und frag nach Screenshots.
+3. Mit 3 eigenen Standbildern vergleichen: Blickpunkt, Licht und Kontrast, VFX, Lesbarkeit am Handy, Untertitel.
+4. Die 3 größten Schwächen nennen, in einer Runde verbessern, vorher und nachher zeigen. Dann auf das Okay warten: davor keine weiteren Szenen und kein ganzes Video.
+5. Nur Wirkung und Prinzip übernehmen, keine fremden Bilder oder Figuren kopieren.
+6. Neue Referenzen und Lehren in `VIRAL-REFERENZEN.md` eintragen.
+
 ### 2b. (Abgelöst durch 2a, nur noch für Sets und Ablauf) Short-Standard ab Dezember 2026: „Ink-Stickmen Story-Short“
 
 **War bis 20.12.2026 das Standard-Format für alle Shorts.** Für die Figuren gilt jetzt 2a. Die vollständige Spezifikation liegt in `styles/ink-stickmen/SPEC.md`. Sie ist verbindlich, jede Zahl darin ist eine Vorgabe. Die PDF `styles/ink-stickmen/Style-Bible.pdf` enthält dieselbe Spezifikation, alle 21 Referenzbilder mit Zeitstempeln und die Transkripte der beiden Referenz-Shorts. 14 der Bilder liegen auch einzeln in `styles/ink-stickmen/refs/`.
