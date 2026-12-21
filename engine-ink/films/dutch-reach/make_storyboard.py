@@ -203,7 +203,7 @@ for b in beats:
         for a in b['actors']:
             if a['id'] == 'dave': a['pos'] = [20.5, .15, 6.8]
 # b24: Kranweg über der Straße statt durch den Block
-next(b for b in beats if b['id'] == 'b24')['camera']['keys'] = [{'pos': [33, 3, 4], 'look': [30, 4, 8.5], 'fov': 44}, {'pos': [36, 14, 1], 'look': [40, 3, 7], 'fov': 46}, {'pos': [40.9, 3.3, 4.9], 'look': [41.2, 3.45, 6.4], 'fov': 40}]
+next(b for b in beats if b['id'] == 'b24')['camera']['keys'] = [{'pos': [33, 3, 4], 'look': [30, 4, 8.5], 'fov': 44}, {'pos': [39, 11, -1.5], 'look': [42.2, 3.5, 6.4], 'fov': 44}, {'pos': [42.2, 3.7, 0.6], 'look': [42.2, 3.45, 6.4], 'fov': 40}]
 next(b for b in beats if b['id'] == 'b25').update({'follow': None, 'move': 'pushIn', 'subject': [39.6, 1.1, 7.5], 'size': 'full'})
 for i, b in enumerate(beats):
     if b.get('subject') is None: b.pop('subject', None)

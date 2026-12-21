@@ -54,8 +54,8 @@ export function streetProps(G,HC){
   const sf=texPlane(ST,3.6,2.25);sf.position.set(0,3.7,-.07);sf.rotation.y=Math.PI;score.add(sf);
   // Straßenschild
   const street=new THREE.Group();G.add(street);street.position.set(41.2,SL,6.4);const SST=canvasTex(1024,384);
-  box(street,.1,3.9,.1,pole,0,1.95,0);box(street,1.9,.7,.04,flat('#1f6b3a',{rough:.5}),.0,3.45,0);
-  for(const s of [-1,1]){const f=texPlane(SST,1.8,.62);f.position.set(0,3.45,s*.025);if(s<0)f.rotation.y=Math.PI;street.add(f)}
+  box(street,.1,3.9,.1,pole,0,1.95,0);box(street,1.9,.7,.04,flat('#1f6b3a',{rough:.5}),1.0,3.45,0);box(street,1.0,.06,.06,pole,.5,3.86,0);
+  for(const s of [-1,1]){const f=texPlane(SST,1.8,.62);f.position.set(1.0,3.45,s*.025);if(s<0)f.rotation.y=Math.PI;street.add(f)}
   const fly=(o,k,h,spin)=>{const e=ease(k);o.position.set(o.userData.f[0]+(o.userData.t[0]-o.userData.f[0])*e,o.userData.f[1]+(o.userData.t[1]-o.userData.f[1])*k*k+h*4*k*(1-k),o.userData.f[2]+(o.userData.t[2]-o.userData.f[2])*e);o.rotation.set(spin*k*.4,spin*k,0)};
   return {apply(o){
     board.visible=!!o.board;if(o.board)redraw(BT,o.board,(x,W,H)=>{x.fillStyle='#1d2a24';x.fillRect(0,0,W,H);x.strokeStyle='#e9e2c8';x.lineWidth=14;x.strokeRect(22,22,W-44,H-44);
