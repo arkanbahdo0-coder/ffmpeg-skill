@@ -1,4 +1,4 @@
-# Startprompt für den nächsten Chat (neuer Short, Stand 20.12.2026)
+# Startprompt für den nächsten Chat (neuer Short, Stand 21.12.2026)
 
 > **Startsatz zum Einfügen** (genügt allein):
 > `Hol das Repo arkanbahdo0-coder/ffmpeg-skill, Branch projekt-train-seat, nach /home/user/koepenick-film, lies dort NEXT-CHAT-PROMPT.md vollständig mit dem Read-Werkzeug (nicht mit cat) und führe ihn genau aus.`
@@ -10,7 +10,7 @@
 - Kaggle-Render ist blockiert: Der Token ist gespeichert und die API antwortet, aber Kaggle sagt „Your account is too new to run notebooks“. Vor Plänen mit Kaggle einmal den Probe-Push neu versuchen. Den Token nicht neu abfragen.
 - watch (claude-video) ist unter `/home/user/.claude/skills/watch` installiert. Frames funktionieren. Für Transcript fehlt ein Whisper-Backend.
 - voicestudio ist nicht installiert: GitHub-Releases geben in dieser Umgebung 403. Nutzer: „Egal, lass es.“
-- `dave_bilder/` im Projektordner ist ein lokaler Ordner und wird nicht committet.
+- Render-Frames und Vergleichsbilder liegen unter `/home/user/dave_bilder/` außerhalb des Repos. Nie committen.
 - Repos: `arkanbahdo0-coder/ffmpeg-skill` (Branch `projekt-train-seat`), `sfx-kit`, `style-short` (geklont, ungeprüft ob genutzt).
 
 Du arbeitest für meinen faceless YouTube-Kanal (wahre Geschichten, Fantasy, What-ifs). Antworte mir auf Deutsch, kurz; Skript, Stimme, Untertitel, Einblendungen, Titel, Beschreibung und Hashtags sind Englisch. Sag mir zuerst in einem Satz, was du vorhast.
