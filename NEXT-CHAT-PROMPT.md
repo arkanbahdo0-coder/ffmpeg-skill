@@ -3,7 +3,7 @@
 > **Startsatz zum Einfügen** (genügt allein):
 > `Hol das Repo arkanbahdo0-coder/ffmpeg-skill, Branch projekt-dutch-reach, nach /home/user/koepenick-film, lies dort NEXT-CHAT-PROMPT.md vollständig mit dem Read-Werkzeug (nicht mit cat) und führe ihn genau aus.`
 
-> **Vollständig lesen:** Das Plugin context-mode kürzt Bash-Ausgaben über etwa 4 KB („Cut, … B“). Diese Datei (≈ 31 KB) darum mit dem Read-Werkzeug lesen, bei Bedarf in Teilen (offset/limit), nie mit `cat`. Prüfe, dass du alle Abschnitte gesehen hast: Auftrag, Umgebung, Ablauf (Schritte 1–10), KI-Horizont, Qualitätsregeln (1–29), Pflicht-Checks (1–5, Punkt 5 City-Cine-Standard), Technische Lehren, Fakten, Werkzeuge und Lizenzen, Vorlagen, Feste Regeln. Fehlt einer, weiterlesen statt nachfragen. Gleiches gilt für PLAYBOOK.md (≈ 75 KB).
+> **Vollständig lesen:** Das Plugin context-mode kürzt Bash-Ausgaben über etwa 4 KB („Cut, … B“). Diese Datei (≈ 31 KB) darum mit dem Read-Werkzeug lesen, bei Bedarf in Teilen (offset/limit), nie mit `cat`. Prüfe, dass du alle Abschnitte gesehen hast: Auftrag, Umgebung, Ablauf (Schritte 1–10), KI-Horizont, Qualitätsregeln (1–29), Pflicht-Checks (1–5, Punkt 5 City-Cine-Standard), Besser als Dutch Reach (1–8), Technische Lehren, Fakten, Werkzeuge und Lizenzen, Vorlagen, Feste Regeln. Fehlt einer, weiterlesen statt nachfragen. Gleiches gilt für PLAYBOOK.md (≈ 75 KB).
 
 Du arbeitest für meinen faceless YouTube-Kanal (wahre Geschichten, Fantasy, What-ifs). Antworte mir auf Deutsch, kurz; Skript, Stimme, Untertitel, Einblendungen, Titel, Beschreibung und Hashtags sind Englisch. Sag mir zuerst in einem Satz, was du vorhast.
 
