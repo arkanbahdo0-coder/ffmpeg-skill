@@ -5,7 +5,8 @@ Läuft täglich um 10:00 Uhr (Europe/Berlin) ohne Zuschauer. Entscheide selbst, 
 ## Schritt 1 bis 10
 
 **1. Umgebung prüfen.**
-- Repo zum Schreiben anhängen: `add_repo` (arkanbahdo0-coder/ffmpeg-skill, `access: push`), Klon nach `/home/user/ffmpeg-skill`.
+- Klon von main nach `/home/user/ffmpeg-skill`, Schreibzugriff testen: `git push --dry-run origin HEAD:refs/heads/zugriffstest`. Bei 403 mit `add_repo` (`access: push`) versuchen. Fehlt das Werkzeug, weiterarbeiten, bei Schritt 8 `git bundle create <thema>.bundle origin/<engine-branch>..HEAD` samt THEMEN.md mit `SendUserFile` schicken und im Bericht oben melden: „Repo in der geplanten Aufgabe hinterlegen“.
+- Fehlt ElevenLabs (`account_get_usage`), weiterarbeiten und im Bericht melden: „Connector in der geplanten Aufgabe hinterlegen“. Meldet Gemini 503, bis zu 5-mal mit 20 s Pause wiederholen, sonst selbst prüfen und melden.
 - Prüfen: Gemini (eine kurze Frage zu einem Bild), Blender (`blender5 -b --version`), Node (`/opt/node24/bin/node -v`), Python-Pakete, ElevenLabs-Guthaben (`account_get_usage`, kostet nichts).
 - Fehlendes über `tools/setup_workspace.sh` vom Engine-Branch nachholen (Blender fehlt in jeder neuen Sitzung). Erst starten, wenn Schritt 2 grünes Licht gibt.
 - find-skills in diese Sitzung legen (geprüfter Stand, nur Text):
