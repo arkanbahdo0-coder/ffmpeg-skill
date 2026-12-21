@@ -14,7 +14,7 @@ const BUILDERS={study:buildStudy};
 try{const m=await import('./sets/hall.js');BUILDERS.hall=m.buildHall}catch(e){}
 try{const m=await import('./sets/street.js');BUILDERS.street=m.buildStreet}catch(e){}
 try{const m=await import('./sets/listen.js');BUILDERS.listen=m.buildListen}catch(e){}
-for(const [k,f,fn] of [['rail','rail','buildRail'],['cabin','cabin','buildCabin'],['market','market','buildMarket'],['office','office','buildOffice'],['napoffice','napoffice','buildNapOffice'],['lounge','nap','buildLounge'],['lab','nap','buildLab'],['schema','nap','buildSchema'],['rest','nap','buildRest'],['platform','platform','buildPlatform'],['traincar','trainseat','buildTrainCar'],['endstation','trainseat','buildEndStation'],['linemap','trainseat','buildLineMap'],['bridge','bridge','buildBridge'],['frat','frat','buildFrat'],['flat','flat','buildFlat'],['apron','apron','buildApron'],['hold','hold','buildHold'],['shed','shed','buildShed'],['road','road','buildRoad'],['home','home','buildHome'],['map','map','buildMap'],['thames','thames','buildThames'],['havasu','havasu','buildHavasu'],['council','council','buildCouncil'],['tycoon','tycoon','buildTycoon'],['canal','canal','buildCanal'],['chicago','chicago','buildChicago'],['tremont','tremont','buildTremont'],['vernal','vernal','buildVernal'],['brickyard','vernal','buildBrickyard'],['route','vernal','buildRoute'],['avenue','nyc','buildAvenue'],['loft','nyc','buildLoft'],['press','nyc','buildPress'],['wheat','wheatbelt','buildWheat'],['dam','wheatbelt','buildDam'],['chase','wheatbelt','buildChase'],['emudesk','emudesk','buildEmuDesk']]){try{const m=await import(`./sets/${f}.js`);BUILDERS[k]=m[fn]}catch(e){if(!String(e).includes('Failed to fetch'))console.error('set '+k+': '+e)}}
+for(const [k,f,fn] of [['rail','rail','buildRail'],['cabin','cabin','buildCabin'],['market','market','buildMarket'],['office','office','buildOffice'],['napoffice','napoffice','buildNapOffice'],['lounge','nap','buildLounge'],['lab','nap','buildLab'],['schema','nap','buildSchema'],['rest','nap','buildRest'],['platform','platform','buildPlatform'],['city','city','buildCity'],['traincar','trainseat','buildTrainCar'],['endstation','trainseat','buildEndStation'],['linemap','trainseat','buildLineMap'],['bridge','bridge','buildBridge'],['frat','frat','buildFrat'],['flat','flat','buildFlat'],['apron','apron','buildApron'],['hold','hold','buildHold'],['shed','shed','buildShed'],['road','road','buildRoad'],['home','home','buildHome'],['map','map','buildMap'],['thames','thames','buildThames'],['havasu','havasu','buildHavasu'],['council','council','buildCouncil'],['tycoon','tycoon','buildTycoon'],['canal','canal','buildCanal'],['chicago','chicago','buildChicago'],['tremont','tremont','buildTremont'],['vernal','vernal','buildVernal'],['brickyard','vernal','buildBrickyard'],['route','vernal','buildRoute'],['avenue','nyc','buildAvenue'],['loft','nyc','buildLoft'],['press','nyc','buildPress'],['wheat','wheatbelt','buildWheat'],['dam','wheatbelt','buildDam'],['chase','wheatbelt','buildChase'],['emudesk','emudesk','buildEmuDesk']]){try{const m=await import(`./sets/${f}.js`);BUILDERS[k]=m[fn]}catch(e){if(!String(e).includes('Failed to fetch'))console.error('set '+k+': '+e)}}
 
 const q=new URLSearchParams(location.search);const slug=q.get('film')||'great-seal';
 const FILM=await (await fetch(`films/${slug}/film.json`)).json();
@@ -64,11 +64,26 @@ function shotAt(t){let s=FILM.shots[0];for(const x of FILM.shots)if(t>=x.t0-1e-6
 const TR_FR={dissolve:10,whip:5};
 
 // ---- Kamera ----
+// keys:[{at?,pos,look,fov?}]: Catmull-Rom-Kurve durch alle Punkte, ein Ease über den ganzen Shot (weich an, weich aus).
+// at (0..1) optional; fehlt es, richtet sich die Zeit nach der Weglänge (gleichmäßige Geschwindigkeit, kein Ruck an den Punkten).
+function camKeys(c,e){if(!c._pc){const K=c.keys;c._pc=new THREE.CatmullRomCurve3(K.map(k=>V3(k.pos)),false,'centripetal');c._lc=new THREE.CatmullRomCurve3(K.map(k=>V3(k.look)),false,'centripetal');
+    if(K.some(k=>k.at==null)){let acc=0;const L=[0];for(let i=1;i<K.length;i++){acc+=V3(K[i].pos).distanceTo(V3(K[i-1].pos))+.5*V3(K[i].look).distanceTo(V3(K[i-1].look));L.push(acc)}c._at=L.map(x=>acc?x/acc:0)}else c._at=K.map(k=>k.at)}
+  const A=c._at,n=A.length;let i=0;while(i<n-2&&e>A[i+1])i++;const f=clamp((e-A[i])/((A[i+1]-A[i])||1));const u=(i+f)/(n-1);
+  const fa=c.keys[i].fov??c.fov??45,fb=c.keys[i+1].fov??fa;return [c._pc.getPoint(u),c._lc.getPoint(u),lerp(fa,fb,E.ios(f))]}
+// Position einer Figur im Shot zur Zeit lt (für follow), gleiche Rechnung wie setupActors ohne Laufzyklus
+function actorPosAt(s,id,lt){const a=(s.actors||[]).find(x=>x.id===id);if(!a)return new THREE.Vector3();if(!a.walk)return V3(a.pos);const [w0,w1]=a.walk.t;const k=clamp((lt-w0)/(w1-w0));
+  return V3(a.walk.from).lerp(V3(a.walk.to),a.walk.ease?E[a.walk.ease](k):k)}
 function camFor(s,t){const c=s.camera,lt=t-s.t0,D=s.t1-s.t0;const u=lt/D;const e=(E[c.ease]||E.nat)(u);
-  const p=V3(c.from).lerp(V3(c.to||c.from),e);const l=V3(c.look).lerp(V3(c.lookTo||c.look),e);let fov=lerp(c.fov||45,c.fovTo||c.fov||45,e);
+  let p,l,fov;
+  if(c.keys){[p,l,fov]=camKeys(c,e)}   // Kamerafahrt über mehrere Punkte (Kran, Drohne, Flug über die Stadt)
+  else{p=V3(c.from).lerp(V3(c.to||c.from),e);l=V3(c.look).lerp(V3(c.lookTo||c.look),e);fov=lerp(c.fov||45,c.fovTo||c.fov||45,e)}
+  // Mitfahren: Kamera und Blickpunkt folgen der Bewegung einer Figur (Tracking), lag in s glättet den Start
+  if(c.follow){const f=c.follow;const d=actorPosAt(s,f.actor,Math.max(0,lt-(f.lag??.15))).sub(actorPosAt(s,f.actor,0));const k=f.k??1;p.addScaledVector(d,k);l.addScaledVector(d,f.lookK??1)}
   // Bogen (orbit) um den Blickpunkt
   if(c.arc){const ang=(e-.5)*c.arc*Math.PI/180;const d=p.clone().sub(l);d.applyAxisAngle(new THREE.Vector3(0,1,0),ang);p.copy(l).add(d)}
   if(c.snap){const k=(lt-c.snap.at)/((c.snap.frames||4)/FPS);if(k>=0){const se=E.oexpo(k);fov=lerp(fov,c.snap.fov,se);if(c.snap.look)l.lerp(V3(c.snap.look),se);if(c.snap.pos)p.lerp(V3(c.snap.pos),se)}}
+  // Erschütterung auf dem Schlüsselwort: shake:[{at,amp,dur}], abklingend, nur Position und Blick (kein Bildsprung)
+  for(const k of c.shake||[]){const x=lt-k.at,du=k.dur??.45;if(x>=0&&x<du){const a=(k.amp??.06)*Math.pow(1-x/du,2);p.x+=Math.sin(x*71)*a;p.y+=Math.sin(x*53+1)*a*.7;l.x+=Math.sin(x*61+2)*a*.6}}
   const hh=c.handheld??1;const sd=s.i*1.37;
   p.x+=(Math.sin(t*1.7+sd)*.006+Math.sin(t*3.1+sd*2)*.003)*hh;p.y+=Math.sin(t*2.3+1+sd)*.005*hh;l.x+=Math.sin(t*1.1+sd)*.004*hh;
   return {p,l,fov,roll:c.roll||0}}
@@ -84,7 +99,7 @@ function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=
       const dist=V3(a.walk.from).distanceTo(V3(a.walk.to))*ek;wdist=dist;const moving=lt>w0&&lt<w1;
       if((moving||a.walk.always)&&!a.walk.ride&&!a.bike){const sp=V3(a.walk.to).sub(V3(a.walk.from));const pr=sp.clone().project(camera).x-new THREE.Vector3().project(camera).x;
         const cr=new THREE.Vector3(1,0,0).applyQuaternion(camera.quaternion);const sdir=clamp(cr.dot(sp.clone().normalize())*1.6,-1,1);
-        walk={phase:dist/(.55*sc)*Math.PI,dir:Math.abs(sdir)>.35?sdir:0,amp:1};walkYaw=Math.atan2(sp.x,sp.z)}}
+        const run=!!a.walk.run;walk={phase:dist/((run?.8:.55)*sc)*Math.PI,dir:Math.abs(sdir)>.35?sdir:0,amp:run?1.45:1,run};walkYaw=Math.atan2(sp.x,sp.z)}}
     // ---- Fahrrad (Bike Lanes): pos/walk = Boden unter dem Tretlager; Fahrer sitzt .12 m dahinter auf .30 m; Sturz mit crash:{at,dist,h,dur,roll} ----
     let pedal=null,bikeLie=null,bikeTilt=0;
     if(a.bike){const yaw=a.walk?Math.atan2(-(a.walk.to[2]-a.walk.from[2]),a.walk.to[0]-a.walk.from[0]):((a.bike.yaw||0)*Math.PI/180);
@@ -114,6 +129,13 @@ function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=
     let sq=1+.015*Math.sin(lt*2*Math.PI*.4+i);
     for(const h of a.hits||[]){const f=(lt-h)*FPS;if(f>=0&&f<2)sq=.86;else if(f>=2&&f<6)sq=lerp(1.08,sq,(f-2)/4)}
     for(const h of a.pops||[]){const f=(lt-h)*FPS;if(f>=0&&f<3)sq=lerp(1,1.14,f/3);else if(f>=3&&f<8)sq=lerp(1.14,sq,E.oback((f-3)/5))}
+    // Rennen: Vorlage in Laufrichtung + Hüpfen im Schrittakt
+    if(walk&&walk.run){btl+=-.13*(walk.dir||0);wp.y+=Math.abs(Math.sin(walk.phase))*.06*sc}
+    // Sprung: jump:[{at,h,dur}] – Ausholen (Stauchen, 0,12 s), Flug (Parabel, gestreckt), Landung (Stauchen, Nachfedern)
+    for(const j of a.jump||[]){const x=lt-j.at,du=j.dur??.6,ant=.12;
+      if(x>=-ant&&x<0)sq=Math.min(sq,lerp(1,.8,E.ios((x+ant)/ant)));
+      else if(x>=0&&x<du){const k=x/du;wp.y+=(j.h??.6)*4*k*(1-k);sq=lerp(1.12,.98,k)}
+      else if(x>=du&&x<du+.25){const k=(x-du)/.25;sq=k<.3?lerp(.8,1,0):lerp(.8,1,E.oback((k-.3)/.7))}}
     const prk=keyAt(a.props,lt);
     ch.show(true);let yaw=a.yaw||0;if(a.turn){yaw=a.turn[0].yaw;for(let k=1;k<a.turn.length;k++){const q=a.turn[k];if(lt>=q.at)yaw=lerp(a.turn[k-1].yaw,q.yaw,E.ios(clamp((lt-q.at)/((q.frames||8)/FPS))))}}
     ch.place(wp,camera,lig.preset==='stage-spot'?lig.key.position.clone().sub(wp).normalize():lig.toLight,sc,{yaw,abs:a.abs,walkYaw:a.faceWalk===false?null:walkYaw});
@@ -135,8 +157,8 @@ let curSet=null,curLight=null;
 function renderShot(s,t,extra={}){const set=SETS[s.set];const lig=LIGHTS[s.set+'|'+s.lighting];
   if(!lig)throw new Error('no lighting '+s.set+'|'+s.lighting);
   for(const k in SETS)SETS[k].G.visible=(k===s.set);for(const k in LIGHTS)LIGHTS[k].visible=(LIGHTS[k]===lig);
-  const c=camFor(s,t);const p=c.p.clone().add(set.origin),l=c.l.clone().add(set.origin);
-  camera.position.copy(p);camera.fov=c.fov;camera.near=s.near||.05;camera.updateProjectionMatrix();camera.up.set(0,1,0);camera.lookAt(l);
+  const c=camFor(s,t);if(set.camSafe&&set.camSafe(c.p,c.l)&&!s._warned){s._warned=1;console.warn('camera inside geometry, pushed out: shot '+s.id+' t='+t.toFixed(2))}const p=c.p.clone().add(set.origin),l=c.l.clone().add(set.origin);
+  camera.position.copy(p);camera.fov=c.fov;camera.near=s.near||.05;camera.far=s.far||set.far||200;camera.updateProjectionMatrix();camera.up.set(0,1,0);camera.lookAt(l);
   if(c.roll)camera.rotateZ(c.roll*Math.PI/180);
   if(extra.yaw)camera.rotateY(extra.yaw);
   const lt=t-s.t0;set.apply(stateAt(s,lt),t,s.lighting,camera,lt);

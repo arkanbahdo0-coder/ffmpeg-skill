@@ -27,11 +27,11 @@ export function makeLighting(scene,preset,opts={}){preset=preset.split('@')[0];/
     G.add(key,key.target);G.add(new THREE.HemisphereLight(0x3a4058,0x1a1410,opts.ambI??.45));toL.copy(V(s.pos).sub(V(s.target))).normalize()}
   else{const col={'exterior-sunny':0xfff0d6,'golden-hour':0xffb46a,'office-lamp':0xffe2b8,'day-interior-window':0xfff1dc,'night-lamp':0x8ea2ff,'night-street':0x7f95ff,'blue-hour':0xb4bfff,'fog-day':0xf0f2f8,'hot-noon':0xfff0c8,'control-room-blue':0x6a7cff,'toy-day':0xfff0d6,'toy-interior':0xffe8c8}[preset];
     const I={'exterior-sunny':3.4,'golden-hour':3.0,'office-lamp':1.6,'day-interior-window':3.2,'night-lamp':1.1,'night-street':1.5,'blue-hour':2.1,'fog-day':1.9,'hot-noon':4.0,'control-room-blue':.55,'toy-day':2.9,'toy-interior':2.4}[preset];
-    key=new THREE.DirectionalLight(col,opts.keyI??I);key.position.copy(ctr).addScaledVector(toL,10);key.target.position.copy(ctr);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
-    Object.assign(key.shadow.camera,{left:-ext,right:ext,top:ext,bottom:-ext,near:1,far:24});key.shadow.bias=-.0004;key.shadow.radius=3;key.shadow.normalBias=.02;G.add(key,key.target);
+    key=new THREE.DirectionalLight(col,opts.keyI??I);key.position.copy(ctr).addScaledVector(toL,opts.dist||10);key.target.position.copy(ctr);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+    Object.assign(key.shadow.camera,{left:-ext,right:ext,top:ext,bottom:-ext,near:1,far:opts.far||24});if(opts.mapSize)key.shadow.mapSize.set(opts.mapSize,opts.mapSize);key.shadow.bias=-.0004;key.shadow.radius=3;key.shadow.normalBias=.02;G.add(key,key.target);
     const hemi={'exterior-sunny':[0xbcd6ff,0x8a5a3a,1.1],'golden-hour':[0x9a8ac8,0x6a3a2a,.85],'office-lamp':[0xffe2c0,0x3a2a20,.6],'day-interior-window':[0xffe9cc,0x6a4a3a,.95],'night-lamp':[0x2a3670,0x140e1c,.55],'night-street':[0x24306a,0x0e0c16,.6],'blue-hour':[0x7080d0,0x30243a,1.05],'fog-day':[0xdfe6f0,0x8a8478,1.35],'hot-noon':[0xffe8c0,0xa06a3a,1.15],'control-room-blue':[0x1a2a6a,0x0a0a14,.7],'toy-day':[0xa9cdf5,0xc8a27a,1.35],'toy-interior':[0xffecd6,0x9a7a5a,1.25]}[preset];
     G.add(new THREE.HemisphereLight(hemi[0],hemi[1],opts.ambI??hemi[2]));
-    if(preset==='toy-day'){key.shadow.radius=4;key.shadow.mapSize.set(4096,4096)}
+    if(preset==='toy-day'&&!opts.mapSize){key.shadow.radius=4;key.shadow.mapSize.set(4096,4096)}
     if(preset==='day-interior-window'||preset==='toy-interior'){const f=new THREE.PointLight(0xffe2bf,opts.fillI??1.6,opts.fillD??7,1.4);f.position.copy(o).add(V(opts.fillPos||[-1.2,2.6,1.6]));G.add(f)}}
   for(const p of opts.practicals||[]){const l=new THREE.PointLight(new THREE.Color(p.color),p.intensity,p.distance||4,p.decay??1.6);l.position.copy(V(p.pos).add(o));G.add(l)}
   G.visible=false;

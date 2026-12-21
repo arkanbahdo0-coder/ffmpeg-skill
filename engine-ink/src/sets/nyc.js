@@ -16,7 +16,7 @@ export const AV={TAXI:14,CONES:34,TRUCK:54,COP:76,STOP:4,LANE:0,CURB:1.1,WALK:.1
 const GLASS=new THREE.MeshStandardMaterial({color:'#3d5a78',roughness:.12,metalness:.25});
 function wheelSet(g,xs,zs,r=.34){const tm=flat('#222226',{rough:.9}),hm=flat('#c9ccd2',{rough:.35,metal:.5});const W=[];
   for(const x of xs)for(const z of zs){const w=cylm(r,r,.24,tm,18);w.rotation.x=Math.PI/2;w.position.set(x,r,z);g.add(w);const h=cylm(r*.5,r*.5,.25,hm,12);h.rotation.x=Math.PI/2;h.position.set(x,r,z);g.add(h);W.push(w)}return W}
-function textPlane(txt,{w=1.2,h=.3,fg='#1f2a44',bg=null,font=800}={}){const t=tex(512,Math.round(512*h/w),(x,W,H)=>{if(bg){x.fillStyle=bg;x.fillRect(0,0,W,H)}else x.clearRect(0,0,W,H);
+export function textPlane(txt,{w=1.2,h=.3,fg='#1f2a44',bg=null,font=800}={}){const t=tex(512,Math.round(512*h/w),(x,W,H)=>{if(bg){x.fillStyle=bg;x.fillRect(0,0,W,H)}else x.clearRect(0,0,W,H);
   x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.font=`${font} ${H*.72}px Poppins`;x.fillText(txt,W/2,H*.54)});
   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,transparent:!bg,roughness:.5,alphaTest:bg?0:.3}));m.userData.noAO=true;return m}
 export function car(G,x,z,{kind='sedan',col='#5b7fa8',ry=0}={}){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;G.add(g);
@@ -41,10 +41,10 @@ export function car(G,x,z,{kind='sedan',col='#5b7fa8',ry=0}={}){const g=new THRE
       const hood=textPlane('POLICE',{w:1.0,h:.24,fg:'#1f3f8a',font:900});hood.rotation.set(-Math.PI/2,0,-Math.PI/2);hood.position.set(1.55,1.05,0);g.add(hood)}}
   g.traverse(o=>{if(o.isMesh&&!o.userData.noAO){o.castShadow=true;o.receiveShadow=true}});
   return {g,L,blink}}
-function cone(G,x,z,{s=1}={}){const g=new THREE.Group();g.position.set(x,0,z);G.add(g);const o=flat('#f26a1b',{rough:.55}),w=flat('#f4f1ea',{rough:.5});
+export function cone(G,x,z,{s=1}={}){const g=new THREE.Group();g.position.set(x,0,z);G.add(g);const o=flat('#f26a1b',{rough:.55}),w=flat('#f4f1ea',{rough:.5});
   put(g,rbox(.42*s,.04,.42*s,flat('#2b2626'),.02),0,.02,0);const c=new THREE.Mesh(new THREE.ConeGeometry(.16*s,.7*s,18),o);c.position.y=.39*s;c.castShadow=true;g.add(c);
   for(const [y,r] of [[.42,.095],[.58,.06]]){const b=new THREE.Mesh(new THREE.CylinderGeometry(r*s,(r+.022)*s,.09*s,18,1,true),w);b.position.y=y*s;g.add(b)}return g}
-function asphaltMat(tile=6){const r=rng(5);const t=tex(1024,1024,(x,W,H)=>{x.fillStyle='#5a5d63';x.fillRect(0,0,W,H);
+export function asphaltMat(tile=6){const r=rng(5);const t=tex(1024,1024,(x,W,H)=>{x.fillStyle='#5a5d63';x.fillRect(0,0,W,H);
   for(let i=0;i<70;i++){const gx=r()*W,gy=r()*H,rr=60+r()*180;const g=x.createRadialGradient(gx,gy,0,gx,gy,rr);g.addColorStop(0,r()<.5?'rgba(110,112,118,.22)':'rgba(60,62,68,.2)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(gx-rr,gy-rr,rr*2,rr*2)}
   for(let i=0;i<500;i++){x.fillStyle=r()<.5?'rgba(140,142,148,.35)':'rgba(55,57,62,.35)';x.fillRect(r()*W,r()*H,3,3)}
   x.strokeStyle='rgba(45,46,50,.5)';x.lineWidth=5;for(let i=0;i<4;i++){let px=r()*W,py=r()*H;x.beginPath();x.moveTo(px,py);for(let k=0;k<6;k++){px+=(r()-.5)*120;py+=(r()-.5)*120;x.lineTo(px,py)}x.stroke()}},{repeat:[1/tile,1/tile]});
@@ -63,11 +63,11 @@ function skyline(G,{R=95,seed=7,n=46,arc=[-Math.PI,Math.PI]}={}){const r=rng(see
     const col=['#b8c4d4','#c9c2b4','#aab6c8','#d4cbbd','#9fb0c4'][Math.floor(r()*5)];
     const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,w),new THREE.MeshStandardMaterial({color:col,map:t,roughness:.8,fog:true}));m.position.set(Math.sin(a)*d,h/2-1,Math.cos(a)*d);m.rotation.y=r()*1.5;m.userData.noAO=true;G.add(m);
     if(r()<.25){const sp=new THREE.Mesh(new THREE.ConeGeometry(w*.35,h*.25,4),new THREE.MeshStandardMaterial({color:hex(col,.95),roughness:.6}));sp.position.set(m.position.x,h-1+h*.12,m.position.z);sp.userData.noAO=true;G.add(sp)}}}
-function hydrant(G,x,z){const g=new THREE.Group();g.position.set(x,AV.WALK,z);G.add(g);const m=flat('#c9342b',{rough:.45});put(g,cylm(.12,.14,.55,m,14),0,.28,0);
+export function hydrant(G,x,z){const g=new THREE.Group();g.position.set(x,AV.WALK,z);G.add(g);const m=flat('#c9342b',{rough:.45});put(g,cylm(.12,.14,.55,m,14),0,.28,0);
   const top=new THREE.Mesh(new THREE.SphereGeometry(.13,14,8,0,Math.PI*2,0,Math.PI/2),m);top.position.y=.55;g.add(top);const n=cylm(.05,.05,.36,m,10);n.rotation.x=Math.PI/2;n.position.y=.4;g.add(n);return g}
-function streetLight(G,x,z){const g=new THREE.Group();g.position.set(x,AV.WALK,z);G.add(g);const m=flat('#5a6068',{rough:.45,metal:.3});put(g,cylm(.07,.1,7,m,10),0,3.5,0);
+export function streetLight(G,x,z){const g=new THREE.Group();g.position.set(x,AV.WALK,z);G.add(g);const m=flat('#5a6068',{rough:.45,metal:.3});put(g,cylm(.07,.1,7,m,10),0,3.5,0);
   const arm=cylm(.05,.05,2.2,m,8);arm.rotation.x=Math.PI/2;arm.position.set(0,6.9,-1.05);g.add(arm);put(g,rbox(.35,.14,.6,flat('#5a6068'),.05),0,6.85,-2.1);return g}
-function trashCan(G,x,z){const g=new THREE.Group();g.position.set(x,AV.WALK,z);G.add(g);const m=flat('#3f6b4f',{rough:.6});const c=new THREE.Mesh(new THREE.CylinderGeometry(.3,.26,.85,16,1,true),m);c.position.y=.43;c.castShadow=true;g.add(c);
+export function trashCan(G,x,z){const g=new THREE.Group();g.position.set(x,AV.WALK,z);G.add(g);const m=flat('#3f6b4f',{rough:.6});const c=new THREE.Mesh(new THREE.CylinderGeometry(.3,.26,.85,16,1,true),m);c.position.y=.43;c.castShadow=true;g.add(c);
   const lid=new THREE.Mesh(new THREE.TorusGeometry(.3,.03,6,20),m);lid.rotation.x=Math.PI/2;lid.position.y=.86;g.add(lid);return g}
 
 // ================= Avenue =================
