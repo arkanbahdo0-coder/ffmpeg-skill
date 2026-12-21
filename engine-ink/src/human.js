@@ -26,7 +26,10 @@ function disc(x,p,r,fill,lw=OL){x.fillStyle=fill;x.strokeStyle=INK;x.lineWidth=l
 export function drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth}){
   const skin=c.skin||'#f7c393', shirt=c.color||'#1f5ad6', pants=c.pants||'#585c72', shoes=c.shoes||'#ffffff', socks=c.socks||'#e6e7ee';
   const L=s.light??0.6, ex=c.extras||{};
-  const wk=s.walk;const turn=s.turn??(wk&&Math.abs(wk.dir)>.35?Math.sign(wk.dir):0);
+  // Radfahren (Dutch Reach, 21.12.2026): s.pedal={phase,dir} aus main.js. Figur 263 px tiefer (Hüfte am Sattel, kurze Cartoon-Beine erreichen die Kurbel),
+  // Füße kreisen um die Kurbel (95 px), Fäuste am Lenker. Seitenansicht ab |dir|>.3.
+  const pd=s.pedal, pdir=pd&&Math.abs(pd.dir)>.3?Math.sign(pd.dir):0;if(pd)x.translate(0,263);
+  const wk=s.walk;const turn=s.turn??(pd?pdir:(wk&&Math.abs(wk.dir)>.35?Math.sign(wk.dir):0));
   const drop=wk?(1-Math.abs(Math.cos(wk.phase)))*12:0;const hipY=FY-HIP+drop;
   // ---- Beine ----
   const legs=[];
@@ -36,6 +39,8 @@ export function drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth}){
       else{fy=FY-SOCK+20-Math.max(0,Math.cos(p))*60*amp;bend=sd}}
     if(s.sit&&s.sitDir===0){fx=FX+sd*118;fy=hipY+236;bend=sd;fd=sd}   // frontal sitzend: Knie zur Kamera, nach außen, Unterschenkel hängen
     else if(s.sit){const d=s.sitDir||1;fx=FX+sd*70+170*d;fy=FY-SOCK+20-150;bend=-d;fd=d}   // Knie nach vorn-oben; sitDir -1 = Beine nach links
+    if(pd){const an=pd.phase+(sd>0?Math.PI:0),cy=FY-263;
+      if(pdir){fx=FX+pdir*85+Math.cos(an)*95*pdir;fy=cy+Math.sin(an)*95;bend=-pdir;fd=pdir}else{fx=FX+sd*58;fy=cy+Math.sin(an)*80;bend=sd;fd=sd}}
     legs.push({sd,hip:[hx,hipY-6],foot:[fx,fy],bend,fd})}
   // Hosenbund (unter dem Shirtsaum)
   x.fillStyle=pants;x.strokeStyle=INK;x.lineWidth=OL;x.beginPath();x.roundRect(FX-104,hipY-50,208,100,34);x.fill();x.stroke();
@@ -47,7 +52,10 @@ export function drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth}){
     const [ax,ay]=g.foot;const lx=(g.foot[0]-k[0]),ly=(g.foot[1]-k[1]),ll=Math.hypot(lx,ly)||1;const nx=-ly/ll,ny=lx/ll;
     x.strokeStyle=INK;x.lineWidth=OL;x.beginPath();x.moveTo(ax+nx*50,ay+ny*50);x.lineTo(ax-nx*50,ay-ny*50);x.stroke()}
   // ---- Arme (Pose-Kurve der Strichfigur, skaliert) ----
-  const shL=[FX-106,FY-SHO+30],shR=[FX+106,FY-SHO+30];const P=s.pose||POSES.stand;
+  const shL=[FX-106,FY-SHO+30],shR=[FX+106,FY-SHO+30];let P=s.pose||POSES.stand;
+  if(pd&&!s.freeArms){const H=pdir?[[FX+pdir*290,FY-700],[FX+pdir*250,FY-690]]:[[FX-150,FY-700],[FX+150,FY-700]];   // Lenker: Seitenansicht vorn, frontal links/rechts
+    const rel=(sh,h)=>{const dx=(h[0]-sh[0])/ARMSCALE,dy=(h[1]-sh[1])/ARMSCALE;return [[0,0],[dx/2,dy/2+40],[dx,dy]]};
+    P={...P,armL:rel(shL,pdir?H[1]:H[0]),armR:rel(shR,pdir?H[0]:H[1]),handL:'fist',handR:'fist'}}
   const arm=(sh,pp)=>{const a=pp.map(p=>[sh[0]+p[0]*ARMSCALE,sh[1]+p[1]*ARMSCALE]);
     const cr=(a[2][0]-a[0][0])*(a[1][1]-a[0][1])-(a[2][1]-a[0][1])*(a[1][0]-a[0][0]);return [a[0],joint(a[0],a[2],134,124,cr>0?1:-1),a[2]]};
   const aL=arm(shL,P.armL),aR=arm(shR,P.armR);

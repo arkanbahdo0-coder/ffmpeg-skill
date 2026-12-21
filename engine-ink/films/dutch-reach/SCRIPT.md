@@ -43,3 +43,10 @@
 - Cycling UK, Why we need the Dutch Reach in the Highway Code (2020): https://www.cyclinguk.org/blog/why-we-need-dutch-reach-highway-code
 - Wikipedia, Dooring: https://en.wikipedia.org/wiki/Dutch_reach
 - Dutch Reach Project: https://www.dutchreach.org/about/
+
+## Stimme (Take 1, 21.12.2026)
+- ElevenLabs eleven_v4, Stimme pNInz6obpgDQGcFmaJgB, ein Take (1.618 Credits), Regie-Tags für Betonung (Regel 24). Roh 95,4 s (`vo/take1.mp3`).
+- Sped-up: `ffmpeg -af "asetrate=44100*1.28,aresample=44100"` -> `vo/raw.flac`, 74,5 s.
+- Wortzeiten: faster-whisper small int8 (`vo/words_raw.json`), alle 255 Skriptwörter zugeordnet, Schreibweise aus dem Skript (`vo/words_fixed.json`; „3 ,000“ -> „three thousand.“).
+- `tools/tighten_short.py vo/raw.flac vo/words_fixed.json vo/vo 1.05 11,30,49,68,76,84,92,130,229,230` -> **69,3 s**, 3,69 Wörter/s (`vo/vo.wav`, `vo/vo.flac`, `vo/vo_words.json`). Kunstpausen nach „hand.“ (Hook), den drei „Pop.“, „One door.“, „apart.“, „window:“, „Reach.“, „door?“, „No.“
+- Gegenprobe: zweiter Whisper-Lauf auf vo.wav, 251/255 Wörter, mittlere Abweichung 0,017 s.

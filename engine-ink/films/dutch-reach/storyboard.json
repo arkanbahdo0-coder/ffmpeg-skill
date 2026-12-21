@@ -1,0 +1,3926 @@
+{
+ "slug": "dutch-reach",
+ "format": "story",
+ "words": "vo/vo_words.json",
+ "vo": "vo/vo.flac",
+ "cast": {
+  "dave": {
+   "name": "Dave (red beanie, blue tee, grey trousers, white sneakers)",
+   "body": "human",
+   "color": "#1f5ad6",
+   "hat": {
+    "type": "beanie",
+    "color": "#f01616"
+   },
+   "hair": {
+    "style": "messy",
+    "color": "#7a4420"
+   }
+  },
+  "r0": {
+   "name": "Cyclist (yellow jersey)",
+   "body": "human",
+   "color": "#f2c21b",
+   "pants": "#2b2f3a",
+   "skin": "#d9a77c",
+   "hair": {
+    "style": "short",
+    "color": "#3a2416"
+   }
+  },
+  "r1": {
+   "name": "Cyclist (teal jacket)",
+   "body": "human",
+   "color": "#1fa3a0",
+   "pants": "#3a3f52",
+   "skin": "#8a5a3a",
+   "hair": {
+    "style": "short",
+    "color": "#1c1614"
+   }
+  },
+  "r2": {
+   "name": "Cyclist (purple tee)",
+   "body": "human",
+   "color": "#7a3fc4",
+   "pants": "#2f4f7a",
+   "skin": "#f2c9a0",
+   "hair": {
+    "style": "long",
+    "color": "#c9342b"
+   }
+  },
+  "r3": {
+   "name": "Cyclist (green jersey)",
+   "body": "human",
+   "color": "#2f9a4a",
+   "pants": "#2b2f3a",
+   "skin": "#f2c9a0",
+   "hair": {
+    "style": "messy",
+    "color": "#e0a030"
+   }
+  },
+  "pz": {
+   "name": "Pizza rider (red cap, white shirt)",
+   "body": "human",
+   "color": "#f4f1e8",
+   "pants": "#c9342b",
+   "skin": "#c48a5c",
+   "hat": {
+    "type": "beanie",
+    "color": "#c9342b"
+   },
+   "hair": {
+    "style": "short",
+    "color": "#1c1614"
+   }
+  },
+  "cr": {
+   "name": "Courier (orange vest)",
+   "body": "human",
+   "color": "#e07a2e",
+   "pants": "#2f4f7a",
+   "skin": "#8a5a3a",
+   "hair": {
+    "style": "short",
+    "color": "#1c1614"
+   }
+  },
+  "nb": {
+   "name": "Neighbor (lilac cardigan, grey bun, glasses)",
+   "body": "human",
+   "color": "#b48ad6",
+   "pants": "#4a4a5a",
+   "skin": "#f2c9a0",
+   "hair": {
+    "style": "long",
+    "color": "#c8c8cc"
+   },
+   "extras": {
+    "glasses": true
+   }
+  },
+  "x2": {
+   "name": "Driving instructor (green coat)",
+   "body": "human",
+   "color": "#2f8a5a",
+   "pants": "#3a3f52",
+   "skin": "#f2c9a0",
+   "hair": {
+    "style": "long",
+    "color": "#e0a030"
+   }
+  },
+  "p0": {
+   "name": "Race rider 1",
+   "body": "human",
+   "color": "#c9342b",
+   "pants": "#1c1c24",
+   "skin": "#f2c9a0",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p1": {
+   "name": "Race rider 2",
+   "body": "human",
+   "color": "#1f5ad6",
+   "pants": "#1c1c24",
+   "skin": "#8a5a3a",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p2": {
+   "name": "Race rider 3",
+   "body": "human",
+   "color": "#f2c21b",
+   "pants": "#1c1c24",
+   "skin": "#d9a77c",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p3": {
+   "name": "Race rider 4",
+   "body": "human",
+   "color": "#2f9a4a",
+   "pants": "#1c1c24",
+   "skin": "#c48a5c",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p4": {
+   "name": "Race rider 5",
+   "body": "human",
+   "color": "#e07a2e",
+   "pants": "#1c1c24",
+   "skin": "#f2c9a0",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p5": {
+   "name": "Race rider 6",
+   "body": "human",
+   "color": "#7a3fc4",
+   "pants": "#1c1c24",
+   "skin": "#8a5a3a",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p6": {
+   "name": "Race rider 7",
+   "body": "human",
+   "color": "#c9342b",
+   "pants": "#1c1c24",
+   "skin": "#d9a77c",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p7": {
+   "name": "Race rider 8",
+   "body": "human",
+   "color": "#1f5ad6",
+   "pants": "#1c1c24",
+   "skin": "#c48a5c",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p8": {
+   "name": "Race rider 9",
+   "body": "human",
+   "color": "#f2c21b",
+   "pants": "#1c1c24",
+   "skin": "#f2c9a0",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p9": {
+   "name": "Race rider 10",
+   "body": "human",
+   "color": "#2f9a4a",
+   "pants": "#1c1c24",
+   "skin": "#8a5a3a",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p10": {
+   "name": "Race rider 11",
+   "body": "human",
+   "color": "#e07a2e",
+   "pants": "#1c1c24",
+   "skin": "#d9a77c",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p11": {
+   "name": "Race rider 12",
+   "body": "human",
+   "color": "#7a3fc4",
+   "pants": "#1c1c24",
+   "skin": "#c48a5c",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  }
+ },
+ "sets": [
+  {
+   "id": "c",
+   "type": "city",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "opts": {
+    "bikeLane": true
+   }
+  },
+  {
+   "id": "cn",
+   "type": "city",
+   "origin": [
+    0,
+    0,
+    2000
+   ],
+   "opts": {
+    "night": true,
+    "bikeLane": true
+   }
+  }
+ ],
+ "captions": {
+  "y": 1344,
+  "emph": [
+   "left",
+   "fly.",
+   "Pop.",
+   "Other",
+   "Dutch",
+   "Reach.",
+   "farthest",
+   "239.",
+   "must",
+   "8",
+   "Far",
+   "Safe"
+  ]
+ },
+ "beats": [
+  {
+   "id": "b01",
+   "w0": 0,
+   "say": "This is Dave. Dave opens his car door with his left hand.",
+   "see": "Aerial over the city, crane down onto Dave in his red car at the curb, hand on the door handle",
+   "set": "c",
+   "light": "exterior-sunny@wide",
+   "move": "establish",
+   "subject": [
+    24,
+    1.2,
+    3.6
+   ],
+   "size": "full",
+   "angle": 222,
+   "transition": "cut",
+   "arc": -50,
+   "height": 60,
+   "state": {
+    "door": 0
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "drive"
+      },
+      {
+       "at": 1.39,
+       "pose": "give"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "grin",
+       "brows": "flat"
+      }
+     ],
+     "grip": "wheel"
+    },
+    {
+     "id": "r0",
+     "pos": [
+      16,
+      0,
+      3.15
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       4,
+       0,
+       3.15
+      ],
+      "to": [
+       16,
+       0,
+       3.15
+      ],
+      "t": [
+       0,
+       2.7
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b02",
+   "w0": 12,
+   "say": "And that's exactly why a cyclist is about to fly.",
+   "see": "Low angle from the bike lane: a cyclist rides at the lens, behind him the driver door starts to crack open",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "lowAngle",
+   "subject": [
+    20,
+    0.9,
+    3.0
+   ],
+   "size": "full",
+   "angle": 90,
+   "transition": "cut",
+   "distK": 1.6,
+   "anim": [
+    {
+     "key": "door",
+     "from": 0,
+     "to": 0.25,
+     "t0": 1.6,
+     "t1": 2.3,
+     "ease": "ios"
+    }
+   ],
+   "shake": [
+    {
+     "at": 2.4,
+     "amp": 0.03,
+     "dur": 0.3
+    }
+   ],
+   "actors": [
+    {
+     "id": "r0",
+     "pos": [
+      21.5,
+      0,
+      3.15
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       12,
+       0,
+       3.15
+      ],
+      "to": [
+       21.5,
+       0,
+       3.15
+      ],
+      "t": [
+       0,
+       2.6
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      },
+      {
+       "at": 1.9,
+       "eyes": "wide",
+       "mouth": "o",
+       "brows": "raised"
+      }
+     ]
+    },
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "give"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "grin",
+       "brows": "flat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b03",
+   "w0": 22,
+   "say": "Near hand. Quick door. One second, done.",
+   "see": "Orbit around the car: Dave flings the door open with the near hand, keys spin on his finger",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "orbit",
+   "subject": [
+    24,
+    1.1,
+    3.6
+   ],
+   "size": "full",
+   "angle": 200,
+   "transition": "cut",
+   "arc": 40,
+   "height": 0.5,
+   "anim": [
+    {
+     "key": "door",
+     "from": 0,
+     "to": 1,
+     "t0": 0.1,
+     "t1": 0.5,
+     "ease": "ios"
+    }
+   ],
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "give"
+      },
+      {
+       "at": 1.238,
+       "pose": "raise"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "grin",
+       "brows": "oneup"
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "key"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b04",
+   "w0": 29,
+   "say": "Monday. Pop. A pizza bike swerves so hard,",
+   "see": "High angle, sandwich board MONDAY: door pops open, the pizza rider swerves and flies off the bike",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "highAngle",
+   "subject": [
+    23,
+    0.8,
+    3.0
+   ],
+   "size": "full",
+   "angle": 200,
+   "transition": "cut",
+   "anim": [
+    {
+     "key": "door",
+     "from": 0,
+     "to": 1,
+     "t0": 0.484,
+     "t1": 0.6839999999999999,
+     "ease": "ios"
+    }
+   ],
+   "shake": [
+    {
+     "at": 0.734,
+     "amp": 0.05,
+     "dur": 0.4
+    }
+   ],
+   "board": {
+    "text": "MONDAY",
+    "pos": [
+     27,
+     0,
+     6.6
+    ]
+   },
+   "actors": [
+    {
+     "id": "pz",
+     "pos": [
+      23.2,
+      0,
+      3.15
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       16,
+       0,
+       3.15
+      ],
+      "to": [
+       23.2,
+       0,
+       3.15
+      ],
+      "t": [
+       0,
+       0.6839999999999999
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      },
+      {
+       "at": 0.4,
+       "eyes": "wide",
+       "mouth": "shout",
+       "brows": "raised"
+      }
+     ],
+     "crash": {
+      "at": 0.6839999999999999,
+      "dist": 2.2,
+      "h": 1.1,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.184,
+     "lieDir": 1
+    },
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "give"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "grin",
+       "brows": "flat"
+      },
+      {
+       "at": 0.7,
+       "eyes": "wide",
+       "mouth": "o",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b05",
+   "w0": 37,
+   "say": "the pizzas land before the rider does.",
+   "see": "Low angle on the asphalt: three pizza boxes land in a row, then the rider lands behind them",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "lowAngle",
+   "subject": [
+    26.5,
+    0.4,
+    2.8
+   ],
+   "size": "medium",
+   "angle": 100,
+   "transition": "cut",
+   "shake": [
+    {
+     "at": 0.972,
+     "amp": 0.04,
+     "dur": 0.3
+    }
+   ],
+   "items": [
+    {
+     "kind": "pizzabox",
+     "from": [
+      24,
+      1.6,
+      2.8
+     ],
+     "to": [
+      26.0,
+      0.05,
+      2.8
+     ],
+     "t": [
+      0,
+      0.5
+     ]
+    },
+    {
+     "kind": "pizzabox",
+     "from": [
+      24,
+      1.6,
+      2.8
+     ],
+     "to": [
+      26.5,
+      0.05,
+      3.0
+     ],
+     "t": [
+      0,
+      0.75
+     ]
+    },
+    {
+     "kind": "pizzabox",
+     "from": [
+      24,
+      1.6,
+      2.8
+     ],
+     "to": [
+      27.0,
+      0.05,
+      3.1999999999999997
+     ],
+     "t": [
+      0,
+      1.0
+     ]
+    }
+   ],
+   "actors": [
+    {
+     "id": "pz",
+     "pos": [
+      27.6,
+      0,
+      2.6
+     ],
+     "lie": true,
+     "lieDir": 1,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "squint",
+       "mouth": "grimace",
+       "brows": "worried"
+      }
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "stand"
+      },
+      {
+       "at": 0.972,
+       "pose": "raise"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b06",
+   "w0": 44,
+   "say": "Near hand. Quick door.",
+   "see": "Push-in on Dave in the open door: he shrugs, near hand still on the handle",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "pushIn",
+   "subject": [
+    23.95,
+    1.25,
+    3.7
+   ],
+   "size": "medium",
+   "angle": 190,
+   "transition": "cut",
+   "state": {
+    "door": 1
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "give"
+      },
+      {
+       "at": 0.3,
+       "pose": "shrugPalms"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "smirk",
+       "brows": "oneup"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b07",
+   "w0": 48,
+   "say": "Wednesday. Pop. A courier bounces off the door and into a fruit stand.",
+   "see": "Side tracking shot with the courier, board WEDNESDAY: pop, he bounces off the door into the fruit stand",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "track",
+   "subject": [
+    22,
+    1.0,
+    3.15
+   ],
+   "size": "full",
+   "angle": 180,
+   "transition": "whip",
+   "follow": "cr",
+   "state": {
+    "door": 0
+   },
+   "anim": [
+    {
+     "key": "door",
+     "from": 0,
+     "to": 1,
+     "t0": 0.532,
+     "t1": 0.732,
+     "ease": "ios"
+    }
+   ],
+   "board": {
+    "text": "WEDNESDAY",
+    "pos": [
+     27,
+     0,
+     6.6
+    ]
+   },
+   "fruitstand": [
+    26.5,
+    0,
+    6.4
+   ],
+   "actors": [
+    {
+     "id": "cr",
+     "pos": [
+      23.0,
+      0,
+      3.15
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       14,
+       0,
+       3.15
+      ],
+      "to": [
+       23.0,
+       0,
+       3.15
+      ],
+      "t": [
+       0,
+       0.732
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "squint",
+       "mouth": "line",
+       "brows": "angry"
+      },
+      {
+       "at": 0.4,
+       "eyes": "wide",
+       "mouth": "shout",
+       "brows": "raised"
+      }
+     ],
+     "crash": {
+      "at": 0.732,
+      "dist": 3.0,
+      "h": 1.2,
+      "land": 0.4,
+      "dur": 0.5,
+      "yawK": 0.6
+     },
+     "dizzy": 1.232,
+     "lieDir": 1
+    },
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "give"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "grin",
+       "brows": "flat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b08",
+   "w0": 61,
+   "say": "Apples everywhere.",
+   "see": "Insert: apples roll across the sidewalk past the courier lying in the crates",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "insert",
+   "subject": [
+    26.6,
+    0.3,
+    6.6
+   ],
+   "size": "close",
+   "angle": 170,
+   "transition": "cut",
+   "items": [
+    {
+     "kind": "apple",
+     "from": [
+      26.6,
+      0.7,
+      6.5
+     ],
+     "to": [
+      25.2,
+      0.05,
+      6.9
+     ],
+     "t": [
+      0,
+      0.6
+     ]
+    },
+    {
+     "kind": "apple",
+     "from": [
+      26.700000000000003,
+      0.7,
+      6.5
+     ],
+     "to": [
+      24.849999999999998,
+      0.05,
+      7.0
+     ],
+     "t": [
+      0,
+      0.75
+     ]
+    },
+    {
+     "kind": "apple",
+     "from": [
+      26.8,
+      0.7,
+      6.5
+     ],
+     "to": [
+      24.5,
+      0.05,
+      7.1000000000000005
+     ],
+     "t": [
+      0,
+      0.8999999999999999
+     ]
+    },
+    {
+     "kind": "apple",
+     "from": [
+      26.900000000000002,
+      0.7,
+      6.5
+     ],
+     "to": [
+      24.15,
+      0.05,
+      7.2
+     ],
+     "t": [
+      0,
+      1.0499999999999998
+     ]
+    },
+    {
+     "kind": "apple",
+     "from": [
+      27.0,
+      0.7,
+      6.5
+     ],
+     "to": [
+      23.8,
+      0.05,
+      7.300000000000001
+     ],
+     "t": [
+      0,
+      1.2
+     ]
+    },
+    {
+     "kind": "apple",
+     "from": [
+      27.1,
+      0.7,
+      6.5
+     ],
+     "to": [
+      23.45,
+      0.05,
+      7.4
+     ],
+     "t": [
+      0,
+      1.35
+     ]
+    }
+   ],
+   "fruitstand": [
+    26.5,
+    0,
+    6.4
+   ],
+   "actors": [
+    {
+     "id": "cr",
+     "pos": [
+      26.7,
+      0.3,
+      6.5
+     ],
+     "lie": true,
+     "lieDir": -1,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "squint",
+       "mouth": "grimace",
+       "brows": "worried"
+      }
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "stand"
+      },
+      {
+       "at": 0.6,
+       "pose": "raise"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b09",
+   "w0": 63,
+   "say": "Near hand. Quick door.",
+   "see": "Push-in: Dave picks up an apple through the open door and bites it",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "pushIn",
+   "subject": [
+    23.95,
+    1.25,
+    3.7
+   ],
+   "size": "medium",
+   "angle": 200,
+   "transition": "cut",
+   "state": {
+    "door": 1
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "give"
+      },
+      {
+       "at": 0.4,
+       "pose": "drink"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "grin",
+       "brows": "flat"
+      }
+     ],
+     "props": [
+      {
+       "at": 0.3,
+       "prop": "apple"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b10",
+   "w0": 67,
+   "say": "Friday. Pop. A whole bike race.",
+   "see": "Flyover: board FRIDAY, a whole bike race with start numbers streams down the street toward the car",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "flyover",
+   "subject": [
+    18,
+    1,
+    3.15
+   ],
+   "size": "wide",
+   "angle": 250,
+   "transition": "cut",
+   "height": 14,
+   "board": {
+    "text": "FRIDAY",
+    "pos": [
+     27,
+     0,
+     6.6
+    ]
+   },
+   "state": {
+    "door": 0
+   },
+   "actors": [
+    {
+     "id": "p0",
+     "pos": [
+      14.0,
+      0,
+      2.85
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       2.0,
+       0,
+       2.85
+      ],
+      "to": [
+       14.0,
+       0,
+       2.85
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 1
+    },
+    {
+     "id": "p1",
+     "pos": [
+      15.6,
+      0,
+      3.25
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       3.6,
+       0,
+       3.25
+      ],
+      "to": [
+       15.6,
+       0,
+       3.25
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 2
+    },
+    {
+     "id": "p2",
+     "pos": [
+      17.2,
+      0,
+      3.6500000000000004
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       5.2,
+       0,
+       3.6500000000000004
+      ],
+      "to": [
+       17.2,
+       0,
+       3.6500000000000004
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 3
+    },
+    {
+     "id": "p3",
+     "pos": [
+      18.8,
+      0,
+      2.85
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       6.800000000000001,
+       0,
+       2.85
+      ],
+      "to": [
+       18.8,
+       0,
+       2.85
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 4
+    },
+    {
+     "id": "p4",
+     "pos": [
+      11.8,
+      0,
+      3.25
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       -0.20000000000000018,
+       0,
+       3.25
+      ],
+      "to": [
+       11.8,
+       0,
+       3.25
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 5
+    },
+    {
+     "id": "p5",
+     "pos": [
+      13.399999999999999,
+      0,
+      3.6500000000000004
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       1.4,
+       0,
+       3.6500000000000004
+      ],
+      "to": [
+       13.399999999999999,
+       0,
+       3.6500000000000004
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 6
+    },
+    {
+     "id": "p6",
+     "pos": [
+      15.0,
+      0,
+      2.85
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       3.0,
+       0,
+       2.85
+      ],
+      "to": [
+       15.0,
+       0,
+       2.85
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 7
+    },
+    {
+     "id": "p7",
+     "pos": [
+      16.6,
+      0,
+      3.25
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       4.6000000000000005,
+       0,
+       3.25
+      ],
+      "to": [
+       16.6,
+       0,
+       3.25
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 8
+    },
+    {
+     "id": "p8",
+     "pos": [
+      9.6,
+      0,
+      3.6500000000000004
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       -2.4000000000000004,
+       0,
+       3.6500000000000004
+      ],
+      "to": [
+       9.6,
+       0,
+       3.6500000000000004
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 9
+    },
+    {
+     "id": "p9",
+     "pos": [
+      11.2,
+      0,
+      2.85
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       -0.8000000000000003,
+       0,
+       2.85
+      ],
+      "to": [
+       11.2,
+       0,
+       2.85
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 10
+    },
+    {
+     "id": "p10",
+     "pos": [
+      12.799999999999999,
+      0,
+      3.25
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       0.7999999999999998,
+       0,
+       3.25
+      ],
+      "to": [
+       12.799999999999999,
+       0,
+       3.25
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 11
+    },
+    {
+     "id": "p11",
+     "pos": [
+      14.4,
+      0,
+      3.6500000000000004
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       2.4000000000000004,
+       0,
+       3.6500000000000004
+      ],
+      "to": [
+       14.4,
+       0,
+       3.6500000000000004
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 12
+    }
+   ]
+  },
+  {
+   "id": "b11",
+   "w0": 73,
+   "say": "Twelve riders. One door.",
+   "see": "Orbit around the open door: twelve riders brake and pile up against it, camera shakes on \"door\"",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "orbit",
+   "subject": [
+    23.5,
+    1.0,
+    3.0
+   ],
+   "size": "full",
+   "angle": 230,
+   "transition": "cut",
+   "arc": 60,
+   "height": 1.2,
+   "anim": [
+    {
+     "key": "door",
+     "from": 0,
+     "to": 1,
+     "t0": 0,
+     "t1": 0.15,
+     "ease": "ios"
+    }
+   ],
+   "shake": [
+    {
+     "at": 1.22,
+     "amp": 0.06,
+     "dur": 0.45
+    }
+   ],
+   "actors": [
+    {
+     "id": "p0",
+     "pos": [
+      22.6,
+      0,
+      2.85
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       17.0,
+       0,
+       2.85
+      ],
+      "to": [
+       22.6,
+       0,
+       2.85
+      ],
+      "t": [
+       0,
+       0.6
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 0.6,
+      "dist": 0.8,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.1,
+     "lieDir": 1,
+     "bib": 1
+    },
+    {
+     "id": "p1",
+     "pos": [
+      22.450000000000003,
+      0,
+      3.25
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       17.5,
+       0,
+       3.25
+      ],
+      "to": [
+       22.450000000000003,
+       0,
+       3.25
+      ],
+      "t": [
+       0,
+       0.6799999999999999
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 0.6799999999999999,
+      "dist": 0.9,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.18,
+     "lieDir": 1,
+     "bib": 2
+    },
+    {
+     "id": "p2",
+     "pos": [
+      22.3,
+      0,
+      3.6500000000000004
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       18.0,
+       0,
+       3.6500000000000004
+      ],
+      "to": [
+       22.3,
+       0,
+       3.6500000000000004
+      ],
+      "t": [
+       0,
+       0.76
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 0.76,
+      "dist": 1.0,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.26,
+     "lieDir": 1,
+     "bib": 3
+    },
+    {
+     "id": "p3",
+     "pos": [
+      22.150000000000002,
+      0,
+      2.85
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       18.5,
+       0,
+       2.85
+      ],
+      "to": [
+       22.150000000000002,
+       0,
+       2.85
+      ],
+      "t": [
+       0,
+       0.84
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 0.84,
+      "dist": 1.1,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.3399999999999999,
+     "lieDir": 1,
+     "bib": 4
+    },
+    {
+     "id": "p4",
+     "pos": [
+      22.0,
+      0,
+      3.25
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       15.8,
+       0,
+       3.25
+      ],
+      "to": [
+       22.0,
+       0,
+       3.25
+      ],
+      "t": [
+       0,
+       0.9199999999999999
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 0.9199999999999999,
+      "dist": 1.2000000000000002,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.42,
+     "lieDir": 1,
+     "bib": 5
+    },
+    {
+     "id": "p5",
+     "pos": [
+      21.85,
+      0,
+      3.6500000000000004
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       16.3,
+       0,
+       3.6500000000000004
+      ],
+      "to": [
+       21.85,
+       0,
+       3.6500000000000004
+      ],
+      "t": [
+       0,
+       1.0
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 1.0,
+      "dist": 1.3,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.5,
+     "lieDir": 1,
+     "bib": 6
+    },
+    {
+     "id": "p6",
+     "pos": [
+      21.700000000000003,
+      0,
+      2.85
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       16.8,
+       0,
+       2.85
+      ],
+      "to": [
+       21.700000000000003,
+       0,
+       2.85
+      ],
+      "t": [
+       0,
+       1.08
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 1.08,
+      "dist": 1.4000000000000001,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.58,
+     "lieDir": 1,
+     "bib": 7
+    },
+    {
+     "id": "p7",
+     "pos": [
+      21.55,
+      0,
+      3.25
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       17.3,
+       0,
+       3.25
+      ],
+      "to": [
+       21.55,
+       0,
+       3.25
+      ],
+      "t": [
+       0,
+       1.1600000000000001
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 1.1600000000000001,
+      "dist": 1.5,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.6600000000000001,
+     "lieDir": 1,
+     "bib": 8
+    },
+    {
+     "id": "p8",
+     "pos": [
+      21.400000000000002,
+      0,
+      3.6500000000000004
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       14.6,
+       0,
+       3.6500000000000004
+      ],
+      "to": [
+       21.400000000000002,
+       0,
+       3.6500000000000004
+      ],
+      "t": [
+       0,
+       1.24
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 1.24,
+      "dist": 1.6,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.74,
+     "lieDir": 1,
+     "bib": 9
+    },
+    {
+     "id": "p9",
+     "pos": [
+      21.25,
+      0,
+      2.85
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       15.1,
+       0,
+       2.85
+      ],
+      "to": [
+       21.25,
+       0,
+       2.85
+      ],
+      "t": [
+       0,
+       1.3199999999999998
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 1.3199999999999998,
+      "dist": 1.7000000000000002,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.8199999999999998,
+     "lieDir": 1,
+     "bib": 10
+    },
+    {
+     "id": "p10",
+     "pos": [
+      21.1,
+      0,
+      3.25
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       15.6,
+       0,
+       3.25
+      ],
+      "to": [
+       21.1,
+       0,
+       3.25
+      ],
+      "t": [
+       0,
+       1.4
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 1.4,
+      "dist": 1.8,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.9,
+     "lieDir": 1,
+     "bib": 11
+    },
+    {
+     "id": "p11",
+     "pos": [
+      20.950000000000003,
+      0,
+      3.6500000000000004
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       16.1,
+       0,
+       3.6500000000000004
+      ],
+      "to": [
+       20.950000000000003,
+       0,
+       3.6500000000000004
+      ],
+      "t": [
+       0,
+       1.48
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 1.48,
+      "dist": 1.9000000000000001,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.98,
+     "lieDir": 1,
+     "bib": 12
+    },
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "give"
+      },
+      {
+       "at": 0.991,
+       "pose": "shrugPalms"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "wide",
+       "mouth": "o",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b12",
+   "w0": 77,
+   "say": "Then Dave's perfect system started to fall apart.",
+   "see": "Crane up and away from the pile-up, light turns to golden hour: things fall apart",
+   "set": "c",
+   "light": "golden-hour",
+   "move": "pullOut",
+   "subject": [
+    23.5,
+    1.0,
+    3.0
+   ],
+   "size": "full",
+   "angle": 200,
+   "transition": "dissolve",
+   "state": {
+    "door": 1
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "scratch"
+      },
+      {
+       "at": 1.2,
+       "pose": "thinkChin"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "side",
+       "mouth": "line",
+       "brows": "worried"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b13",
+   "w0": 85,
+   "say": "His neighbor tapes a note to his window: Other hand.",
+   "see": "The neighbor walks up and slaps a note on the driver window: OTHER HAND.",
+   "set": "c",
+   "light": "golden-hour",
+   "move": "pushIn",
+   "subject": [
+    24.0,
+    1.45,
+    3.45
+   ],
+   "size": "medium",
+   "angle": 200,
+   "transition": "cut",
+   "state": {
+    "door": 0
+   },
+   "note": {
+    "text": "OTHER HAND.",
+    "at": 1.295
+   },
+   "actors": [
+    {
+     "id": "nb",
+     "pos": [
+      23.4,
+      0,
+      2.6
+     ],
+     "walk": {
+      "from": [
+       19.5,
+       0,
+       2.4
+      ],
+      "to": [
+       23.4,
+       0,
+       2.6
+      ],
+      "t": [
+       0,
+       1.0
+      ]
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "stand"
+      },
+      {
+       "at": 1.0,
+       "pose": "give"
+      },
+      {
+       "at": 1.295,
+       "pose": "pointYou"
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "notice"
+      },
+      {
+       "at": 1.295,
+       "prop": null
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "squint",
+       "mouth": "line",
+       "brows": "angry"
+      }
+     ]
+    },
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "drive"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "line",
+       "brows": "flat"
+      },
+      {
+       "at": 1.295,
+       "eyes": "wide",
+       "mouth": "o",
+       "brows": "raised"
+      }
+     ],
+     "grip": "wheel"
+    }
+   ]
+  },
+  {
+   "id": "b14",
+   "w0": 95,
+   "say": "Other hand? Dave tries it.",
+   "see": "Through the windshield: Dave reads the note, confused, then shrugs: fine",
+   "set": "c",
+   "light": "golden-hour",
+   "move": "raw",
+   "size": "close",
+   "angle": 200,
+   "transition": "cut",
+   "camera": {
+    "from": [
+     27.3,
+     1.68,
+     4.15
+    ],
+    "to": [
+     26.6,
+     1.62,
+     4.1
+    ],
+    "look": [
+     23.95,
+     1.32,
+     3.98
+    ],
+    "fov": 40,
+    "ease": "ios"
+   },
+   "state": {
+    "door": 0
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "thinkChin"
+      },
+      {
+       "at": 0.804,
+       "pose": "shrugPalms"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "side",
+       "mouth": "o",
+       "brows": "worried"
+      },
+      {
+       "at": 0.804,
+       "eyes": "squint",
+       "mouth": "smirk",
+       "brows": "oneup"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b15",
+   "w0": 100,
+   "say": "He reaches across with his right hand, and his whole body turns.",
+   "see": "Orbit through the passenger window: Dave reaches across his body with the far hand, his torso twists with it",
+   "set": "c",
+   "light": "golden-hour",
+   "move": "orbit",
+   "subject": [
+    23.95,
+    1.2,
+    3.98
+   ],
+   "size": "medium",
+   "angle": 10,
+   "transition": "cut",
+   "arc": -45,
+   "height": 0.35,
+   "state": {
+    "door": 0
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "drive"
+      },
+      {
+       "at": 0.724,
+       "pose": "reachAcross"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "line",
+       "brows": "flat"
+      },
+      {
+       "at": 1.6,
+       "eyes": "side",
+       "mouth": "closed",
+       "brows": "raised"
+      }
+     ],
+     "twist": [
+      {
+       "at": 1.6,
+       "deg": 35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b16",
+   "w0": 112,
+   "say": "His head turns. His eyes land on the mirror and the bike lane behind him.",
+   "see": "Over Dave's shoulder: camera turns with his head to the mirror, then the bike lane, a cyclist approaching",
+   "set": "c",
+   "light": "golden-hour",
+   "move": "raw",
+   "size": "close",
+   "angle": 200,
+   "transition": "cut",
+   "camera": {
+    "keys": [
+     {
+      "pos": [
+       24.25,
+       1.55,
+       4.35
+      ],
+      "look": [
+       24.6,
+       1.4,
+       3.6
+      ],
+      "fov": 50
+     },
+     {
+      "pos": [
+       24.2,
+       1.55,
+       4.3
+      ],
+      "look": [
+       25.3,
+       1.35,
+       3.3
+      ],
+      "fov": 46
+     },
+     {
+      "pos": [
+       24.1,
+       1.55,
+       4.25
+      ],
+      "look": [
+       19.0,
+       1.0,
+       3.15
+      ],
+      "fov": 42
+     }
+    ],
+    "ease": "ios"
+   },
+   "state": {
+    "door": 0
+   },
+   "actors": [
+    {
+     "id": "r1",
+     "pos": [
+      17,
+      0,
+      3.15
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       8,
+       0,
+       3.15
+      ],
+      "to": [
+       17,
+       0,
+       3.15
+      ],
+      "t": [
+       0,
+       3.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ]
+    },
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "reachAcross"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "side",
+       "mouth": "closed",
+       "brows": "raised"
+      }
+     ],
+     "twist": [
+      {
+       "at": 0,
+       "deg": 35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b17",
+   "w0": 127,
+   "say": "That's the Dutch Reach. Open your car door with the hand farthest from it.",
+   "see": "Top-down over the car: a red curved arrow draws from the far hand to the handle, title DUTCH REACH on the asphalt",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "highAngle",
+   "subject": [
+    24,
+    0.5,
+    3.9
+   ],
+   "size": "full",
+   "angle": 200,
+   "transition": "cut",
+   "height": 6,
+   "schema": {
+    "arrow": true,
+    "label": "DUTCH REACH",
+    "at": 0.286
+   },
+   "state": {
+    "door": 0
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "reachAcross"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "grin",
+       "brows": "raised"
+      }
+     ],
+     "twist": [
+      {
+       "at": 0,
+       "deg": 35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b18",
+   "w0": 141,
+   "say": "Your body twists, and you see what's coming.",
+   "see": "Orbit: a green sight cone sweeps from Dave over his shoulder onto the bike lane, the rider is seen",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "orbit",
+   "subject": [
+    23.95,
+    1.2,
+    3.8
+   ],
+   "size": "full",
+   "angle": 170,
+   "transition": "cut",
+   "arc": 50,
+   "height": 0.8,
+   "schema": {
+    "cone": true,
+    "at": 0.685
+   },
+   "state": {
+    "door": 0
+   },
+   "actors": [
+    {
+     "id": "r1",
+     "pos": [
+      20,
+      0,
+      3.15
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       12,
+       0,
+       3.15
+      ],
+      "to": [
+       20,
+       0,
+       3.15
+      ],
+      "t": [
+       0,
+       1.9
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ]
+    },
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "reachAcross"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "side",
+       "mouth": "smile",
+       "brows": "raised"
+      }
+     ],
+     "twist": [
+      {
+       "at": 0,
+       "deg": 35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b19",
+   "w0": 149,
+   "say": "Since January 2022, the UK Highway Code recommends exactly this,",
+   "see": "Dave on the sidewalk holds up a thick book HIGHWAY CODE, flag on the open car door says UK, push-in",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "pushIn",
+   "subject": [
+    22.5,
+    1.3,
+    6.8
+   ],
+   "size": "medium",
+   "angle": 200,
+   "transition": "whip",
+   "state": {
+    "door": 1
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      22.5,
+      0.15,
+      6.8
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "holdUp"
+      },
+      {
+       "at": 2.021,
+       "pose": "present"
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "notebook",
+       "note": "HIGHWAY CODE"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "grin",
+       "brows": "raised"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b20",
+   "w0": 159,
+   "say": "in Rule 239.",
+   "see": "Insert: the book page flips to RULE 239, the word \"should\" circled",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "insert",
+   "subject": [
+    22.5,
+    1.3,
+    6.8
+   ],
+   "size": "xclose",
+   "angle": 200,
+   "transition": "cut",
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      22.5,
+      0.15,
+      6.8
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "holdUp"
+      },
+      {
+       "at": 0.5,
+       "pose": "present"
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "notebook",
+       "note": "RULE 239"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "grin",
+       "brows": "flat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b21",
+   "w0": 162,
+   "say": "And it says drivers must not hit anyone when they open a door.",
+   "see": "Low angle: Dave points at the rule line \"MUST\", behind him the door opens slowly and a cyclist passes safely",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "lowAngle",
+   "subject": [
+    22.5,
+    1.1,
+    6.8
+   ],
+   "size": "full",
+   "angle": 190,
+   "transition": "cut",
+   "anim": [
+    {
+     "key": "door",
+     "from": 0,
+     "to": 1,
+     "t0": 1.4,
+     "t1": 2.3,
+     "ease": "ios"
+    }
+   ],
+   "shake": [
+    {
+     "at": 0.667,
+     "amp": 0.03,
+     "dur": 0.3
+    }
+   ],
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      22.5,
+      0.15,
+      6.8
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "pointUp"
+      },
+      {
+       "at": 0.667,
+       "pose": "pointYou"
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "notebook",
+       "note": "MUST"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "squint",
+       "mouth": "line",
+       "brows": "angry"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "pos": [
+      30,
+      0,
+      3.15
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       14,
+       0,
+       3.15
+      ],
+      "to": [
+       30,
+       0,
+       3.15
+      ],
+      "t": [
+       0,
+       2.6
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b22",
+   "w0": 175,
+   "say": "UK government figures: from 2011 to 2015,",
+   "see": "Flyover to a big street scoreboard on a building corner: UK 2011-2015, counters start running",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "flyover",
+   "subject": [
+    30,
+    6,
+    7.5
+   ],
+   "size": "medium",
+   "angle": 200,
+   "transition": "cut",
+   "height": 9,
+   "scoreboard": {
+    "pos": [
+     30,
+     4,
+     8.5
+    ],
+    "rows": [
+     [
+      "KILLED",
+      8
+     ],
+     [
+      "INJURED",
+      3108
+     ]
+    ],
+    "title": "UK 2011-2015",
+    "count": [
+     2.594,
+     5.032
+    ]
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      28.5,
+      0.15,
+      7.2
+     ],
+     "walk": {
+      "from": [
+       26.5,
+       0.15,
+       7.2
+      ],
+      "to": [
+       28.5,
+       0.15,
+       7.2
+      ],
+      "t": [
+       0,
+       1.6
+      ]
+     },
+     "poses": [
+      {
+       "at": 1.6,
+       "pose": "pointUp"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "line",
+       "brows": "flat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b23",
+   "w0": 182,
+   "say": "crashes with car doors killed 8 people and injured more than three thousand.",
+   "see": "Push-in on the scoreboard, counters land on 8 and 3,108; Dave below takes off his beanie",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "pushIn",
+   "subject": [
+    30,
+    4.2,
+    8.5
+   ],
+   "size": "full",
+   "angle": 200,
+   "transition": "cut",
+   "height": -1.2,
+   "scoreboard": {
+    "pos": [
+     30,
+     4,
+     8.5
+    ],
+    "rows": [
+     [
+      "KILLED",
+      8
+     ],
+     [
+      "INJURED",
+      3108
+     ]
+    ],
+    "title": "UK 2011-2015",
+    "count": [
+     -1,
+     2.438
+    ]
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      28.5,
+      0.15,
+      7.2
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "pointUp"
+      },
+      {
+       "at": 0.838,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "line",
+       "brows": "worried"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b24",
+   "w0": 195,
+   "say": "The name came from a doctor in Massachusetts in 2016,",
+   "see": "Crane up over the rooftops to a street sign CAMBRIDGE, MASS. 2016 on a lamp post",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "raw",
+   "size": "wide",
+   "angle": 200,
+   "transition": "dissolve",
+   "camera": {
+    "keys": [
+     {
+      "pos": [
+       33,
+       3,
+       12
+      ],
+      "look": [
+       30,
+       4,
+       8.5
+      ],
+      "fov": 44
+     },
+     {
+      "pos": [
+       36,
+       16,
+       16
+      ],
+      "look": [
+       40,
+       3,
+       7
+      ],
+      "fov": 46
+     },
+     {
+      "pos": [
+       41.5,
+       3.6,
+       4.5
+      ],
+      "look": [
+       41.2,
+       3.4,
+       7
+      ],
+      "fov": 40
+     }
+    ],
+    "ease": "ios"
+   },
+   "streetsign": {
+    "text": [
+     "CAMBRIDGE, MASS.",
+     "2016"
+    ],
+    "pos": [
+     41.2,
+     0,
+     7.2
+    ]
+   },
+   "actors": [
+    {
+     "id": "x2",
+     "pos": [
+      40.2,
+      0.15,
+      7.6
+     ],
+     "walk": {
+      "from": [
+       38,
+       0.15,
+       7.6
+      ],
+      "to": [
+       40.2,
+       0.15,
+       7.6
+      ],
+      "t": [
+       0,
+       1.6
+      ]
+     },
+     "poses": [
+      {
+       "at": 1.6,
+       "pose": "present"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b25",
+   "w0": 205,
+   "say": "after a method some Dutch driving teachers use.",
+   "see": "Tracking: a driving-school car, the instructor shows the far-hand grip, Dave copies it beside her",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "track",
+   "subject": [
+    40,
+    1.2,
+    7.4
+   ],
+   "size": "full",
+   "angle": 180,
+   "transition": "cut",
+   "follow": "dave",
+   "actors": [
+    {
+     "id": "x2",
+     "pos": [
+      40.2,
+      0.15,
+      7.6
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "present"
+      },
+      {
+       "at": 0.8,
+       "pose": "reachAcross"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ]
+    },
+    {
+     "id": "dave",
+     "pos": [
+      39,
+      0.15,
+      7.4
+     ],
+     "walk": {
+      "from": [
+       36.5,
+       0.15,
+       7.4
+      ],
+      "to": [
+       39,
+       0.15,
+       7.4
+      ],
+      "t": [
+       0,
+       1.2
+      ]
+     },
+     "poses": [
+      {
+       "at": 1.3,
+       "pose": "reachAcross"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "line",
+       "brows": "flat"
+      },
+      {
+       "at": 1.3,
+       "eyes": "happy",
+       "mouth": "grin",
+       "brows": "flat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b26",
+   "w0": 213,
+   "say": "Monday again. Far hand. Turn. Bike.",
+   "see": "Board MONDAY again. Inside the car, orbit: far hand, Dave turns, the cyclist appears in the mirror",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "orbit",
+   "subject": [
+    23.95,
+    1.2,
+    3.98
+   ],
+   "size": "medium",
+   "angle": 10,
+   "transition": "cut",
+   "arc": -40,
+   "height": 0.35,
+   "board": {
+    "text": "MONDAY",
+    "pos": [
+     27,
+     0,
+     6.6
+    ]
+   },
+   "state": {
+    "door": 0
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "drive"
+      },
+      {
+       "at": 0.762,
+       "pose": "reachAcross"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      },
+      {
+       "at": 1.41,
+       "eyes": "side",
+       "mouth": "closed",
+       "brows": "raised"
+      },
+      {
+       "at": 1.867,
+       "eyes": "wide",
+       "mouth": "o",
+       "brows": "raised"
+      }
+     ],
+     "twist": [
+      {
+       "at": 1.41,
+       "deg": 35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b27",
+   "w0": 219,
+   "say": "Dave waits two seconds. The rider waves.",
+   "see": "Low angle from the bike lane: the door stays shut, the rider passes and waves, Dave waves back",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "lowAngle",
+   "subject": [
+    22,
+    1.0,
+    3.15
+   ],
+   "size": "full",
+   "angle": 100,
+   "transition": "cut",
+   "actors": [
+    {
+     "id": "r3",
+     "pos": [
+      30,
+      0,
+      3.15
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       15,
+       0,
+       3.15
+      ],
+      "to": [
+       30,
+       0,
+       3.15
+      ],
+      "t": [
+       0,
+       2.1
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      },
+      {
+       "at": 1.0,
+       "eyes": "happy",
+       "mouth": "grin",
+       "brows": "flat"
+      }
+     ],
+     "poses": [
+      {
+       "at": 1.0,
+       "pose": "wave"
+      }
+     ]
+    },
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "reachAcross"
+      },
+      {
+       "at": 1.178,
+       "pose": "wave"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "line",
+       "brows": "flat"
+      },
+      {
+       "at": 1.178,
+       "eyes": "happy",
+       "mouth": "grin",
+       "brows": "flat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b28",
+   "w0": 226,
+   "say": "Near hand, quick door? No.",
+   "see": "Push-in close on Dave: he shakes his head at his old habit",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "pushIn",
+   "subject": [
+    23.95,
+    1.35,
+    3.98
+   ],
+   "size": "close",
+   "angle": 200,
+   "transition": "cut",
+   "state": {
+    "door": 0
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "scratch"
+      },
+      {
+       "at": 1.181,
+       "pose": "shrugPalms"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "side",
+       "mouth": "smirk",
+       "brows": "oneup"
+      },
+      {
+       "at": 1.181,
+       "eyes": "squint",
+       "mouth": "line",
+       "brows": "angry"
+      }
+     ],
+     "shakeHead": 1.181
+    }
+   ]
+  },
+  {
+   "id": "b29",
+   "w0": 231,
+   "say": "Far hand. Safe door.",
+   "see": "Orbit: far hand, door opens safely after the bike lane is clear, Dave steps out",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "orbit",
+   "subject": [
+    24,
+    1.1,
+    3.6
+   ],
+   "size": "full",
+   "angle": 200,
+   "transition": "cut",
+   "arc": -35,
+   "height": 0.5,
+   "anim": [
+    {
+     "key": "door",
+     "from": 0,
+     "to": 1,
+     "t0": 0.4,
+     "t1": 1.0,
+     "ease": "ios"
+    }
+   ],
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "reachAcross"
+      },
+      {
+       "at": 1.0,
+       "pose": "thumbsUp"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "grin",
+       "brows": "raised"
+      }
+     ],
+     "twist": [
+      {
+       "at": 0,
+       "deg": 35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b30",
+   "w0": 235,
+   "say": "And if you ever see Dave's left hand reaching for that handle,",
+   "see": "Insert on the door handle like the opening; dusk falls; Dave's left hand twitches toward it",
+   "set": "c",
+   "light": "golden-hour",
+   "move": "insert",
+   "subject": [
+    24.2,
+    1.0,
+    3.55
+   ],
+   "size": "close",
+   "angle": 200,
+   "transition": "dissolve",
+   "state": {
+    "door": 0
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "drive"
+      },
+      {
+       "at": 1.0,
+       "pose": "give"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "grin",
+       "brows": "flat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b31",
+   "w0": 247,
+   "say": "you know a cyclist is about to fly.",
+   "see": "Night: crane up from the car into the aerial, a cyclist rides toward the car under the street lamps",
+   "set": "cn",
+   "light": "night-street",
+   "move": "raw",
+   "size": "wide",
+   "angle": 200,
+   "transition": "dissolve",
+   "camera": {
+    "keys": [
+     {
+      "pos": [
+       21.5,
+       1.6,
+       1.2
+      ],
+      "look": [
+       24,
+       1,
+       3.6
+      ],
+      "fov": 42
+     },
+     {
+      "pos": [
+       10,
+       20,
+       -14
+      ],
+      "look": [
+       24,
+       0,
+       4
+      ],
+      "fov": 46
+     },
+     {
+      "pos": [
+       -6,
+       60,
+       -32
+      ],
+      "look": [
+       24,
+       0,
+       6
+      ],
+      "fov": 50
+     }
+    ],
+    "ease": "ios"
+   },
+   "actors": [
+    {
+     "id": "r0",
+     "pos": [
+      18,
+      0,
+      3.15
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       4,
+       0,
+       3.15
+      ],
+      "to": [
+       18,
+       0,
+       3.15
+      ],
+      "t": [
+       0,
+       2.4
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ]
+    },
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "give"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "grin",
+       "brows": "oneup"
+      }
+     ]
+    }
+   ],
+   "w1": 254
+  }
+ ]
+}

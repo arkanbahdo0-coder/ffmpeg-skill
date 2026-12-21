@@ -1,0 +1,4061 @@
+{
+ "slug": "dutch-reach",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration": 69.105,
+ "cast": {
+  "dave": {
+   "name": "Dave (red beanie, blue tee, grey trousers, white sneakers)",
+   "body": "human",
+   "color": "#1f5ad6",
+   "hat": {
+    "type": "beanie",
+    "color": "#f01616"
+   },
+   "hair": {
+    "style": "messy",
+    "color": "#7a4420"
+   }
+  },
+  "r0": {
+   "name": "Cyclist (yellow jersey)",
+   "body": "human",
+   "color": "#f2c21b",
+   "pants": "#2b2f3a",
+   "skin": "#d9a77c",
+   "hair": {
+    "style": "short",
+    "color": "#3a2416"
+   }
+  },
+  "r1": {
+   "name": "Cyclist (teal jacket)",
+   "body": "human",
+   "color": "#1fa3a0",
+   "pants": "#3a3f52",
+   "skin": "#8a5a3a",
+   "hair": {
+    "style": "short",
+    "color": "#1c1614"
+   }
+  },
+  "r2": {
+   "name": "Cyclist (purple tee)",
+   "body": "human",
+   "color": "#7a3fc4",
+   "pants": "#2f4f7a",
+   "skin": "#f2c9a0",
+   "hair": {
+    "style": "long",
+    "color": "#c9342b"
+   }
+  },
+  "r3": {
+   "name": "Cyclist (green jersey)",
+   "body": "human",
+   "color": "#2f9a4a",
+   "pants": "#2b2f3a",
+   "skin": "#f2c9a0",
+   "hair": {
+    "style": "messy",
+    "color": "#e0a030"
+   }
+  },
+  "pz": {
+   "name": "Pizza rider (red cap, white shirt)",
+   "body": "human",
+   "color": "#f4f1e8",
+   "pants": "#c9342b",
+   "skin": "#c48a5c",
+   "hat": {
+    "type": "beanie",
+    "color": "#c9342b"
+   },
+   "hair": {
+    "style": "short",
+    "color": "#1c1614"
+   }
+  },
+  "cr": {
+   "name": "Courier (orange vest)",
+   "body": "human",
+   "color": "#e07a2e",
+   "pants": "#2f4f7a",
+   "skin": "#8a5a3a",
+   "hair": {
+    "style": "short",
+    "color": "#1c1614"
+   }
+  },
+  "nb": {
+   "name": "Neighbor (lilac cardigan, grey bun, glasses)",
+   "body": "human",
+   "color": "#b48ad6",
+   "pants": "#4a4a5a",
+   "skin": "#f2c9a0",
+   "hair": {
+    "style": "long",
+    "color": "#c8c8cc"
+   },
+   "extras": {
+    "glasses": true
+   }
+  },
+  "x2": {
+   "name": "Driving instructor (green coat)",
+   "body": "human",
+   "color": "#2f8a5a",
+   "pants": "#3a3f52",
+   "skin": "#f2c9a0",
+   "hair": {
+    "style": "long",
+    "color": "#e0a030"
+   }
+  },
+  "p0": {
+   "name": "Race rider 1",
+   "body": "human",
+   "color": "#c9342b",
+   "pants": "#1c1c24",
+   "skin": "#f2c9a0",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p1": {
+   "name": "Race rider 2",
+   "body": "human",
+   "color": "#1f5ad6",
+   "pants": "#1c1c24",
+   "skin": "#8a5a3a",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p2": {
+   "name": "Race rider 3",
+   "body": "human",
+   "color": "#f2c21b",
+   "pants": "#1c1c24",
+   "skin": "#d9a77c",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p3": {
+   "name": "Race rider 4",
+   "body": "human",
+   "color": "#2f9a4a",
+   "pants": "#1c1c24",
+   "skin": "#c48a5c",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p4": {
+   "name": "Race rider 5",
+   "body": "human",
+   "color": "#e07a2e",
+   "pants": "#1c1c24",
+   "skin": "#f2c9a0",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p5": {
+   "name": "Race rider 6",
+   "body": "human",
+   "color": "#7a3fc4",
+   "pants": "#1c1c24",
+   "skin": "#8a5a3a",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p6": {
+   "name": "Race rider 7",
+   "body": "human",
+   "color": "#c9342b",
+   "pants": "#1c1c24",
+   "skin": "#d9a77c",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p7": {
+   "name": "Race rider 8",
+   "body": "human",
+   "color": "#1f5ad6",
+   "pants": "#1c1c24",
+   "skin": "#c48a5c",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p8": {
+   "name": "Race rider 9",
+   "body": "human",
+   "color": "#f2c21b",
+   "pants": "#1c1c24",
+   "skin": "#f2c9a0",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p9": {
+   "name": "Race rider 10",
+   "body": "human",
+   "color": "#2f9a4a",
+   "pants": "#1c1c24",
+   "skin": "#8a5a3a",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p10": {
+   "name": "Race rider 11",
+   "body": "human",
+   "color": "#e07a2e",
+   "pants": "#1c1c24",
+   "skin": "#d9a77c",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  },
+  "p11": {
+   "name": "Race rider 12",
+   "body": "human",
+   "color": "#7a3fc4",
+   "pants": "#1c1c24",
+   "skin": "#c48a5c",
+   "hat": {
+    "type": "beanie",
+    "color": "#f4f1e8"
+   }
+  }
+ },
+ "smaa": true,
+ "dof": 3,
+ "look": "toy",
+ "ink": "#1c1614",
+ "sets": [
+  {
+   "id": "c",
+   "type": "city",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "opts": {
+    "bikeLane": true
+   }
+  },
+  {
+   "id": "cn",
+   "type": "city",
+   "origin": [
+    0,
+    0,
+    2000
+   ],
+   "opts": {
+    "night": true,
+    "bikeLane": true
+   }
+  }
+ ],
+ "grade": {
+  "exposure": 1.0,
+  "sat": 1.0,
+  "charSat": 1.0,
+  "contrast": 1.0,
+  "scurve": 0,
+  "ink": 0,
+  "gamma": 1.06
+ },
+ "captions": {
+  "y": 1344,
+  "emph": [
+   "left",
+   "fly.",
+   "Pop.",
+   "Other",
+   "Dutch",
+   "Reach.",
+   "farthest",
+   "239.",
+   "must",
+   "8",
+   "Far",
+   "Safe"
+  ]
+ },
+ "shots": [
+  {
+   "id": "b01",
+   "set": "c",
+   "lighting": "exterior-sunny@wide",
+   "size": "full",
+   "transitionIn": "cut",
+   "camera": {
+    "keys": [
+     {
+      "pos": [
+       33.185,
+       60,
+       -61.758
+      ],
+      "look": [
+       24,
+       0,
+       3.6
+      ],
+      "fov": 50
+     },
+     {
+      "pos": [
+       16.292,
+       25.2,
+       -4.961
+      ],
+      "look": [
+       24,
+       0.72,
+       3.6
+      ],
+      "fov": 46
+     },
+     {
+      "pos": [
+       20.628,
+       2.1,
+       -0.145
+      ],
+      "look": [
+       24,
+       1.2,
+       3.6
+      ],
+      "fov": 42
+     }
+    ],
+    "ease": "ios",
+    "handheld": 0
+   },
+   "t0": 0.0,
+   "t1": 2.697,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "drive"
+      },
+      {
+       "at": 1.39,
+       "pose": "give"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "grin",
+       "brows": "flat"
+      }
+     ],
+     "grip": "wheel"
+    },
+    {
+     "id": "r0",
+     "pos": [
+      16,
+      0,
+      3.15
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       4,
+       0,
+       3.15
+      ],
+      "to": [
+       16,
+       0,
+       3.15
+      ],
+      "t": [
+       0,
+       2.7
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ]
+    }
+   ],
+   "state": {
+    "door": 0
+   },
+   "anim": [],
+   "dof": 0
+  },
+  {
+   "id": "b02",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "full",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     26.912,
+     0.35,
+     3.0
+    ],
+    "to": [
+     24.608,
+     0.3,
+     3.0
+    ],
+    "look": [
+     20,
+     1.15,
+     3.0
+    ],
+    "fov": 50,
+    "ease": "ios",
+    "shake": [
+     {
+      "at": 2.4,
+      "amp": 0.03,
+      "dur": 0.3
+     }
+    ]
+   },
+   "t0": 2.697,
+   "t1": 5.288,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "r0",
+     "pos": [
+      21.5,
+      0,
+      3.15
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       12,
+       0,
+       3.15
+      ],
+      "to": [
+       21.5,
+       0,
+       3.15
+      ],
+      "t": [
+       0,
+       2.6
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      },
+      {
+       "at": 1.9,
+       "eyes": "wide",
+       "mouth": "o",
+       "brows": "raised"
+      }
+     ]
+    },
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "give"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "grin",
+       "brows": "flat"
+      }
+     ]
+    }
+   ],
+   "state": {},
+   "anim": [
+    {
+     "key": "door",
+     "from": 0,
+     "to": 0.25,
+     "t0": 1.6,
+     "t1": 2.3,
+     "ease": "ios"
+    }
+   ],
+   "dof": 1.5
+  },
+  {
+   "id": "b03",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "full",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     22.522,
+     1.6,
+     -0.459
+    ],
+    "look": [
+     24,
+     1.1,
+     3.6
+    ],
+    "arc": 40,
+    "fov": 42,
+    "ease": "ios"
+   },
+   "t0": 5.288,
+   "t1": 7.667,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "give"
+      },
+      {
+       "at": 1.238,
+       "pose": "raise"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "grin",
+       "brows": "oneup"
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "key"
+      }
+     ]
+    }
+   ],
+   "state": {},
+   "anim": [
+    {
+     "key": "door",
+     "from": 0,
+     "to": 1,
+     "t0": 0.1,
+     "t1": 0.5,
+     "ease": "ios"
+    }
+   ],
+   "dof": 1.5
+  },
+  {
+   "id": "b04",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "full",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     21.892,
+     5.48,
+     -0.045
+    ],
+    "to": [
+     22.138,
+     4.384,
+     0.632
+    ],
+    "look": [
+     23,
+     0.8,
+     3.0
+    ],
+    "fov": 44,
+    "ease": "ios",
+    "shake": [
+     {
+      "at": 0.734,
+      "amp": 0.05,
+      "dur": 0.4
+     }
+    ]
+   },
+   "t0": 7.667,
+   "t1": 9.865,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "pz",
+     "pos": [
+      23.2,
+      0,
+      3.15
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       16,
+       0,
+       3.15
+      ],
+      "to": [
+       23.2,
+       0,
+       3.15
+      ],
+      "t": [
+       0,
+       0.6839999999999999
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      },
+      {
+       "at": 0.4,
+       "eyes": "wide",
+       "mouth": "shout",
+       "brows": "raised"
+      }
+     ],
+     "crash": {
+      "at": 0.6839999999999999,
+      "dist": 2.2,
+      "h": 1.1,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.184,
+     "lieDir": 1
+    },
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "give"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "grin",
+       "brows": "flat"
+      },
+      {
+       "at": 0.7,
+       "eyes": "wide",
+       "mouth": "o",
+       "brows": "raised"
+      }
+     ]
+    }
+   ],
+   "state": {},
+   "anim": [
+    {
+     "key": "door",
+     "from": 0,
+     "to": 1,
+     "t0": 0.484,
+     "t1": 0.6839999999999999,
+     "ease": "ios"
+    }
+   ],
+   "dof": 1.5
+  },
+  {
+   "id": "b05",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     29.1,
+     0.35,
+     2.342
+    ],
+    "to": [
+     28.233,
+     0.3,
+     2.494
+    ],
+    "look": [
+     26.5,
+     0.65,
+     2.8
+    ],
+    "fov": 50,
+    "ease": "ios",
+    "shake": [
+     {
+      "at": 0.972,
+      "amp": 0.04,
+      "dur": 0.3
+     }
+    ]
+   },
+   "t0": 9.865,
+   "t1": 11.656,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "pz",
+     "pos": [
+      27.6,
+      0,
+      2.6
+     ],
+     "lie": true,
+     "lieDir": 1,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "squint",
+       "mouth": "grimace",
+       "brows": "worried"
+      }
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "stand"
+      },
+      {
+       "at": 0.972,
+       "pose": "raise"
+      }
+     ]
+    }
+   ],
+   "state": {},
+   "anim": [],
+   "dof": 3
+  },
+  {
+   "id": "b06",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     23.377,
+     1.4,
+     0.45
+    ],
+    "to": [
+     23.625,
+     1.4,
+     1.858
+    ],
+    "look": [
+     23.95,
+     1.25,
+     3.7
+    ],
+    "fov": 42,
+    "ease": "ios",
+    "handheld": 1
+   },
+   "t0": 11.656,
+   "t1": 12.989,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "give"
+      },
+      {
+       "at": 0.3,
+       "pose": "shrugPalms"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "smirk",
+       "brows": "oneup"
+      }
+     ]
+    }
+   ],
+   "state": {
+    "door": 1
+   },
+   "anim": [],
+   "dof": 3
+  },
+  {
+   "id": "b07",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "full",
+   "transitionIn": "whip",
+   "camera": {
+    "from": [
+     17.32,
+     1.1,
+     2.25
+    ],
+    "look": [
+     22,
+     1.0,
+     3.15
+    ],
+    "fov": 44,
+    "ease": "lin",
+    "follow": {
+     "actor": "cr",
+     "lag": 0.12
+    }
+   },
+   "t0": 12.989,
+   "t1": 16.302,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "cr",
+     "pos": [
+      23.0,
+      0,
+      3.15
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       14,
+       0,
+       3.15
+      ],
+      "to": [
+       23.0,
+       0,
+       3.15
+      ],
+      "t": [
+       0,
+       0.732
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "squint",
+       "mouth": "line",
+       "brows": "angry"
+      },
+      {
+       "at": 0.4,
+       "eyes": "wide",
+       "mouth": "shout",
+       "brows": "raised"
+      }
+     ],
+     "crash": {
+      "at": 0.732,
+      "dist": 3.0,
+      "h": 1.2,
+      "land": 0.4,
+      "dur": 0.5,
+      "yawK": 0.6
+     },
+     "dizzy": 1.232,
+     "lieDir": 1
+    },
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "give"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "grin",
+       "brows": "flat"
+      }
+     ]
+    }
+   ],
+   "state": {
+    "door": 0
+   },
+   "anim": [
+    {
+     "key": "door",
+     "from": 0,
+     "to": 1,
+     "t0": 0.532,
+     "t1": 0.732,
+     "ease": "ios"
+    }
+   ],
+   "dof": 1.5
+  },
+  {
+   "id": "b08",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "close",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     26.882,
+     0.4,
+     5.0
+    ],
+    "to": [
+     26.774,
+     0.4,
+     5.615
+    ],
+    "look": [
+     26.6,
+     0.3,
+     6.6
+    ],
+    "fov": 32,
+    "ease": "ios",
+    "handheld": 0.4
+   },
+   "t0": 16.302,
+   "t1": 17.468,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "cr",
+     "pos": [
+      26.7,
+      0.3,
+      6.5
+     ],
+     "lie": true,
+     "lieDir": -1,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "squint",
+       "mouth": "grimace",
+       "brows": "worried"
+      }
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "stand"
+      },
+      {
+       "at": 0.6,
+       "pose": "raise"
+      }
+     ]
+    }
+   ],
+   "state": {},
+   "anim": [],
+   "dof": 4
+  },
+  {
+   "id": "b09",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     22.821,
+     1.4,
+     0.599
+    ],
+    "to": [
+     23.31,
+     1.4,
+     1.943
+    ],
+    "look": [
+     23.95,
+     1.25,
+     3.7
+    ],
+    "fov": 42,
+    "ease": "ios",
+    "handheld": 1
+   },
+   "t0": 17.468,
+   "t1": 18.744,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "give"
+      },
+      {
+       "at": 0.4,
+       "pose": "drink"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "grin",
+       "brows": "flat"
+      }
+     ],
+     "props": [
+      {
+       "at": 0.3,
+       "prop": "apple"
+      }
+     ]
+    }
+   ],
+   "state": {
+    "door": 1
+   },
+   "anim": [],
+   "dof": 3
+  },
+  {
+   "id": "b10",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "wide",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     -27.105,
+     14,
+     -13.267
+    ],
+    "to": [
+     -0.794,
+     11.2,
+     -3.69
+    ],
+    "look": [
+     18,
+     0,
+     3.15
+    ],
+    "lookTo": [
+     33.035,
+     0,
+     8.622
+    ],
+    "fov": 48,
+    "ease": "ios",
+    "handheld": 0
+   },
+   "t0": 18.744,
+   "t1": 20.894,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "p0",
+     "pos": [
+      14.0,
+      0,
+      2.85
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       2.0,
+       0,
+       2.85
+      ],
+      "to": [
+       14.0,
+       0,
+       2.85
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 1
+    },
+    {
+     "id": "p1",
+     "pos": [
+      15.6,
+      0,
+      3.25
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       3.6,
+       0,
+       3.25
+      ],
+      "to": [
+       15.6,
+       0,
+       3.25
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 2
+    },
+    {
+     "id": "p2",
+     "pos": [
+      17.2,
+      0,
+      3.6500000000000004
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       5.2,
+       0,
+       3.6500000000000004
+      ],
+      "to": [
+       17.2,
+       0,
+       3.6500000000000004
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 3
+    },
+    {
+     "id": "p3",
+     "pos": [
+      18.8,
+      0,
+      2.85
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       6.800000000000001,
+       0,
+       2.85
+      ],
+      "to": [
+       18.8,
+       0,
+       2.85
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 4
+    },
+    {
+     "id": "p4",
+     "pos": [
+      11.8,
+      0,
+      3.25
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       -0.20000000000000018,
+       0,
+       3.25
+      ],
+      "to": [
+       11.8,
+       0,
+       3.25
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 5
+    },
+    {
+     "id": "p5",
+     "pos": [
+      13.399999999999999,
+      0,
+      3.6500000000000004
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       1.4,
+       0,
+       3.6500000000000004
+      ],
+      "to": [
+       13.399999999999999,
+       0,
+       3.6500000000000004
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 6
+    },
+    {
+     "id": "p6",
+     "pos": [
+      15.0,
+      0,
+      2.85
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       3.0,
+       0,
+       2.85
+      ],
+      "to": [
+       15.0,
+       0,
+       2.85
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 7
+    },
+    {
+     "id": "p7",
+     "pos": [
+      16.6,
+      0,
+      3.25
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       4.6000000000000005,
+       0,
+       3.25
+      ],
+      "to": [
+       16.6,
+       0,
+       3.25
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 8
+    },
+    {
+     "id": "p8",
+     "pos": [
+      9.6,
+      0,
+      3.6500000000000004
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       -2.4000000000000004,
+       0,
+       3.6500000000000004
+      ],
+      "to": [
+       9.6,
+       0,
+       3.6500000000000004
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 9
+    },
+    {
+     "id": "p9",
+     "pos": [
+      11.2,
+      0,
+      2.85
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       -0.8000000000000003,
+       0,
+       2.85
+      ],
+      "to": [
+       11.2,
+       0,
+       2.85
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 10
+    },
+    {
+     "id": "p10",
+     "pos": [
+      12.799999999999999,
+      0,
+      3.25
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       0.7999999999999998,
+       0,
+       3.25
+      ],
+      "to": [
+       12.799999999999999,
+       0,
+       3.25
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 11
+    },
+    {
+     "id": "p11",
+     "pos": [
+      14.4,
+      0,
+      3.6500000000000004
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       2.4000000000000004,
+       0,
+       3.6500000000000004
+      ],
+      "to": [
+       14.4,
+       0,
+       3.6500000000000004
+      ],
+      "t": [
+       0,
+       2.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "bib": 12
+    }
+   ],
+   "state": {
+    "door": 0
+   },
+   "anim": [],
+   "dof": 0
+  },
+  {
+   "id": "b11",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "full",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     20.191,
+     2.2,
+     0.223
+    ],
+    "look": [
+     23.5,
+     1.0,
+     3.0
+    ],
+    "arc": 60,
+    "fov": 42,
+    "ease": "ios",
+    "shake": [
+     {
+      "at": 1.22,
+      "amp": 0.06,
+      "dur": 0.45
+     }
+    ]
+   },
+   "t0": 20.894,
+   "t1": 22.716,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "p0",
+     "pos": [
+      22.6,
+      0,
+      2.85
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       17.0,
+       0,
+       2.85
+      ],
+      "to": [
+       22.6,
+       0,
+       2.85
+      ],
+      "t": [
+       0,
+       0.6
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 0.6,
+      "dist": 0.8,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.1,
+     "lieDir": 1,
+     "bib": 1
+    },
+    {
+     "id": "p1",
+     "pos": [
+      22.450000000000003,
+      0,
+      3.25
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       17.5,
+       0,
+       3.25
+      ],
+      "to": [
+       22.450000000000003,
+       0,
+       3.25
+      ],
+      "t": [
+       0,
+       0.6799999999999999
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 0.6799999999999999,
+      "dist": 0.9,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.18,
+     "lieDir": 1,
+     "bib": 2
+    },
+    {
+     "id": "p2",
+     "pos": [
+      22.3,
+      0,
+      3.6500000000000004
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       18.0,
+       0,
+       3.6500000000000004
+      ],
+      "to": [
+       22.3,
+       0,
+       3.6500000000000004
+      ],
+      "t": [
+       0,
+       0.76
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 0.76,
+      "dist": 1.0,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.26,
+     "lieDir": 1,
+     "bib": 3
+    },
+    {
+     "id": "p3",
+     "pos": [
+      22.150000000000002,
+      0,
+      2.85
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       18.5,
+       0,
+       2.85
+      ],
+      "to": [
+       22.150000000000002,
+       0,
+       2.85
+      ],
+      "t": [
+       0,
+       0.84
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 0.84,
+      "dist": 1.1,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.3399999999999999,
+     "lieDir": 1,
+     "bib": 4
+    },
+    {
+     "id": "p4",
+     "pos": [
+      22.0,
+      0,
+      3.25
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       15.8,
+       0,
+       3.25
+      ],
+      "to": [
+       22.0,
+       0,
+       3.25
+      ],
+      "t": [
+       0,
+       0.9199999999999999
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 0.9199999999999999,
+      "dist": 1.2000000000000002,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.42,
+     "lieDir": 1,
+     "bib": 5
+    },
+    {
+     "id": "p5",
+     "pos": [
+      21.85,
+      0,
+      3.6500000000000004
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       16.3,
+       0,
+       3.6500000000000004
+      ],
+      "to": [
+       21.85,
+       0,
+       3.6500000000000004
+      ],
+      "t": [
+       0,
+       1.0
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 1.0,
+      "dist": 1.3,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.5,
+     "lieDir": 1,
+     "bib": 6
+    },
+    {
+     "id": "p6",
+     "pos": [
+      21.700000000000003,
+      0,
+      2.85
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       16.8,
+       0,
+       2.85
+      ],
+      "to": [
+       21.700000000000003,
+       0,
+       2.85
+      ],
+      "t": [
+       0,
+       1.08
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 1.08,
+      "dist": 1.4000000000000001,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.58,
+     "lieDir": 1,
+     "bib": 7
+    },
+    {
+     "id": "p7",
+     "pos": [
+      21.55,
+      0,
+      3.25
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       17.3,
+       0,
+       3.25
+      ],
+      "to": [
+       21.55,
+       0,
+       3.25
+      ],
+      "t": [
+       0,
+       1.1600000000000001
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 1.1600000000000001,
+      "dist": 1.5,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.6600000000000001,
+     "lieDir": 1,
+     "bib": 8
+    },
+    {
+     "id": "p8",
+     "pos": [
+      21.400000000000002,
+      0,
+      3.6500000000000004
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       14.6,
+       0,
+       3.6500000000000004
+      ],
+      "to": [
+       21.400000000000002,
+       0,
+       3.6500000000000004
+      ],
+      "t": [
+       0,
+       1.24
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 1.24,
+      "dist": 1.6,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.74,
+     "lieDir": 1,
+     "bib": 9
+    },
+    {
+     "id": "p9",
+     "pos": [
+      21.25,
+      0,
+      2.85
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       15.1,
+       0,
+       2.85
+      ],
+      "to": [
+       21.25,
+       0,
+       2.85
+      ],
+      "t": [
+       0,
+       1.3199999999999998
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 1.3199999999999998,
+      "dist": 1.7000000000000002,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.8199999999999998,
+     "lieDir": 1,
+     "bib": 10
+    },
+    {
+     "id": "p10",
+     "pos": [
+      21.1,
+      0,
+      3.25
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       15.6,
+       0,
+       3.25
+      ],
+      "to": [
+       21.1,
+       0,
+       3.25
+      ],
+      "t": [
+       0,
+       1.4
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 1.4,
+      "dist": 1.8,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.9,
+     "lieDir": 1,
+     "bib": 11
+    },
+    {
+     "id": "p11",
+     "pos": [
+      20.950000000000003,
+      0,
+      3.6500000000000004
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       16.1,
+       0,
+       3.6500000000000004
+      ],
+      "to": [
+       20.950000000000003,
+       0,
+       3.6500000000000004
+      ],
+      "t": [
+       0,
+       1.48
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ],
+     "crash": {
+      "at": 1.48,
+      "dist": 1.9000000000000001,
+      "h": 0.6,
+      "land": 0,
+      "dur": 0.5
+     },
+     "dizzy": 1.98,
+     "lieDir": 1,
+     "bib": 12
+    },
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "give"
+      },
+      {
+       "at": 0.991,
+       "pose": "shrugPalms"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "wide",
+       "mouth": "o",
+       "brows": "raised"
+      }
+     ]
+    }
+   ],
+   "state": {},
+   "anim": [
+    {
+     "key": "door",
+     "from": 0,
+     "to": 1,
+     "t0": 0,
+     "t1": 0.15,
+     "ease": "ios"
+    }
+   ],
+   "dof": 1.5
+  },
+  {
+   "id": "b12",
+   "set": "c",
+   "lighting": "golden-hour",
+   "size": "full",
+   "transitionIn": "dissolve",
+   "camera": {
+    "from": [
+     22.453,
+     1.15,
+     0.125
+    ],
+    "to": [
+     21.653,
+     1.15,
+     -2.074
+    ],
+    "look": [
+     23.5,
+     1.0,
+     3.0
+    ],
+    "fov": 42,
+    "ease": "ios",
+    "handheld": 1
+   },
+   "t0": 22.716,
+   "t1": 25.157,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "scratch"
+      },
+      {
+       "at": 1.2,
+       "pose": "thinkChin"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "side",
+       "mouth": "line",
+       "brows": "worried"
+      }
+     ]
+    }
+   ],
+   "state": {
+    "door": 1
+   },
+   "anim": [],
+   "dof": 1.5
+  },
+  {
+   "id": "b13",
+   "set": "c",
+   "lighting": "golden-hour",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     22.871,
+     1.6,
+     0.349
+    ],
+    "to": [
+     23.36,
+     1.6,
+     1.693
+    ],
+    "look": [
+     24.0,
+     1.45,
+     3.45
+    ],
+    "fov": 42,
+    "ease": "ios",
+    "handheld": 1
+   },
+   "t0": 25.157,
+   "t1": 27.407,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "nb",
+     "pos": [
+      23.4,
+      0,
+      2.6
+     ],
+     "walk": {
+      "from": [
+       19.5,
+       0,
+       2.4
+      ],
+      "to": [
+       23.4,
+       0,
+       2.6
+      ],
+      "t": [
+       0,
+       1.0
+      ]
+     },
+     "poses": [
+      {
+       "at": 0,
+       "pose": "stand"
+      },
+      {
+       "at": 1.0,
+       "pose": "give"
+      },
+      {
+       "at": 1.295,
+       "pose": "pointYou"
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "notice"
+      },
+      {
+       "at": 1.295,
+       "prop": null
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "squint",
+       "mouth": "line",
+       "brows": "angry"
+      }
+     ]
+    },
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "drive"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "line",
+       "brows": "flat"
+      },
+      {
+       "at": 1.295,
+       "eyes": "wide",
+       "mouth": "o",
+       "brows": "raised"
+      }
+     ],
+     "grip": "wheel"
+    }
+   ],
+   "state": {
+    "door": 0
+   },
+   "anim": [],
+   "dof": 3
+  },
+  {
+   "id": "b14",
+   "set": "c",
+   "lighting": "golden-hour",
+   "size": "close",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     27.3,
+     1.68,
+     4.15
+    ],
+    "to": [
+     26.6,
+     1.62,
+     4.1
+    ],
+    "look": [
+     23.95,
+     1.32,
+     3.98
+    ],
+    "fov": 40,
+    "ease": "ios"
+   },
+   "t0": 27.407,
+   "t1": 28.963,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "thinkChin"
+      },
+      {
+       "at": 0.804,
+       "pose": "shrugPalms"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "side",
+       "mouth": "o",
+       "brows": "worried"
+      },
+      {
+       "at": 0.804,
+       "eyes": "squint",
+       "mouth": "smirk",
+       "brows": "oneup"
+      }
+     ]
+    }
+   ],
+   "state": {
+    "door": 0
+   },
+   "anim": [],
+   "dof": 4
+  },
+  {
+   "id": "b15",
+   "set": "c",
+   "lighting": "golden-hour",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     24.408,
+     1.55,
+     6.58
+    ],
+    "look": [
+     23.95,
+     1.2,
+     3.98
+    ],
+    "arc": -45,
+    "fov": 42,
+    "ease": "ios"
+   },
+   "t0": 28.963,
+   "t1": 31.687,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "drive"
+      },
+      {
+       "at": 0.724,
+       "pose": "reachAcross"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "line",
+       "brows": "flat"
+      },
+      {
+       "at": 1.6,
+       "eyes": "side",
+       "mouth": "closed",
+       "brows": "raised"
+      }
+     ],
+     "twist": [
+      {
+       "at": 1.6,
+       "deg": 35
+      }
+     ]
+    }
+   ],
+   "state": {
+    "door": 0
+   },
+   "anim": [],
+   "dof": 3
+  },
+  {
+   "id": "b16",
+   "set": "c",
+   "lighting": "golden-hour",
+   "size": "close",
+   "transitionIn": "cut",
+   "camera": {
+    "keys": [
+     {
+      "pos": [
+       24.25,
+       1.55,
+       4.35
+      ],
+      "look": [
+       24.6,
+       1.4,
+       3.6
+      ],
+      "fov": 50
+     },
+     {
+      "pos": [
+       24.2,
+       1.55,
+       4.3
+      ],
+      "look": [
+       25.3,
+       1.35,
+       3.3
+      ],
+      "fov": 46
+     },
+     {
+      "pos": [
+       24.1,
+       1.55,
+       4.25
+      ],
+      "look": [
+       19.0,
+       1.0,
+       3.15
+      ],
+      "fov": 42
+     }
+    ],
+    "ease": "ios"
+   },
+   "t0": 31.687,
+   "t1": 34.916,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "r1",
+     "pos": [
+      17,
+      0,
+      3.15
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       8,
+       0,
+       3.15
+      ],
+      "to": [
+       17,
+       0,
+       3.15
+      ],
+      "t": [
+       0,
+       3.2
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ]
+    },
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "reachAcross"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "side",
+       "mouth": "closed",
+       "brows": "raised"
+      }
+     ],
+     "twist": [
+      {
+       "at": 0,
+       "deg": 35
+      }
+     ]
+    }
+   ],
+   "state": {
+    "door": 0
+   },
+   "anim": [],
+   "dof": 0
+  },
+  {
+   "id": "b17",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "full",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     22.892,
+     6.5,
+     0.855
+    ],
+    "to": [
+     23.138,
+     5.2,
+     1.532
+    ],
+    "look": [
+     24,
+     0.5,
+     3.9
+    ],
+    "fov": 44,
+    "ease": "ios"
+   },
+   "t0": 34.916,
+   "t1": 37.964,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "reachAcross"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "grin",
+       "brows": "raised"
+      }
+     ],
+     "twist": [
+      {
+       "at": 0,
+       "deg": 35
+      }
+     ]
+    }
+   ],
+   "state": {
+    "door": 0
+   },
+   "anim": [],
+   "dof": 1.5
+  },
+  {
+   "id": "b18",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "full",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     24.7,
+     2.0,
+     -0.454
+    ],
+    "look": [
+     23.95,
+     1.2,
+     3.8
+    ],
+    "arc": 50,
+    "fov": 42,
+    "ease": "ios"
+   },
+   "t0": 37.964,
+   "t1": 39.877,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "r1",
+     "pos": [
+      20,
+      0,
+      3.15
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       12,
+       0,
+       3.15
+      ],
+      "to": [
+       20,
+       0,
+       3.15
+      ],
+      "t": [
+       0,
+       1.9
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ]
+    },
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "reachAcross"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "side",
+       "mouth": "smile",
+       "brows": "raised"
+      }
+     ],
+     "twist": [
+      {
+       "at": 0,
+       "deg": 35
+      }
+     ]
+    }
+   ],
+   "state": {
+    "door": 0
+   },
+   "anim": [],
+   "dof": 1.5
+  },
+  {
+   "id": "b19",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "medium",
+   "transitionIn": "whip",
+   "camera": {
+    "from": [
+     21.371,
+     1.45,
+     3.699
+    ],
+    "to": [
+     21.86,
+     1.45,
+     5.043
+    ],
+    "look": [
+     22.5,
+     1.3,
+     6.8
+    ],
+    "fov": 42,
+    "ease": "ios",
+    "handheld": 1
+   },
+   "t0": 39.877,
+   "t1": 43.602,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      22.5,
+      0.15,
+      6.8
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "holdUp"
+      },
+      {
+       "at": 2.021,
+       "pose": "present"
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "notebook",
+       "note": "HIGHWAY CODE"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "grin",
+       "brows": "raised"
+      }
+     ]
+    }
+   ],
+   "state": {
+    "door": 1
+   },
+   "anim": [],
+   "dof": 3
+  },
+  {
+   "id": "b20",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "xclose",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     22.167,
+     1.4,
+     5.884
+    ],
+    "to": [
+     22.295,
+     1.4,
+     6.236
+    ],
+    "look": [
+     22.5,
+     1.3,
+     6.8
+    ],
+    "fov": 32,
+    "ease": "ios",
+    "handheld": 0.4
+   },
+   "t0": 43.602,
+   "t1": 45.03,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      22.5,
+      0.15,
+      6.8
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "holdUp"
+      },
+      {
+       "at": 0.5,
+       "pose": "present"
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "notebook",
+       "note": "RULE 239"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "grin",
+       "brows": "flat"
+      }
+     ]
+    }
+   ],
+   "state": {},
+   "anim": [],
+   "dof": 4
+  },
+  {
+   "id": "b21",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "full",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     21.75,
+     0.35,
+     2.546
+    ],
+    "to": [
+     22.0,
+     0.3,
+     3.964
+    ],
+    "look": [
+     22.5,
+     1.35,
+     6.8
+    ],
+    "fov": 50,
+    "ease": "ios",
+    "shake": [
+     {
+      "at": 0.667,
+      "amp": 0.03,
+      "dur": 0.3
+     }
+    ]
+   },
+   "t0": 45.03,
+   "t1": 47.686,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      22.5,
+      0.15,
+      6.8
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "pointUp"
+      },
+      {
+       "at": 0.667,
+       "pose": "pointYou"
+      }
+     ],
+     "props": [
+      {
+       "at": 0,
+       "prop": "notebook",
+       "note": "MUST"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "squint",
+       "mouth": "line",
+       "brows": "angry"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "pos": [
+      30,
+      0,
+      3.15
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       14,
+       0,
+       3.15
+      ],
+      "to": [
+       30,
+       0,
+       3.15
+      ],
+      "t": [
+       0,
+       2.6
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ]
+    }
+   ],
+   "state": {},
+   "anim": [
+    {
+     "key": "door",
+     "from": 0,
+     "to": 1,
+     "t0": 1.4,
+     "t1": 2.3,
+     "ease": "ios"
+    }
+   ],
+   "dof": 1.5
+  },
+  {
+   "id": "b22",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     25.485,
+     9,
+     -4.904
+    ],
+    "to": [
+     28.119,
+     7.2,
+     2.332
+    ],
+    "look": [
+     30,
+     0,
+     7.5
+    ],
+    "lookTo": [
+     31.505,
+     0,
+     11.635
+    ],
+    "fov": 48,
+    "ease": "ios",
+    "handheld": 0
+   },
+   "t0": 47.686,
+   "t1": 50.28,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      28.5,
+      0.15,
+      7.2
+     ],
+     "walk": {
+      "from": [
+       26.5,
+       0.15,
+       7.2
+      ],
+      "to": [
+       28.5,
+       0.15,
+       7.2
+      ],
+      "t": [
+       0,
+       1.6
+      ]
+     },
+     "poses": [
+      {
+       "at": 1.6,
+       "pose": "pointUp"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "line",
+       "brows": "flat"
+      }
+     ]
+    }
+   ],
+   "state": {},
+   "anim": [],
+   "dof": 0
+  },
+  {
+   "id": "b23",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "full",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     28.153,
+     3.0,
+     3.426
+    ],
+    "to": [
+     28.953,
+     3.0,
+     5.625
+    ],
+    "look": [
+     30,
+     4.2,
+     8.5
+    ],
+    "fov": 42,
+    "ease": "ios",
+    "handheld": 1
+   },
+   "t0": 50.28,
+   "t1": 53.328,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      28.5,
+      0.15,
+      7.2
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "pointUp"
+      },
+      {
+       "at": 0.838,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "line",
+       "brows": "worried"
+      }
+     ]
+    }
+   ],
+   "state": {},
+   "anim": [],
+   "dof": 1.5
+  },
+  {
+   "id": "b24",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "wide",
+   "transitionIn": "dissolve",
+   "camera": {
+    "keys": [
+     {
+      "pos": [
+       33,
+       3,
+       12
+      ],
+      "look": [
+       30,
+       4,
+       8.5
+      ],
+      "fov": 44
+     },
+     {
+      "pos": [
+       36,
+       16,
+       16
+      ],
+      "look": [
+       40,
+       3,
+       7
+      ],
+      "fov": 46
+     },
+     {
+      "pos": [
+       41.5,
+       3.6,
+       4.5
+      ],
+      "look": [
+       41.2,
+       3.4,
+       7
+      ],
+      "fov": 40
+     }
+    ],
+    "ease": "ios"
+   },
+   "t0": 53.328,
+   "t1": 55.586,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "x2",
+     "pos": [
+      40.2,
+      0.15,
+      7.6
+     ],
+     "walk": {
+      "from": [
+       38,
+       0.15,
+       7.6
+      ],
+      "to": [
+       40.2,
+       0.15,
+       7.6
+      ],
+      "t": [
+       0,
+       1.6
+      ]
+     },
+     "poses": [
+      {
+       "at": 1.6,
+       "pose": "present"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ]
+    }
+   ],
+   "state": {},
+   "anim": [],
+   "dof": 0
+  },
+  {
+   "id": "b25",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "full",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     35.32,
+     1.3,
+     6.5
+    ],
+    "look": [
+     40,
+     1.2,
+     7.4
+    ],
+    "fov": 44,
+    "ease": "lin",
+    "follow": {
+     "actor": "dave",
+     "lag": 0.12
+    }
+   },
+   "t0": 55.586,
+   "t1": 57.914,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "x2",
+     "pos": [
+      40.2,
+      0.15,
+      7.6
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "present"
+      },
+      {
+       "at": 0.8,
+       "pose": "reachAcross"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ]
+    },
+    {
+     "id": "dave",
+     "pos": [
+      39,
+      0.15,
+      7.4
+     ],
+     "walk": {
+      "from": [
+       36.5,
+       0.15,
+       7.4
+      ],
+      "to": [
+       39,
+       0.15,
+       7.4
+      ],
+      "t": [
+       0,
+       1.2
+      ]
+     },
+     "poses": [
+      {
+       "at": 1.3,
+       "pose": "reachAcross"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "line",
+       "brows": "flat"
+      },
+      {
+       "at": 1.3,
+       "eyes": "happy",
+       "mouth": "grin",
+       "brows": "flat"
+      }
+     ]
+    }
+   ],
+   "state": {},
+   "anim": [],
+   "dof": 1.5
+  },
+  {
+   "id": "b26",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "medium",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     24.408,
+     1.55,
+     6.58
+    ],
+    "look": [
+     23.95,
+     1.2,
+     3.98
+    ],
+    "arc": -40,
+    "fov": 42,
+    "ease": "ios"
+   },
+   "t0": 57.914,
+   "t1": 60.334,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "drive"
+      },
+      {
+       "at": 0.762,
+       "pose": "reachAcross"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      },
+      {
+       "at": 1.41,
+       "eyes": "side",
+       "mouth": "closed",
+       "brows": "raised"
+      },
+      {
+       "at": 1.867,
+       "eyes": "wide",
+       "mouth": "o",
+       "brows": "raised"
+      }
+     ],
+     "twist": [
+      {
+       "at": 1.41,
+       "deg": 35
+      }
+     ]
+    }
+   ],
+   "state": {
+    "door": 0
+   },
+   "anim": [],
+   "dof": 3
+  },
+  {
+   "id": "b27",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "full",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     26.254,
+     0.35,
+     2.4
+    ],
+    "to": [
+     24.836,
+     0.3,
+     2.65
+    ],
+    "look": [
+     22,
+     1.25,
+     3.15
+    ],
+    "fov": 50,
+    "ease": "ios"
+   },
+   "t0": 60.334,
+   "t1": 62.407,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "r3",
+     "pos": [
+      30,
+      0,
+      3.15
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       15,
+       0,
+       3.15
+      ],
+      "to": [
+       30,
+       0,
+       3.15
+      ],
+      "t": [
+       0,
+       2.1
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      },
+      {
+       "at": 1.0,
+       "eyes": "happy",
+       "mouth": "grin",
+       "brows": "flat"
+      }
+     ],
+     "poses": [
+      {
+       "at": 1.0,
+       "pose": "wave"
+      }
+     ]
+    },
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "reachAcross"
+      },
+      {
+       "at": 1.178,
+       "pose": "wave"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "dot",
+       "mouth": "line",
+       "brows": "flat"
+      },
+      {
+       "at": 1.178,
+       "eyes": "happy",
+       "mouth": "grin",
+       "brows": "flat"
+      }
+     ]
+    }
+   ],
+   "state": {},
+   "anim": [],
+   "dof": 1.5
+  },
+  {
+   "id": "b28",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "close",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     23.309,
+     1.5,
+     2.218
+    ],
+    "to": [
+     23.587,
+     1.5,
+     2.982
+    ],
+    "look": [
+     23.95,
+     1.35,
+     3.98
+    ],
+    "fov": 42,
+    "ease": "ios",
+    "handheld": 1
+   },
+   "t0": 62.407,
+   "t1": 64.045,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "scratch"
+      },
+      {
+       "at": 1.181,
+       "pose": "shrugPalms"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "side",
+       "mouth": "smirk",
+       "brows": "oneup"
+      },
+      {
+       "at": 1.181,
+       "eyes": "squint",
+       "mouth": "line",
+       "brows": "angry"
+      }
+     ],
+     "shakeHead": 1.181
+    }
+   ],
+   "state": {
+    "door": 0
+   },
+   "anim": [],
+   "dof": 4
+  },
+  {
+   "id": "b29",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "full",
+   "transitionIn": "cut",
+   "camera": {
+    "from": [
+     22.522,
+     1.6,
+     -0.459
+    ],
+    "look": [
+     24,
+     1.1,
+     3.6
+    ],
+    "arc": -35,
+    "fov": 42,
+    "ease": "ios"
+   },
+   "t0": 64.045,
+   "t1": 65.455,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "reachAcross"
+      },
+      {
+       "at": 1.0,
+       "pose": "thumbsUp"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "grin",
+       "brows": "raised"
+      }
+     ],
+     "twist": [
+      {
+       "at": 0,
+       "deg": 35
+      }
+     ]
+    }
+   ],
+   "state": {},
+   "anim": [
+    {
+     "key": "door",
+     "from": 0,
+     "to": 1,
+     "t0": 0.4,
+     "t1": 1.0,
+     "ease": "ios"
+    }
+   ],
+   "dof": 1.5
+  },
+  {
+   "id": "b30",
+   "set": "c",
+   "lighting": "golden-hour",
+   "size": "close",
+   "transitionIn": "dissolve",
+   "camera": {
+    "from": [
+     23.644,
+     1.1,
+     2.023
+    ],
+    "to": [
+     23.858,
+     1.1,
+     2.61
+    ],
+    "look": [
+     24.2,
+     1.0,
+     3.55
+    ],
+    "fov": 32,
+    "ease": "ios",
+    "handheld": 0.4
+   },
+   "t0": 65.455,
+   "t1": 67.619,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "drive"
+      },
+      {
+       "at": 1.0,
+       "pose": "give"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "grin",
+       "brows": "flat"
+      }
+     ]
+    }
+   ],
+   "state": {
+    "door": 0
+   },
+   "anim": [],
+   "dof": 4
+  },
+  {
+   "id": "b31",
+   "set": "cn",
+   "lighting": "night-street",
+   "size": "wide",
+   "transitionIn": "dissolve",
+   "camera": {
+    "keys": [
+     {
+      "pos": [
+       21.5,
+       1.6,
+       1.2
+      ],
+      "look": [
+       24,
+       1,
+       3.6
+      ],
+      "fov": 42
+     },
+     {
+      "pos": [
+       10,
+       20,
+       -14
+      ],
+      "look": [
+       24,
+       0,
+       4
+      ],
+      "fov": 46
+     },
+     {
+      "pos": [
+       -6,
+       60,
+       -32
+      ],
+      "look": [
+       24,
+       0,
+       6
+      ],
+      "fov": 50
+     }
+    ],
+    "ease": "ios"
+   },
+   "t0": 67.619,
+   "t1": 69.105,
+   "noAim": true,
+   "actors": [
+    {
+     "id": "r0",
+     "pos": [
+      18,
+      0,
+      3.15
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       4,
+       0,
+       3.15
+      ],
+      "to": [
+       18,
+       0,
+       3.15
+      ],
+      "t": [
+       0,
+       2.4
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ]
+    },
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "give"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "grin",
+       "brows": "oneup"
+      }
+     ]
+    }
+   ],
+   "state": {},
+   "anim": [],
+   "dof": 0
+  }
+ ],
+ "wordsFile": "vo/vo_words.json",
+ "vo": "vo/vo.flac"
+}

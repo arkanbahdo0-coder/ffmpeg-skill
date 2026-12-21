@@ -1,0 +1,1280 @@
+{
+"tempo": 1.05,
+"words": [
+{
+"text": "This",
+"start": 0.0,
+"end": 0.152
+},
+{
+"text": "is",
+"start": 0.152,
+"end": 0.267
+},
+{
+"text": "Dave.",
+"start": 0.267,
+"end": 0.457
+},
+{
+"text": "Dave",
+"start": 0.762,
+"end": 1.01
+},
+{
+"text": "opens",
+"start": 1.01,
+"end": 1.238
+},
+{
+"text": "his",
+"start": 1.238,
+"end": 1.39
+},
+{
+"text": "car",
+"start": 1.39,
+"end": 1.562
+},
+{
+"text": "door",
+"start": 1.562,
+"end": 1.733
+},
+{
+"text": "with",
+"start": 1.733,
+"end": 1.905
+},
+{
+"text": "his",
+"start": 1.905,
+"end": 2.0
+},
+{
+"text": "left",
+"start": 2.0,
+"end": 2.19
+},
+{
+"text": "hand.",
+"start": 2.19,
+"end": 2.476
+},
+{
+"text": "And",
+"start": 2.697,
+"end": 2.831
+},
+{
+"text": "that's",
+"start": 2.831,
+"end": 3.021
+},
+{
+"text": "exactly",
+"start": 3.021,
+"end": 3.459
+},
+{
+"text": "why",
+"start": 3.459,
+"end": 3.65
+},
+{
+"text": "a",
+"start": 3.65,
+"end": 3.802
+},
+{
+"text": "cyclist",
+"start": 3.802,
+"end": 4.145
+},
+{
+"text": "is",
+"start": 4.145,
+"end": 4.259
+},
+{
+"text": "about",
+"start": 4.259,
+"end": 4.488
+},
+{
+"text": "to",
+"start": 4.488,
+"end": 4.659
+},
+{
+"text": "fly.",
+"start": 4.659,
+"end": 4.907
+},
+{
+"text": "Near",
+"start": 5.288,
+"end": 5.44
+},
+{
+"text": "hand.",
+"start": 5.44,
+"end": 5.726
+},
+{
+"text": "Quick",
+"start": 5.916,
+"end": 6.011
+},
+{
+"text": "door.",
+"start": 6.011,
+"end": 6.278
+},
+{
+"text": "One",
+"start": 6.526,
+"end": 6.659
+},
+{
+"text": "second,",
+"start": 6.659,
+"end": 6.869
+},
+{
+"text": "done.",
+"start": 7.091,
+"end": 7.281
+},
+{
+"text": "Monday.",
+"start": 7.667,
+"end": 7.839
+},
+{
+"text": "Pop.",
+"start": 8.151,
+"end": 8.342
+},
+{
+"text": "A",
+"start": 8.646,
+"end": 8.723
+},
+{
+"text": "pizza",
+"start": 8.723,
+"end": 8.913
+},
+{
+"text": "bike",
+"start": 8.913,
+"end": 9.123
+},
+{
+"text": "swerves",
+"start": 9.123,
+"end": 9.408
+},
+{
+"text": "so",
+"start": 9.408,
+"end": 9.618
+},
+{
+"text": "hard,",
+"start": 9.618,
+"end": 9.865
+},
+{
+"text": "the",
+"start": 9.865,
+"end": 9.999
+},
+{
+"text": "pizzas",
+"start": 9.999,
+"end": 10.265
+},
+{
+"text": "land",
+"start": 10.265,
+"end": 10.513
+},
+{
+"text": "before",
+"start": 10.513,
+"end": 10.684
+},
+{
+"text": "the",
+"start": 10.684,
+"end": 10.837
+},
+{
+"text": "rider",
+"start": 10.837,
+"end": 11.027
+},
+{
+"text": "does.",
+"start": 11.027,
+"end": 11.313
+},
+{
+"text": "Near",
+"start": 11.656,
+"end": 11.808
+},
+{
+"text": "hand.",
+"start": 11.808,
+"end": 12.094
+},
+{
+"text": "Quick",
+"start": 12.227,
+"end": 12.38
+},
+{
+"text": "door.",
+"start": 12.38,
+"end": 12.665
+},
+{
+"text": "Wednesday.",
+"start": 12.989,
+"end": 13.123
+},
+{
+"text": "Pop.",
+"start": 13.521,
+"end": 13.711
+},
+{
+"text": "A",
+"start": 14.035,
+"end": 14.13
+},
+{
+"text": "courier",
+"start": 14.13,
+"end": 14.378
+},
+{
+"text": "bounces",
+"start": 14.378,
+"end": 14.683
+},
+{
+"text": "off",
+"start": 14.683,
+"end": 14.892
+},
+{
+"text": "the",
+"start": 14.892,
+"end": 15.006
+},
+{
+"text": "door",
+"start": 15.006,
+"end": 15.178
+},
+{
+"text": "and",
+"start": 15.178,
+"end": 15.273
+},
+{
+"text": "into",
+"start": 15.273,
+"end": 15.426
+},
+{
+"text": "a",
+"start": 15.426,
+"end": 15.559
+},
+{
+"text": "fruit",
+"start": 15.559,
+"end": 15.692
+},
+{
+"text": "stand.",
+"start": 15.692,
+"end": 15.959
+},
+{
+"text": "Apples",
+"start": 16.302,
+"end": 16.606
+},
+{
+"text": "everywhere.",
+"start": 16.606,
+"end": 16.949
+},
+{
+"text": "Near",
+"start": 17.468,
+"end": 17.582
+},
+{
+"text": "hand.",
+"start": 17.582,
+"end": 17.887
+},
+{
+"text": "Quick",
+"start": 18.04,
+"end": 18.154
+},
+{
+"text": "door.",
+"start": 18.154,
+"end": 18.44
+},
+{
+"text": "Friday.",
+"start": 18.744,
+"end": 18.897
+},
+{
+"text": "Pop.",
+"start": 19.256,
+"end": 19.428
+},
+{
+"text": "A",
+"start": 19.733,
+"end": 19.847
+},
+{
+"text": "whole",
+"start": 19.847,
+"end": 20.094
+},
+{
+"text": "bike",
+"start": 20.094,
+"end": 20.342
+},
+{
+"text": "race.",
+"start": 20.342,
+"end": 20.59
+},
+{
+"text": "Twelve",
+"start": 20.894,
+"end": 21.085
+},
+{
+"text": "riders.",
+"start": 21.085,
+"end": 21.504
+},
+{
+"text": "One",
+"start": 21.885,
+"end": 22.114
+},
+{
+"text": "door.",
+"start": 22.114,
+"end": 22.399
+},
+{
+"text": "Then",
+"start": 22.716,
+"end": 22.963
+},
+{
+"text": "Dave's",
+"start": 22.963,
+"end": 23.363
+},
+{
+"text": "perfect",
+"start": 23.363,
+"end": 23.567
+},
+{
+"text": "system",
+"start": 23.567,
+"end": 23.986
+},
+{
+"text": "started",
+"start": 23.986,
+"end": 24.272
+},
+{
+"text": "to",
+"start": 24.272,
+"end": 24.424
+},
+{
+"text": "fall",
+"start": 24.424,
+"end": 24.595
+},
+{
+"text": "apart.",
+"start": 24.595,
+"end": 24.881
+},
+{
+"text": "His",
+"start": 25.157,
+"end": 25.271
+},
+{
+"text": "neighbor",
+"start": 25.271,
+"end": 25.481
+},
+{
+"text": "tapes",
+"start": 25.481,
+"end": 25.69
+},
+{
+"text": "a",
+"start": 25.69,
+"end": 25.843
+},
+{
+"text": "note",
+"start": 25.843,
+"end": 25.995
+},
+{
+"text": "to",
+"start": 25.995,
+"end": 26.128
+},
+{
+"text": "his",
+"start": 26.128,
+"end": 26.224
+},
+{
+"text": "window:",
+"start": 26.224,
+"end": 26.452
+},
+{
+"text": "Other",
+"start": 26.452,
+"end": 26.792
+},
+{
+"text": "hand.",
+"start": 26.792,
+"end": 27.192
+},
+{
+"text": "Other",
+"start": 27.407,
+"end": 27.635
+},
+{
+"text": "hand?",
+"start": 27.635,
+"end": 27.997
+},
+{
+"text": "Dave",
+"start": 28.211,
+"end": 28.401
+},
+{
+"text": "tries",
+"start": 28.401,
+"end": 28.63
+},
+{
+"text": "it.",
+"start": 28.63,
+"end": 28.801
+},
+{
+"text": "He",
+"start": 28.963,
+"end": 29.058
+},
+{
+"text": "reaches",
+"start": 29.058,
+"end": 29.249
+},
+{
+"text": "across",
+"start": 29.249,
+"end": 29.496
+},
+{
+"text": "with",
+"start": 29.496,
+"end": 29.687
+},
+{
+"text": "his",
+"start": 29.687,
+"end": 29.782
+},
+{
+"text": "right",
+"start": 29.782,
+"end": 29.973
+},
+{
+"text": "hand,",
+"start": 29.973,
+"end": 30.22
+},
+{
+"text": "and",
+"start": 30.22,
+"end": 30.487
+},
+{
+"text": "his",
+"start": 30.487,
+"end": 30.563
+},
+{
+"text": "whole",
+"start": 30.563,
+"end": 30.792
+},
+{
+"text": "body",
+"start": 30.792,
+"end": 31.058
+},
+{
+"text": "turns.",
+"start": 31.058,
+"end": 31.363
+},
+{
+"text": "His",
+"start": 31.687,
+"end": 31.782
+},
+{
+"text": "head",
+"start": 31.782,
+"end": 31.973
+},
+{
+"text": "turns.",
+"start": 31.973,
+"end": 32.258
+},
+{
+"text": "His",
+"start": 32.506,
+"end": 32.62
+},
+{
+"text": "eyes",
+"start": 32.62,
+"end": 32.887
+},
+{
+"text": "land",
+"start": 32.887,
+"end": 33.154
+},
+{
+"text": "on",
+"start": 33.154,
+"end": 33.306
+},
+{
+"text": "the",
+"start": 33.306,
+"end": 33.382
+},
+{
+"text": "mirror",
+"start": 33.382,
+"end": 33.592
+},
+{
+"text": "and",
+"start": 33.592,
+"end": 33.801
+},
+{
+"text": "the",
+"start": 33.801,
+"end": 33.896
+},
+{
+"text": "bike",
+"start": 33.896,
+"end": 34.087
+},
+{
+"text": "lane",
+"start": 34.087,
+"end": 34.258
+},
+{
+"text": "behind",
+"start": 34.258,
+"end": 34.487
+},
+{
+"text": "him.",
+"start": 34.487,
+"end": 34.773
+},
+{
+"text": "That's",
+"start": 34.916,
+"end": 35.202
+},
+{
+"text": "the",
+"start": 35.202,
+"end": 35.297
+},
+{
+"text": "Dutch",
+"start": 35.297,
+"end": 35.545
+},
+{
+"text": "Reach.",
+"start": 35.545,
+"end": 35.716
+},
+{
+"text": "Open",
+"start": 36.002,
+"end": 36.173
+},
+{
+"text": "your",
+"start": 36.173,
+"end": 36.326
+},
+{
+"text": "car",
+"start": 36.326,
+"end": 36.478
+},
+{
+"text": "door",
+"start": 36.478,
+"end": 36.687
+},
+{
+"text": "with",
+"start": 36.687,
+"end": 36.821
+},
+{
+"text": "the",
+"start": 36.821,
+"end": 36.916
+},
+{
+"text": "hand",
+"start": 36.916,
+"end": 37.126
+},
+{
+"text": "farthest",
+"start": 37.126,
+"end": 37.506
+},
+{
+"text": "from",
+"start": 37.506,
+"end": 37.697
+},
+{
+"text": "it.",
+"start": 37.697,
+"end": 37.811
+},
+{
+"text": "Your",
+"start": 37.964,
+"end": 38.059
+},
+{
+"text": "body",
+"start": 38.059,
+"end": 38.306
+},
+{
+"text": "twists,",
+"start": 38.306,
+"end": 38.649
+},
+{
+"text": "and",
+"start": 38.649,
+"end": 38.897
+},
+{
+"text": "you",
+"start": 38.897,
+"end": 38.992
+},
+{
+"text": "see",
+"start": 38.992,
+"end": 39.183
+},
+{
+"text": "what's",
+"start": 39.183,
+"end": 39.392
+},
+{
+"text": "coming.",
+"start": 39.392,
+"end": 39.583
+},
+{
+"text": "Since",
+"start": 39.877,
+"end": 40.01
+},
+{
+"text": "January",
+"start": 40.01,
+"end": 40.372
+},
+{
+"text": "2022,",
+"start": 40.372,
+"end": 40.829
+},
+{
+"text": "the",
+"start": 41.27,
+"end": 41.365
+},
+{
+"text": "UK",
+"start": 41.365,
+"end": 41.612
+},
+{
+"text": "Highway",
+"start": 41.612,
+"end": 41.898
+},
+{
+"text": "Code",
+"start": 41.898,
+"end": 42.165
+},
+{
+"text": "recommends",
+"start": 42.165,
+"end": 42.508
+},
+{
+"text": "exactly",
+"start": 42.508,
+"end": 43.079
+},
+{
+"text": "this,",
+"start": 43.079,
+"end": 43.422
+},
+{
+"text": "in",
+"start": 43.602,
+"end": 43.678
+},
+{
+"text": "Rule",
+"start": 43.678,
+"end": 43.869
+},
+{
+"text": "239.",
+"start": 43.869,
+"end": 44.726
+},
+{
+"text": "And",
+"start": 45.03,
+"end": 45.126
+},
+{
+"text": "it",
+"start": 45.126,
+"end": 45.202
+},
+{
+"text": "says",
+"start": 45.202,
+"end": 45.354
+},
+{
+"text": "drivers",
+"start": 45.354,
+"end": 45.697
+},
+{
+"text": "must",
+"start": 45.697,
+"end": 45.869
+},
+{
+"text": "not",
+"start": 45.869,
+"end": 46.116
+},
+{
+"text": "hit",
+"start": 46.116,
+"end": 46.307
+},
+{
+"text": "anyone",
+"start": 46.307,
+"end": 46.645
+},
+{
+"text": "when",
+"start": 46.645,
+"end": 46.797
+},
+{
+"text": "they",
+"start": 46.797,
+"end": 46.912
+},
+{
+"text": "open",
+"start": 46.912,
+"end": 47.102
+},
+{
+"text": "a",
+"start": 47.102,
+"end": 47.235
+},
+{
+"text": "door.",
+"start": 47.235,
+"end": 47.388
+},
+{
+"text": "UK",
+"start": 47.686,
+"end": 47.952
+},
+{
+"text": "government",
+"start": 47.952,
+"end": 48.219
+},
+{
+"text": "figures:",
+"start": 48.219,
+"end": 48.524
+},
+{
+"text": "from",
+"start": 48.786,
+"end": 48.881
+},
+{
+"text": "2011",
+"start": 48.881,
+"end": 49.262
+},
+{
+"text": "to",
+"start": 49.262,
+"end": 49.49
+},
+{
+"text": "2015,",
+"start": 49.49,
+"end": 49.929
+},
+{
+"text": "crashes",
+"start": 50.28,
+"end": 50.471
+},
+{
+"text": "with",
+"start": 50.471,
+"end": 50.68
+},
+{
+"text": "car",
+"start": 50.68,
+"end": 50.89
+},
+{
+"text": "doors",
+"start": 50.89,
+"end": 51.118
+},
+{
+"text": "killed",
+"start": 51.118,
+"end": 51.385
+},
+{
+"text": "8",
+"start": 51.385,
+"end": 51.633
+},
+{
+"text": "people",
+"start": 51.633,
+"end": 51.899
+},
+{
+"text": "and",
+"start": 51.899,
+"end": 52.09
+},
+{
+"text": "injured",
+"start": 52.09,
+"end": 52.394
+},
+{
+"text": "more",
+"start": 52.394,
+"end": 52.585
+},
+{
+"text": "than",
+"start": 52.585,
+"end": 52.718
+},
+{
+"text": "three",
+"start": 52.718,
+"end": 53.023
+},
+{
+"text": "thousand.",
+"start": 53.023,
+"end": 53.328
+},
+{
+"text": "The",
+"start": 53.328,
+"end": 53.548
+},
+{
+"text": "name",
+"start": 53.548,
+"end": 53.7
+},
+{
+"text": "came",
+"start": 53.7,
+"end": 53.871
+},
+{
+"text": "from",
+"start": 53.871,
+"end": 54.005
+},
+{
+"text": "a",
+"start": 54.005,
+"end": 54.1
+},
+{
+"text": "doctor",
+"start": 54.1,
+"end": 54.309
+},
+{
+"text": "in",
+"start": 54.309,
+"end": 54.462
+},
+{
+"text": "Massachusetts",
+"start": 54.462,
+"end": 54.881
+},
+{
+"text": "in",
+"start": 54.881,
+"end": 55.09
+},
+{
+"text": "2016,",
+"start": 55.09,
+"end": 55.586
+},
+{
+"text": "after",
+"start": 55.586,
+"end": 55.977
+},
+{
+"text": "a",
+"start": 55.977,
+"end": 56.092
+},
+{
+"text": "method",
+"start": 56.092,
+"end": 56.263
+},
+{
+"text": "some",
+"start": 56.263,
+"end": 56.472
+},
+{
+"text": "Dutch",
+"start": 56.472,
+"end": 56.72
+},
+{
+"text": "driving",
+"start": 56.72,
+"end": 57.025
+},
+{
+"text": "teachers",
+"start": 57.025,
+"end": 57.292
+},
+{
+"text": "use.",
+"start": 57.292,
+"end": 57.577
+},
+{
+"text": "Monday",
+"start": 57.914,
+"end": 58.105
+},
+{
+"text": "again.",
+"start": 58.105,
+"end": 58.372
+},
+{
+"text": "Far",
+"start": 58.676,
+"end": 58.829
+},
+{
+"text": "hand.",
+"start": 58.829,
+"end": 59.134
+},
+{
+"text": "Turn.",
+"start": 59.324,
+"end": 59.553
+},
+{
+"text": "Bike.",
+"start": 59.781,
+"end": 59.991
+},
+{
+"text": "Dave",
+"start": 60.334,
+"end": 60.448
+},
+{
+"text": "waits",
+"start": 60.448,
+"end": 60.695
+},
+{
+"text": "two",
+"start": 60.695,
+"end": 60.943
+},
+{
+"text": "seconds.",
+"start": 60.943,
+"end": 61.191
+},
+{
+"text": "The",
+"start": 61.512,
+"end": 61.607
+},
+{
+"text": "rider",
+"start": 61.607,
+"end": 61.797
+},
+{
+"text": "waves.",
+"start": 61.797,
+"end": 62.121
+},
+{
+"text": "Near",
+"start": 62.407,
+"end": 62.559
+},
+{
+"text": "hand,",
+"start": 62.559,
+"end": 62.845
+},
+{
+"text": "quick",
+"start": 62.959,
+"end": 63.054
+},
+{
+"text": "door?",
+"start": 63.054,
+"end": 63.264
+},
+{
+"text": "No.",
+"start": 63.588,
+"end": 63.779
+},
+{
+"text": "Far",
+"start": 64.045,
+"end": 64.255
+},
+{
+"text": "hand.",
+"start": 64.255,
+"end": 64.54
+},
+{
+"text": "Safe",
+"start": 64.731,
+"end": 64.921
+},
+{
+"text": "door.",
+"start": 64.921,
+"end": 65.188
+},
+{
+"text": "And",
+"start": 65.455,
+"end": 65.55
+},
+{
+"text": "if",
+"start": 65.55,
+"end": 65.626
+},
+{
+"text": "you",
+"start": 65.626,
+"end": 65.721
+},
+{
+"text": "ever",
+"start": 65.721,
+"end": 65.836
+},
+{
+"text": "see",
+"start": 65.836,
+"end": 66.007
+},
+{
+"text": "Dave's",
+"start": 66.007,
+"end": 66.293
+},
+{
+"text": "left",
+"start": 66.293,
+"end": 66.445
+},
+{
+"text": "hand",
+"start": 66.445,
+"end": 66.655
+},
+{
+"text": "reaching",
+"start": 66.655,
+"end": 66.883
+},
+{
+"text": "for",
+"start": 66.883,
+"end": 67.055
+},
+{
+"text": "that",
+"start": 67.055,
+"end": 67.169
+},
+{
+"text": "handle,",
+"start": 67.169,
+"end": 67.417
+},
+{
+"text": "you",
+"start": 67.619,
+"end": 67.715
+},
+{
+"text": "know",
+"start": 67.715,
+"end": 67.829
+},
+{
+"text": "a",
+"start": 67.829,
+"end": 67.962
+},
+{
+"text": "cyclist",
+"start": 67.962,
+"end": 68.381
+},
+{
+"text": "is",
+"start": 68.381,
+"end": 68.477
+},
+{
+"text": "about",
+"start": 68.477,
+"end": 68.705
+},
+{
+"text": "to",
+"start": 68.705,
+"end": 68.877
+},
+{
+"text": "fly.",
+"start": 68.877,
+"end": 69.105
+}
+]
+}

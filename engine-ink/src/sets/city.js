@@ -133,6 +133,13 @@ export function buildCity(scene,origin,opts={}){
       else{for(const o of [-.12,.12])inst.add(M.yellow,c+o,.012,k+.5,.1,.01,1);if(k%6===0)for(const o of [-3,3])inst.add(M.white,c+o,.012,k+1.5,.12,.01,3)}}}
   for(const cx of [-S,0,S])for(const cz of [-S,0,S]){for(let k=-5;k<=5;k++){for(const sd of [-1,1]){inst.add(M.white,cx+k*1.05,.013,cz+sd*(RD+1.6),.55,.01,2.6);inst.add(M.white,cx+sd*(RD+1.6),.013,cz+k*1.05,2.6,.01,.55)}}
     for(const sd of [-1,1]){inst.add(M.white,cx+sd*(RD+3.3),.013,cz+sd*RD/2,.3,.01,RD);inst.add(M.white,cx-sd*RD/2,.013,cz+sd*(RD+3.3),RD,.01,.3)}}
+  // Radweg (opts.bikeLane, Dutch Reach 21.12.2026): Hauptstraße z 2.7..3.6 zwischen Verkehr (1.7) und Parkspur (4.8), grün, weiße Linie, Rad-Symbole
+  if(opts.bikeLane){const gM=flat('#3f9a5a',{rough:.85});const cv=document.createElement('canvas');cv.width=cv.height=256;const x=cv.getContext('2d');
+    x.strokeStyle='#f1f0ea';x.lineWidth=14;x.lineCap='round';for(const cx of [70,186]){x.beginPath();x.arc(cx,160,46,0,Math.PI*2);x.stroke()}
+    x.beginPath();x.moveTo(70,160);x.lineTo(110,90);x.lineTo(170,90);x.lineTo(186,160);x.moveTo(110,90);x.lineTo(128,160);x.lineTo(170,90);x.moveTo(100,70);x.lineTo(124,70);x.moveTo(170,90);x.lineTo(162,62);x.lineTo(182,58);x.stroke();
+    const sym=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(cv),transparent:true,roughness:.7,depthWrite:false});sym.map.colorSpace=THREE.SRGBColorSpace;
+    for(let k=-130;k<130;k+=1){if([-S,0,S].some(q=>Math.abs(k-q)<RD+3.2))continue;inst.add(gM,k+.5,.011,3.15,1,.01,.9);inst.add(M.white,k+.5,.013,2.62,1,.01,.1)}
+    for(let k=-126;k<130;k+=9){if([-S,0,S].some(q=>Math.abs(k-q)<RD+4))continue;const p=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.1).rotateX(-Math.PI/2).rotateY(Math.PI/2),sym);p.position.set(k,.016,3.15);p.receiveShadow=true;G.add(p)}}
   // Blöcke: Gehweg-Platte + Häuserreihen + Hof-Füllung
   const walkM=stoneMat({base:'#d6d1c6',seed:51,tile:1.5,cols:2,rows:2}),curbM=flat('#bdb8ae',{rough:.8});
   const BL=[-1.5,-.5,.5,1.5].map(k=>k*S);let pal=0;const ZONES=[];
