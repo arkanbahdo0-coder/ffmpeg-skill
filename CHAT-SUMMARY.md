@@ -1,3 +1,5 @@
+> **Nische geändert (21.12.2026):** Der Kanal heißt jetzt „Die seltsame Seite von Games“. Regeln: NEXT-CHAT-PROMPT.md, Abschnitt „Nische“. Die Zusammenfassung unten beschreibt die alte Nische (wahre Geschichten).
+
 # Zusammenfassung des bisherigen Chats (Stand 15.12.2026)
 
 **Projekt:** faceless Cartoon-Videos mit wahren Geschichten für YouTube und TikTok. Claude ist Regisseur, Animator und Ingenieur. Mit dem Nutzer wird Deutsch gesprochen; alle Inhalte (Skript, Stimme, Untertitel, Titel) sind Englisch.

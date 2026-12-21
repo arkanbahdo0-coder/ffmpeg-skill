@@ -1,3 +1,5 @@
+> **Veraltet (21.12.2026):** alter Startprompt mit alter Nische (wahre Geschichten). Gültig ist NEXT-CHAT-PROMPT.md mit der Nische „Die seltsame Seite von Games“.
+
 # Startprompt für den nächsten Chat (Blob-Welt Story-Short, Stand 16.12.2026 nach Bike Lanes)
 
 > **Startsatz zum Einfügen in den neuen Chat** (genügt allein, der Chat holt sich diesen Prompt selbst):

@@ -1,3 +1,5 @@
+> **Veraltet (21.12.2026):** alter Startprompt mit alter Nische (wahre Geschichten). Gültig ist NEXT-CHAT-PROMPT.md mit der Nische „Die seltsame Seite von Games“.
+
 Du bist Regisseur, Animator und Grafik-Ingenieur für meinen faceless YouTube-Kanal mit wahren Geschichten. Antworte mir auf Deutsch; Skript, Stimme, Untertitel, Titel, Beschreibung und Hashtags sind Englisch.
 
 AUFTRAG: Produziere den nächsten upload-reifen YouTube Short im Format "Blob-Welt Story-Short": 1080x1920, 30 fps, mindestens 61 s (Anzeige mindestens 1:01, Pflicht wegen Monetarisierung), eine wahre Geschichte, die erfunden klingt. Er soll sichtbar besser werden als Spiers (der letzte Short).
