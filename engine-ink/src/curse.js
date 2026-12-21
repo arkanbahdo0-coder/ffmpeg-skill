@@ -20,7 +20,7 @@ export function makeCurseFX(G){
    void main(){vec2 p=(vUv-vec2(.5,${front?'.2':'.42'}))*vec2(2.,${front?'3.4':'2.1'});float an=atan(p.y,p.x),r=length(p);vec2 q=vUv*3.2+vec2(s*7.,s*3.-t*.55);vec2 w=vec2(fbm(q+vec2(t*.3,0.)),fbm(q+vec2(5.2,-t*.25)));
    float f=fbm(q+w*2.2);float d=smoothstep(1.02,.12,r+(.5-f)*.95);d*=smoothstep(0.,.1,vUv.y)*smoothstep(0.,.08,vUv.x)*smoothstep(1.,.92,vUv.x)*smoothstep(1.,.9,vUv.y);
    float ed=smoothstep(.35,.95,d*(.45+f));float core=smoothstep(.62,1.02,d*(.55+f*.9));float wisp=smoothstep(.08,.0,abs(f-.5))*d;
-   vec3 c=mix(vec3(.05,.0,.006),vec3(.62,.008,.02),ed)+vec3(.9,.03,.02)*wisp*.55+vec3(1.9,.62,.32)*core*${front?'.25':'.8'};float a=d*${front?'.5':'.88'}*k;gl_FragColor=vec4(c*a,a*${front?'.6':'.85'});}`});
+   vec3 c=mix(vec3(.018,.0,.003),vec3(.17,.001,.004),ed)+vec3(.24,.0,.003)*wisp*.6+vec3(.75,.07,.05)*core*core*${front?'.1':'.8'};float a=d*${front?'.4':'.92'}*k;gl_FragColor=vec4(c*a,a*${front?'.75':'.95'});}`});
   const mists=[];const getMist=i=>{while(mists.length<=i){const g=new THREE.Group();const a=new THREE.Mesh(plane,mistM(false)),b=new THREE.Mesh(plane,mistM(true));for(const m of [a,b]){m.userData.noAO=true;m.frustumCulled=false;g.add(m)}a.renderOrder=3;b.renderOrder=FRONT;G.add(g);mists.push({g,a,b})}return mists[i]};
   // Bogen: Band zur Kamera, breites Glühen + heller Kern
   const N=40;const ribM=()=>new THREE.ShaderMaterial({...premul,uniforms:{h:{value:0},q:{value:0},k:{value:1}},vertexShader:VS,fragmentShader:`uniform float h,q,k;varying vec2 vUv;
@@ -39,17 +39,17 @@ export function makeCurseFX(G){
   const P=(A,B,h,u)=>[A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u+h*4*u*(1-u),A[2]+(B[2]-A[2])*u];
   return {update(o,t,lt,cam,origin,pet){let np=0;const cp=cam.position.clone().sub(origin);const spark=(x,y,z,s,a)=>{if(np<MAX&&a>0){pp.set([x,y,z],np*3);pa.set([s,a],np*2);np++}};
       const ml=o.mist||[];ml.forEach((m,i)=>{const M=getMist(i),x=m.pet?pet[0]:m.x,z=m.pet?pet[2]:m.z,H=m.h||1.7;const k=cl((lt-m.at)/.25)*(m.end?1-cl((lt-m.end)/.5):1);M.g.visible=k>0;if(!M.g.visible)return;
-        const d=new THREE.Vector3(x-cp.x,0,z-cp.z).normalize();const y=Math.max(H*.62,.05);M.a.position.set(x+d.x*.3,y,z+d.z*.3);M.b.position.set(x-d.x*.32,H*.3,z-d.z*.32);const ry=Math.atan2(-d.x,-d.z);
-        for(const q of [M.a,M.b]){q.rotation.set(0,ry,0);const u=q.material.uniforms;u.t.value=t;u.k.value=k*(m.k??1);u.s.value=i*.37+.2}M.a.scale.set(H*1.5,H*1.5,1);M.b.scale.set(H*1.35,H*.62,1);
+        const d=new THREE.Vector3(x-cp.x,0,z-cp.z).normalize();const y=Math.max(H*.62,.05);M.a.position.set(x+d.x*.3,y,z+d.z*.3);M.b.position.set(x-d.x*.32,H*.17,z-d.z*.32);const ry=Math.atan2(-d.x,-d.z);
+        for(const q of [M.a,M.b]){q.rotation.set(0,ry,0);const u=q.material.uniforms;u.t.value=t;u.k.value=k*(m.k??1);u.s.value=i*.37+.2}M.a.scale.set(H*1.5,H*1.5,1);M.b.scale.set(H*1.2,H*.34,1);
         for(let j=0;j<16;j++){const r=rng(j*31+i*7+5),v=(t*(.35+r()*.45)+r())%1,a=r()*6.28+t*(r()-.5)*2,R=H*(.2+.32*r());spark(x+Math.cos(a)*R,v*H*1.15,z+Math.sin(a)*R*.6,.018+.022*r(),Math.sin(Math.PI*v)*k*(.6+.4*Math.sin(t*23+j)))}});
       for(let i=ml.length;i<mists.length;i++)mists[i].g.visible=false;
       let li=0;(o.arcs||[]).forEach((a,i)=>{const R=getArc(i),x=lt-a.at,A=a.from==='pet'?pet:a.from,B=a.to,h=a.h??.45;const life=TRAVEL+LINGER;R.m.visible=x>=0&&x<life;const fx=x-TRAVEL;R.f.visible=fx>=-.02&&fx<.22;
         if(R.m.visible){const u=R.m.material.uniforms;u.h.value=cl(x/TRAVEL)*1.04;u.q.value=cl((x-.16)/(life-.16))*1.1-.1;u.k.value=1-cl((x-TRAVEL)/LINGER)**2;const ps=R.m.geometry.attributes.position,st=Math.floor(t*24);const c=[];
           for(let j=0;j<N;j++){const v=j/(N-1),q=P(A,B,h,v),r=rng(st*97+j*13+i*577),e=Math.sin(Math.PI*v)*.05;c.push(new THREE.Vector3(q[0]+(r()-.5)*e+Math.sin(v*11+t*30+i)*e,q[1]+(r()-.5)*e+Math.cos(v*13-t*26)*e,q[2]+(r()-.5)*e))}
           for(let j=0;j<N;j++){const T=c[Math.min(N-1,j+1)].clone().sub(c[Math.max(0,j-1)]);const s=T.cross(cp.clone().sub(c[j])).normalize().multiplyScalar(.2);ps.setXYZ(j*2,c[j].x-s.x,c[j].y-s.y,c[j].z-s.z);ps.setXYZ(j*2+1,c[j].x+s.x,c[j].y+s.y,c[j].z+s.z)}ps.needsUpdate=true;
-          const H=P(A,B,h,cl(x/TRAVEL));hit.position.set(H[0],H[1]+.2,H[2]+.4);li=9*(1-cl(fx/LINGER));
+          const H=P(A,B,h,cl(x/TRAVEL));hit.position.set(H[0],H[1]+.2,H[2]+.4);li=5*(1-cl(fx/LINGER));
           for(let j=0;j<26;j++){const r=rng(j*17+i*91),v=r(),b=x-v*TRAVEL;if(b<0)continue;const q=P(A,B,h,v);spark(q[0]+(r()-.5)*b*1.1,q[1]+(r()*.9)*b-2.2*b*b,q[2]+(r()-.5)*b,.02+.02*r(),1-cl(b/.45))}}
-        if(R.f.visible){R.f.position.set(B[0],B[1],B[2]);const d=cp.clone().sub(R.f.position).normalize();R.f.position.addScaledVector(d,.35);R.f.quaternion.copy(cam.quaternion);R.f.scale.setScalar(1.5);R.f.material.uniforms.k.value=cl(fx/.22);R.f.material.uniforms.s.value=i+1}
+        if(R.f.visible){R.f.position.set(B[0],B[1],B[2]);const d=cp.clone().sub(R.f.position).normalize();R.f.position.addScaledVector(d,.35);R.f.quaternion.copy(cam.quaternion);R.f.scale.setScalar(1.15);R.f.material.uniforms.k.value=cl(fx/.22);R.f.material.uniforms.s.value=i+1}
         if(fx>0&&fx<.6)for(let j=0;j<30;j++){const r=rng(j*37+i*53+3),a=r()*6.28,b=r()*2.6+.6,vy=(r()-.2)*2.4;spark(B[0]+Math.cos(a)*b*fx,Math.max(.03,B[1]+vy*fx-3*fx*fx),B[2]+Math.sin(a)*b*fx*.6,.022+.025*r(),1-fx/.6)}});
       for(let i=(o.arcs||[]).length;i<arcs.length;i++)arcs[i].m.visible=arcs[i].f.visible=false;
       hit.intensity=li;pg.setDrawRange(0,np);pg.attributes.position.needsUpdate=pg.attributes.a.needsUpdate=true}}}
@@ -59,12 +59,12 @@ function skeletonGeo(){const parts=[];const add=(g,c)=>{g=g.index?g.toNonIndexed
   const W='#fff6e2',D='#2a1a1c';const bone=(x0,y0,z0,x1,y1,z1,r=.024)=>{const a=new THREE.Vector3(x0,y0,z0),b=new THREE.Vector3(x1,y1,z1),d=b.clone().sub(a);const g=new THREE.CylinderGeometry(r,r,d.length(),6,1);g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize()));g.translate(...a.clone().add(b).multiplyScalar(.5).toArray());add(g,W);
     for(const p of [a,b]){const s=new THREE.SphereGeometry(r*1.65,6,4);s.translate(p.x,p.y,p.z);add(s,W)}};
   const sk=new THREE.SphereGeometry(.17,12,9);sk.scale(1,.86,1.02);sk.translate(0,.15,-.62);add(sk,W);const jw=new THREE.BoxGeometry(.17,.11,.13);jw.translate(0,.17,-.45);add(jw,W);
-  for(const s of [-1,1]){const e=new THREE.SphereGeometry(.052,8,6);e.scale(1,.5,1.15);e.translate(s*.068,.282,-.6);add(e,D)}const no=new THREE.SphereGeometry(.02,5,4);no.translate(0,.275,-.525);add(no,D);for(const k of [-.045,0,.045]){const l=new THREE.BoxGeometry(.01,.02,.07);l.translate(k,.222,-.43);add(l,D)}
+  for(const s of [-1,1]){const e=new THREE.SphereGeometry(.046,8,6);e.scale(1,.35,1.15);e.translate(s*.066,.288,-.59);add(e,D)}const no=new THREE.SphereGeometry(.02,5,4);no.translate(0,.275,-.525);add(no,D);for(const k of [-.045,0,.045]){const l=new THREE.BoxGeometry(.01,.02,.07);l.translate(k,.222,-.43);add(l,D)}
   bone(0,.06,-.4,0,.06,.16,.026);for(let i=0;i<4;i++){const g=new THREE.TorusGeometry(.15-.012*i,.02,5,9,Math.PI);g.scale(1,.8,1);g.translate(0,.05,-.33+i*.095);add(g,W)}
   bone(-.2,.09,-.38,.2,.09,-.38,.022);bone(-.12,.07,.18,.12,.07,.18,.04);bone(-.2,.09,-.38,-.34,.05,-.14);bone(-.34,.05,-.14,-.26,.05,.12);bone(.2,.09,-.38,.38,.05,-.46);bone(.38,.05,-.46,.5,.05,-.68);
   bone(-.1,.07,.2,-.17,.06,.5,.03);bone(-.17,.06,.5,-.13,.05,.8,.027);bone(.1,.07,.2,.24,.09,.44,.03);bone(.24,.09,.44,.17,.05,.74,.027);bone(-.13,.05,.8,-.21,.05,.84);bone(.17,.05,.74,.26,.05,.78);
   return mergeGeometries(parts)}
-export function makeSkeletons(G,area){const geo=skeletonGeo();const og=geo.clone(),p=og.attributes.position,n=og.attributes.normal;for(let i=0;i<p.count;i++)p.setXYZ(i,p.getX(i)+n.getX(i)*.014,p.getY(i)+n.getY(i)*.014,p.getZ(i)+n.getZ(i)*.014);
+export function makeSkeletons(G,area){const geo=skeletonGeo();const og=geo.clone(),p=og.attributes.position,n=og.attributes.normal,co=og.attributes.color;for(let i=0;i<p.count;i++)if(co.getX(i)>.5)p.setXYZ(i,p.getX(i)+n.getX(i)*.014,p.getY(i)+n.getY(i)*.014,p.getZ(i)+n.getZ(i)*.014);
   const spots=[];const r=rng(4242);for(let z=-17;z<4.4;z+=.62)for(let x=-6.4;x<=6.4;x+=.66){const X=x+(r()-.5)*.5,Z=z+(r()-.5)*.45,ry=r()*6.283,y=r()*.1,ti=(r()-.5)*.35,o=r(),s=.92+r()*.22;if(area(X,Z))spots.push({x:X,z:Z,ry,y,ti,o,s})}
   const MAX=spots.length+24;const m=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.6}),MAX),o=new THREE.InstancedMesh(og,new THREE.MeshBasicMaterial({color:0x1c1416,side:THREE.BackSide}),MAX);
   m.castShadow=m.receiveShadow=true;o.userData.noAO=true;for(const q of [m,o]){q.frustumCulled=false;q.instanceMatrix.setUsage(THREE.DynamicDrawUsage);G.add(q)}const Q=new THREE.Object3D();

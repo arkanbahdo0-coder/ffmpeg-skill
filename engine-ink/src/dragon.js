@@ -48,7 +48,7 @@ function veins(x,L,k){if(k<=0)return;x.save();x.shadowColor='#ff1808';x.shadowBl
 const th=(a,w)=>Object.assign(a,{w});
 // Zustand st: view 'front'|'q'|'side', pose 'sit'|'stand', face, lid, look, headRot, walk (px Laufweg), flap, tail, curse 0..1, t
 export function drawDragon(x,st={}){init();const {view='q',pose='sit',face='innocent',t=0}=st;let L=st.light||[-.6,-.8];const F={...FACES[face]};const cu=st.curse||0,c=C;const pulse=cu*(.78+.22*Math.sin(t*8));
-  const ly=(o)=>layer(x,{light:L,...o});const blink=(t%2.9)<.09&&face!=='shock';const lid=st.lid??(blink?1:F.lid);const look=st.look||F.look;
+  const ly=(o)=>layer(x,{light:L,...o});const blink=((t+1.3)%2.9)<.09&&face!=='shock';const lid=st.lid??(blink?1:F.lid);const look=st.look||F.look;
   const sway=Math.sin(t*3.2)*16*(st.tail??1),flap=st.flap??Math.sin(t*3)*.08,br=Math.sin(t*2.4)*3;const W=st.walk;const bob=W!=null?-Math.abs(Math.sin(W/150*Math.PI))*14:0;
   // Füße: im Stand fest; beim Gehen steht der Fuß in der Standphase auf dem Boden (Versatz = -Laufweg), dann schwingt er vor
   const foot=(ph)=>{if(W==null)return [0,0];const A=view==='side'?62:24,u=((W/(4*A)+ph)%1+1)%1;if(view!=='side'){return u<.5?[0,0]:[0,-Math.sin((u-.5)*2*Math.PI)*46]}return u<.5?[A-4*A*u,0]:[-A+4*A*(u-.5),-Math.sin((u-.5)*2*Math.PI)*44]};
@@ -98,7 +98,7 @@ export function drawDragon(x,st={}){init();const {view='q',pose='sit',face='inno
 // ---- Figur in der 3D-Welt: Tafel zur Kamera, echter Schlagschatten (wie makeCharacter), Kontaktschatten setzt das Set ----
 export function makeDragon(THREE,parent){const P=820,c=document.createElement('canvas');c.width=1300;c.height=1160;const x=c.getContext('2d');const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=8;
   const geo=new THREE.PlaneGeometry(1300/P,1160/P);geo.translate(0,(1160/2-40)/P,0);const G=new THREE.Group();parent.add(G);
-  const mat=new THREE.MeshBasicMaterial({map,alphaTest:.5});const m=new THREE.Mesh(geo,mat);m.userData.noAO=true;G.add(m);
+  const mat=new THREE.MeshBasicMaterial({map,alphaTest:.5});mat.userData.blobToneMap=true;const m=new THREE.Mesh(geo,mat);m.userData.noAO=true;G.add(m);
   const sh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map,alphaTest:.5,colorWrite:false,depthWrite:false,shadowSide:THREE.DoubleSide}));sh.castShadow=true;sh.userData.noAO=true;sh.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map,alphaTest:.5});G.add(sh);
   const mk=new THREE.Mesh(geo,new THREE.ShaderMaterial({uniforms:{map:{value:map}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D map;varying vec2 vUv;void main(){if(texture2D(map,vUv).a<.5)discard;gl_FragColor=vec4(1.);}'}));mk.layers.set(2);mk.userData.noAO=true;m.add(mk);
   return {G,mat,update(st,{pos,scale,cam,origin,toLight}){G.visible=scale>.01;if(!G.visible)return;G.position.set(...pos);G.scale.setScalar(scale);const wx=cam.position.x-origin.x-pos[0],wz=cam.position.z-origin.z-pos[2];m.rotation.y=Math.atan2(wx,wz);sh.rotation.y=Math.atan2(toLight[0],toLight[2]);

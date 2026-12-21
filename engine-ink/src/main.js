@@ -206,7 +206,7 @@ function composeAt(t,i){const s=shotAt(t);const lt=t-s.t0;const dt=1/FPS;
 
 // ---- Untertitel ----
 const EMPH=new Set(FILM.captions?.emph||[]);
-function caption(text,scale,col){o2.save();o2.translate(W/2,FILM.captions?.y||1344);o2.scale(scale,scale);o2.font='800 74px Poppins';o2.textAlign='center';o2.textBaseline='middle';
+let CAPY=0;function caption(text,scale,col){o2.save();o2.translate(W/2,CAPY||FILM.captions?.y||1344);o2.scale(scale,scale);o2.font='800 74px Poppins';o2.textAlign='center';o2.textBaseline='middle';
   o2.lineJoin='round';o2.lineWidth=18;o2.strokeStyle='#000';o2.shadowColor='rgba(0,0,0,.45)';o2.shadowOffsetY=4;o2.shadowBlur=6;o2.strokeText(text,0,4);
   o2.shadowColor='transparent';o2.fillStyle=col;o2.fillText(text,0,4);o2.restore()}
 function wordAt(t){let w=null,wi=-1;WORDS.forEach((x,i)=>{if(t>=x.start-.0001){w=x;wi=i}});if(w&&FILM.captions?.hideAfter!=null&&t>FILM.captions.hideAfter)return [null,-1];return [w,wi]}
@@ -225,7 +225,7 @@ window.renderFrame=function(i,{noCaption=false}={}){const t0=performance.now();c
   o2.globalAlpha=1;o2.drawImage(acc,0,0);
   if(FILM.flash)for(const f of FILM.flash){const k=(t-f.t)*FPS;if(k>=0&&k<(f.frames||2)){o2.fillStyle=f.color||'#fff';o2.globalAlpha=.85*(1-k/(f.frames||2));o2.fillRect(0,0,W,H);o2.globalAlpha=1}}
   iris(t);
-  const [w,wi]=wordAt(t);
+  CAPY=FILM.shots.find(q=>t>=q.t0&&t<q.t1)?.capY||0;const [w,wi]=wordAt(t);
   if(w&&!noCaption&&q.get('cap')!=='0'){const f=(t-w.start)*FPS;const em=EMPH.has(wi);const sc=f<4?lerp(.6,1,E.oback(f/4)):1;caption(w.text,sc*(em?1.15:1),em?'#ffd84a':'#fff')}
   window.LASTMS=performance.now()-t0;return out2.toDataURL('image/jpeg',.93)};
 window.shotInfo=(i)=>{const s=shotAt(i/FPS);return {id:s.id,set:s.set,lighting:s.lighting,size:s.size}};

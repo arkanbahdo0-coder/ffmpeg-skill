@@ -1,6 +1,6 @@
 # Corrupted Blood (World of Warcraft, 2005)
 
-Nische: Die seltsame Seite von Games. Thema: Bug mit guter Geschichte. Lange Fassung (65–70 s). Dave und die Echse sind Inszenierung, die Fakten sind belegt.
+Nische: Die seltsame Seite von Games. Thema: Bug mit guter Geschichte. Lange Fassung (65–70 s). Dave und der Drache sind Inszenierung, die Fakten sind belegt.
 
 ## Sprechertext (235 Wörter, freigegebene Fassung mit zwei Streichungen)
 
@@ -55,31 +55,44 @@ Good pet. Good news. Come on, buddy. Let's go home.
 - `tighten_short.py raw.flac words_fixed.json vo 1.0 13,17,65,84,93,97,106,137,162,174,182,224,228 17:0.6,97:0.6` (aus `vo/`): nur Pausen, Tempo 1,0. **Ergebnis 65,6 s** (`vo/vo.wav`, `vo/vo_words.json`).
 - Gegenprobe Whisper auf vo.wav: 235/235 Wörter.
 
+## Titel
+
+How a Pet Bug Started a Pandemic in a Video Game
+
+## Drache und Effekte (Stand 21.12.2026, wartet auf Freigabe)
+
+- Drache: Entwurf B, flach in 2D (`src/dragon.js`). Ansichten vorne, schräg vorne, Seite; Gesichter unschuldig, fröhlich, erschrocken, verflucht.
+- Fluch (`src/curse.js`): dunkelroter Nebel, Funken, Bogen von Figur zu Figur, Trefferblitz, danach pulsierende rote Kontur (`curse` am Statisten).
+- Auflösen in Skelette: `dissolve` am Statisten, `skel`/`skelFill` im Set. Ein Modell, vielfach instanziert.
+- Ausbruch: `gloom` 0..1 macht den Markt dunkel und kühl; Dave und Drache bleiben hell.
+- Untertitel oben (`capY` 250 je Szene), damit sie weder Gesichter noch den Drachen berühren.
+- Der Fluch springt im Testclip auf „Weaker players drop almost instantly“ (27,7–29,8 s), der volle Boden kommt auf „Skeletons fill the market“.
+
 ## Szenenliste (Zeiten aus der Aufnahme)
 | Sek. | Text | Bild | Kamera | Ton |
 |---|---|---|---|---|
-| 0,0–3,2 | World of Warcraft … home, | Dave und rot leuchtende Echse kommen durchs Tor, hinter ihm kippen unbemerkt zwei Spieler um | Untersicht, Rückfahrt | Schritte, Puls, zwei Plumpser |
+| 0,0–3,2 | World of Warcraft … home, | Dave und der verfluchte Drache kommen durchs Tor, zwischen ihnen kippt schon im ersten Bild ein Spieler um, später ein zweiter | Untersicht, Rückfahrt | Schritte, Puls, zwei Plumpser |
 | 3,2–5,1 | and players start dropping dead. | Fluchwelle, vier Spieler fallen, beide Händler bleiben stehen, Dave erschrickt | Kran hoch, Erschütterung | Welle, Plumpser |
-| 5,1–6,9 | Good pet. Bad news. | Echse schaut unschuldig | schnelle Nahfahrt | Musikstopp, Quietschen |
+| 5,1–6,9 | Good pet. Bad news. | Drache schaut unschuldig | schnelle Nahfahrt | Musikstopp, Quietschen |
 | 7,0–9,2 | Earlier … boss. | Raid: Dave winzig vor Boss-Schatten, rotes Licht | Untersicht | Rückspulen, Grollen |
 | 9,4–14,2 | The boss casts … close. | Fluch springt von Figur zu Figur | seitliche Fahrt | Zischen je Sprung |
 | 14,4–15,8 | never meant to leave | rote Kreislinie um den Kampf | Draufsicht | tiefer Ton |
-| 15,9–19,7 | pet catches it … solved. | Echse leuchtet, verschwindet, Dave klopft Hände ab | nah | Plopp |
-| 19,9–23,0 | Back in the city … too. | Marktplatz friedlich, Dave ruft, Echse erscheint rot | Überflug, dann Nahfahrt | Markt, Plopp, Puls |
-| 23,1–25,8 | That was the bug … time. | Echse schwebt im dunklen Nichts, der rote Fluch steckt sichtbar in ihr | langsamer Orbit | dumpf, Herzschlag |
-| 26,0–27,8 | Good pet. Bad news. | Dave und Echse schauen in die Kamera | leichter Zoom | Musikstopp |
+| 15,9–19,7 | pet catches it … solved. | Drache leuchtet, verschwindet, Dave klopft Hände ab | nah | Plopp |
+| 19,9–23,0 | Back in the city … too. | Marktplatz friedlich, Dave ruft, Drache erscheint rot | Überflug, dann Nahfahrt | Markt, Plopp, Puls |
+| 23,1–25,8 | That was the bug … time. | Drache schwebt im dunklen Nichts, der rote Fluch steckt sichtbar in ihm | langsamer Orbit | dumpf, Herzschlag |
+| 26,0–27,8 | Good pet. Bad news. | Dave und Drache schauen in die Kamera | leichter Zoom | Musikstopp |
 | 28,0–31,0 | Weaker players … market. | Spieler fallen, Skelette liegen auf dem Platz | Mitfahrt | Klappern |
 | 31,2–33,5 | Dave runs … healthy. | Dave rennt zum Händler, der lächelt | Mitfahrt | Schritte, Ladenglocke |
 | 33,7–36,6 | But computer … on. | Händler leuchtet rot und winkt Kunden heran | Orbit | Zischen |
 | 36,8–38,9 | Healers … too. | Heiler stürmen herein, werden rot | Untersicht | Heilklang bricht ab |
 | 39,1–43,0 | And others … screaming. | Störenfried tanzt lachend durch die Menge, alle rennen weg | Orbit | Kichern, Schreie |
-| 43,2–45,2 | quarantine. It fails. | Absperrband, Echse läuft darunter durch | tiefe Nahaufnahme | Band reißt |
+| 43,2–45,2 | quarantine. It fails. | Absperrband, Drache läuft darunter durch | tiefe Nahaufnahme | Band reißt |
 | 45,4–46,4 | restart the servers. | Platz wird dunkel und wieder hell | Draufsicht | Abschalten, Neustart |
-| 46,6–49,0 | Finally … immune. | Echse bekommt grünen Schild, Rot verschwindet | Nahfahrt | heller Akzent |
-| 49,2–51,2 | made history. | Dave hält die Echse hoch | Kran | Fanfare |
+| 46,6–49,0 | Finally … immune. | Drache bekommt grünen Schild, Rot verschwindet | Nahfahrt | heller Akzent |
+| 49,2–51,2 | made history. | Dave hält den Drachen hoch | Kran | Fanfare |
 | 51,4–54,8 | In 2007 … outbreak. | zwei Hefte mit „2007“ landen auf dem Tisch, Forscherin blättert | Fahrt über den Tisch | Papier |
 | 54,9–58,9 | Because … real life. | Heiler hilft, Gaffer drängeln nach vorn, alles bewegt | Mitfahrt, ein Schnitt | zwei Akzente |
-| 59,0–62,9 | So Dave checks … curse. | Dave untersucht die Echse, kein Leuchten | nah | Ruhe |
+| 59,0–62,9 | So Dave checks … curse. | Dave untersucht den Drachen, kein Leuchten | nah | Ruhe |
 | 63,0–65,6 | Good pet … home. | Beide gehen aufs Tor vom Anfang zu | Mitfahrt von hinten | Schritte, Puls beginnt leise |
 
 Entfallen: Schalttafel, wiederbelebter Spieler.

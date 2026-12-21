@@ -107,7 +107,7 @@ export function buildSquare(scene,origin,opts={}){const G=new THREE.Group();G.po
     apply(o,t,preset,cam,lt){const g=o.gloom||0,x=o.petX||0,y=o.petY||0,z=o.petZ||0,s=o.petS??0,cu=o.petCurse||0;
       skyM.color.setRGB(mix(.62,.05,g),mix(.86,.08,g),mix(1.3,.24,g));tc.copy(F0).lerp(F1,g);fog['exterior-sunny'][0]=tc.getHex();fog['exterior-sunny'][1]=mix(45,14,g);
       pet.mat.color.setRGB(1.12,1.08,1.02);pet.update({view:o.petView||'q',pose:o.petPose||'sit',face:o.petFace||'innocent',flip:o.petFlip,headRot:o.petHead||0,walk:o.petWalk?o.petWalk*820/(s||1):undefined,curse:cu,t},{pos:[x,y,z],scale:s,cam,origin,toLight:toL});
-      petBlob.visible=s>.01&&!y;petBlob.position.set(x-(o.petFlip?-.08:.08)*s,.012,z);petBlob.scale.set(s,s,1);petL.position.set(x,.5,z+.5);petL.intensity=5*cu*s*(.8+.2*Math.sin(t*8));
-      spot.target.position.set(o.spotX??(x*.5),0,o.spotZ??z);spot.position.set((o.spotX??0)*.6+1,8,(o.spotZ??z)+3.5);spot.intensity=170*g;
+      petBlob.visible=s>.01&&!y;petBlob.position.set(x-(o.petFlip?-.08:.08)*s,.012,z);petBlob.scale.set(s,s,1);petL.position.set(x,.5,z+.5);petL.intensity=1.6*cu*s*(.8+.2*Math.sin(t*8));
+      spot.target.position.set(o.spotX??(x*.5),0,o.spotZ??z);spot.position.set((o.spotX??0)*.6+1,8,(o.spotZ??z)+3.5);spot.intensity=75*g;
       fx.update(o,t,lt,cam,origin,[x,y+.62*s,z+.12]);skel.update(o,lt);
       jets.forEach((m,i)=>{const u=(t*.9+i/24*3)%1,an=i/8*6.28;m.position.set(Math.cos(an)*(.7+u*.35),1.75-1.15*u*u,Math.sin(an)*(.7+u*.35))})}}}
