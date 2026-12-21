@@ -130,8 +130,8 @@ B('b24', 195, 'Crane up over the rooftops to a street sign CAMBRIDGE, MASS. 2016
   actors=[{'id': 'x2', 'pos': [40.2, .15, 7.6], 'walk': {'from': [38, .15, 7.6], 'to': [40.2, .15, 7.6], 't': [0, 1.6]}, 'poses': [{'at': 1.6, 'pose': 'present'}], 'faces': [face(0, 'happy', 'smile')]}])
 B('b25', 205, 'Tracking: a driving-school car, the instructor shows the far-hand grip, Dave copies it beside her', 'track', [40, 1.2, 7.4],
   size='full', angle=180, follow='dave', light='exterior-sunny',
-  actors=[{'id': 'x2', 'pos': [40.2, .15, 7.6], 'poses': [{'at': 0, 'pose': 'present'}, {'at': .8, 'pose': 'reachAcross'}], 'faces': [face(0, 'happy', 'smile')]},
-          {'id': 'dave', 'pos': [39, .15, 7.4], 'walk': {'from': [36.5, .15, 7.4], 'to': [39, .15, 7.4], 't': [0, 1.2]}, 'poses': [{'at': 1.3, 'pose': 'reachAcross'}], 'faces': [face(0, 'dot', 'line'), face(1.3, 'happy', 'grin')]}])
+  actors=[{'id': 'x2', 'pos': [39.8, .15, 7.9], 'poses': [{'at': 0, 'pose': 'present'}, {'at': .8, 'pose': 'reachAcross'}], 'faces': [face(0, 'happy', 'smile')]},
+          {'id': 'dave', 'pos': [38.6, .15, 7.1], 'walk': {'from': [36.4, .15, 7.1], 'to': [38.6, .15, 7.1], 't': [0, 1.2]}, 'poses': [{'at': 1.3, 'pose': 'reachAcross'}], 'faces': [face(0, 'dot', 'line'), face(1.3, 'happy', 'grin')]}])
 # --- Auflösung ---
 B('b26', 213, 'Board MONDAY again. Inside the car, orbit: far hand, Dave turns, the cyclist appears in the mirror', 'orbit', [23.95, 1.2, 3.98],
   size='medium', angle=10, arc=-40, height=.35, state={'door': 0, 'board': 'MONDAY'},
@@ -185,7 +185,7 @@ OV = {
  'b08': {'subject': [25.2, .3, 7.0], 'angle': 300, 'size': 'medium', 'height': .5},
  'b12': {'move': 'raw', 'camera': {'keys': [{'pos': [21.8, 1.7, 1.4], 'look': [23.6, 1.1, 3.4], 'fov': 44}, {'pos': [19.5, 6, -2.5], 'look': [23.5, .8, 3.2], 'fov': 46}, {'pos': [16.5, 13, -7.5], 'look': [23.5, .5, 3.4], 'fov': 48}], 'ease': 'ios'}}, 'b13': {'size': 'full'},
  'b15': {'angle': 70, 'arc': 30, 'height': .4},
- 'b16': {'move': 'raw', 'state': {'door': 0, 'traffic': False}, 'camera': {'keys': [{'pos': [23.7, 1.6, 3.25], 'look': [25.0, 1.45, 3.15], 'fov': 46}, {'pos': [23.6, 1.6, 3.2], 'look': [20.0, 1.2, 3.0], 'fov': 44}, {'pos': [23.5, 1.58, 3.2], 'look': [15.0, 1.0, 3.15], 'fov': 40}], 'ease': 'ios'}},
+ 'b16': {'move': 'raw', 'state': {'door': 0, 'traffic': False}, 'camera': {'keys': [{'pos': [23.7, 1.8, 2.95], 'look': [25.0, 1.5, 3.15], 'fov': 46}, {'pos': [23.6, 1.8, 2.9], 'look': [22.5, 1.5, -1.5], 'fov': 44}, {'pos': [23.5, 1.78, 2.9], 'look': [15.0, 1.0, 3.15], 'fov': 40}], 'ease': 'ios'}},
  'b20': {'move': 'pushIn', 'size': 'close', 'subject': [20.6, 1.15, 6.8]},
  'b23': {'size': 'wide'},
  'b26': {'angle': 70, 'arc': 35, 'height': .4},
@@ -204,10 +204,16 @@ for b in beats:
             if a['id'] == 'dave': a['pos'] = [20.5, .15, 6.8]
 # b24: Kranweg über der Straße statt durch den Block
 next(b for b in beats if b['id'] == 'b24')['camera']['keys'] = [{'pos': [33, 3, 4], 'look': [30, 4, 8.5], 'fov': 44}, {'pos': [39, 11, -1.5], 'look': [42.2, 3.5, 6.4], 'fov': 44}, {'pos': [42.2, 3.7, 0.6], 'look': [42.2, 3.45, 6.4], 'fov': 40}]
-next(b for b in beats if b['id'] == 'b25').update({'follow': None, 'move': 'pushIn', 'subject': [39.6, 1.1, 7.5], 'size': 'full'})
+next(b for b in beats if b['id'] == 'b25').update({'follow': None, 'move': 'pushIn', 'subject': [39.2, 1.1, 7.5], 'size': 'full'})
 for i, b in enumerate(beats):
     if b.get('subject') is None: b.pop('subject', None)
     b['say'] = ' '.join(x['text'] for x in W[b['w0']:beats[i + 1]['w0'] if i + 1 < len(beats) else len(W)])
 beats[-1]['w1'] = len(W) - 1
+# b21: Kamera auf der Fahrbahnseite, Rad wischt im Vordergrund vorbei statt durch die Linse
+_b = next(b for b in beats if b['id'] == 'b21')
+_b.update({'move': 'raw', 'camera': {'from': [19.6, 0.35, 1.5], 'to': [20.0, 0.3, 2.1], 'look': [20.5, 1.35, 6.8], 'fov': 46, 'ease': 'ios'}})
+_b.setdefault('state', {})['traffic'] = False
+# b25: weiter hinten starten, damit beide Figuren ins Hochformat passen
+next(b for b in beats if b['id'] == 'b25').update({'move': 'raw', 'camera': {'from': [39.2, 1.25, 1.4], 'to': [39.2, 1.2, 3.6], 'look': [39.2, 1.05, 7.5], 'fov': 46, 'ease': 'ios', 'handheld': 1}})
 json.dump(SB, open(os.path.join(D, 'storyboard.json'), 'w'), indent=1)
 print(len(beats), 'beats')

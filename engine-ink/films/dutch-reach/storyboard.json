@@ -2635,12 +2635,12 @@
      {
       "pos": [
        23.7,
-       1.6,
-       3.25
+       1.8,
+       2.95
       ],
       "look": [
        25.0,
-       1.45,
+       1.5,
        3.15
       ],
       "fov": 46
@@ -2648,21 +2648,21 @@
      {
       "pos": [
        23.6,
-       1.6,
-       3.2
+       1.8,
+       2.9
       ],
       "look": [
-       20.0,
-       1.2,
-       3.0
+       22.5,
+       1.5,
+       -1.5
       ],
       "fov": 44
      },
      {
       "pos": [
        23.5,
-       1.58,
-       3.2
+       1.78,
+       2.9
       ],
       "look": [
        15.0,
@@ -3050,7 +3050,7 @@
    "see": "Low angle: Dave points at the rule line \"MUST\", behind him the door opens slowly and a cyclist passes safely",
    "set": "c",
    "light": "exterior-sunny",
-   "move": "lowAngle",
+   "move": "raw",
    "subject": [
     20.5,
     1.1,
@@ -3146,7 +3146,29 @@
       }
      ]
     }
-   ]
+   ],
+   "camera": {
+    "from": [
+     19.6,
+     0.35,
+     1.5
+    ],
+    "to": [
+     20.0,
+     0.3,
+     2.1
+    ],
+    "look": [
+     20.5,
+     1.35,
+     6.8
+    ],
+    "fov": 46,
+    "ease": "ios"
+   },
+   "state": {
+    "traffic": false
+   }
   },
   {
    "id": "b22",
@@ -3383,9 +3405,9 @@
    "see": "Tracking: a driving-school car, the instructor shows the far-hand grip, Dave copies it beside her",
    "set": "c",
    "light": "exterior-sunny",
-   "move": "pushIn",
+   "move": "raw",
    "subject": [
-    39.6,
+    39.2,
     1.1,
     7.5
    ],
@@ -3397,9 +3419,9 @@
     {
      "id": "x2",
      "pos": [
-      40.2,
+      39.8,
       0.15,
-      7.6
+      7.9
      ],
      "poses": [
       {
@@ -3423,20 +3445,20 @@
     {
      "id": "dave",
      "pos": [
-      39,
+      38.6,
       0.15,
-      7.4
+      7.1
      ],
      "walk": {
       "from": [
-       36.5,
+       36.4,
        0.15,
-       7.4
+       7.1
       ],
       "to": [
-       39,
+       38.6,
        0.15,
-       7.4
+       7.1
       ],
       "t": [
        0,
@@ -3464,7 +3486,27 @@
       }
      ]
     }
-   ]
+   ],
+   "camera": {
+    "from": [
+     39.2,
+     1.25,
+     1.4
+    ],
+    "to": [
+     39.2,
+     1.2,
+     3.6
+    ],
+    "look": [
+     39.2,
+     1.05,
+     7.5
+    ],
+    "fov": 46,
+    "ease": "ios",
+    "handheld": 1
+   }
   },
   {
    "id": "b26",
