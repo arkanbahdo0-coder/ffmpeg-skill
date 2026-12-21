@@ -1,0 +1,61 @@
+# KURZSTART (Stand 22.12.2026)
+
+**Engine-Branch: `projekt-corrupted-blood`** (nur lesen; dort arbeitet ein anderer Chat). Neue Filme zweigen davon ab: `projekt-<thema>`. Wechselt der Engine-Branch, nur diese Zeile ändern.
+
+## Nische
+Kanal „Die seltsame Seite von Games“, faceless Shorts für englischsprachige Gamer. Pro Video genau ein Thema: (1) Bug, Glitch oder Lag mit guter Geschichte, (2) Hidden Feature oder versteckte Regel, (3) Mysterium, (4) Easter Egg oder Geheimnis.
+- Ein bekanntes Spiel, ein konkreter Moment, keine Listen. Das Spiel ist in den ersten 2 Sekunden klar (Name im ersten Satz, im Bild erkennbar).
+- Mit mir Deutsch, kurz. Skript, Stimme, Untertitel, Einblendungen, Titel, Beschreibung, Hashtags: Englisch.
+- Länge **35–45 s** (130–165 Wörter) oder **65–70 s** (240–260 Wörter). Ältere Angaben „mindestens 61 s“ gelten nicht mehr.
+- Aufbau: Hook mit Folge → Problem wird schlimmer → Wendung → echte Erklärung → Loop zum Anfang.
+
+## Fakten und Rechte
+- Jede Behauptung mit Quelle und Link in SCRIPT.md, Originalseite lesen. Nicht Belegtes streichen. Bei Mysterien: **bestätigt**, **Theorie** oder **Fan-Mythos**.
+- Keine Originalmodelle, Logos, Spielaufnahmen, Original-Musik oder -Sounds. Keine Leaks, keine Cheat-Anleitungen, keine echten Personen als erfundene Figuren.
+- Fremdes nur mit Lizenz für kommerzielle Nutzung, Eintrag in `CREDITS.json`. Keine KI-Figuren, keine KI-Videogeneratoren, keine Bezahldienste.
+
+## Stil
+- 1080x1920, 30 fps, Kino-Stil von City-Cine. Vorbild: `engine-ink/films/city-cine/contact_0.5s.jpg`. Technik: `engine-ink/CINEMATIC.md`.
+- Echte 3D-Sets mit Geometrie, flache 2D-Figuren davor. Dicke schwarze Konturen, satte Gegenfarben, eine starke Hauptlichtquelle, Schlagschatten, drei Tiefenebenen, keine leeren Flächen.
+- Ein Motiv pro Bild, Hintergrund dunkler. Effekte in einer Farbe, die sonst nicht vorkommt (VIRAL-REFERENZEN.md).
+- Die Kamera erzählt: Fahrten statt vieler Schnitte, mindestens 4 verschiedene Fahrten, 80 % der Beats bewegt. Keine Mini-Drifts.
+- Schnittrate: Erklärung 10–18/min (Median ≥ 2,8 s), Story 20–35/min (Median 1,8–3 s).
+- Ferner Horizont ohne KI-Bild bauen (3D, Sky.js, Poly Haven). KI-Horizont nur, wenn ich das Bild liefere.
+
+## Figur: Dave
+Hauptfigur in jedem Video, Aussehen freigegeben, nicht ändern. Code `engine-ink/src/human.js` (`"body":"human"`), Cast-Vorlage `films/dutch-reach/film.json`. Vor dem Zeichnen `engine-ink/characters/dave/README.md` lesen und `renders/pose_sheet.jpg` ansehen.
+- Dave erlebt die Geschichte selbst. In jedem Shot tun seine Hände etwas, die Mimik wechselt mit der Geschichte, nie länger als 2 s still.
+- Nebenfiguren gleicher Stil, eigenes Kostüm. Tiere flach 2D mit gleicher Kontur, nie als Mensch im Kostüm.
+
+## Ablauf
+1. Themen-Check → 2. Repos wählen und laden → 3. `SCRIPT.md` mit Quellen → 4. `storyboard.json`, Set, 3 Standbilder → 5. Viral-Vergleich → 6. Testclip → **mein Okay** → 7. Stimme, Wortzeiten → 8. Szenen, Vorschau → 9. Geräusche, Musik → 10. Prüfung, voller Render → 11. `UPLOAD.md` (Titel, Beschreibung mit Quellen, Hashtags, Tags).
+Täglicher Lauf: TAGESABLAUF.md. Details: NEXT-CHAT-PROMPT.md, Abschnitte „Qualitätsregeln“, „Pflicht-Checks“, „Technische Lehren“.
+
+## Stimme und Ton
+- ElevenLabs, Stimme `pNInz6obpgDQGcFmaJgB`, genau ein Take, erst nach meinem Okay. Vorher `account_get_usage`: Rest muss die Skriptlänge in Zeichen plus 20 % decken. Dann `asetrate=44100*1.28,aresample=44100`, Wortzeiten mit faster-whisper „small“ (Audio über `soundfile` laden).
+- Stand 22.12.2026: Free-Tarif, 3.140 von 10.000 Zeichen übrig, neu am 18.01.2027. Ein langes Skript braucht rund 1.300 Zeichen. **Der Free-Tarif enthält keine Lizenz für kommerzielle Nutzung:** bei jeder Abgabe daran erinnern.
+- Geräusche aus sfx-kit, Musik mit Tone.js, −14 LUFS, höchstens −1 dBTP.
+
+## Prüfungen
+- Standbilder: `tools/shot_preflight.py` (Ziel Kanten 15 %, Detail 3 %, Luma ≥ 0,30), Durchdringungen, angeschnittene Schrift, Untertitel nie über Gesicht oder Text.
+- Film: `tools/qa_short.py`, `check.py` 0 Fehler und 0 Warnungen, Kontaktbogen im Halbsekunden-Raster selbst ansehen.
+- Bekannte Fehlalarme von `qa_short.py`: „Länge ≥ 61 s“ bei kurzen Shorts, Schnittband 15–21 bei Story-Format.
+- „Getestet“ und „nur Theorie“ trennen, Schwächen ehrlich nennen.
+
+## Befehle
+```bash
+M=/home/user/ffmpeg-skill; K=/home/user/koepenick-film; B=projekt-corrupted-blood
+git -C $M fetch --depth 50 origin $B:refs/remotes/origin/$B
+git -C $M worktree add -b projekt-<thema> $K origin/$B      # eigener Branch vom Engine-Branch
+nohup bash $K/tools/setup_workspace.sh > /tmp/setup.log 2>&1 &   # einige Minuten, Statusliste am Ende
+cd $K/engine-ink && PATH=/opt/node24/bin:$PATH npm ci
+python3 storyboard.py films/<slug>/storyboard.json          # schreibt film.json, prüft den Stil
+node tests/stills.mjs <slug> out.jpg 30,90,150 3            # Kontaktbogen, rund 4 s pro Bild
+node render.mjs <von> <bis> out/frames "film=<slug>"        # 4 Prozesse mit Teilbereichen
+ffmpeg -framerate 30 -start_number <von> -i out/frames/f_%04d.jpg -vf scale=540:960 -c:v libx264 -pix_fmt yuv420p clip.mp4
+git -C $K push -u origin projekt-<thema>
+```
+- Gemini: Werkzeug `analyze_media(source, prompt)`. Fehlt es oder bricht es ab: `GEMINI_API_KEY=proxy python3 -c "import sys; sys.path.insert(0,'/opt/gemini-mcp'); import server; print(server.analyze_media('<pfad>','<frage>'))"`, bei 503 nach 20 s wiederholen.
+- Push abgelehnt (403): Repo mit `add_repo`, `access: push` anhängen.
+- Lange Ausgaben werden gekürzt: Regeldateien mit dem Read-Werkzeug lesen.
+- Keine Render-Frames und keine Datei über 100 MB ins Repo. Keine Modellbezeichnung in Commits.

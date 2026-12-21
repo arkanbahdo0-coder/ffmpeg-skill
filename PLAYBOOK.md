@@ -1,13 +1,13 @@
 # PLAYBOOK – Faceless-Cartoon-Videos (Shorts 9:16 und Longform 16:9)
 
-Dieses Dokument ist das Gedächtnis des Projekts. Ein neuer Chat liest es zuerst ganz und arbeitet danach.
+Dieses Dokument ist das Gedächtnis des Projekts. Nachschlagewerk: Neue Chats lesen CLAUDE.md und KURZSTART.md und suchen hier nur gezielt nach Abschnitt. Bei Widerspruch gelten CLAUDE.md und KURZSTART.md.
 Es fasst alles zusammen, was bei Cheval (Short), Stace (Short) und Köpenick (Longform, 6:23, hochgeladen) gelernt wurde.
 
 ---
 
 ## 0. Rollen, Sprache, feste Regeln
 
-- **Short-Länge: jeder Short mindestens 61 s (YouTube zeigt 1:01).** Vorgabe des Nutzers wegen Monetarisierung, gilt ab Dezember 2026 und hat Vorrang vor allen älteren Längenangaben (auch SPEC).
+- **Short-Länge: 35–45 s oder 65–70 s** (Nutzer, 21.12.2026). Ersetzt die frühere Regel „mindestens 61 s“ und alle älteren Längenangaben in dieser Datei und in SPEC.
 
 - **Schnitt und Kamera (Nutzer, 19.12.2026, gilt für jeden Chat):** Schnittrate nach Format: Erklärung 10–18 Schnitte/min (Shot-Median ≥ 2,8 s), Story mit Pointen 20–35 Schnitte/min (Shot-Median 1,8–3 s); Abwechslung durch Aktion im Bild statt Schnitt; Kamera entweder klar sichtbar fahren oder bewusst ruhig, keine Mini-Drifts. Planwerte aus `film.json` vor dem Rendern prüfen. Begründung und Messwerte: Abschnitt „Bestätigung 19.12.2026“ am Ende.
 
@@ -22,7 +22,7 @@ Es fasst alles zusammen, was bei Cheval (Short), Stace (Short) und Köpenick (Lo
   - Wenn der Nutzer „mach einfach weiter“ oder „du darfst alles“ sagt, entscheidet Claude selbst die logischere Variante, nennt kurz die Begründung und fragt nicht mehr.
   - **Bei Fehlern minimal korrigieren:** Ist die Kamera das Problem, nur die Kamera neu setzen. Nur betroffene Frames neu rendern, nie grundlos alles.
   - Bei langen Läufen kurze Statusmeldungen geben.
-  - Keine Nachbauten bestehender Spiele oder Filme. Nur wahre, dokumentierte Geschichten.
+  - Keine Nachbauten bestehender Spiele oder Filme. Fakten belegt; bei Mysterien bestätigt, Theorie oder Fan-Mythos kennzeichnen (Nische: KURZSTART.md).
 
 ## 1. Arbeitsumgebung herstellen (jede neue Sitzung)
 
@@ -53,7 +53,7 @@ Danach die storyspezifischen Teile ersetzen (siehe Abschnitt 4).
 - **Was nicht hinein darf:**
   - **Render-Frames.**
   - **Dateien über 100 MB:** GitHub lehnt den Push sonst mit „pre-receive hook declined“ ab.
-- **main-Branch** nicht anfassen.
+- **main-Branch:** nur Regeldateien ändern (CLAUDE.md, KURZSTART.md, REPO-INDEX.md, TAGESABLAUF.md, THEMEN.md, VIRAL-REFERENZEN.md, PLAYBOOK.md, NEXT-CHAT-PROMPT.md), Commit mit `[skip ci]`.
 - **Commit-Identität:** `Claude <noreply@anthropic.com>`.
 
 ---
@@ -63,7 +63,7 @@ Danach die storyspezifischen Teile ersetzen (siehe Abschnitt 4).
 | | **Short** | **Longform** |
 |---|---|---|
 | Format | 9:16, 1080×1920, 30 fps | 16:9, 1920×1080, 30 fps |
-| Länge | 55–66 s | 6–8 min, gegliedert in 5–7 Kapitel à 45–80 s |
+| Länge | 35–45 s oder 65–70 s | 6–8 min, gegliedert in 5–7 Kapitel à 45–80 s |
 | Wörter | 200–245, 3,6–3,8 Wörter/s | ~1.100–1.300, ~3,0–3,2 Wörter/s |
 | Shots | 25–30, neuer Bildausschnitt ~alle 2 s, max. 6 s | ~160–170, Ø ~2,3 s, max. 6 s |
 | Orte / Licht | ≥ 6 Orte, ≥ 2 Lichtstimmungen | ~14 Bausets, mehrfach aus vielen Winkeln genutzt |
@@ -109,7 +109,7 @@ Strichmännchen, Blob-Welt, Toon-Blob und Spielzeugwelt-Figuren sind abgelöst. 
 1. Zuerst `VIRAL-REFERENZEN.md` lesen, nur Fehlendes suchen. Höchstens 3 virale Shorts mit Link und Aufrufen: gleiches Thema, ähnlicher Stil, starke VFX.
 2. Einzelbilder gibt es oft unter `https://i.ytimg.com/vi/VIDEO-ID/hq1.jpg`, `hq2.jpg` und `hq3.jpg`. Kommst du nicht an Shorts oder Bilder, sag es und frag nach Screenshots.
 3. Mit 3 eigenen Standbildern vergleichen: Blickpunkt, Licht und Kontrast, VFX, Lesbarkeit am Handy, Untertitel.
-4. Die 3 größten Schwächen nennen, in einer Runde verbessern, vorher und nachher zeigen. Dann auf das Okay warten: davor keine weiteren Szenen und kein ganzes Video.
+4. Die 3 größten Schwächen nennen, in einer Runde verbessern (im täglichen Lauf höchstens 2 Runden), vorher und nachher zeigen. Dann auf das Okay warten: davor keine weiteren Szenen und kein ganzes Video.
 5. Nur Wirkung und Prinzip übernehmen, keine fremden Bilder oder Figuren kopieren.
 6. Neue Referenzen und Lehren in `VIRAL-REFERENZEN.md` eintragen.
 
@@ -487,7 +487,7 @@ Anwendung ab „Vernal“: „He wrapped fifteen thousand bricks in brown paper 
 Blender 4.2.23 LTS läuft headless (Installation in tools/setup_workspace.sh). Testszene (Ebene, Kugel, Sonne, Himmel) in 1080x1920: Cycles CPU 32 Samples mit Denoiser 27,5 s, EEVEE über Mesa-Software 66 s (inkl. Shader-Kompilierung). Ganze Filme (ca. 1.900 Bilder) damit zu rendern dauert geschätzt 15–50 h und ist zu langsam. Sinnvoll (nur Theorie, ungetestet): Licht/Schatten in Blender in Texturen backen und in three.js verwenden, Hintergrund-Plates oder Himmel/HDRI in Blender rendern, Modelle als glTF exportieren.
 
 ### Freigabe aller Hilfsmittel (Nutzer, 14.12.2026)
-Der Nutzer erlaubt ab jetzt fremde Geräusche, Musik, Modelle, Texturen und Bibliotheken und überlässt Claude alle Arbeitsregeln, solange die Videos besser werden. Claudes Auslegung: Lizenz muss kommerzielle YouTube-Nutzung erlauben (CC0 bevorzugt, CC-BY mit Nennung), keine geschützte Musik (Content ID), CREDITS.json pro Film, Hauptfigur und benannte Figuren bleiben eigene Entwürfe, keine echten Marken. Unverändert bleiben die Sicherheitsregeln (nie selbst hochladen, E-Mail privat, keine Dateien > 100 MB, main nicht anfassen) und die Ehrlichkeitsregeln.
+Der Nutzer erlaubt ab jetzt fremde Geräusche, Musik, Modelle, Texturen und Bibliotheken und überlässt Claude alle Arbeitsregeln, solange die Videos besser werden. Claudes Auslegung: Lizenz muss kommerzielle YouTube-Nutzung erlauben (CC0 bevorzugt, CC-BY mit Nennung), keine geschützte Musik (Content ID), CREDITS.json pro Film, Hauptfigur und benannte Figuren bleiben eigene Entwürfe, keine echten Marken. Unverändert bleiben die Sicherheitsregeln (nie selbst hochladen, E-Mail privat, keine Dateien > 100 MB, auf main nur Regeldateien) und die Ehrlichkeitsregeln.
 
 ### Referenz „How Do You Weigh an Elephant“ (Study with Figaro, youtube.com/shorts/XcJhN8CZ4EE, 14.12.2026) – ERREICHBARSTES ZIEL
 Nur Titel + 4 Vorschaubilder (Download blockiert). Titelbild: Luma 0,38, kräftig 43 %, Farbigkeit 51, Schwarz 10,8 %, Kanten 3,8 %.
