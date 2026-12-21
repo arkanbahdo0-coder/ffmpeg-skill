@@ -152,6 +152,17 @@ Beispiel: `refs/video/montana/ANALYSE.md` (Life-Hack, Kategorie d).
 - **Stimme:** Kontingent vorher prüfen (`account_get_usage`), dann einen Take.
 - **Mechanische Schritte** (Encode, Konvertieren, Zählen) mit einem günstigeren Modell. Skript, Analyse und Regeln bei Opus.
 
+## Besser als Dutch Reach (Nutzer, 21.12.2026: „Nicht schlecht. Es geht aber besser.“) – verbindlich für den nächsten Film
+Nach Wirkung sortiert; 1, 3 und 5 bringen am meisten.
+1. **Bilddichte:** Dutch Reach hatte 11,7 % Kanten (Ziel 15) und 2 % Detail-Median (Ziel 3). Große einfarbige Flächen (rote Autoflächen, Ladenfronten, Gehwege) mit Mustern und Kleinteilen brechen: Plakate, Fugen, Schilder, Pflanzen, Fenstersprossen, Schmutz und Reflexe am Lack. Vor dem Render per Still messen (`tools/shot_preflight.py`), erst ab 15 % rendern.
+2. **Licht im Set, nicht im Encode:** Dutch Reach war zu dunkel gerendert und wurde erst durch die Kurve im Encode gerettet. Fülllicht und Belichtung im Set so setzen, dass look.py ohne Nachbearbeitung keine „dark“-Abschnitte meldet. Dämmerung nicht violett und matschig (b12–b16).
+3. **Keine Durchdringungen:** Figuren gingen durch Obststand, Autotür, andere Radfahrer, Buch und Asphalt. Stürze, Haufen und Griffe an Requisiten in Stills Frame für Frame prüfen; Positionen mit Abstand setzen (Haufen gestaffelt in Tiefe und Höhe, Hände an Griffpunkten statt im Requisit).
+4. **Figuren lebendiger:** Die Figuren sind Billboards, die sich bei Orbit und Kran nicht mitdrehen; extreme Nahaufnahmen zeigen das (Dutch Reach 1:04). Mehr Posen, echte Kopfdrehung, Mimik-Wechsel innerhalb eines Shots; Orbits um Figuren klein halten oder Halbprofil (`twist`) nachführen. Am aufwendigsten, weil es die Figuren-Engine betrifft.
+5. **Kernmoment groß:** Die zentrale Aussage bekommt einen eigenen, starken Shot. Bei Dutch Reach fehlte die Großaufnahme Hand am Griff → Kopf zum Spiegel → Radfahrer im Spiegel.
+6. **Bildaufbau:** Untertitel nie über Text im Bild legen (in Dutch Reach überdeckte er „INJURED“ auf der Tafel); Tafeln und Schilder nicht am Rand anschneiden; Hauptfigur nicht klein unter einem Schema verschwinden lassen (0:35–0:37); kein Shot endet vor einer leeren Wand.
+7. **Hook:** Die Handlung steht im ersten Frame; kein reiner Dächer-Vorlauf (Dutch Reach: erste Sekunde nur Dächer).
+8. **Musik:** Keine gleichförmige Schleife; Pointen mit Akzenten setzen (Stopp, Rekord-Kratzer, Stinger vor jedem Gag).
+
 ## Technische Lehren (18.12.2026)
 - **Transkription lokal:** faster-whisper „small“, int8 auf CPU. Audio vorher mit ffmpeg nach 16 kHz mono WAV, mit `soundfile` als Array laden und übergeben (Dateipfad scheitert an der installierten `av`-Version).
 - **Einzelbilder:** `ffmpeg -i v.mp4 -vf "fps=1,scale=180:-1,drawtext=text='%{pts\:hms}':x=4:y=4:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6,tile=10x4" -frames:v 1 sheet.jpg` (dann ab `-ss 40` weiter) – ganze Länge ansehen.
