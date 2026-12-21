@@ -6,7 +6,8 @@
 // Fahrzeuge: geparkte Autos, fließender Verkehr auf der Hauptstraße, Heldenauto mit aufgehender Fahrertür (links, -z) und Innenraum
 // (Sitze, Lenkrad, Armaturen mit Leuchtanzeigen) für Fahrer-Shots wie im Vorbild.
 // Zustände (state/anim): heroX, heroZ, heroYaw (Grad), door 0..1, heroSpin (Radumdrehung in m, sonst aus heroX), traffic (bool),
-//   signal 'green'|'yellow'|'red' (Ampeln der Hauptstraße; die Querstraße bekommt das Gegenteil), parked (bool), heroCar (bool).
+//   signal 'green'|'yellow'|'red' (Ampeln der Hauptstraße; die Querstraße bekommt das Gegenteil), parked (bool), heroCar (bool),
+//   pullOut 0..1 (Ausparken auf die Fahrspur z 1,7).
 // Licht: 'exterior-sunny' (Straße), 'exterior-sunny@wide' (Luftbild, Schatten über die ganze Stadt), 'golden-hour', 'night-street'.
 import * as THREE from 'three';
 import {boxUV,skyDome,horizon,brickMat,stoneMat,flat,rbox,put,cylm,signPlane,tree,hex} from '../world.js';
@@ -180,7 +181,10 @@ export function buildCity(scene,origin,opts={}){
       'golden-hour':{toLight:[.8,.35,.3],center:[8,0,6],extent:30,dist:50,far:120,mapSize:4096},
       'night-street':{toLight:[-.3,.8,.5],center:[8,0,6],extent:26,dist:40,far:90,keyI:.6,
         practicals:[[ -9.5,8.6],[8.5,8.6],[26.5,8.6],[8.5,-8.6],[-9.5,-8.6]].map(([x,z])=>({pos:[x,5.7,z],color:'#ffcf8a',intensity:26,distance:16,decay:1.4}))}},
-    apply(o,t,preset,cam,lt){const nt=preset.startsWith('night');day.visible=!nt;night.visible=nt;lampHead.emissiveIntensity=nt?2.2:.15;
+    apply(o,t,preset,cam,lt){
+      // pullOut 0..1: Heldenauto schert aus der Parkreihe auf die Fahrspur (z 1,7), Nase dreht dabei kurz zur Spur
+      if(o.pullOut!=null){const p=Math.min(1,Math.max(0,o.pullOut)),z0=o.heroZ??RD-1.6,e=p*p*(3-2*p);o={...o,heroZ:z0+(1.7-z0)*e,heroYaw:(o.heroYaw??0)+24*Math.sin(Math.PI*p)}}
+      const nt=preset.startsWith('night');day.visible=!nt;night.visible=nt;lampHead.emissiveIntensity=nt?2.2:.15;
       const tr=o.traffic!==false;TRAF.forEach(e=>{e.g.visible=tr;let x=e.x0+t*e.v;x=((x+120)%240+240)%240-120;e.g.position.x=x;if(Math.abs(x-(o.heroX??CITY.HERO.x))<5&&Math.abs(e.g.position.z-(o.heroZ??RD-1.7))<1.5)e.g.visible=false;
         if(cam&&Math.hypot(x+origin.x-cam.position.x,e.g.position.z+origin.z-cam.position.z)<4.5&&cam.position.y<3)e.g.visible=false});   // nie durch die Linse fahren
       PARK.forEach(g=>g.visible=o.parked!==false);

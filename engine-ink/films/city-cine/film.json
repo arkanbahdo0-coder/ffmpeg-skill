@@ -550,7 +550,8 @@
      ],
      "scale": 0.9,
      "grip": "wheel",
-     "belt": true
+     "belt": true,
+     "seat": "driver"
     }
    ],
    "state": {
@@ -666,7 +667,8 @@
      ],
      "scale": 0.9,
      "grip": "wheel",
-     "belt": true
+     "belt": true,
+     "seat": "driver"
     }
    ],
    "state": {
@@ -679,6 +681,14 @@
      "to": 50,
      "t0": 0.2,
      "t1": 2.8,
+     "ease": "ios"
+    },
+    {
+     "key": "pullOut",
+     "from": 0,
+     "to": 1,
+     "t0": 0.2,
+     "t1": 1.0,
      "ease": "ios"
     }
    ],
@@ -725,6 +735,11 @@
       {
        "at": 0,
        "pose": "thinkChin"
+      },
+      {
+       "at": 1.5,
+       "pose": "shrugPalms",
+       "frames": 6
       }
      ],
      "faces": [

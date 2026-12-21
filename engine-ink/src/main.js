@@ -136,6 +136,8 @@ function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=
       if(x>=-ant&&x<0)sq=Math.min(sq,lerp(1,.8,E.ios((x+ant)/ant)));
       else if(x>=0&&x<du){const k=x/du;wp.y+=(j.h??.6)*4*k*(1-k);sq=lerp(1.12,.98,k)}
       else if(x>=du&&x<du+.25){const k=(x-du)/.25;sq=k<.3?lerp(.8,1,0):lerp(.8,1,E.oback((k-.3)/.7))}}
+    // seat:'driver'|'passenger': Figur sitzt im Heldenauto des Sets und fährt mit (Position, Ausscheren, Drehung)
+    if(a.seat&&set.hero&&set.hero.seat){const q=set.hero.seat[a.seat];set.hero.g.updateWorldMatrix(true,false);const v=set.hero.g.localToWorld(new THREE.Vector3(q[0],0,q[1]));wp.x=v.x;wp.z=v.z}
     const prk=keyAt(a.props,lt);
     ch.show(true);let yaw=a.yaw||0;if(a.turn){yaw=a.turn[0].yaw;for(let k=1;k<a.turn.length;k++){const q=a.turn[k];if(lt>=q.at)yaw=lerp(a.turn[k-1].yaw,q.yaw,E.ios(clamp((lt-q.at)/((q.frames||8)/FPS))))}}
     ch.place(wp,camera,lig.preset==='stage-spot'?lig.key.position.clone().sub(wp).normalize():lig.toLight,sc,{yaw,abs:a.abs,walkYaw:a.faceWalk===false?null:walkYaw});

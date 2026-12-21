@@ -100,8 +100,24 @@ def report(SB,shots,dur):
     moving=sum(1 for s in shots if s['camera'].get('keys') or s['camera'].get('arc') or s['camera'].get('follow') or s['camera'].get('to') not in(None,s['camera'].get('from')))
     band={'story':(20,35,1.8),'explainer':(10,18,2.8)}[SB.get('format','story')]
     cpm=cuts/dur*60
-    print(f"Beats {len(shots)}  Dauer {dur:.1f} s  harte Schnitte {cuts} ({cpm:.1f}/min, Band {band[0]}-{band[1]})  Shot-Median {statistics.median(L):.2f} s (Ziel >= {band[2]})  bewegte Kamera {moving}/{len(shots)} ({moving/len(shots)*100:.0f} %, Ziel 35-60 %)")
+    print(f"Beats {len(shots)}  Dauer {dur:.1f} s  harte Schnitte {cuts} ({cpm:.1f}/min, Band {band[0]}-{band[1]})  Shot-Median {statistics.median(L):.2f} s (Ziel >= {band[2]})  bewegte Kamera {moving}/{len(shots)} ({moving/len(shots)*100:.0f} %, Ziel >= 80 % wie City-Cine)")
     short=[s['id'] for s,l in zip(shots,L) if l<1.2]
     if short:print('  kurz (< 1,2 s, nur Impact-Inserts erlaubt):',', '.join(short))
+    err=kino_check(SB,dur,moving/len(shots))
+    for e in err:print('  FEHLER:',e)
+    if err:sys.exit(1)
+
+def kino_check(SB,dur,mov):
+    """City-Cine-Standard (Nutzer, 21.12.2026): jedes Video mit gleichem World-Building, Kamera und Figuren-Bewegung."""
+    B=SB['beats'];err=[]
+    if dur<61 and not SB.get('demo'):err.append(f'Dauer {dur:.1f} s < 61 s')
+    mv={b.get('move','pushIn') for b in B}
+    if not mv&{'establish','flyover'}:err.append('kein Luftbild-Establishing (establish/flyover)')
+    if len(mv-{'raw'})<4:err.append(f'nur {len(mv-{"raw"})} Kamerafahrt-Typen, mindestens 4 (z. B. establish, track, lowAngle, orbit, pushIn, keys-Kran)')
+    if mov<.8:err.append(f'bewegte Kamera {mov*100:.0f} % < 80 %')
+    act=lambda a:a.get('walk') or a.get('jump') or len(a.get('poses',[]))>1 or a.get('grip') or a.get('seat')
+    for b in B:
+        if not(any(act(a) for a in b.get('actors',[])) or b.get('anim') or b.get('stateKeys')):err.append(f"{b['id']}: nichts bewegt sich (Figur ohne walk/jump/Posenwechsel/grip/seat, Set ohne anim)")
+    return err
 
 if __name__=='__main__':build(sys.argv[1])
