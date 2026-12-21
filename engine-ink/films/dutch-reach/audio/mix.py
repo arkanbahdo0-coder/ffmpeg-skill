@@ -29,11 +29,11 @@ FILES={'latch':'mechanical/mechanical-latch-heavy.wav','latchS':'mechanical/mech
   'fabric':'foley/foley-fabric-slide.wav','book':'everyday-props/props-book-close.wav','page':'everyday-props/props-page-turn.wav','ticks':'time/time-clock-fast.wav',
   'whoosh':'whooshes/whoosh-fast-medium.wav','whooshH':'whooshes/whoosh-fast-hard.wav','whooshS':'whooshes/whoosh-slow-soft.wav','whooshM':'whooshes/whoosh-slow-medium.wav','whooshMS':'whooshes/whoosh-medium-soft.wav',
   'shimmer':'shimmers/shimmer-short-sparkle.wav','fall':'notifications/notification-failure-fall.wav','knock':'notifications/notification-failure-knock.wav',
-  'pluck':'notifications/notification-success-pluck.wav','chime':'notifications/notification-success-chime.wav','spring':'bounce-spin-zoom/move-spring.wav'}
+  'pluck':'notifications/notification-success-pluck.wav','chime':'notifications/notification-success-chime.wav','spring':'bounce-spin-zoom/move-spring.wav','rev':'reverse-whooshes/reverse-whoosh-short-strong.wav'}
 path=lambda f:f'{KIT}/{FILES[f]}'
 SFX=[
  # Hook: Luftbild, Radfahrer, Tür knackt
- (sh['b01'],'whooshM',-24,1.2,'Kran fliegt herunter'),(sh['b02']+.2,'bell',-24,.6,'Fahrradklingel'),(sh['b02']+1.6,'latchS',-20,.4,'Tür knackt auf'),(w(20),'whoosh',-20,.5,'fly'),
+ (sh['b01']+.05,'hitM',-15,.5,'Vorblende: Aufprall'),(sh['b01']+.1,'whooshS',-22,.8,'Zeitlupe'),(sh['b01b']-.15,'rev',-18,.5,'Rückspulen'),(sh['b02']+.2,'bell',-24,.6,'Fahrradklingel'),(sh['b02']+1.6,'latchS',-20,.4,'Tür knackt auf'),(w(20),'whoosh',-20,.5,'fly'),
  (sh['b03']+.1,'latch',-18,.4,'Tür auf (nahe Hand)'),(sh['b03']+.15,'whooshMS',-22,.5,'Tür schwingt'),(w(26),'spring',-24,.6,'Schlüssel dreht'),
  # Stufe 1: Pizza
  (w(30),'latch',-16,.3,'Pop: Tür'),(w(30)+.03,'pop',-18,.3,'Pop'),(w(30)+.2,'hitM',-15,.5,'Pizzarad prallt'),(w(30)+.35,'whoosh',-21,.5,'Fahrer fliegt'),

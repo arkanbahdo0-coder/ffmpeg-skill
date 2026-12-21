@@ -339,23 +339,158 @@
   {
    "id": "b01",
    "w0": 0,
-   "say": "This is Dave. Dave opens his car door with his left hand.",
-   "see": "Aerial over the city, crane down onto Dave in his red car at the curb, hand on the door handle",
+   "say": "This is Dave.",
+   "see": "Flash-forward, slow motion from the traffic lane: the driver door is open, a cyclist flies over it, Dave sits smug behind the glass",
    "set": "c",
-   "light": "exterior-sunny@wide",
-   "move": "establish",
-   "subject": [
-    24,
-    1.2,
-    3.6
-   ],
+   "light": "exterior-sunny",
+   "move": "raw",
    "size": "full",
-   "angle": 222,
+   "angle": 200,
    "transition": "cut",
-   "arc": -50,
-   "height": 60,
    "state": {
-    "door": 0
+    "door": 1,
+    "traffic": false
+   },
+   "camera": {
+    "from": [
+     21.6,
+     0.45,
+     1.3
+    ],
+    "to": [
+     22.5,
+     0.6,
+     1.9
+    ],
+    "look": [
+     24.0,
+     1.45,
+     3.4
+    ],
+    "fov": 50,
+    "ease": "ios"
+   },
+   "shake": [
+    {
+     "at": 0.05,
+     "amp": 0.05,
+     "dur": 0.35
+    }
+   ],
+   "actors": [
+    {
+     "id": "r0",
+     "pos": [
+      23.2,
+      0,
+      3.15
+     ],
+     "bike": {},
+     "walk": {
+      "from": [
+       21.6,
+       0,
+       3.15
+      ],
+      "to": [
+       23.2,
+       0,
+       3.15
+      ],
+      "t": [
+       0,
+       0.08
+      ],
+      "ride": true,
+      "ease": "lin"
+     },
+     "blob": false,
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "wide",
+       "mouth": "shout",
+       "brows": "raised"
+      }
+     ],
+     "crash": {
+      "at": 0.08,
+      "dist": 2.6,
+      "h": 1.5,
+      "land": 0,
+      "dur": 2.2
+     },
+     "dizzy": 0.58,
+     "lieDir": 1
+    },
+    {
+     "id": "dave",
+     "pos": [
+      23.95,
+      0.2,
+      3.98
+     ],
+     "sit": true,
+     "sitDir": 0,
+     "seat": "driver",
+     "scale": 0.9,
+     "belt": false,
+     "poses": [
+      {
+       "at": 0,
+       "pose": "give"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "smug",
+       "mouth": "grin",
+       "brows": "oneup"
+      }
+     ],
+     "grip": [
+      {
+       "at": 0,
+       "grip": "handle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b01b",
+   "w0": 3,
+   "say": "Dave opens his car door with his left hand.",
+   "see": "Rewind whip: through the windshield, Dave grins, his near (left) hand already on the door handle",
+   "set": "c",
+   "light": "exterior-sunny",
+   "move": "raw",
+   "size": "close",
+   "angle": 200,
+   "transition": "whip",
+   "state": {
+    "door": 0,
+    "traffic": false
+   },
+   "camera": {
+    "from": [
+     26.4,
+     1.6,
+     4.05
+    ],
+    "to": [
+     25.7,
+     1.5,
+     3.95
+    ],
+    "look": [
+     24.0,
+     1.2,
+     3.7
+    ],
+    "fov": 42,
+    "ease": "ios"
    },
    "actors": [
     {
@@ -376,7 +511,7 @@
        "pose": "drive"
       },
       {
-       "at": 1.39,
+       "at": 1.238,
        "pose": "give"
       }
      ],
@@ -386,6 +521,12 @@
        "eyes": "smug",
        "mouth": "grin",
        "brows": "flat"
+      },
+      {
+       "at": 1.238,
+       "eyes": "smug",
+       "mouth": "grin",
+       "brows": "oneup"
       }
      ],
      "grip": [
@@ -394,44 +535,8 @@
        "grip": "wheel"
       },
       {
-       "at": 1.39,
+       "at": 1.238,
        "grip": "handle"
-      }
-     ]
-    },
-    {
-     "id": "r0",
-     "pos": [
-      16,
-      0,
-      3.15
-     ],
-     "bike": {},
-     "walk": {
-      "from": [
-       4,
-       0,
-       3.15
-      ],
-      "to": [
-       16,
-       0,
-       3.15
-      ],
-      "t": [
-       0,
-       2.7
-      ],
-      "ride": true,
-      "ease": "lin"
-     },
-     "blob": false,
-     "faces": [
-      {
-       "at": 0,
-       "eyes": "happy",
-       "mouth": "smile",
-       "brows": "flat"
       }
      ]
     }

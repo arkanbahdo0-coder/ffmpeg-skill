@@ -29,10 +29,17 @@ def B(id, w0, see, move, subject, size='medium', angle=200, transition='cut', **
 def rel(i, b0): return round(W[i]['start'] - W[b0]['start'], 3)
 
 # --- Hook (Rätsel: linke Hand) ---
-B('b01', 0, 'Aerial over the city, crane down onto Dave in his red car at the curb, hand on the door handle', 'establish', [24, 1.2, 3.6],
-  size='full', angle=222, arc=-50, height=60, light='exterior-sunny@wide', state={'door': 0},
-  actors=[dave_in([{'at': 0, 'pose': 'drive'}, {'at': rel(6, 0), 'pose': 'give'}], [face(0, 'smug', 'grin')]),
-          rider('r0', 4, 16, 2.7, z=LANE)])
+# Hook als Vorblende: Frame 0 zeigt schon die Folge (Radfahrer fliegt in Zeitlupe über die Tür), dann Rückspul-Wisch zu Dave
+B('b01', 0, 'Flash-forward, slow motion from the traffic lane: the driver door is open, a cyclist flies over it, Dave sits smug behind the glass', 'raw', None,
+  size='full', light='exterior-sunny', state={'door': 1, 'traffic': False},
+  camera={'from': [21.6, 0.45, 1.3], 'to': [22.5, 0.6, 1.9], 'look': [24.0, 1.45, 3.4], 'fov': 50, 'ease': 'ios'},
+  shake=[{'at': 0.05, 'amp': .05, 'dur': .35}],
+  actors=[rider('r0', 21.6, 23.2, 0.08, crash={'dist': 2.6, 'h': 1.5, 'dur': 2.2}, faces=[face(0, 'wide', 'shout', 'raised')]),
+          dave_in([{'at': 0, 'pose': 'give'}], [face(0, 'smug', 'grin', 'oneup')])])
+B('b01b', 3, 'Rewind whip: through the windshield, Dave grins, his near (left) hand already on the door handle', 'raw', None,
+  size='close', transition='whip', state={'door': 0, 'traffic': False},
+  camera={'from': [26.4, 1.6, 4.05], 'to': [25.7, 1.5, 3.95], 'look': [24.0, 1.2, 3.7], 'fov': 42, 'ease': 'ios'},
+  actors=[dave_in([{'at': 0, 'pose': 'drive'}, {'at': rel(10, 3), 'pose': 'give'}], [face(0, 'smug', 'grin'), face(rel(10, 3), 'smug', 'grin', 'oneup')])])
 B('b02', 12, 'Low angle from the bike lane: a cyclist rides at the lens, behind him the driver door starts to crack open', 'lowAngle', [20, .9, 3.0],
   size='full', angle=90, distK=1.6, anim=[door(1.6, 2.3, 0, .25)], shake=[{'at': 2.4, 'amp': .03, 'dur': .3}],
   actors=[rider('r0', 12, 21.5, 2.6, faces=[face(0, 'happy', 'smile'), face(1.9, 'wide', 'o', 'raised')]),

@@ -1,10 +1,26 @@
 [
  {
-  "t": 0.0,
-  "file": "whooshM",
-  "db": -24,
-  "dur": 1.2,
-  "event": "Kran fliegt herunter",
+  "t": 0.05,
+  "file": "hitM",
+  "db": -15,
+  "dur": 0.5,
+  "event": "Vorblende: Aufprall",
+  "kind": "hit"
+ },
+ {
+  "t": 0.1,
+  "file": "whooshS",
+  "db": -22,
+  "dur": 0.8,
+  "event": "Zeitlupe",
+  "kind": "hit"
+ },
+ {
+  "t": 0.61,
+  "file": "rev",
+  "db": -18,
+  "dur": 0.5,
+  "event": "R\u00fcckspulen",
   "kind": "hit"
  },
  {
