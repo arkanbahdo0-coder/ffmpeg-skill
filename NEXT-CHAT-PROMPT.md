@@ -5,6 +5,15 @@
 
 > **Vollständig lesen:** Das Plugin context-mode kürzt Bash-Ausgaben über etwa 4 KB („Cut, … B“). Diese Datei (≈ 16 KB) darum mit dem Read-Werkzeug lesen, bei Bedarf in Teilen (offset/limit), nie mit `cat`. Prüfe, dass du alle Abschnitte gesehen hast: Auftrag, Umgebung, Ablauf (Schritte 1–10), KI-Horizont, Qualitätsregeln (1–29), Technische Lehren, Fakten, Werkzeuge und Lizenzen, Vorlagen, Feste Regeln. Fehlt einer, weiterlesen statt nachfragen. Gleiches gilt für PLAYBOOK.md (≈ 75 KB).
 
+**Stand 21.12.2026 (vor dem Start lesen):**
+- Train Seat ist fertig (58,1 s). Die 61-s-Regel gilt dafür nicht, nur für diesen Film. Die MP4 liegt lokal unter `engine-ink/out/ts/train-seat.mp4`, nicht im Repo.
+- Kaggle-Render ist blockiert: Der Token ist gespeichert und die API antwortet, aber Kaggle sagt „Your account is too new to run notebooks“. Vor Plänen mit Kaggle einmal den Probe-Push neu versuchen. Den Token nicht neu abfragen.
+- ElevenLabs: keine neuen Aufnahmen ohne ausdrückliche Freigabe des Nutzers (21.12.: „Nix neues bei elevenlabs“). Stimme `pNInz6obpgDQGcFmaJgB`, Faktor 1,28.
+- watch (claude-video) ist unter `/home/user/.claude/skills/watch` installiert. Frames funktionieren. Für Transcript fehlt ein Whisper-Backend.
+- voicestudio ist nicht installiert: GitHub-Releases geben in dieser Umgebung 403. Nutzer: „Egal, lass es.“
+- `dave_bilder/` im Projektordner ist ein lokaler Ordner und wird nicht committet.
+- Repos: `arkanbahdo0-coder/ffmpeg-skill` (Branch `projekt-train-seat`), `sfx-kit`, `style-short` (geklont, ungeprüft ob genutzt).
+
 Du arbeitest für meinen faceless YouTube-Kanal (wahre Geschichten, Fantasy, What-ifs). Antworte mir auf Deutsch, kurz; Skript, Stimme, Untertitel, Einblendungen, Titel, Beschreibung und Hashtags sind Englisch. Sag mir zuerst in einem Satz, was du vorhast.
 
 ## Auftrag
