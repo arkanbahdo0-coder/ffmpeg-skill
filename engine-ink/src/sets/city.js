@@ -103,7 +103,7 @@ function heroCar(G,{col='#c62f2f'}={}){const g=new THREE.Group();G.add(g);const 
     x.strokeStyle='#ff7a3a';x.lineWidth=6;x.beginPath();x.moveTo(cx,H*.55);x.lineTo(cx+Math.cos(-.6)*H*.3,H*.55+Math.sin(-.6)*H*.3);x.stroke()}x.fillStyle='#7ff0ff';x.font='700 44px Poppins';x.textAlign='center';x.fillText('42',W*.3,H*.62)});
   const gm=new THREE.Mesh(new THREE.PlaneGeometry(.42,.2),new THREE.MeshStandardMaterial({map:gT,emissive:'#ffffff',emissiveMap:gT,emissiveIntensity:1.2}));gm.rotation.y=-Math.PI/2;gm.position.set(.6,1.12,-.42);g.add(gm);
   const wheel=new THREE.Group();wheel.position.set(.5,1.08,-.42);wheel.rotation.z=-.42;g.add(wheel);const sw=new THREE.Group();wheel.add(sw);
-  const rim=new THREE.Mesh(new THREE.TorusGeometry(.19,.028,10,28),blk);rim.rotation.y=Math.PI/2;sw.add(rim);for(let k=0;k<3;k++){const sp=rbox(.03,.17,.04,chrome,.01);sp.position.set(0,0,0);sp.rotation.x=k*2.09;sp.translateY(.085);sw.add(sp)}
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(.24,.032,10,32),blk);rim.rotation.y=Math.PI/2;sw.add(rim);for(let k=0;k<3;k++){const sp=rbox(.03,.22,.04,chrome,.01);sp.position.set(0,0,0);sp.rotation.x=k*2.09;sp.translateY(.11);sw.add(sp)}
   put(sw,cylm(.06,.06,.06,chrome,14),0,0,0).rotation.z=Math.PI/2;const col2=cylm(.035,.035,.4,blk,8);col2.rotation.z=Math.PI/2;col2.position.set(.2,0,0);wheel.add(col2);
   put(g,rbox(.05,.07,.22,blk,.02),.98,1.78,0);
   // Räder, Lichter

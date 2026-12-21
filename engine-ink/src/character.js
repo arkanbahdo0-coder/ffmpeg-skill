@@ -37,6 +37,7 @@ export const POSES={
   shrugPalms:{armL:[[0,0],[-36,126],[-170,84]],armR:m([[0,0],[-36,126],[-170,84]]),handL:'palm',handR:'palm'},
   thinkChin:{armL:[[0,0],[-30,124],[120,120]],armR:m([[0,0],[-20,150],[95,-90]]),handR:'fist'},
   drink:{armL:[[0,0],[-60,120],[-22,225]],armR:[[0,0],[150,60],[-20,-50]]},
+  drive:{armL:[[0,0],[-120,66],[-76,8]],armR:m([[0,0],[-120,66],[-76,8]]),handL:'fist',handR:'fist'},  // Hände am Lenkrad (10 und 2 Uhr), mit sitDir:0
   thumbsUp:{armL:A.down,armR:m([[0,0],[-30,150],[-96,10]]),handR:'thumb'},
   scratch:{armL:A.down,armR:m([[0,0],[-150,-60],[-30,-300]]),backR:true},
   peace:{armL:A.down,armR:m([[0,0],[-70,110],[-120,-70]]),handR:'peace'},

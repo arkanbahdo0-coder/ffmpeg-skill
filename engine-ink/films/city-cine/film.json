@@ -527,19 +527,19 @@
       3.98
      ],
      "sit": true,
-     "sitDir": 1,
+     "sitDir": 0,
      "poses": [
       {
        "at": 0,
-       "pose": "give"
+       "pose": "drive"
       }
      ],
      "faces": [
       {
        "at": 0,
-       "eyes": "happy",
-       "mouth": "grin",
-       "brows": "raised"
+       "eyes": "smug",
+       "mouth": "smirk",
+       "brows": "flat"
       },
       {
        "at": 1.4,
@@ -620,7 +620,7 @@
       3.98
      ],
      "sit": true,
-     "sitDir": 1,
+     "sitDir": 0,
      "walk": {
       "from": [
        23.95,
@@ -642,7 +642,7 @@
      "poses": [
       {
        "at": 0,
-       "pose": "give"
+       "pose": "drive"
       }
      ],
      "faces": [
