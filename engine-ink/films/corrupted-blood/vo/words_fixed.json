@@ -1,0 +1,1414 @@
+{
+"words": [
+{
+"text": "World",
+"start": 0.0,
+"end": 0.22,
+"type": "word"
+},
+{
+"text": "of",
+"start": 0.22,
+"end": 0.38,
+"type": "word"
+},
+{
+"text": "Warcraft,",
+"start": 0.38,
+"end": 0.82,
+"type": "word"
+},
+{
+"text": "2005.",
+"start": 0.82,
+"end": 1.66,
+"type": "word"
+},
+{
+"text": "Dave",
+"start": 2.32,
+"end": 2.52,
+"type": "word"
+},
+{
+"text": "brings",
+"start": 2.52,
+"end": 2.78,
+"type": "word"
+},
+{
+"text": "his",
+"start": 2.78,
+"end": 2.96,
+"type": "word"
+},
+{
+"text": "pet",
+"start": 2.96,
+"end": 3.14,
+"type": "word"
+},
+{
+"text": "home,",
+"start": 3.14,
+"end": 3.42,
+"type": "word"
+},
+{
+"text": "and",
+"start": 3.42,
+"end": 3.74,
+"type": "word"
+},
+{
+"text": "players",
+"start": 3.74,
+"end": 4.06,
+"type": "word"
+},
+{
+"text": "start",
+"start": 4.06,
+"end": 4.32,
+"type": "word"
+},
+{
+"text": "dropping",
+"start": 4.32,
+"end": 4.64,
+"type": "word"
+},
+{
+"text": "dead.",
+"start": 4.64,
+"end": 4.94,
+"type": "word"
+},
+{
+"text": "Good",
+"start": 5.44,
+"end": 5.6,
+"type": "word"
+},
+{
+"text": "pet.",
+"start": 5.6,
+"end": 5.8,
+"type": "word"
+},
+{
+"text": "Bad",
+"start": 6.26,
+"end": 6.48,
+"type": "word"
+},
+{
+"text": "news.",
+"start": 6.48,
+"end": 6.76,
+"type": "word"
+},
+{
+"text": "Earlier,",
+"start": 7.3,
+"end": 7.6,
+"type": "word"
+},
+{
+"text": "Dave",
+"start": 7.92,
+"end": 8.04,
+"type": "word"
+},
+{
+"text": "is",
+"start": 8.04,
+"end": 8.18,
+"type": "word"
+},
+{
+"text": "in",
+"start": 8.18,
+"end": 8.28,
+"type": "word"
+},
+{
+"text": "a",
+"start": 8.28,
+"end": 8.38,
+"type": "word"
+},
+{
+"text": "raid,",
+"start": 8.38,
+"end": 8.64,
+"type": "word"
+},
+{
+"text": "fighting",
+"start": 8.64,
+"end": 8.96,
+"type": "word"
+},
+{
+"text": "a",
+"start": 8.96,
+"end": 9.14,
+"type": "word"
+},
+{
+"text": "boss.",
+"start": 9.14,
+"end": 9.32,
+"type": "word"
+},
+{
+"text": "The",
+"start": 9.8,
+"end": 9.92,
+"type": "word"
+},
+{
+"text": "boss",
+"start": 9.92,
+"end": 10.12,
+"type": "word"
+},
+{
+"text": "casts",
+"start": 10.12,
+"end": 10.44,
+"type": "word"
+},
+{
+"text": "a",
+"start": 10.44,
+"end": 10.64,
+"type": "word"
+},
+{
+"text": "curse",
+"start": 10.64,
+"end": 10.88,
+"type": "word"
+},
+{
+"text": "called",
+"start": 10.88,
+"end": 11.18,
+"type": "word"
+},
+{
+"text": "Corrupted",
+"start": 11.18,
+"end": 11.7,
+"type": "word"
+},
+{
+"text": "Blood.",
+"start": 11.7,
+"end": 11.92,
+"type": "word"
+},
+{
+"text": "It",
+"start": 12.44,
+"end": 12.56,
+"type": "word"
+},
+{
+"text": "drains",
+"start": 12.56,
+"end": 12.8,
+"type": "word"
+},
+{
+"text": "your",
+"start": 12.8,
+"end": 12.96,
+"type": "word"
+},
+{
+"text": "health",
+"start": 12.96,
+"end": 13.2,
+"type": "word"
+},
+{
+"text": "and",
+"start": 13.2,
+"end": 13.34,
+"type": "word"
+},
+{
+"text": "jumps",
+"start": 13.34,
+"end": 13.54,
+"type": "word"
+},
+{
+"text": "to",
+"start": 13.54,
+"end": 13.7,
+"type": "word"
+},
+{
+"text": "anyone",
+"start": 13.7,
+"end": 13.98,
+"type": "word"
+},
+{
+"text": "standing",
+"start": 13.98,
+"end": 14.32,
+"type": "word"
+},
+{
+"text": "close.",
+"start": 14.32,
+"end": 14.64,
+"type": "word"
+},
+{
+"text": "It",
+"start": 15.14,
+"end": 15.24,
+"type": "word"
+},
+{
+"text": "was",
+"start": 15.24,
+"end": 15.32,
+"type": "word"
+},
+{
+"text": "never",
+"start": 15.32,
+"end": 15.5,
+"type": "word"
+},
+{
+"text": "meant",
+"start": 15.5,
+"end": 15.68,
+"type": "word"
+},
+{
+"text": "to",
+"start": 15.68,
+"end": 15.84,
+"type": "word"
+},
+{
+"text": "leave",
+"start": 15.84,
+"end": 15.96,
+"type": "word"
+},
+{
+"text": "that",
+"start": 15.96,
+"end": 16.14,
+"type": "word"
+},
+{
+"text": "fight.",
+"start": 16.14,
+"end": 16.38,
+"type": "word"
+},
+{
+"text": "But",
+"start": 16.78,
+"end": 16.92,
+"type": "word"
+},
+{
+"text": "Dave's",
+"start": 16.92,
+"end": 17.26,
+"type": "word"
+},
+{
+"text": "pet",
+"start": 17.26,
+"end": 17.46,
+"type": "word"
+},
+{
+"text": "catches",
+"start": 17.46,
+"end": 17.78,
+"type": "word"
+},
+{
+"text": "it.",
+"start": 17.78,
+"end": 18.0,
+"type": "word"
+},
+{
+"text": "So",
+"start": 18.28,
+"end": 18.42,
+"type": "word"
+},
+{
+"text": "Dave",
+"start": 18.42,
+"end": 18.64,
+"type": "word"
+},
+{
+"text": "sends",
+"start": 18.64,
+"end": 18.86,
+"type": "word"
+},
+{
+"text": "his",
+"start": 18.86,
+"end": 19.02,
+"type": "word"
+},
+{
+"text": "pet",
+"start": 19.02,
+"end": 19.16,
+"type": "word"
+},
+{
+"text": "away.",
+"start": 19.16,
+"end": 19.4,
+"type": "word"
+},
+{
+"text": "Problem",
+"start": 19.84,
+"end": 20.12,
+"type": "word"
+},
+{
+"text": "solved.",
+"start": 20.12,
+"end": 20.48,
+"type": "word"
+},
+{
+"text": "Back",
+"start": 21.06,
+"end": 21.22,
+"type": "word"
+},
+{
+"text": "in",
+"start": 21.22,
+"end": 21.34,
+"type": "word"
+},
+{
+"text": "the",
+"start": 21.34,
+"end": 21.42,
+"type": "word"
+},
+{
+"text": "city,",
+"start": 21.42,
+"end": 21.62,
+"type": "word"
+},
+{
+"text": "he",
+"start": 21.84,
+"end": 21.92,
+"type": "word"
+},
+{
+"text": "calls",
+"start": 21.92,
+"end": 22.1,
+"type": "word"
+},
+{
+"text": "his",
+"start": 22.1,
+"end": 22.24,
+"type": "word"
+},
+{
+"text": "pet",
+"start": 22.24,
+"end": 22.4,
+"type": "word"
+},
+{
+"text": "again.",
+"start": 22.4,
+"end": 22.68,
+"type": "word"
+},
+{
+"text": "And",
+"start": 23.04,
+"end": 23.18,
+"type": "word"
+},
+{
+"text": "the",
+"start": 23.18,
+"end": 23.26,
+"type": "word"
+},
+{
+"text": "curse",
+"start": 23.26,
+"end": 23.48,
+"type": "word"
+},
+{
+"text": "comes",
+"start": 23.48,
+"end": 23.7,
+"type": "word"
+},
+{
+"text": "back",
+"start": 23.7,
+"end": 23.92,
+"type": "word"
+},
+{
+"text": "too.",
+"start": 23.92,
+"end": 24.18,
+"type": "word"
+},
+{
+"text": "That",
+"start": 24.56,
+"end": 24.78,
+"type": "word"
+},
+{
+"text": "was",
+"start": 24.78,
+"end": 24.92,
+"type": "word"
+},
+{
+"text": "the",
+"start": 24.92,
+"end": 25.08,
+"type": "word"
+},
+{
+"text": "bug.",
+"start": 25.08,
+"end": 25.28,
+"type": "word"
+},
+{
+"text": "The",
+"start": 25.66,
+"end": 25.8,
+"type": "word"
+},
+{
+"text": "pet",
+"start": 25.8,
+"end": 26.0,
+"type": "word"
+},
+{
+"text": "had",
+"start": 26.0,
+"end": 26.12,
+"type": "word"
+},
+{
+"text": "kept",
+"start": 26.12,
+"end": 26.26,
+"type": "word"
+},
+{
+"text": "the",
+"start": 26.26,
+"end": 26.4,
+"type": "word"
+},
+{
+"text": "curse",
+"start": 26.4,
+"end": 26.6,
+"type": "word"
+},
+{
+"text": "the",
+"start": 26.6,
+"end": 26.76,
+"type": "word"
+},
+{
+"text": "whole",
+"start": 26.76,
+"end": 26.9,
+"type": "word"
+},
+{
+"text": "time.",
+"start": 26.9,
+"end": 27.24,
+"type": "word"
+},
+{
+"text": "Good",
+"start": 27.66,
+"end": 27.86,
+"type": "word"
+},
+{
+"text": "pet.",
+"start": 27.86,
+"end": 28.08,
+"type": "word"
+},
+{
+"text": "Bad",
+"start": 28.44,
+"end": 28.74,
+"type": "word"
+},
+{
+"text": "news.",
+"start": 28.74,
+"end": 29.04,
+"type": "word"
+},
+{
+"text": "Weaker",
+"start": 29.6,
+"end": 29.82,
+"type": "word"
+},
+{
+"text": "players",
+"start": 29.82,
+"end": 30.14,
+"type": "word"
+},
+{
+"text": "drop",
+"start": 30.14,
+"end": 30.32,
+"type": "word"
+},
+{
+"text": "almost",
+"start": 30.32,
+"end": 30.62,
+"type": "word"
+},
+{
+"text": "instantly.",
+"start": 30.62,
+"end": 31.1,
+"type": "word"
+},
+{
+"text": "Skeletons",
+"start": 31.48,
+"end": 31.9,
+"type": "word"
+},
+{
+"text": "fill",
+"start": 31.9,
+"end": 32.1,
+"type": "word"
+},
+{
+"text": "the",
+"start": 32.1,
+"end": 32.2,
+"type": "word"
+},
+{
+"text": "market.",
+"start": 32.2,
+"end": 32.44,
+"type": "word"
+},
+{
+"text": "Dave",
+"start": 32.9,
+"end": 33.08,
+"type": "word"
+},
+{
+"text": "runs",
+"start": 33.08,
+"end": 33.3,
+"type": "word"
+},
+{
+"text": "to",
+"start": 33.3,
+"end": 33.46,
+"type": "word"
+},
+{
+"text": "a",
+"start": 33.46,
+"end": 33.58,
+"type": "word"
+},
+{
+"text": "shopkeeper.",
+"start": 33.58,
+"end": 33.96,
+"type": "word"
+},
+{
+"text": "He",
+"start": 34.32,
+"end": 34.42,
+"type": "word"
+},
+{
+"text": "looks",
+"start": 34.42,
+"end": 34.52,
+"type": "word"
+},
+{
+"text": "perfectly",
+"start": 34.52,
+"end": 34.96,
+"type": "word"
+},
+{
+"text": "healthy.",
+"start": 34.96,
+"end": 35.26,
+"type": "word"
+},
+{
+"text": "But",
+"start": 35.62,
+"end": 35.78,
+"type": "word"
+},
+{
+"text": "computer",
+"start": 35.78,
+"end": 36.08,
+"type": "word"
+},
+{
+"text": "characters",
+"start": 36.08,
+"end": 36.46,
+"type": "word"
+},
+{
+"text": "can't",
+"start": 36.46,
+"end": 36.76,
+"type": "word"
+},
+{
+"text": "die",
+"start": 36.76,
+"end": 36.96,
+"type": "word"
+},
+{
+"text": "from",
+"start": 36.96,
+"end": 37.16,
+"type": "word"
+},
+{
+"text": "it.",
+"start": 37.16,
+"end": 37.3,
+"type": "word"
+},
+{
+"text": "They",
+"start": 37.5,
+"end": 37.6,
+"type": "word"
+},
+{
+"text": "just",
+"start": 37.6,
+"end": 37.76,
+"type": "word"
+},
+{
+"text": "keep",
+"start": 37.76,
+"end": 37.9,
+"type": "word"
+},
+{
+"text": "passing",
+"start": 37.9,
+"end": 38.2,
+"type": "word"
+},
+{
+"text": "it",
+"start": 38.2,
+"end": 38.38,
+"type": "word"
+},
+{
+"text": "on.",
+"start": 38.38,
+"end": 38.54,
+"type": "word"
+},
+{
+"text": "Healers",
+"start": 39.02,
+"end": 39.36,
+"type": "word"
+},
+{
+"text": "rush",
+"start": 39.36,
+"end": 39.54,
+"type": "word"
+},
+{
+"text": "in",
+"start": 39.54,
+"end": 39.7,
+"type": "word"
+},
+{
+"text": "to",
+"start": 39.7,
+"end": 39.78,
+"type": "word"
+},
+{
+"text": "help.",
+"start": 39.78,
+"end": 39.98,
+"type": "word"
+},
+{
+"text": "Many",
+"start": 40.3,
+"end": 40.44,
+"type": "word"
+},
+{
+"text": "catch",
+"start": 40.44,
+"end": 40.68,
+"type": "word"
+},
+{
+"text": "it",
+"start": 40.68,
+"end": 40.78,
+"type": "word"
+},
+{
+"text": "too.",
+"start": 40.78,
+"end": 41.0,
+"type": "word"
+},
+{
+"text": "And",
+"start": 41.28,
+"end": 41.38,
+"type": "word"
+},
+{
+"text": "others",
+"start": 41.38,
+"end": 41.6,
+"type": "word"
+},
+{
+"text": "spread",
+"start": 41.6,
+"end": 41.9,
+"type": "word"
+},
+{
+"text": "it",
+"start": 41.9,
+"end": 42.04,
+"type": "word"
+},
+{
+"text": "on",
+"start": 42.04,
+"end": 42.12,
+"type": "word"
+},
+{
+"text": "purpose.",
+"start": 42.12,
+"end": 42.42,
+"type": "word"
+},
+{
+"text": "One",
+"start": 42.92,
+"end": 43.1,
+"type": "word"
+},
+{
+"text": "said",
+"start": 43.1,
+"end": 43.28,
+"type": "word"
+},
+{
+"text": "it",
+"start": 43.28,
+"end": 43.36,
+"type": "word"
+},
+{
+"text": "was",
+"start": 43.36,
+"end": 43.44,
+"type": "word"
+},
+{
+"text": "just",
+"start": 43.44,
+"end": 43.6,
+"type": "word"
+},
+{
+"text": "funny",
+"start": 43.6,
+"end": 43.86,
+"type": "word"
+},
+{
+"text": "to",
+"start": 43.86,
+"end": 43.98,
+"type": "word"
+},
+{
+"text": "watch",
+"start": 43.98,
+"end": 44.14,
+"type": "word"
+},
+{
+"text": "people",
+"start": 44.14,
+"end": 44.34,
+"type": "word"
+},
+{
+"text": "run",
+"start": 44.34,
+"end": 44.56,
+"type": "word"
+},
+{
+"text": "away",
+"start": 44.56,
+"end": 44.72,
+"type": "word"
+},
+{
+"text": "screaming.",
+"start": 44.72,
+"end": 45.06,
+"type": "word"
+},
+{
+"text": "The",
+"start": 45.58,
+"end": 45.68,
+"type": "word"
+},
+{
+"text": "developers",
+"start": 45.68,
+"end": 45.94,
+"type": "word"
+},
+{
+"text": "try",
+"start": 45.94,
+"end": 46.22,
+"type": "word"
+},
+{
+"text": "a",
+"start": 46.22,
+"end": 46.34,
+"type": "word"
+},
+{
+"text": "quarantine.",
+"start": 46.34,
+"end": 46.66,
+"type": "word"
+},
+{
+"text": "It",
+"start": 47.18,
+"end": 47.3,
+"type": "word"
+},
+{
+"text": "fails.",
+"start": 47.3,
+"end": 47.58,
+"type": "word"
+},
+{
+"text": "They",
+"start": 48.04,
+"end": 48.18,
+"type": "word"
+},
+{
+"text": "restart",
+"start": 48.18,
+"end": 48.46,
+"type": "word"
+},
+{
+"text": "the",
+"start": 48.46,
+"end": 48.66,
+"type": "word"
+},
+{
+"text": "servers.",
+"start": 48.66,
+"end": 48.88,
+"type": "word"
+},
+{
+"text": "Finally,",
+"start": 49.36,
+"end": 49.68,
+"type": "word"
+},
+{
+"text": "in",
+"start": 49.86,
+"end": 49.92,
+"type": "word"
+},
+{
+"text": "October,",
+"start": 49.92,
+"end": 50.2,
+"type": "word"
+},
+{
+"text": "a",
+"start": 50.54,
+"end": 50.64,
+"type": "word"
+},
+{
+"text": "patch",
+"start": 50.64,
+"end": 50.84,
+"type": "word"
+},
+{
+"text": "makes",
+"start": 50.84,
+"end": 51.14,
+"type": "word"
+},
+{
+"text": "pets",
+"start": 51.14,
+"end": 51.32,
+"type": "word"
+},
+{
+"text": "immune.",
+"start": 51.32,
+"end": 51.7,
+"type": "word"
+},
+{
+"text": "But",
+"start": 52.08,
+"end": 52.24,
+"type": "word"
+},
+{
+"text": "by",
+"start": 52.24,
+"end": 52.4,
+"type": "word"
+},
+{
+"text": "then,",
+"start": 52.4,
+"end": 52.64,
+"type": "word"
+},
+{
+"text": "Dave's",
+"start": 52.94,
+"end": 53.26,
+"type": "word"
+},
+{
+"text": "pet",
+"start": 53.26,
+"end": 53.42,
+"type": "word"
+},
+{
+"text": "had",
+"start": 53.42,
+"end": 53.58,
+"type": "word"
+},
+{
+"text": "made",
+"start": 53.58,
+"end": 53.72,
+"type": "word"
+},
+{
+"text": "history.",
+"start": 53.72,
+"end": 54.08,
+"type": "word"
+},
+{
+"text": "In",
+"start": 54.52,
+"end": 54.64,
+"type": "word"
+},
+{
+"text": "2007,",
+"start": 54.64,
+"end": 55.32,
+"type": "word"
+},
+{
+"text": "two",
+"start": 55.68,
+"end": 55.8,
+"type": "word"
+},
+{
+"text": "medical",
+"start": 55.8,
+"end": 56.06,
+"type": "word"
+},
+{
+"text": "journals",
+"start": 56.06,
+"end": 56.42,
+"type": "word"
+},
+{
+"text": "published",
+"start": 56.42,
+"end": 56.7,
+"type": "word"
+},
+{
+"text": "papers",
+"start": 56.7,
+"end": 57.08,
+"type": "word"
+},
+{
+"text": "about",
+"start": 57.08,
+"end": 57.3,
+"type": "word"
+},
+{
+"text": "the",
+"start": 57.3,
+"end": 57.46,
+"type": "word"
+},
+{
+"text": "outbreak.",
+"start": 57.46,
+"end": 57.8,
+"type": "word"
+},
+{
+"text": "Because",
+"start": 58.12,
+"end": 58.34,
+"type": "word"
+},
+{
+"text": "the",
+"start": 58.34,
+"end": 58.52,
+"type": "word"
+},
+{
+"text": "helpers",
+"start": 58.52,
+"end": 58.94,
+"type": "word"
+},
+{
+"text": "and",
+"start": 58.94,
+"end": 59.06,
+"type": "word"
+},
+{
+"text": "the",
+"start": 59.06,
+"end": 59.14,
+"type": "word"
+},
+{
+"text": "people",
+"start": 59.14,
+"end": 59.34,
+"type": "word"
+},
+{
+"text": "who",
+"start": 59.34,
+"end": 59.5,
+"type": "word"
+},
+{
+"text": "just",
+"start": 59.5,
+"end": 59.68,
+"type": "word"
+},
+{
+"text": "came",
+"start": 59.68,
+"end": 59.86,
+"type": "word"
+},
+{
+"text": "to",
+"start": 59.86,
+"end": 60.02,
+"type": "word"
+},
+{
+"text": "look",
+"start": 60.02,
+"end": 60.24,
+"type": "word"
+},
+{
+"text": "acted",
+"start": 60.24,
+"end": 60.74,
+"type": "word"
+},
+{
+"text": "a",
+"start": 60.74,
+"end": 60.9,
+"type": "word"
+},
+{
+"text": "lot",
+"start": 60.9,
+"end": 61.08,
+"type": "word"
+},
+{
+"text": "like",
+"start": 61.08,
+"end": 61.26,
+"type": "word"
+},
+{
+"text": "people",
+"start": 61.26,
+"end": 61.5,
+"type": "word"
+},
+{
+"text": "in",
+"start": 61.5,
+"end": 61.66,
+"type": "word"
+},
+{
+"text": "real",
+"start": 61.66,
+"end": 61.84,
+"type": "word"
+},
+{
+"text": "life.",
+"start": 61.84,
+"end": 62.2,
+"type": "word"
+},
+{
+"text": "So",
+"start": 62.58,
+"end": 62.78,
+"type": "word"
+},
+{
+"text": "Dave",
+"start": 62.78,
+"end": 63.0,
+"type": "word"
+},
+{
+"text": "checks",
+"start": 63.0,
+"end": 63.24,
+"type": "word"
+},
+{
+"text": "his",
+"start": 63.24,
+"end": 63.42,
+"type": "word"
+},
+{
+"text": "pet",
+"start": 63.42,
+"end": 63.62,
+"type": "word"
+},
+{
+"text": "one",
+"start": 63.62,
+"end": 63.84,
+"type": "word"
+},
+{
+"text": "last",
+"start": 63.84,
+"end": 64.12,
+"type": "word"
+},
+{
+"text": "time.",
+"start": 64.12,
+"end": 64.44,
+"type": "word"
+},
+{
+"text": "No",
+"start": 64.88,
+"end": 65.02,
+"type": "word"
+},
+{
+"text": "red",
+"start": 65.02,
+"end": 65.22,
+"type": "word"
+},
+{
+"text": "glow.",
+"start": 65.22,
+"end": 65.48,
+"type": "word"
+},
+{
+"text": "No",
+"start": 65.9,
+"end": 66.0,
+"type": "word"
+},
+{
+"text": "curse.",
+"start": 66.0,
+"end": 66.24,
+"type": "word"
+},
+{
+"text": "Good",
+"start": 66.86,
+"end": 67.0,
+"type": "word"
+},
+{
+"text": "pet.",
+"start": 67.0,
+"end": 67.24,
+"type": "word"
+},
+{
+"text": "Good",
+"start": 67.62,
+"end": 67.76,
+"type": "word"
+},
+{
+"text": "news.",
+"start": 67.76,
+"end": 68.02,
+"type": "word"
+},
+{
+"text": "Come",
+"start": 68.44,
+"end": 68.6,
+"type": "word"
+},
+{
+"text": "on,",
+"start": 68.6,
+"end": 68.72,
+"type": "word"
+},
+{
+"text": "buddy.",
+"start": 68.72,
+"end": 68.86,
+"type": "word"
+},
+{
+"text": "Let's",
+"start": 69.18,
+"end": 69.32,
+"type": "word"
+},
+{
+"text": "go",
+"start": 69.32,
+"end": 69.42,
+"type": "word"
+},
+{
+"text": "home.",
+"start": 69.42,
+"end": 69.6,
+"type": "word"
+}
+]
+}

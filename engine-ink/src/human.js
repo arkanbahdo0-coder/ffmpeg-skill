@@ -31,6 +31,7 @@ export function drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth}){
   const pd=s.pedal, pdir=pd&&Math.abs(pd.dir)>.3?Math.sign(pd.dir):0;if(pd)x.translate(0,263);
   const wk=s.walk;const turn=s.turn??(pd?pdir:(wk&&Math.abs(wk.dir)>.35?Math.sign(wk.dir):0));
   const drop=wk?(1-Math.abs(Math.cos(wk.phase)))*12:0;const hipY=FY-HIP+drop;
+  if(c.cape)cape(x,c.cape,FX,FY,s);
   // ---- Beine ----
   const legs=[];
   for(const sd of [-1,1]){const hx=FX+sd*(turn?24:46);let fx=FX+sd*132,fy=FY-SOCK+20,bend=sd*.3,fd=sd;
@@ -94,7 +95,7 @@ export function drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth}){
   x.strokeStyle=INK;x.lineWidth=OL;x.stroke(hp);
   x.save();if(turn){x.translate(turn*RX*.28,0);x.scale(.86,1)}face(x,s.face||{},skin,ex,drawMouth);x.restore();
   if(H&&H.style!=='none')hairFront(x,H,capped);
-  if(capped)beanie(x,c.hat.color||'#f01616',L);
+  if(capped)beanie(x,c.hat.color||'#f01616',L);else if(c.hat)fantasyHat(x,c.hat);
   // kein Kopf-Randlicht: lag als Bogen sichtbar im Gesicht (Probe-Frame Nappuccino)
   if(s.sweat!=null){const sx2=RX*.85,sy=-RY*.2+Math.min(s.sweat,40)*4;x.fillStyle='#8fd3ff';x.strokeStyle=INK;x.lineWidth=6;
     x.beginPath();x.moveTo(sx2,sy-34);x.quadraticCurveTo(sx2+24,sy+4,sx2,sy+14);x.quadraticCurveTo(sx2-24,sy+4,sx2,sy-34);x.fill();x.stroke()}
@@ -217,6 +218,18 @@ function hairFront(x,h,capped){if(h.style==='short')return;const col=h.color||'#
     :[[-.95,-.1],[-.78,-.42],[-.66,.0],[-.5,-.38],[-.34,-.28],[-.2,-.46],[.1,-.5],[.3,-.36],[.5,-.48],[.72,-.34],[.92,-.12],[.98,y0/RY]];
   for(let i=0;i<pts.length;i++){const [a,b]=pts[i],[pa,pb]=i?pts[i-1]:[-1.0,y0/RY];p.quadraticCurveTo(RX*(a+pa)/2,RY*Math.min(b,pb)-6,RX*a,RY*b)}p.closePath();x.fill(p);x.stroke(p);
   x.strokeStyle=shade(col,.6);x.lineWidth=4;x.beginPath();x.moveTo(-RX*.7,y0+8);x.lineTo(-RX*.7,-RY*.2);x.moveTo(-RX*.42,y0+8);x.lineTo(-RX*.46,-RY*.42);x.moveTo(RX*.6,y0+8);x.lineTo(RX*.62,-RY*.42);x.stroke()}
+
+// Umhang hinter dem Körper (cast.cape = Farbe), Saum schwingt beim Laufen; Spange kommt über den Rundkragen
+function cape(x,col,FX,FY,s){const w=s.walk?Math.sin(s.walk.phase)*22-(s.walk.dir||0)*50:Math.sin((s.t||0)*1.6)*7;const p=new Path2D(),y0=FY-SHO-14,y1=FY-SOCK-20;
+  p.moveTo(FX-120,y0+20);p.quadraticCurveTo(FX-230,FY-520,FX-222+w,y1);for(let i=0;i<5;i++)p.quadraticCurveTo(FX-178+i*89+w,y1+(i%2?6:34),FX-133+i*89+w,y1);p.quadraticCurveTo(FX+230,FY-520,FX+120,y0+20);p.closePath();
+  x.fillStyle=col;x.strokeStyle=INK;x.lineWidth=OL;x.lineJoin='round';x.fill(p);x.stroke(p);x.save();x.clip(p);x.strokeStyle=shade(col,.62);x.lineWidth=7;for(const k of [-165,-120,120,165]){x.beginPath();x.moveTo(FX+k*.75,y0+80);x.quadraticCurveTo(FX+k*1.15,FY-480,FX+k*1.1+w,y1+20);x.stroke()}x.restore()}
+// Fantasy-Hüte: wizard (Spitzhut), hood (Kapuzenrand), helm (runder Helm ohne Hörner), cap (Händlermütze)
+function fantasyHat(x,h){const col=h.color||'#6a4fc0',b=h.band||'#ffd23f';x.strokeStyle=INK;x.lineWidth=OL;x.lineJoin='round';const f=(p,c)=>{x.fillStyle=c;x.fill(p);x.stroke(p)};const p=new Path2D();
+  if(h.type==='wizard'){p.moveTo(-RX*.95,-RY*.72);p.quadraticCurveTo(-RX*.5,-RY*1.8,RX*.1,-RY*2.75);p.quadraticCurveTo(RX*.62,-RY*2.7,RX*.72,-RY*2.3);p.quadraticCurveTo(RX*.5,-RY*2.2,RX*.55,-RY*1.9);p.quadraticCurveTo(RX*.8,-RY*1.2,RX*.95,-RY*.72);p.closePath();f(p,col);
+    const q=new Path2D();q.moveTo(-RX*.93,-RY*.75);q.lineTo(-RX*.8,-RY*1.08);q.quadraticCurveTo(0,-RY*.92,RX*.82,-RY*1.08);q.lineTo(RX*.93,-RY*.75);q.closePath();f(q,b);const e=new Path2D();e.ellipse(0,-RY*.68,RX*1.45,RY*.2,0,0,7);f(e,col)}
+  else if(h.type==='helm'){p.moveTo(-RX*1.1,-RY*.4);p.bezierCurveTo(-RX*1.14,-RY*1.75,RX*1.14,-RY*1.75,RX*1.1,-RY*.4);p.closePath();f(p,col);const q=new Path2D();q.roundRect(-RX*1.16,-RY*.62,RX*2.32,RY*.3,18);f(q,b);const n=new Path2D();n.roundRect(-14,-RY*1.42,28,RY*.85,10);f(n,b);x.fillStyle=INK;for(const k of [-.9,-.5,.5,.9]){x.beginPath();x.arc(RX*k,-RY*.47,7,0,7);x.fill()}}
+  else if(h.type==='hood'){p.moveTo(-RX*1.12,RY*.7);p.bezierCurveTo(-RX*1.5,-RY*1.0,-RX*.6,-RY*1.65,0,-RY*1.72);p.bezierCurveTo(RX*.6,-RY*1.65,RX*1.5,-RY*1.0,RX*1.12,RY*.7);p.quadraticCurveTo(RX*1.0,RY*.4,RX*.95,-RY*.1);p.quadraticCurveTo(RX*.75,-RY*.86,0,-RY*.9);p.quadraticCurveTo(-RX*.75,-RY*.86,-RX*.95,-RY*.1);p.quadraticCurveTo(-RX*1.0,RY*.4,-RX*1.12,RY*.7);p.closePath();f(p,col)}
+  else{p.moveTo(-RX*1.05,-RY*.6);p.bezierCurveTo(-RX*1.5,-RY*1.9,RX*1.2,-RY*1.9,RX*1.05,-RY*.6);p.closePath();f(p,col);const q=new Path2D();q.roundRect(-RX*1.1,-RY*.8,RX*2.2,RY*.3,20);f(q,b)}}
 
 // Beanie: tief sitzend, breiter gerippter Umschlag, gerippte Kuppel
 function beanie(x,col,L){x.strokeStyle=INK;x.lineWidth=OL;x.lineJoin='round';

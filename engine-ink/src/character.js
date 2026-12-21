@@ -61,7 +61,7 @@ export function drawChar(x,s){
   x.translate(FX,FY);x.rotate(s.tilt||0);x.scale(sx,sq);x.translate(-FX,-FY);
   // Liegen: lie=0..1 (Übergang Stehen→Liegen), lieDir=-1 Kopf nach links / +1 nach rechts. Drehpunkt = Körpermitte (FY-459), liegt danach auf dem Boden.
   if(s.lie){const u=s.lie,d=s.lieDir||-1,bw=((c.blobW||.86)*(c.blobH||1)*640)/2;const qy=FY-459*(c.blobH||1)**.5;
-    x.translate(FX,qy+(FY-bw-8-qy)*u);x.rotate(d*u*Math.PI/2);x.translate(-FX,-qy)}
+    x.translate(FX,qy+(FY-bw-8-qy)*u);x.rotate(d*u*Math.PI/2);x.translate(-FX,-qy+(c.body==='human'&&c.hat&&c.hat.type!=='beanie'?u*(c.hat.type==='wizard'?200:140):0))}   // hohe Hüte: Figur mittig legen, sonst schneidet der Canvas-Rand
   if(c.body==='blob'&&c.style==='target'&&!c.sprite&&typeof document!=='undefined'){// Zeichentrick-Zittern: Linien wackeln leicht, neues Muster alle 3 Bilder (wie handgezeichnete Einzelbilder)
     const off=boilCanvas();const o=off.getContext('2d');o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,CW,CH);o.setTransform(x.getTransform());
     drawBlob(o,s,c,{FX,FY,POSES,drawProp,dot,bez,drawMouth,SPR});x.restore();
