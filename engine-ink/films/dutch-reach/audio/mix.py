@@ -37,10 +37,10 @@ SFX=[
  (sh['b03']+.1,'latch',-18,.4,'Tür auf (nahe Hand)'),(sh['b03']+.15,'whooshMS',-22,.5,'Tür schwingt'),(w(26),'spring',-24,.6,'Schlüssel dreht'),
  # Stufe 1: Pizza
  (w(30),'latch',-16,.3,'Pop: Tür'),(w(30)+.03,'pop',-18,.3,'Pop'),(w(30)+.2,'hitM',-15,.5,'Pizzarad prallt'),(w(30)+.35,'whoosh',-21,.5,'Fahrer fliegt'),
- (sh['b05']+.3,'thudS',-19,.4,'Karton landet'),(sh['b05']+.55,'thudS',-20,.4,'Karton landet'),(sh['b05']+.8,'thudS',-21,.4,'Karton landet'),
+ (sh['b05']+.3,'thudS',-13,.4,'Karton landet'),(sh['b05']+.55,'thudS',-13,.4,'Karton landet'),(sh['b05']+.8,'thudS',-12,.4,'Karton landet'),
  # Stufe 2: Kurier und Obststand
  (sh['b07'],'whoosh',-21,.5,'Whip'),(w(49),'latch',-16,.3,'Pop: Tür'),(w(49)+.03,'pop',-18,.3,'Pop'),(w(49)+.2,'hitM',-15,.5,'Kurier prallt'),(w(49)+.85,'hitH',-15,.6,'landet im Obststand'),(w(49)+.9,'wood',-17,.4,'Kisten'),
- (sh['b08']+.25,'popS',-24,.2,'Apfel'),(sh['b08']+.45,'popS',-25,.2,'Apfel'),(sh['b08']+.62,'popS',-24,.2,'Apfel'),(sh['b08']+.8,'popS',-26,.2,'Apfel'),
+ (sh['b08']+.25,'popS',-14,.2,'Apfel'),(sh['b08']+.45,'popS',-14,.2,'Apfel'),(sh['b08']+.62,'popS',-14,.2,'Apfel'),(sh['b08']+.8,'popS',-15,.2,'Apfel'),
  # Stufe 3: Radrennen
  (sh['b10'],'whooshM',-23,1.0,'Luftbild Rennen'),(w(68),'latch',-16,.3,'Pop: Tür'),(w(68)+.03,'pop',-18,.3,'Pop'),
  (sh['b11']+.6,'hitM',-18,.4,'Rad 1'),(sh['b11']+.8,'hitL',-19,.4,'Rad 2'),(sh['b11']+1.0,'hitM',-19,.4,'Rad 3'),(w(76),'slam',-15,1.0,'One door: Haufen'),
@@ -51,8 +51,8 @@ SFX=[
  # Erklärung
  (w(127),'shimmer',-18,.6,'Dutch Reach'),(sh['b17']+.1,'whooshMS',-22,.8,'Pfeil zeichnet'),(w(142),'whooshS',-21,.8,'Sichtkegel'),
  # Fakten
- (sh['b19'],'whoosh',-21,.5,'Whip'),(sh['b19']+.2,'book',-17,.4,'Buch hoch'),(sh['b20']+.2,'page',-18,.5,'Seite blättert'),(w(166),'hitL',-17,.4,'must'),(sh['b21']+1.4,'latchS',-21,.4,'Tür öffnet langsam'),
- (sh['b22']+.8,'ticks',-26,w(193)-sh['b22']-.8,'Zähler laufen'),(w(193),'hitL',-19,.4,'Zähler stoppt'),(sh['b24'],'whooshM',-22,1.4,'Kranflug'),
+ (sh['b19'],'whoosh',-21,.5,'Whip'),(sh['b19']+.2,'book',-17,.4,'Buch hoch'),(sh['b20']+.2,'page',-18,.5,'Seite blättert'),(w(166),'hitL',-9,.4,'must'),(sh['b21']+1.4,'latchS',-21,.4,'Tür öffnet langsam'),
+ (sh['b22']+.8,'ticks',-26,w(193)-sh['b22']-.8,'Zähler laufen'),(w(193),'hitL',-14,.4,'Zähler stoppt'),(sh['b24'],'whooshM',-22,1.4,'Kranflug'),
  # Auflösung
  (w(215),'latchS',-18,.4,'ferne Hand'),(w(217),'whooshS',-22,.5,'Drehung'),(w(218),'bell',-19,.6,'Bike'),(w(223),'pluck',-19,.5,'Radfahrer winkt'),
  (w(230),'knock',-18,.5,'No.'),(w(231),'latchS',-18,.4,'ferne Hand'),(w(233),'chime',-18,.8,'Safe door'),
