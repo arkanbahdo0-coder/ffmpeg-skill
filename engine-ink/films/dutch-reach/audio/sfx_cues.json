@@ -1,0 +1,466 @@
+[
+ {
+  "t": 0.0,
+  "file": "whooshM",
+  "db": -24,
+  "dur": 1.2,
+  "event": "Kran fliegt herunter",
+  "kind": "hit"
+ },
+ {
+  "t": 2.9,
+  "file": "bell",
+  "db": -24,
+  "dur": 0.6,
+  "event": "Fahrradklingel",
+  "kind": "hit"
+ },
+ {
+  "t": 4.3,
+  "file": "latchS",
+  "db": -20,
+  "dur": 0.4,
+  "event": "T\u00fcr knackt auf",
+  "kind": "hit"
+ },
+ {
+  "t": 4.49,
+  "file": "whoosh",
+  "db": -20,
+  "dur": 0.5,
+  "event": "fly",
+  "kind": "hit"
+ },
+ {
+  "t": 5.39,
+  "file": "latch",
+  "db": -18,
+  "dur": 0.4,
+  "event": "T\u00fcr auf (nahe Hand)",
+  "kind": "hit"
+ },
+ {
+  "t": 5.44,
+  "file": "whooshMS",
+  "db": -22,
+  "dur": 0.5,
+  "event": "T\u00fcr schwingt",
+  "kind": "hit"
+ },
+ {
+  "t": 6.53,
+  "file": "spring",
+  "db": -24,
+  "dur": 0.6,
+  "event": "Schl\u00fcssel dreht",
+  "kind": "hit"
+ },
+ {
+  "t": 8.15,
+  "file": "latch",
+  "db": -16,
+  "dur": 0.3,
+  "event": "Pop: T\u00fcr",
+  "kind": "hit"
+ },
+ {
+  "t": 8.18,
+  "file": "pop",
+  "db": -18,
+  "dur": 0.3,
+  "event": "Pop",
+  "kind": "hit"
+ },
+ {
+  "t": 8.35,
+  "file": "hitM",
+  "db": -15,
+  "dur": 0.5,
+  "event": "Pizzarad prallt",
+  "kind": "hit"
+ },
+ {
+  "t": 8.5,
+  "file": "whoosh",
+  "db": -21,
+  "dur": 0.5,
+  "event": "Fahrer fliegt",
+  "kind": "hit"
+ },
+ {
+  "t": 10.17,
+  "file": "thudS",
+  "db": -19,
+  "dur": 0.4,
+  "event": "Karton landet",
+  "kind": "hit"
+ },
+ {
+  "t": 10.42,
+  "file": "thudS",
+  "db": -20,
+  "dur": 0.4,
+  "event": "Karton landet",
+  "kind": "hit"
+ },
+ {
+  "t": 10.67,
+  "file": "thudS",
+  "db": -21,
+  "dur": 0.4,
+  "event": "Karton landet",
+  "kind": "hit"
+ },
+ {
+  "t": 12.99,
+  "file": "whoosh",
+  "db": -21,
+  "dur": 0.5,
+  "event": "Whip",
+  "kind": "hit"
+ },
+ {
+  "t": 13.52,
+  "file": "latch",
+  "db": -16,
+  "dur": 0.3,
+  "event": "Pop: T\u00fcr",
+  "kind": "hit"
+ },
+ {
+  "t": 13.55,
+  "file": "pop",
+  "db": -18,
+  "dur": 0.3,
+  "event": "Pop",
+  "kind": "hit"
+ },
+ {
+  "t": 13.72,
+  "file": "hitM",
+  "db": -15,
+  "dur": 0.5,
+  "event": "Kurier prallt",
+  "kind": "hit"
+ },
+ {
+  "t": 14.37,
+  "file": "hitH",
+  "db": -15,
+  "dur": 0.6,
+  "event": "landet im Obststand",
+  "kind": "hit"
+ },
+ {
+  "t": 14.42,
+  "file": "wood",
+  "db": -17,
+  "dur": 0.4,
+  "event": "Kisten",
+  "kind": "hit"
+ },
+ {
+  "t": 16.55,
+  "file": "popS",
+  "db": -24,
+  "dur": 0.2,
+  "event": "Apfel",
+  "kind": "hit"
+ },
+ {
+  "t": 16.75,
+  "file": "popS",
+  "db": -25,
+  "dur": 0.2,
+  "event": "Apfel",
+  "kind": "hit"
+ },
+ {
+  "t": 16.92,
+  "file": "popS",
+  "db": -24,
+  "dur": 0.2,
+  "event": "Apfel",
+  "kind": "hit"
+ },
+ {
+  "t": 17.1,
+  "file": "popS",
+  "db": -26,
+  "dur": 0.2,
+  "event": "Apfel",
+  "kind": "hit"
+ },
+ {
+  "t": 18.74,
+  "file": "whooshM",
+  "db": -23,
+  "dur": 1.0,
+  "event": "Luftbild Rennen",
+  "kind": "hit"
+ },
+ {
+  "t": 19.26,
+  "file": "latch",
+  "db": -16,
+  "dur": 0.3,
+  "event": "Pop: T\u00fcr",
+  "kind": "hit"
+ },
+ {
+  "t": 19.29,
+  "file": "pop",
+  "db": -18,
+  "dur": 0.3,
+  "event": "Pop",
+  "kind": "hit"
+ },
+ {
+  "t": 21.49,
+  "file": "hitM",
+  "db": -18,
+  "dur": 0.4,
+  "event": "Rad 1",
+  "kind": "hit"
+ },
+ {
+  "t": 21.69,
+  "file": "hitL",
+  "db": -19,
+  "dur": 0.4,
+  "event": "Rad 2",
+  "kind": "hit"
+ },
+ {
+  "t": 21.89,
+  "file": "hitM",
+  "db": -19,
+  "dur": 0.4,
+  "event": "Rad 3",
+  "kind": "hit"
+ },
+ {
+  "t": 22.11,
+  "file": "slam",
+  "db": -15,
+  "dur": 1.0,
+  "event": "One door: Haufen",
+  "kind": "hit"
+ },
+ {
+  "t": 22.72,
+  "file": "fall",
+  "db": -19,
+  "dur": 1.2,
+  "event": "fall apart",
+  "kind": "hit"
+ },
+ {
+  "t": 26.33,
+  "file": "paper",
+  "db": -15,
+  "dur": 0.3,
+  "event": "Zettel klatscht",
+  "kind": "hit"
+ },
+ {
+  "t": 26.4,
+  "file": "tape",
+  "db": -20,
+  "dur": 0.4,
+  "event": "Klebeband",
+  "kind": "hit"
+ },
+ {
+  "t": 29.69,
+  "file": "fabric",
+  "db": -18,
+  "dur": 0.6,
+  "event": "Griff \u00fcber den K\u00f6rper",
+  "kind": "hit"
+ },
+ {
+  "t": 31.69,
+  "file": "whooshS",
+  "db": -20,
+  "dur": 0.8,
+  "event": "Kopf dreht",
+  "kind": "hit"
+ },
+ {
+  "t": 33.89,
+  "file": "bell",
+  "db": -22,
+  "dur": 0.6,
+  "event": "Radfahrer klingelt",
+  "kind": "hit"
+ },
+ {
+  "t": 34.92,
+  "file": "shimmer",
+  "db": -18,
+  "dur": 0.6,
+  "event": "Dutch Reach",
+  "kind": "hit"
+ },
+ {
+  "t": 35.02,
+  "file": "whooshMS",
+  "db": -22,
+  "dur": 0.8,
+  "event": "Pfeil zeichnet",
+  "kind": "hit"
+ },
+ {
+  "t": 38.06,
+  "file": "whooshS",
+  "db": -21,
+  "dur": 0.8,
+  "event": "Sichtkegel",
+  "kind": "hit"
+ },
+ {
+  "t": 39.88,
+  "file": "whoosh",
+  "db": -21,
+  "dur": 0.5,
+  "event": "Whip",
+  "kind": "hit"
+ },
+ {
+  "t": 40.08,
+  "file": "book",
+  "db": -17,
+  "dur": 0.4,
+  "event": "Buch hoch",
+  "kind": "hit"
+ },
+ {
+  "t": 43.8,
+  "file": "page",
+  "db": -18,
+  "dur": 0.5,
+  "event": "Seite bl\u00e4ttert",
+  "kind": "hit"
+ },
+ {
+  "t": 45.7,
+  "file": "hitL",
+  "db": -17,
+  "dur": 0.4,
+  "event": "must",
+  "kind": "hit"
+ },
+ {
+  "t": 46.43,
+  "file": "latchS",
+  "db": -21,
+  "dur": 0.4,
+  "event": "T\u00fcr \u00f6ffnet langsam",
+  "kind": "hit"
+ },
+ {
+  "t": 48.49,
+  "file": "ticks",
+  "db": -26,
+  "dur": 4.23,
+  "event": "Z\u00e4hler laufen",
+  "kind": "bed"
+ },
+ {
+  "t": 52.72,
+  "file": "hitL",
+  "db": -19,
+  "dur": 0.4,
+  "event": "Z\u00e4hler stoppt",
+  "kind": "hit"
+ },
+ {
+  "t": 53.33,
+  "file": "whooshM",
+  "db": -22,
+  "dur": 1.4,
+  "event": "Kranflug",
+  "kind": "hit"
+ },
+ {
+  "t": 58.68,
+  "file": "latchS",
+  "db": -18,
+  "dur": 0.4,
+  "event": "ferne Hand",
+  "kind": "hit"
+ },
+ {
+  "t": 59.32,
+  "file": "whooshS",
+  "db": -22,
+  "dur": 0.5,
+  "event": "Drehung",
+  "kind": "hit"
+ },
+ {
+  "t": 59.78,
+  "file": "bell",
+  "db": -19,
+  "dur": 0.6,
+  "event": "Bike",
+  "kind": "hit"
+ },
+ {
+  "t": 61.51,
+  "file": "pluck",
+  "db": -19,
+  "dur": 0.5,
+  "event": "Radfahrer winkt",
+  "kind": "hit"
+ },
+ {
+  "t": 63.59,
+  "file": "knock",
+  "db": -18,
+  "dur": 0.5,
+  "event": "No.",
+  "kind": "hit"
+ },
+ {
+  "t": 64.05,
+  "file": "latchS",
+  "db": -18,
+  "dur": 0.4,
+  "event": "ferne Hand",
+  "kind": "hit"
+ },
+ {
+  "t": 64.73,
+  "file": "chime",
+  "db": -18,
+  "dur": 0.8,
+  "event": "Safe door",
+  "kind": "hit"
+ },
+ {
+  "t": 65.45,
+  "file": "whooshS",
+  "db": -23,
+  "dur": 1.0,
+  "event": "\u00dcberblendung",
+  "kind": "hit"
+ },
+ {
+  "t": 67.62,
+  "file": "whooshM",
+  "db": -21,
+  "dur": 1.4,
+  "event": "Kran hoch in die Nacht",
+  "kind": "hit"
+ },
+ {
+  "t": 68.7,
+  "file": "whooshH",
+  "db": -19,
+  "dur": 0.6,
+  "event": "fly",
+  "kind": "hit"
+ }
+]

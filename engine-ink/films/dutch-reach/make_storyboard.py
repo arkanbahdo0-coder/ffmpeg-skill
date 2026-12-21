@@ -171,7 +171,7 @@ for k in range(12):
     cast[f'p{k}'] = {'name': f'Race rider {k + 1}', 'body': 'human', 'color': ['#c9342b', '#1f5ad6', '#f2c21b', '#2f9a4a', '#e07a2e', '#7a3fc4'][k % 6],
                      'pants': '#1c1c24', 'skin': ['#f2c9a0', '#8a5a3a', '#d9a77c', '#c48a5c'][k % 4], 'hat': {'type': 'beanie', 'color': '#f4f1e8'}, 'extras': {'tag': str(k + 1)}}
 
-SB = {'slug': 'dutch-reach', 'format': 'story', 'words': 'vo/vo_words.json', 'vo': 'vo/vo.flac', 'cast': cast,
+SB = {'slug': 'dutch-reach', 'format': 'story', 'duration': 69.8, 'grade': {'exposure': 1.3, 'sat': 1.0, 'charSat': 1.0, 'contrast': 1.05, 'scurve': 0, 'ink': 0, 'gamma': 1.15}, 'words': 'vo/vo_words.json', 'vo': 'vo/vo.flac', 'cast': cast,
       'sets': [{'id': 'c', 'type': 'city', 'origin': [0, 0, 0], 'opts': {'bikeLane': True}},
                {'id': 'cn', 'type': 'city', 'origin': [0, 0, 2000], 'opts': {'night': True, 'bikeLane': True}}],
       'captions': {'y': 1344, 'emph': ['left', 'fly.', 'Pop.', 'Other', 'Dutch', 'Reach.', 'farthest', '239.', 'must', '8', 'Far', 'Safe']},
@@ -183,7 +183,7 @@ OV = {
  'b06': {'angle': 135, 'subject': [23.95, 1.3, 3.98]}, 'b09': {'angle': 135, 'subject': [23.95, 1.3, 3.98]},
  'b07': {'follow': None, 'move': 'orbit', 'subject': [25.2, 1.0, 4.8], 'size': 'full', 'distK': 1.7, 'angle': 160, 'arc': 30, 'height': 1.0},
  'b08': {'subject': [25.2, .3, 7.0], 'angle': 300, 'size': 'medium', 'height': .5},
- 'b12': {'angle': 150}, 'b13': {'size': 'full'},
+ 'b12': {'move': 'raw', 'camera': {'keys': [{'pos': [21.8, 1.7, 1.4], 'look': [23.6, 1.1, 3.4], 'fov': 44}, {'pos': [19.5, 6, -2.5], 'look': [23.5, .8, 3.2], 'fov': 46}, {'pos': [16.5, 13, -7.5], 'look': [23.5, .5, 3.4], 'fov': 48}], 'ease': 'ios'}}, 'b13': {'size': 'full'},
  'b15': {'angle': 70, 'arc': 30, 'height': .4},
  'b16': {'move': 'raw', 'state': {'door': 0, 'traffic': False}, 'camera': {'keys': [{'pos': [23.7, 1.6, 3.25], 'look': [25.0, 1.45, 3.15], 'fov': 46}, {'pos': [23.6, 1.6, 3.2], 'look': [20.0, 1.2, 3.0], 'fov': 44}, {'pos': [23.5, 1.58, 3.2], 'look': [15.0, 1.0, 3.15], 'fov': 40}], 'ease': 'ios'}},
  'b20': {'move': 'pushIn', 'size': 'close', 'subject': [20.6, 1.15, 6.8]},

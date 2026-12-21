@@ -1,0 +1,17 @@
+{
+ "film": "dutch-reach",
+ "assets": [],
+ "characters": {
+  "design": "Dave nach einem KI-generierten Design-Sheet des Nutzers (ChatGPT), in der Engine per Code nachgezeichnet (src/human.js); Radfahrer, Nachbarin und Statisten per Code",
+  "by": "Nutzer, 20.12.2026"
+ },
+ "voice": {
+  "provider": "ElevenLabs",
+  "voice_id": "pNInz6obpgDQGcFmaJgB",
+  "model": "eleven_v4",
+  "note": "Kommerzielle Nutzung nur mit bezahltem ElevenLabs-Abo erlaubt (Free-Tier: nicht kommerziell, Namensnennung nötig)."
+ },
+ "music": {"file": "audio/score_tone.wav", "source": "eigene Komposition, Code in audio/score_tone.js, gerendert mit Tone.js (MIT-Lizenz)"},
+ "sfx": {"source": "sfx-kit, CC0", "cues": "audio/sfx_cues.json"},
+ "sets": "Stadt-Set, Himmel und Skyline vollständig per Code (src/sets/city.js, src/sets/cityprops.js), keine Fremdbilder"
+}

@@ -113,6 +113,30 @@ function heroCar(G,{col='#c62f2f'}={}){const g=new THREE.Group();G.add(g);const 
     const h=cylm(.2,.2,.27,chrome,10);h.rotation.x=Math.PI/2;w.add(h);put(w,rbox(.06,.3,.28,blk,.01),0,0,0);wheels.push(w)}
   for(const sd of [-1,1]){put(g,rbox(.06,.14,.4,flat('#fff6d8',{emissive:'#fff2c0',ei:.6}),.03),L/2-.03,.86,sd*.6);put(g,rbox(.06,.12,.34,flat('#d32f2f',{emissive:'#ff3030',ei:.4}),.03),-L/2+.03,.88,sd*.62)}
   put(g,rbox(.1,.22,Wd,blk,.04),L/2,.5,0);put(g,rbox(.1,.22,Wd,blk,.04),-L/2,.5,0);
+  // Details gegen glatte Flächen (Dutch Reach, Kanten-Ziel 15 %): Rennstreifen, Fugen, Spiegel, Kennzeichen, Sitznähte, Armaturen, Tür innen
+  {const wht=flat('#f4efe3',{rough:.5}),ink=flat('#1c1614',{rough:.8}),tan=flat('#c9a27a',{rough:.8}),mir=flat('#bfe3f5',{rough:.05,metal:.6}),Z=Wd/2;
+   for(const z of [-.15,.15]){put(g,rbox(1.28,.012,.13,wht,.004),1.6,1.056,z);put(g,rbox(2.3,.012,.13,wht,.004),-.1,1.895,z);put(g,rbox(1.18,.012,.13,wht,.004),-1.65,1.076,z)}
+   for(const [x,w] of [[1.6,1.28],[-1.65,1.18]])for(const sd of [-1,1]){put(g,rbox(w,.09,.012,wht,.004),x,.92,sd*(Z+.006));put(g,rbox(w,.014,.012,ink,.002),x,.82,sd*(Z+.006));
+     put(g,rbox(.014,.62,.012,ink,.002),x+(x>0?-w/2+.02:w/2-.02),.74,sd*(Z+.006))}
+   put(g,rbox(2.2,.09,.012,wht,.004),-.05,.92,Z+.004);put(g,rbox(.95,.09,.012,wht,.004),-.62,.92,-Z-.004);
+   put(door,rbox(1.1,.09,.012,wht,.004),-.55,.92,-.045);for(const [x,y,sx,sy] of [[-.55,.49,1.1,.014],[-.55,1.07,1.1,.014],[-.005,.78,.014,.6],[-1.095,.78,.014,.6]])put(door,rbox(sx,sy,.012,ink,.002),x,y,-.042);
+   for(const x of [1.0,-1.0])for(const z of [-.5,0,.5])put(g,rbox(.012,.012,.36,ink,.002),x+(x>0?.27:-.27),x>0?1.056:1.076,z);
+   put(g,rbox(.5,.014,.012,ink,.002),2.24,.72,0);
+   // Seitenspiegel links (Fahrerseite) und rechts
+   for(const sd of [-1,1]){put(g,rbox(.12,.04,.16,body,.01),1.02,1.22,sd*(Z+.06));const h=put(g,rbox(.1,.16,.22,body,.03),.98,1.3,sd*(Z+.18));put(g,rbox(.012,.12,.18,mir,.004),.925,1.3,sd*(Z+.18))}
+   // Kennzeichen
+   const plT=tex(512,256,(x,W,H)=>{x.fillStyle='#f4efe3';x.fillRect(0,0,W,H);x.strokeStyle='#1f3550';x.lineWidth=18;x.strokeRect(9,9,W-18,H-18);x.fillStyle='#1f3550';x.font='900 130px Poppins';x.textAlign='center';x.textBaseline='middle';x.fillText('DAVE 1',W/2,H/2+10)});
+   for(const sd of [1,-1]){const pl=new THREE.Mesh(new THREE.PlaneGeometry(.52,.26),new THREE.MeshStandardMaterial({map:plT,roughness:.6}));pl.position.set(sd*(L/2+.056),.52,0);pl.rotation.y=sd*Math.PI/2;g.add(pl)}
+   // Sitznähte und Kopfstützen
+   for(const sd of [1,-1]){for(const dz of [-.12,0,.12])put(g,rbox(.02,.6,.025,tan,.004),-.3,1.04,sd*.42+dz).rotation.z=.18;put(g,rbox(.12,.2,.34,seatM,.05),-.47,1.5,sd*.42).rotation.z=.18;
+     for(const dz of [-.12,.12])put(g,rbox(.5,.02,.025,tan,.004),-.05,.745,sd*.42+dz)}
+   // Armaturen: Lüftungsgitter, Radio, Handschuhfach, Knöpfe
+   for(const z of [-.62,-.18,.18,.62]){put(g,rbox(.03,.1,.16,chrome,.01),.6,.98,z);for(const dy of [-.03,0,.03])put(g,rbox(.035,.012,.15,ink,.002),.585,.98+dy,z)}
+   put(g,rbox(.03,.12,.26,flat('#0d1014',{emissive:'#3fd0ff',ei:.5}),.01),.6,.84,0);put(g,rbox(.02,.012,.4,ink,.002),.6,.82,.5);
+   for(const z of [-.06,.06])put(g,cylm(.022,.022,.03,chrome,10),.6,.76,z).rotation.z=Math.PI/2;
+   // Tür innen: Armlehne, Tasche, Lautsprecher
+   put(door,rbox(.6,.06,.1,blk,.02),-.5,1.0,.07);put(door,rbox(.55,.14,.05,blk,.02),-.55,.62,.06);
+   const spk=put(door,cylm(.09,.09,.02,ink,16),-.95,.66,.05);spk.rotation.x=Math.PI/2;put(door,rbox(.5,.012,.02,tan,.003),-.55,.86,.045)}
   g.traverse(o=>{if(o.isMesh&&o.material!==glass){o.castShadow=true;o.receiveShadow=true}});
   // Griffpunkte am Kranz, 40° neben oben (wirkt aus Fahrerperspektive wie 10 und 2 Uhr) (drehen mit dem Lenkrad mit)
   const grip=[1,-1].map(z=>{const o=new THREE.Object3D();o.position.set(0,.184,z*.154);sw.add(o);return o});
@@ -141,6 +165,13 @@ export function buildCity(scene,origin,opts={}){
     x.beginPath();x.moveTo(70,160);x.lineTo(110,90);x.lineTo(170,90);x.lineTo(186,160);x.moveTo(110,90);x.lineTo(128,160);x.lineTo(170,90);x.moveTo(100,70);x.lineTo(124,70);x.moveTo(170,90);x.lineTo(162,62);x.lineTo(182,58);x.stroke();
     const sym=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(cv),transparent:true,roughness:.7,depthWrite:false});sym.map.colorSpace=THREE.SRGBColorSpace;
     for(let k=-130;k<130;k+=1){if([-S,0,S].some(q=>Math.abs(k-q)<RD+3.2))continue;inst.add(gM,k+.5,.011,3.15,1,.01,.9);inst.add(M.white,k+.5,.013,2.62,1,.01,.1)}
+    // Türzonen-Puffer (schraffiert) zwischen Radweg und Parkspur, Flicken, Risse, Gullydeckel: kein glatter Asphalt im unteren Bilddrittel (Regel 14)
+    const patch=flat('#4a4d55',{rough:1}),crack=flat('#22242a',{rough:1}),lid=flat('#5a5048',{rough:.7,metal:.3});
+    for(let k=-130;k<130;k+=.55){if([-S,0,S].some(q=>Math.abs(k-q)<RD+3.2))continue;inst.add(M.white,k,.012,3.78,.07,.01,.44,.75)}
+    for(const z of [3.6,3.96])for(let k=-130;k<130;k+=1){if([-S,0,S].some(q=>Math.abs(k-q)<RD+3.2))continue;inst.add(M.white,k+.5,.013,z,1,.01,.05)}
+    const pr=rng(77);for(let k=0;k<60;k++){const x=8+pr()*36,z=-5.5+pr()*10.5;if(Math.abs(z-3.15)<.6)continue;inst.add(patch,x,.006,z,.6+pr()*1.6,.01,.4+pr()*1.1,pr()*3)}
+    for(let k=0;k<90;k++){const x=8+pr()*36,z=-5.6+pr()*11,l=.3+pr()*.9;inst.add(crack,x,.009,z,l,.01,.035,pr()*3)}
+    for(const [x,z] of [[19.5,-.9],[28.5,1.1],[33,-3.2],[14,2.0]]){const m=cylm(.38,.38,.02,lid,20);m.position.set(x,.012,z);G.add(m);for(let j=-2;j<=2;j++)inst.add(crack,x,.024,z+j*.12,.6-Math.abs(j)*.12,.01,.03)}
     for(let k=-126;k<130;k+=9){if([-S,0,S].some(q=>Math.abs(k-q)<RD+4))continue;const p=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.1).rotateX(-Math.PI/2).rotateY(Math.PI/2),sym);p.position.set(k,.016,3.15);p.receiveShadow=true;G.add(p)}}
   // Blöcke: Gehweg-Platte + Häuserreihen + Hof-Füllung
   const walkM=stoneMat({base:'#d6d1c6',seed:51,tile:1.5,cols:2,rows:2}),curbM=flat('#bdb8ae',{rough:.8});

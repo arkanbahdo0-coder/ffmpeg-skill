@@ -1,6 +1,16 @@
 {
  "slug": "dutch-reach",
  "format": "story",
+ "duration": 69.8,
+ "grade": {
+  "exposure": 1.3,
+  "sat": 1.0,
+  "charSat": 1.0,
+  "contrast": 1.05,
+  "scurve": 0,
+  "ink": 0,
+  "gamma": 1.15
+ },
  "words": "vo/vo_words.json",
  "vo": "vo/vo.flac",
  "cast": {
@@ -2226,14 +2236,14 @@
    "see": "Crane up and away from the pile-up, light turns to golden hour: things fall apart",
    "set": "c",
    "light": "golden-hour",
-   "move": "pullOut",
+   "move": "raw",
    "subject": [
     23.5,
     1.0,
     3.0
    ],
    "size": "full",
-   "angle": 150,
+   "angle": 200,
    "transition": "dissolve",
    "state": {
     "door": 1
@@ -2280,7 +2290,51 @@
       }
      ]
     }
-   ]
+   ],
+   "camera": {
+    "keys": [
+     {
+      "pos": [
+       21.8,
+       1.7,
+       1.4
+      ],
+      "look": [
+       23.6,
+       1.1,
+       3.4
+      ],
+      "fov": 44
+     },
+     {
+      "pos": [
+       19.5,
+       6,
+       -2.5
+      ],
+      "look": [
+       23.5,
+       0.8,
+       3.2
+      ],
+      "fov": 46
+     },
+     {
+      "pos": [
+       16.5,
+       13,
+       -7.5
+      ],
+      "look": [
+       23.5,
+       0.5,
+       3.4
+      ],
+      "fov": 48
+     }
+    ],
+    "ease": "ios"
+   }
   },
   {
    "id": "b13",
