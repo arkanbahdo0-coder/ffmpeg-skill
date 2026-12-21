@@ -70,6 +70,8 @@ export function drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth}){
   if(ex.tag){x.save();x.translate(FX+48,top+120);x.rotate(-.05);x.fillStyle='#fbf7ee';x.fillRect(-56,-24,112,48);x.lineWidth=5;x.strokeStyle=INK;x.strokeRect(-56,-24,112,48);
     x.fillStyle=INK;x.font='700 28px Poppins';x.textAlign='center';x.textBaseline='middle';x.fillText(ex.tag,0,2);x.restore()}
   if(ex.badge){x.fillStyle='#e6c04a';x.strokeStyle=INK;x.lineWidth=5;x.beginPath();x.arc(FX-58,top+100,20,0,7);x.fill();x.stroke()}
+  if(s.belt){x.lineCap='butt';x.strokeStyle=INK;x.lineWidth=58;x.beginPath();x.moveTo(FX+150,top-30);x.lineTo(FX-130,bot-10);x.stroke();   // Sicherheitsgurt: linke Schulter -> rechte Hüfte
+    x.strokeStyle='#2b2e34';x.lineWidth=36;x.stroke()}
   x.restore();x.strokeStyle=INK;x.lineWidth=OL;x.lineJoin='round';x.stroke(tp);
   x.fillStyle=skin;x.beginPath();x.ellipse(FX,top-6,44,22,0,0,Math.PI);x.fill();x.lineWidth=OL-2;x.stroke();   // Rundkragen
   if(s.rim){x.save();x.clip(tp);x.strokeStyle=s.rim;x.lineWidth=9;x.globalAlpha=.85;x.beginPath();x.moveTo(FX+(L>0?110:-110),top+40);x.lineTo(FX+(L>0?106:-106),bot);x.stroke();x.restore()}

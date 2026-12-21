@@ -139,14 +139,24 @@ function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=
     const prk=keyAt(a.props,lt);
     ch.show(true);let yaw=a.yaw||0;if(a.turn){yaw=a.turn[0].yaw;for(let k=1;k<a.turn.length;k++){const q=a.turn[k];if(lt>=q.at)yaw=lerp(a.turn[k-1].yaw,q.yaw,E.ios(clamp((lt-q.at)/((q.frames||8)/FPS))))}}
     ch.place(wp,camera,lig.preset==='stage-spot'?lig.key.position.clone().sub(wp).normalize():lig.toLight,sc,{yaw,abs:a.abs,walkYaw:a.faceWalk===false?null:walkYaw});
+    if(a.grip&&set.grips&&set.grips[a.grip])pose=gripPose(ch.mesh,camera,set.grips[a.grip],pose);
     const P=lig.P;const isB=cast.body==='blob';if(!ch.isToon){if(ch.mat.toneMapped===isB){ch.mat.toneMapped=!isB;ch.mat.needsUpdate=true}
     if(TOY&&isB)ch.mat.color.setScalar((FILM.grade||{}).blobGain||1);else ch.mat.color.setRGB(...P.tint.map(v=>v*(isB?(P.blobTint??.62):1)))}
     let lie=0;if(a.lie!=null){if(typeof a.lie==='number')lie=a.lie;else{let v=0;for(const k of a.lie){if(lt<k.at)break;const fr=(k.frames||8)/FPS;const u=clamp((lt-k.at)/fr);v=lerp(k.from??v,k.v,E.ios?E.ios(u):u);if(u<1){break}}lie=v}}
     if(bikeLie!=null){lie=bikeLie;if(a.lieDir==null)a.lieDir=1}
     ch.draw({pedal,dizzy:a.dizzy!=null&&lt>=a.dizzy,freeArms:a.freeArms,cast,sq,lie,lieDir:a.lieDir,halo:a.halo??set.halo??null,trolley:a.trolley?{dir:a.trolley.dir||1,handle:a.trolley.handle??-1,wheel:wdist/.07}:null,tilt:btl,pose,face,walk,sit:a.sit,light:lightSide(lig.toLight),rim:a.rim===false?null:P.rim,
-      prop:prk?prk.prop:a.prop,propDir:a.propDir,paintCol:a.paintCol,note:a.note,bigProp:a.bigProp,nope:a.nope&&lt>=a.nope,sitDir:a.sitDir,propRot:prk?prk.rot||0:a.propRot||0,propBehind:a.propBehind,
+      prop:prk?prk.prop:a.prop,propDir:a.propDir,paintCol:a.paintCol,note:a.note,bigProp:a.bigProp,nope:a.nope&&lt>=a.nope,sitDir:a.sitDir,belt:a.belt,propRot:prk?prk.rot||0:a.propRot||0,propBehind:a.propBehind,
       sweat:a.sweat!=null&&lt>=a.sweat?(lt-a.sweat)*FPS:null,sig:a.sig?clamp((lt-a.sig)*3):0,t,thumb:a.thumb&&lt>=a.thumb,lean:a.lean||0,armFwd:a.armFwd||0,dance:a.dance?(a.danceT==null||lt>=a.danceT):false,bow:a.bow?Math.min(1,Math.max(0,(lt-(a.bowT||0))*2.5))*(a.bow===true?1:a.bow):0,bend:a.bend||null});if(ch.isToon)ch.setGain(toonGain(lig));
     ch.blob.visible=a.blob!==false;ch.blob.position.set(wp.x,set.origin.y+(a.floorY||0)+.006,wp.z);ch.blob.scale.setScalar(sc)})}
+
+// ---- Hände an 3D-Griffpunkte (z. B. Lenkrad): Punkt -> Strahl von der Kamera -> Billboard-Ebene -> Canvas-Pixel -> Arm-Pose ----
+// Schulter und ARMSCALE wie in human.js (FX 640, FY 1860, SHO 800, Schulter ±106, +30)
+function gripPose(mesh,cam,pts,pose){mesh.updateWorldMatrix(true,false);const C=mesh.worldToLocal(cam.position.clone());
+  const hs=pts.map(o=>{const G=mesh.worldToLocal(o.getWorldPosition(new THREE.Vector3()));const k=C.z/((C.z-G.z)||1e-6);
+    return [640+(C.x+(G.x-C.x)*k)*820,1860-(C.y+(G.y-C.y)*k)*820]}).sort((u,v)=>u[0]-v[0]);
+  const sy=1860-800+30,arm=(h,sx)=>{const x=(h[0]-sx)/1.12,y=(h[1]-sy)/1.12,n=x<0?[y,-x]:[-y,x];   // Ellbogen-Hinweis: Seite der Linie Schulter-Hand, die nach unten zeigt
+    return [[0,0],[x/2+(n[1]>=0?n[0]:-n[0]),y/2+Math.abs(n[1])],[x,y]]};
+  return {...pose,armL:arm(hs[0],640-106),armR:arm(hs[1],640+106)}}
 
 // ---- Zustand des Sets zum Zeitpunkt (state + anim) ----
 function stateAt(s,lt){const st={...(s.state||{})};for(const k of s.stateKeys||[])if(lt>=k.at)Object.assign(st,k.set);

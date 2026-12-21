@@ -98,11 +98,11 @@ function heroCar(G,{col='#c62f2f'}={}){const g=new THREE.Group();G.add(g);const 
   // Innenraum
   for(const sd of [1,-1]){put(g,rbox(.55,.16,.52,seatM,.05),-.05,.66,sd*.42);const bk=put(g,rbox(.14,.72,.5,seatM,.05),-.38,1.02,sd*.42);bk.rotation.z=.18}
   put(g,rbox(.55,.16,1.5,seatM,.05),-1.05,.66,0);put(g,rbox(.14,.66,1.5,seatM,.05),-1.35,1.0,0);
-  const dash=put(g,rbox(.42,.3,Wd-.2,blk,.06),.82,1.02,0);
+  const dash=put(g,rbox(.42,.3,Wd-.2,blk,.06),.82,.9,0);
   const gT=tex(512,256,(x,W,H)=>{x.fillStyle='#0d1014';x.fillRect(0,0,W,H);for(const cx of [W*.3,W*.7]){x.strokeStyle='#7ff0ff';x.lineWidth=8;x.beginPath();x.arc(cx,H*.55,H*.36,Math.PI*.8,Math.PI*2.2);x.stroke();
     x.strokeStyle='#ff7a3a';x.lineWidth=6;x.beginPath();x.moveTo(cx,H*.55);x.lineTo(cx+Math.cos(-.6)*H*.3,H*.55+Math.sin(-.6)*H*.3);x.stroke()}x.fillStyle='#7ff0ff';x.font='700 44px Poppins';x.textAlign='center';x.fillText('42',W*.3,H*.62)});
-  const gm=new THREE.Mesh(new THREE.PlaneGeometry(.42,.2),new THREE.MeshStandardMaterial({map:gT,emissive:'#ffffff',emissiveMap:gT,emissiveIntensity:1.2}));gm.rotation.y=-Math.PI/2;gm.position.set(.6,1.12,-.42);g.add(gm);
-  const wheel=new THREE.Group();wheel.position.set(.5,1.08,-.42);wheel.rotation.z=-.42;g.add(wheel);const sw=new THREE.Group();wheel.add(sw);
+  const gm=new THREE.Mesh(new THREE.PlaneGeometry(.42,.2),new THREE.MeshStandardMaterial({map:gT,emissive:'#ffffff',emissiveMap:gT,emissiveIntensity:1.2}));gm.rotation.y=-Math.PI/2;gm.position.set(.6,.93,-.42);g.add(gm);
+  const wheel=new THREE.Group();wheel.position.set(.46,1.0,-.42);wheel.rotation.z=-.42;g.add(wheel);const sw=new THREE.Group();wheel.add(sw);
   const rim=new THREE.Mesh(new THREE.TorusGeometry(.24,.032,10,32),blk);rim.rotation.y=Math.PI/2;sw.add(rim);for(let k=0;k<3;k++){const sp=rbox(.03,.22,.04,chrome,.01);sp.position.set(0,0,0);sp.rotation.x=k*2.09;sp.translateY(.11);sw.add(sp)}
   put(sw,cylm(.06,.06,.06,chrome,14),0,0,0).rotation.z=Math.PI/2;const col2=cylm(.035,.035,.4,blk,8);col2.rotation.z=Math.PI/2;col2.position.set(.2,0,0);wheel.add(col2);
   put(g,rbox(.05,.07,.22,blk,.02),.98,1.78,0);
@@ -112,7 +112,9 @@ function heroCar(G,{col='#c62f2f'}={}){const g=new THREE.Group();G.add(g);const 
   for(const sd of [-1,1]){put(g,rbox(.06,.14,.4,flat('#fff6d8',{emissive:'#fff2c0',ei:.6}),.03),L/2-.03,.86,sd*.6);put(g,rbox(.06,.12,.34,flat('#d32f2f',{emissive:'#ff3030',ei:.4}),.03),-L/2+.03,.88,sd*.62)}
   put(g,rbox(.1,.22,Wd,blk,.04),L/2,.5,0);put(g,rbox(.1,.22,Wd,blk,.04),-L/2,.5,0);
   g.traverse(o=>{if(o.isMesh&&o.material!==glass){o.castShadow=true;o.receiveShadow=true}});
-  return {g,door,wheels,steer:sw,seat:{driver:[-.05,-.42],passenger:[-.05,.42]}}}
+  // Griffpunkte am Kranz, 40° neben oben (wirkt aus Fahrerperspektive wie 10 und 2 Uhr) (drehen mit dem Lenkrad mit)
+  const grip=[1,-1].map(z=>{const o=new THREE.Object3D();o.position.set(0,.184,z*.154);sw.add(o);return o});
+  return {g,door,wheels,steer:sw,grip,seat:{driver:[-.05,-.42],passenger:[-.05,.42]}}}
 
 // ================= Stadt =================
 export function buildCity(scene,origin,opts={}){
@@ -170,7 +172,7 @@ export function buildCity(scene,origin,opts={}){
   // Kamera-Schutz: liegt die Kamera in einem Häuserblock, rückt sie auf der Linie zum Blickpunkt heraus (Regel: Kamera nie in Wänden)
   const inBlock=p=>ZONES.some(([x,z,h,y])=>Math.abs(p.x-x)<h&&Math.abs(p.z-z)<h&&p.y<y);
   function camSafe(p,l){if(!inBlock(p))return false;const d=l.clone().sub(p);const L=d.length();d.normalize();for(let k=0;k<L;k+=.25){p.addScaledVector(d,.25);if(!inBlock(p))break}return true}
-  return {G,origin,outdoor:true,R:300,hero:HC,camSafe,
+  return {G,origin,outdoor:true,R:300,hero:HC,camSafe,grips:{wheel:HC.grip},
     fog:{'exterior-sunny':[0xcfdff0,70,330],'golden-hour':[0xf0c8a0,60,300],'night-street':[0x141a38,40,260]},
     far:900,
     lighting:{'exterior-sunny':{...sun,center:[8,0,6],extent:26,dist:40,far:90,mapSize:4096},

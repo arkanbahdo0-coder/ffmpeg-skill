@@ -9,7 +9,7 @@ Dave hinter dem Lenkrad durch die Frontscheibe, Abfahrt mit Kran in die Totale, 
 | Teil | Datei | Was |
 |---|---|---|
 | Stadt-Set | `src/sets/city.js` (`type: "city"`, `opts.night`) | 4x4 Blöcke, Häuser mit plastischen Fenstern (Rahmen, Glas, Sims, Sturz, instanziert), Läden mit Markise und Schild, Feuerleitern, Dachaufbauten, Hochhäuser hinten, Ampeln (`signal`), Laternen, Bäume, Bänke, geparkte Autos, Verkehr, Heldenauto |
-| Heldenauto | `city.js` `heroCar` | Innenraum (Sitze, Lenkrad, leuchtende Armaturen), Fahrertür links (-z) mit Scharnier: Zustand `door` 0..1; `heroX/heroZ/heroYaw`, Räder drehen mit `heroX`, `heroCar:false` blendet aus. Fahrersitz: Auto-Mitte + (-0,05, -0,42), Figur `sit:true`, `pos.y` 0,2, `scale` 0,9 |
+| Heldenauto | `city.js` `heroCar` | Innenraum (Sitze, Lenkrad, leuchtende Armaturen), Fahrertür links (-z) mit Scharnier: Zustand `door` 0..1; `heroX/heroZ/heroYaw`, Räder drehen mit `heroX`, `heroCar:false` blendet aus. Fahrersitz: Auto-Mitte + (-0,05, -0,42), Figur `sit:true`, `pos.y` 0,2, `scale` 0,9. Fahren: `sitDir:0` (frontal sitzend), `grip:"wheel"` (Fäuste folgen den 3D-Griffpunkten am Lenkrad, auch beim Lenken über Zustand `steer`), `belt:true` (Sicherheitsgurt) |
 | Licht | `city.js` lighting | `exterior-sunny` (Straße, scharfe Schatten), `exterior-sunny@wide` (Luftbild, Schatten über die ganze Stadt), `golden-hour`, `night-street` (Laternen-Practicals, helle Fenster mit `opts.night`); Nebel je Licht = Luftperspektive |
 | Kamera-Kurve | `main.js` `camera.keys:[{pos,look,fov,at?}]` | Catmull-Rom durch alle Punkte, ein Ease über den Shot; ohne `at` gleichmäßige Geschwindigkeit nach Weglänge |
 | Mitfahrt | `main.js` `camera.follow:{actor,lag,k,lookK}` | Kamera und Blick folgen der Laufbewegung einer Figur |

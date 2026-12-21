@@ -455,7 +455,19 @@
        "brows": "worried"
       }
      ],
-     "scale": 0.9
+     "scale": 0.9,
+     "grip": "wheel",
+     "belt": true
+    }
+   ],
+   "anim": [
+    {
+     "key": "steer",
+     "from": 0,
+     "to": -0.5,
+     "t0": 1.4,
+     "t1": 1.9,
+     "ease": "ios"
     }
    ]
   },
@@ -568,7 +580,9 @@
        "brows": "raised"
       }
      ],
-     "scale": 0.9
+     "scale": 0.9,
+     "grip": "wheel",
+     "belt": true
     }
    ]
   },
