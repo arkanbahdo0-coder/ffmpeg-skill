@@ -10,6 +10,7 @@
 //   pullOut 0..1 (Ausparken auf die Fahrspur z 1,7).
 // Licht: 'exterior-sunny' (Straße), 'exterior-sunny@wide' (Luftbild, Schatten über die ganze Stadt), 'golden-hour', 'night-street'.
 import * as THREE from 'three';
+import {streetProps} from './cityprops.js';
 import {boxUV,skyDome,horizon,brickMat,stoneMat,flat,rbox,put,cylm,signPlane,tree,hex} from '../world.js';
 import {rng,tex} from '../painted.js';
 import {car,asphaltMat,hydrant,trashCan} from './nyc.js';
@@ -115,7 +116,8 @@ function heroCar(G,{col='#c62f2f'}={}){const g=new THREE.Group();G.add(g);const 
   g.traverse(o=>{if(o.isMesh&&o.material!==glass){o.castShadow=true;o.receiveShadow=true}});
   // Griffpunkte am Kranz, 40° neben oben (wirkt aus Fahrerperspektive wie 10 und 2 Uhr) (drehen mit dem Lenkrad mit)
   const grip=[1,-1].map(z=>{const o=new THREE.Object3D();o.position.set(0,.184,z*.154);sw.add(o);return o});
-  return {g,door,wheels,steer:sw,grip,seat:{driver:[-.05,-.42],passenger:[-.05,.42]}}}
+  const handle=new THREE.Object3D();handle.position.set(-.85,1.0,.08);door.add(handle);   // Innengriff der Fahrertür (Dutch Reach)
+  return {g,door,wheels,steer:sw,grip,handle,seat:{driver:[-.05,-.42],passenger:[-.05,.42]}}}
 
 // ================= Stadt =================
 export function buildCity(scene,origin,opts={}){
@@ -172,6 +174,7 @@ export function buildCity(scene,origin,opts={}){
   for(const c of [-S,S])for(let z=-90;z<90;z+=6+r()*4){if([-S,0,S].some(q=>Math.abs(z-q)<RD+5))continue;if(r()<.22){const col=COLS[Math.floor(r()*COLS.length)];PARK.push(car(G,c+(r()<.5?-1:1)*(RD-1.2),z,{kind:'sedan',col,ry:Math.PI/2}).g)}}
   const TRAF=[];for(let k=0;k<12;k++){const lane=k%2?-1.7:1.7,dir=lane>0?1:-1;const col=COLS[(k*3)%COLS.length];const c=car(G,0,lane,{kind:col==='#f4c430'?'taxi':'sedan',col,ry:dir>0?0:Math.PI});TRAF.push({g:c.g,x0:-110+k*19+r()*6,v:(8+r()*4)*dir})}
   const HC=heroCar(G,{col:opts.heroCol||'#c62f2f'});
+  const SP=streetProps(G,HC);
   inst.build(I);
   // Ferne Skyline (Luftbilder, Blick die Straße hinunter)
   const sr=rng(9);for(let i=0;i<70;i++){const a=sr()*Math.PI*2,d=170+sr()*80,h=20+sr()*sr()*90,w=10+sr()*14;const m=new THREE.Mesh(BOX,flat(['#9fb0c4','#b8c4d4','#aab6c8','#c9c2b4'][i%4],{rough:.8}));m.scale.set(w,h,w);m.position.set(Math.sin(a)*d,h/2,Math.cos(a)*d);m.userData.noAO=true;G.add(m)}
@@ -180,7 +183,7 @@ export function buildCity(scene,origin,opts={}){
   // Kamera-Schutz: liegt die Kamera in einem Häuserblock, rückt sie auf der Linie zum Blickpunkt heraus (Regel: Kamera nie in Wänden)
   const inBlock=p=>ZONES.some(([x,z,h,y])=>Math.abs(p.x-x)<h&&Math.abs(p.z-z)<h&&p.y<y);
   function camSafe(p,l){if(!inBlock(p))return false;const d=l.clone().sub(p);const L=d.length();d.normalize();for(let k=0;k<L;k+=.25){p.addScaledVector(d,.25);if(!inBlock(p))break}return true}
-  return {G,origin,outdoor:true,R:300,hero:HC,camSafe,grips:{wheel:HC.grip},
+  return {G,origin,outdoor:true,R:300,hero:HC,camSafe,grips:{wheel:HC.grip,handle:[HC.handle],handleFar:Object.assign([HC.handle],{far:true})},
     fog:{'exterior-sunny':[0xcfdff0,70,330],'golden-hour':[0xf0c8a0,60,300],'night-street':[0x141a38,40,260]},
     far:900,
     lighting:{'exterior-sunny':{...sun,center:[8,0,6],extent:26,dist:40,far:90,mapSize:4096},
@@ -191,6 +194,7 @@ export function buildCity(scene,origin,opts={}){
     apply(o,t,preset,cam,lt){
       // pullOut 0..1: Heldenauto schert aus der Parkreihe auf die Fahrspur (z 1,7), Nase dreht dabei kurz zur Spur
       if(o.pullOut!=null){const p=Math.min(1,Math.max(0,o.pullOut)),z0=o.heroZ??RD-1.6,e=p*p*(3-2*p);o={...o,heroZ:z0+(1.7-z0)*e,heroYaw:(o.heroYaw??0)+24*Math.sin(Math.PI*p)}}
+      SP.apply(o,t);
       const nt=preset.startsWith('night');day.visible=!nt;night.visible=nt;lampHead.emissiveIntensity=nt?2.2:.15;
       const tr=o.traffic!==false;TRAF.forEach(e=>{e.g.visible=tr;let x=e.x0+t*e.v;x=((x+120)%240+240)%240-120;e.g.position.x=x;if(Math.abs(x-(o.heroX??CITY.HERO.x))<5&&Math.abs(e.g.position.z-(o.heroZ??RD-1.7))<1.5)e.g.visible=false;
         if(cam&&Math.hypot(x+origin.x-cam.position.x,e.g.position.z+origin.z-cam.position.z)<4.5&&cam.position.y<3)e.g.visible=false});   // nie durch die Linse fahren

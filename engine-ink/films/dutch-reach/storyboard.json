@@ -121,6 +121,9 @@
    "hat": {
     "type": "beanie",
     "color": "#f4f1e8"
+   },
+   "extras": {
+    "tag": "1"
    }
   },
   "p1": {
@@ -132,6 +135,9 @@
    "hat": {
     "type": "beanie",
     "color": "#f4f1e8"
+   },
+   "extras": {
+    "tag": "2"
    }
   },
   "p2": {
@@ -143,6 +149,9 @@
    "hat": {
     "type": "beanie",
     "color": "#f4f1e8"
+   },
+   "extras": {
+    "tag": "3"
    }
   },
   "p3": {
@@ -154,6 +163,9 @@
    "hat": {
     "type": "beanie",
     "color": "#f4f1e8"
+   },
+   "extras": {
+    "tag": "4"
    }
   },
   "p4": {
@@ -165,6 +177,9 @@
    "hat": {
     "type": "beanie",
     "color": "#f4f1e8"
+   },
+   "extras": {
+    "tag": "5"
    }
   },
   "p5": {
@@ -176,6 +191,9 @@
    "hat": {
     "type": "beanie",
     "color": "#f4f1e8"
+   },
+   "extras": {
+    "tag": "6"
    }
   },
   "p6": {
@@ -187,6 +205,9 @@
    "hat": {
     "type": "beanie",
     "color": "#f4f1e8"
+   },
+   "extras": {
+    "tag": "7"
    }
   },
   "p7": {
@@ -198,6 +219,9 @@
    "hat": {
     "type": "beanie",
     "color": "#f4f1e8"
+   },
+   "extras": {
+    "tag": "8"
    }
   },
   "p8": {
@@ -209,6 +233,9 @@
    "hat": {
     "type": "beanie",
     "color": "#f4f1e8"
+   },
+   "extras": {
+    "tag": "9"
    }
   },
   "p9": {
@@ -220,6 +247,9 @@
    "hat": {
     "type": "beanie",
     "color": "#f4f1e8"
+   },
+   "extras": {
+    "tag": "10"
    }
   },
   "p10": {
@@ -231,6 +261,9 @@
    "hat": {
     "type": "beanie",
     "color": "#f4f1e8"
+   },
+   "extras": {
+    "tag": "11"
    }
   },
   "p11": {
@@ -242,6 +275,9 @@
    "hat": {
     "type": "beanie",
     "color": "#f4f1e8"
+   },
+   "extras": {
+    "tag": "12"
    }
   }
  },
@@ -342,7 +378,16 @@
        "brows": "flat"
       }
      ],
-     "grip": "wheel"
+     "grip": [
+      {
+       "at": 0,
+       "grip": "wheel"
+      },
+      {
+       "at": 1.39,
+       "grip": "handle"
+      }
+     ]
     },
     {
      "id": "r0",
@@ -484,6 +529,12 @@
        "mouth": "grin",
        "brows": "flat"
       }
+     ],
+     "grip": [
+      {
+       "at": 0,
+       "grip": "handle"
+      }
      ]
     }
    ]
@@ -502,7 +553,7 @@
     3.6
    ],
    "size": "full",
-   "angle": 200,
+   "angle": 140,
    "transition": "cut",
    "arc": 40,
    "height": 0.5,
@@ -552,6 +603,16 @@
        "at": 0,
        "prop": "key"
       }
+     ],
+     "grip": [
+      {
+       "at": 0,
+       "grip": "handle"
+      },
+      {
+       "at": 1.238,
+       "grip": null
+      }
      ]
     }
    ]
@@ -563,15 +624,25 @@
    "see": "High angle, sandwich board MONDAY: door pops open, the pizza rider swerves and flies off the bike",
    "set": "c",
    "light": "exterior-sunny",
-   "move": "highAngle",
+   "move": "orbit",
    "subject": [
-    23,
-    0.8,
-    3.0
+    24.0,
+    1.0,
+    3.6
    ],
    "size": "full",
-   "angle": 200,
+   "angle": 160,
    "transition": "cut",
+   "shake": [
+    {
+     "at": 0.734,
+     "amp": 0.05,
+     "dur": 0.4
+    }
+   ],
+   "state": {
+    "board": "MONDAY"
+   },
    "anim": [
     {
      "key": "door",
@@ -580,23 +651,16 @@
      "t0": 0.484,
      "t1": 0.6839999999999999,
      "ease": "ios"
-    }
-   ],
-   "shake": [
+    },
     {
-     "at": 0.734,
-     "amp": 0.05,
-     "dur": 0.4
+     "key": "pizza",
+     "from": 0,
+     "to": 1.2,
+     "t0": 0.734,
+     "t1": 1.934,
+     "ease": "lin"
     }
    ],
-   "board": {
-    "text": "MONDAY",
-    "pos": [
-     27,
-     0,
-     6.6
-    ]
-   },
    "actors": [
     {
      "id": "pz",
@@ -680,9 +744,18 @@
        "mouth": "o",
        "brows": "raised"
       }
+     ],
+     "grip": [
+      {
+       "at": 0,
+       "grip": "handle"
+      }
      ]
     }
-   ]
+   ],
+   "distK": 1.7,
+   "arc": 25,
+   "height": 1.0
   },
   {
    "id": "b05",
@@ -691,14 +764,14 @@
    "see": "Low angle on the asphalt: three pizza boxes land in a row, then the rider lands behind them",
    "set": "c",
    "light": "exterior-sunny",
-   "move": "lowAngle",
+   "move": "pushIn",
    "subject": [
-    26.5,
-    0.4,
-    2.8
+    26.6,
+    0.5,
+    3.2
    ],
-   "size": "medium",
-   "angle": 100,
+   "size": "full",
+   "angle": 140,
    "transition": "cut",
    "shake": [
     {
@@ -707,57 +780,18 @@
      "dur": 0.3
     }
    ],
-   "items": [
+   "state": {
+    "door": 1,
+    "traffic": false
+   },
+   "anim": [
     {
-     "kind": "pizzabox",
-     "from": [
-      24,
-      1.6,
-      2.8
-     ],
-     "to": [
-      26.0,
-      0.05,
-      2.8
-     ],
-     "t": [
-      0,
-      0.5
-     ]
-    },
-    {
-     "kind": "pizzabox",
-     "from": [
-      24,
-      1.6,
-      2.8
-     ],
-     "to": [
-      26.5,
-      0.05,
-      3.0
-     ],
-     "t": [
-      0,
-      0.75
-     ]
-    },
-    {
-     "kind": "pizzabox",
-     "from": [
-      24,
-      1.6,
-      2.8
-     ],
-     "to": [
-      27.0,
-      0.05,
-      3.1999999999999997
-     ],
-     "t": [
-      0,
-      1.0
-     ]
+     "key": "pizza",
+     "from": 0.45,
+     "to": 1.2,
+     "t0": 0,
+     "t1": 0.8,
+     "ease": "lin"
     }
    ],
    "actors": [
@@ -766,10 +800,10 @@
      "pos": [
       27.6,
       0,
-      2.6
+      3.0
      ],
-     "lie": true,
-     "lieDir": 1,
+     "lie": 1,
+     "lieDir": -1,
      "faces": [
       {
        "at": 0,
@@ -789,7 +823,9 @@
       }
      ]
     }
-   ]
+   ],
+   "distK": 1.3,
+   "height": 1.0
   },
   {
    "id": "b06",
@@ -801,11 +837,11 @@
    "move": "pushIn",
    "subject": [
     23.95,
-    1.25,
-    3.7
+    1.3,
+    3.98
    ],
    "size": "medium",
-   "angle": 190,
+   "angle": 135,
    "transition": "cut",
    "state": {
     "door": 1
@@ -840,6 +876,16 @@
        "mouth": "smirk",
        "brows": "oneup"
       }
+     ],
+     "grip": [
+      {
+       "at": 0,
+       "grip": "handle"
+      },
+      {
+       "at": 0.3,
+       "grip": null
+      }
      ]
     }
    ]
@@ -851,18 +897,20 @@
    "see": "Side tracking shot with the courier, board WEDNESDAY: pop, he bounces off the door into the fruit stand",
    "set": "c",
    "light": "exterior-sunny",
-   "move": "track",
+   "move": "orbit",
    "subject": [
-    22,
+    25.2,
     1.0,
-    3.15
+    4.8
    ],
    "size": "full",
-   "angle": 180,
+   "angle": 160,
    "transition": "whip",
-   "follow": "cr",
+   "follow": null,
    "state": {
-    "door": 0
+    "door": 0,
+    "board": "WEDNESDAY",
+    "fruit": true
    },
    "anim": [
     {
@@ -873,19 +921,6 @@
      "t1": 0.732,
      "ease": "ios"
     }
-   ],
-   "board": {
-    "text": "WEDNESDAY",
-    "pos": [
-     27,
-     0,
-     6.6
-    ]
-   },
-   "fruitstand": [
-    26.5,
-    0,
-    6.4
    ],
    "actors": [
     {
@@ -931,11 +966,11 @@
      ],
      "crash": {
       "at": 0.732,
-      "dist": 3.0,
-      "h": 1.2,
-      "land": 0.4,
-      "dur": 0.5,
-      "yawK": 0.6
+      "dist": 3.2,
+      "h": 1.3,
+      "land": 0.55,
+      "dur": 0.7,
+      "side": 3.2
      },
      "dizzy": 1.232,
      "lieDir": 1
@@ -965,9 +1000,18 @@
        "mouth": "grin",
        "brows": "flat"
       }
+     ],
+     "grip": [
+      {
+       "at": 0,
+       "grip": "handle"
+      }
      ]
     }
-   ]
+   ],
+   "distK": 1.7,
+   "arc": 30,
+   "height": 1.0
   },
   {
    "id": "b08",
@@ -978,121 +1022,26 @@
    "light": "exterior-sunny",
    "move": "insert",
    "subject": [
-    26.6,
+    25.2,
     0.3,
-    6.6
+    7.0
    ],
-   "size": "close",
-   "angle": 170,
+   "size": "medium",
+   "angle": 300,
    "transition": "cut",
-   "items": [
+   "state": {
+    "fruit": true,
+    "board": "WEDNESDAY"
+   },
+   "anim": [
     {
-     "kind": "apple",
-     "from": [
-      26.6,
-      0.7,
-      6.5
-     ],
-     "to": [
-      25.2,
-      0.05,
-      6.9
-     ],
-     "t": [
-      0,
-      0.6
-     ]
-    },
-    {
-     "kind": "apple",
-     "from": [
-      26.700000000000003,
-      0.7,
-      6.5
-     ],
-     "to": [
-      24.849999999999998,
-      0.05,
-      7.0
-     ],
-     "t": [
-      0,
-      0.75
-     ]
-    },
-    {
-     "kind": "apple",
-     "from": [
-      26.8,
-      0.7,
-      6.5
-     ],
-     "to": [
-      24.5,
-      0.05,
-      7.1000000000000005
-     ],
-     "t": [
-      0,
-      0.8999999999999999
-     ]
-    },
-    {
-     "kind": "apple",
-     "from": [
-      26.900000000000002,
-      0.7,
-      6.5
-     ],
-     "to": [
-      24.15,
-      0.05,
-      7.2
-     ],
-     "t": [
-      0,
-      1.0499999999999998
-     ]
-    },
-    {
-     "kind": "apple",
-     "from": [
-      27.0,
-      0.7,
-      6.5
-     ],
-     "to": [
-      23.8,
-      0.05,
-      7.300000000000001
-     ],
-     "t": [
-      0,
-      1.2
-     ]
-    },
-    {
-     "kind": "apple",
-     "from": [
-      27.1,
-      0.7,
-      6.5
-     ],
-     "to": [
-      23.45,
-      0.05,
-      7.4
-     ],
-     "t": [
-      0,
-      1.35
-     ]
+     "key": "apples",
+     "from": 0.1,
+     "to": 1.2,
+     "t0": 0,
+     "t1": 1.2,
+     "ease": "lin"
     }
-   ],
-   "fruitstand": [
-    26.5,
-    0,
-    6.4
    ],
    "actors": [
     {
@@ -1102,8 +1051,8 @@
       0.3,
       6.5
      ],
-     "lie": true,
-     "lieDir": -1,
+     "lie": 1,
+     "lieDir": 1,
      "faces": [
       {
        "at": 0,
@@ -1123,7 +1072,8 @@
       }
      ]
     }
-   ]
+   ],
+   "height": 0.5
   },
   {
    "id": "b09",
@@ -1135,11 +1085,11 @@
    "move": "pushIn",
    "subject": [
     23.95,
-    1.25,
-    3.7
+    1.3,
+    3.98
    ],
    "size": "medium",
-   "angle": 200,
+   "angle": 135,
    "transition": "cut",
    "state": {
     "door": 1
@@ -1180,6 +1130,16 @@
        "at": 0.3,
        "prop": "apple"
       }
+     ],
+     "grip": [
+      {
+       "at": 0,
+       "grip": "handle"
+      },
+      {
+       "at": 0.4,
+       "grip": null
+      }
      ]
     }
    ]
@@ -1201,16 +1161,9 @@
    "angle": 250,
    "transition": "cut",
    "height": 14,
-   "board": {
-    "text": "FRIDAY",
-    "pos": [
-     27,
-     0,
-     6.6
-    ]
-   },
    "state": {
-    "door": 0
+    "door": 0,
+    "board": "FRIDAY"
    },
    "actors": [
     {
@@ -1247,8 +1200,7 @@
        "mouth": "smile",
        "brows": "flat"
       }
-     ],
-     "bib": 1
+     ]
     },
     {
      "id": "p1",
@@ -1284,8 +1236,7 @@
        "mouth": "smile",
        "brows": "flat"
       }
-     ],
-     "bib": 2
+     ]
     },
     {
      "id": "p2",
@@ -1321,8 +1272,7 @@
        "mouth": "smile",
        "brows": "flat"
       }
-     ],
-     "bib": 3
+     ]
     },
     {
      "id": "p3",
@@ -1358,8 +1308,7 @@
        "mouth": "smile",
        "brows": "flat"
       }
-     ],
-     "bib": 4
+     ]
     },
     {
      "id": "p4",
@@ -1395,8 +1344,7 @@
        "mouth": "smile",
        "brows": "flat"
       }
-     ],
-     "bib": 5
+     ]
     },
     {
      "id": "p5",
@@ -1432,8 +1380,7 @@
        "mouth": "smile",
        "brows": "flat"
       }
-     ],
-     "bib": 6
+     ]
     },
     {
      "id": "p6",
@@ -1469,8 +1416,7 @@
        "mouth": "smile",
        "brows": "flat"
       }
-     ],
-     "bib": 7
+     ]
     },
     {
      "id": "p7",
@@ -1506,8 +1452,7 @@
        "mouth": "smile",
        "brows": "flat"
       }
-     ],
-     "bib": 8
+     ]
     },
     {
      "id": "p8",
@@ -1543,8 +1488,7 @@
        "mouth": "smile",
        "brows": "flat"
       }
-     ],
-     "bib": 9
+     ]
     },
     {
      "id": "p9",
@@ -1580,8 +1524,7 @@
        "mouth": "smile",
        "brows": "flat"
       }
-     ],
-     "bib": 10
+     ]
     },
     {
      "id": "p10",
@@ -1617,8 +1560,7 @@
        "mouth": "smile",
        "brows": "flat"
       }
-     ],
-     "bib": 11
+     ]
     },
     {
      "id": "p11",
@@ -1654,8 +1596,7 @@
        "mouth": "smile",
        "brows": "flat"
       }
-     ],
-     "bib": 12
+     ]
     }
    ]
   },
@@ -1738,8 +1679,7 @@
       "dur": 0.5
      },
      "dizzy": 1.1,
-     "lieDir": 1,
-     "bib": 1
+     "lieDir": 1
     },
     {
      "id": "p1",
@@ -1784,8 +1724,7 @@
       "dur": 0.5
      },
      "dizzy": 1.18,
-     "lieDir": 1,
-     "bib": 2
+     "lieDir": 1
     },
     {
      "id": "p2",
@@ -1830,8 +1769,7 @@
       "dur": 0.5
      },
      "dizzy": 1.26,
-     "lieDir": 1,
-     "bib": 3
+     "lieDir": 1
     },
     {
      "id": "p3",
@@ -1876,8 +1814,7 @@
       "dur": 0.5
      },
      "dizzy": 1.3399999999999999,
-     "lieDir": 1,
-     "bib": 4
+     "lieDir": 1
     },
     {
      "id": "p4",
@@ -1922,8 +1859,7 @@
       "dur": 0.5
      },
      "dizzy": 1.42,
-     "lieDir": 1,
-     "bib": 5
+     "lieDir": 1
     },
     {
      "id": "p5",
@@ -1968,8 +1904,7 @@
       "dur": 0.5
      },
      "dizzy": 1.5,
-     "lieDir": 1,
-     "bib": 6
+     "lieDir": 1
     },
     {
      "id": "p6",
@@ -2014,8 +1949,7 @@
       "dur": 0.5
      },
      "dizzy": 1.58,
-     "lieDir": 1,
-     "bib": 7
+     "lieDir": 1
     },
     {
      "id": "p7",
@@ -2060,8 +1994,7 @@
       "dur": 0.5
      },
      "dizzy": 1.6600000000000001,
-     "lieDir": 1,
-     "bib": 8
+     "lieDir": 1
     },
     {
      "id": "p8",
@@ -2106,8 +2039,7 @@
       "dur": 0.5
      },
      "dizzy": 1.74,
-     "lieDir": 1,
-     "bib": 9
+     "lieDir": 1
     },
     {
      "id": "p9",
@@ -2152,8 +2084,7 @@
       "dur": 0.5
      },
      "dizzy": 1.8199999999999998,
-     "lieDir": 1,
-     "bib": 10
+     "lieDir": 1
     },
     {
      "id": "p10",
@@ -2198,8 +2129,7 @@
       "dur": 0.5
      },
      "dizzy": 1.9,
-     "lieDir": 1,
-     "bib": 11
+     "lieDir": 1
     },
     {
      "id": "p11",
@@ -2244,8 +2174,7 @@
       "dur": 0.5
      },
      "dizzy": 1.98,
-     "lieDir": 1,
-     "bib": 12
+     "lieDir": 1
     },
     {
      "id": "dave",
@@ -2276,6 +2205,16 @@
        "mouth": "o",
        "brows": "raised"
       }
+     ],
+     "grip": [
+      {
+       "at": 0,
+       "grip": "handle"
+      },
+      {
+       "at": 0.991,
+       "grip": null
+      }
      ]
     }
    ]
@@ -2294,7 +2233,7 @@
     3.0
    ],
    "size": "full",
-   "angle": 200,
+   "angle": 150,
    "transition": "dissolve",
    "state": {
     "door": 1
@@ -2329,6 +2268,16 @@
        "mouth": "line",
        "brows": "worried"
       }
+     ],
+     "grip": [
+      {
+       "at": 0,
+       "grip": null
+      },
+      {
+       "at": 1.2,
+       "grip": null
+      }
      ]
     }
    ]
@@ -2346,16 +2295,23 @@
     1.45,
     3.45
    ],
-   "size": "medium",
+   "size": "full",
    "angle": 200,
    "transition": "cut",
    "state": {
-    "door": 0
+    "door": 0,
+    "note": "OTHER|HAND."
    },
-   "note": {
-    "text": "OTHER HAND.",
-    "at": 1.295
-   },
+   "anim": [
+    {
+     "key": "noteIn",
+     "from": 0,
+     "to": 1,
+     "t0": 1.095,
+     "t1": 1.395,
+     "ease": "lin"
+    }
+   ],
    "actors": [
     {
      "id": "nb",
@@ -2518,6 +2474,16 @@
        "mouth": "smirk",
        "brows": "oneup"
       }
+     ],
+     "grip": [
+      {
+       "at": 0,
+       "grip": null
+      },
+      {
+       "at": 0.804,
+       "grip": null
+      }
      ]
     }
    ]
@@ -2536,10 +2502,10 @@
     3.98
    ],
    "size": "medium",
-   "angle": 10,
+   "angle": 70,
    "transition": "cut",
-   "arc": -45,
-   "height": 0.35,
+   "arc": 30,
+   "height": 0.4,
    "state": {
     "door": 0
    },
@@ -2585,6 +2551,16 @@
        "at": 1.6,
        "deg": 35
       }
+     ],
+     "grip": [
+      {
+       "at": 0,
+       "grip": "wheel"
+      },
+      {
+       "at": 0.724,
+       "grip": "handleFar"
+      }
      ]
     }
    ]
@@ -2604,66 +2580,67 @@
     "keys": [
      {
       "pos": [
-       24.25,
-       1.55,
-       4.35
+       23.7,
+       1.6,
+       3.25
       ],
       "look": [
-       24.6,
-       1.4,
-       3.6
-      ],
-      "fov": 50
-     },
-     {
-      "pos": [
-       24.2,
-       1.55,
-       4.3
-      ],
-      "look": [
-       25.3,
-       1.35,
-       3.3
+       25.0,
+       1.45,
+       3.15
       ],
       "fov": 46
      },
      {
       "pos": [
-       24.1,
-       1.55,
-       4.25
+       23.6,
+       1.6,
+       3.2
       ],
       "look": [
-       19.0,
+       20.0,
+       1.2,
+       3.0
+      ],
+      "fov": 44
+     },
+     {
+      "pos": [
+       23.5,
+       1.58,
+       3.2
+      ],
+      "look": [
+       15.0,
        1.0,
        3.15
       ],
-      "fov": 42
+      "fov": 40
      }
     ],
     "ease": "ios"
    },
    "state": {
-    "door": 0
+    "door": 0,
+    "traffic": false
    },
    "actors": [
     {
      "id": "r1",
      "pos": [
-      17,
+      16.5,
       0,
       3.15
      ],
      "bike": {},
      "walk": {
       "from": [
-       8,
+       7,
        0,
        3.15
       ],
       "to": [
-       17,
+       16.5,
        0,
        3.15
       ],
@@ -2715,6 +2692,12 @@
        "at": 0,
        "deg": 35
       }
+     ],
+     "grip": [
+      {
+       "at": 0,
+       "grip": "handleFar"
+      }
      ]
     }
    ]
@@ -2736,14 +2719,19 @@
    "angle": 200,
    "transition": "cut",
    "height": 6,
-   "schema": {
-    "arrow": true,
-    "label": "DUTCH REACH",
-    "at": 0.286
-   },
    "state": {
-    "door": 0
+    "door": 0,
+    "label": true
    },
+   "anim": [
+    {
+     "key": "arrow",
+     "from": 0,
+     "to": 1,
+     "t0": 0.1,
+     "t1": 0.629
+    }
+   ],
    "actors": [
     {
      "id": "dave",
@@ -2776,6 +2764,12 @@
        "at": 0,
        "deg": 35
       }
+     ],
+     "grip": [
+      {
+       "at": 0,
+       "grip": "handleFar"
+      }
      ]
     }
    ]
@@ -2798,13 +2792,18 @@
    "transition": "cut",
    "arc": 50,
    "height": 0.8,
-   "schema": {
-    "cone": true,
-    "at": 0.685
-   },
    "state": {
     "door": 0
    },
+   "anim": [
+    {
+     "key": "cone",
+     "from": 0,
+     "to": 1,
+     "t0": 0.095,
+     "t1": 0.933
+    }
+   ],
    "actors": [
     {
      "id": "r1",
@@ -2873,6 +2872,12 @@
        "at": 0,
        "deg": 35
       }
+     ],
+     "grip": [
+      {
+       "at": 0,
+       "grip": "handleFar"
+      }
      ]
     }
    ]
@@ -2886,7 +2891,7 @@
    "light": "exterior-sunny",
    "move": "pushIn",
    "subject": [
-    22.5,
+    20.5,
     1.3,
     6.8
    ],
@@ -2900,7 +2905,7 @@
     {
      "id": "dave",
      "pos": [
-      22.5,
+      20.5,
       0.15,
       6.8
      ],
@@ -2917,8 +2922,8 @@
      "props": [
       {
        "at": 0,
-       "prop": "notebook",
-       "note": "HIGHWAY CODE"
+       "prop": "book",
+       "note": "HIGHWAY|CODE"
       }
      ],
      "faces": [
@@ -2939,20 +2944,20 @@
    "see": "Insert: the book page flips to RULE 239, the word \"should\" circled",
    "set": "c",
    "light": "exterior-sunny",
-   "move": "insert",
+   "move": "pushIn",
    "subject": [
-    22.5,
-    1.3,
+    20.6,
+    1.15,
     6.8
    ],
-   "size": "xclose",
+   "size": "close",
    "angle": 200,
    "transition": "cut",
    "actors": [
     {
      "id": "dave",
      "pos": [
-      22.5,
+      20.5,
       0.15,
       6.8
      ],
@@ -2969,8 +2974,8 @@
      "props": [
       {
        "at": 0,
-       "prop": "notebook",
-       "note": "RULE 239"
+       "prop": "book",
+       "note": "RULE|239"
       }
      ],
      "faces": [
@@ -2993,7 +2998,7 @@
    "light": "exterior-sunny",
    "move": "lowAngle",
    "subject": [
-    22.5,
+    20.5,
     1.1,
     6.8
    ],
@@ -3021,7 +3026,7 @@
     {
      "id": "dave",
      "pos": [
-      22.5,
+      20.5,
       0.15,
       6.8
      ],
@@ -3038,8 +3043,8 @@
      "props": [
       {
        "at": 0,
-       "prop": "notebook",
-       "note": "MUST"
+       "prop": "book",
+       "note": "YOU|MUST"
       }
      ],
      "faces": [
@@ -3106,28 +3111,18 @@
    "angle": 200,
    "transition": "cut",
    "height": 9,
-   "scoreboard": {
-    "pos": [
-     30,
-     4,
-     8.5
-    ],
-    "rows": [
-     [
-      "KILLED",
-      8
-     ],
-     [
-      "INJURED",
-      3108
-     ]
-    ],
-    "title": "UK 2011-2015",
-    "count": [
-     2.594,
-     5.032
-    ]
+   "state": {
+    "score": true
    },
+   "anim": [
+    {
+     "key": "count",
+     "from": 0,
+     "to": 0.25,
+     "t0": 0.8,
+     "t1": 2.6
+    }
+   ],
    "actors": [
     {
      "id": "dave",
@@ -3182,32 +3177,22 @@
     4.2,
     8.5
    ],
-   "size": "full",
+   "size": "wide",
    "angle": 200,
    "transition": "cut",
    "height": -1.2,
-   "scoreboard": {
-    "pos": [
-     30,
-     4,
-     8.5
-    ],
-    "rows": [
-     [
-      "KILLED",
-      8
-     ],
-     [
-      "INJURED",
-      3108
-     ]
-    ],
-    "title": "UK 2011-2015",
-    "count": [
-     -1,
-     2.438
-    ]
+   "state": {
+    "score": true
    },
+   "anim": [
+    {
+     "key": "count",
+     "from": 0.25,
+     "to": 1,
+     "t0": 0,
+     "t1": 2.438
+    }
+   ],
    "actors": [
     {
      "id": "dave",
@@ -3254,7 +3239,7 @@
       "pos": [
        33,
        3,
-       12
+       4
       ],
       "look": [
        30,
@@ -3266,8 +3251,8 @@
      {
       "pos": [
        36,
-       16,
-       16
+       14,
+       1
       ],
       "look": [
        40,
@@ -3278,30 +3263,23 @@
      },
      {
       "pos": [
-       41.5,
-       3.6,
-       4.5
+       40.9,
+       3.3,
+       4.9
       ],
       "look": [
        41.2,
-       3.4,
-       7
+       3.45,
+       6.4
       ],
       "fov": 40
      }
     ],
     "ease": "ios"
    },
-   "streetsign": {
-    "text": [
-     "CAMBRIDGE, MASS.",
-     "2016"
-    ],
-    "pos": [
-     41.2,
-     0,
-     7.2
-    ]
+   "state": {
+    "street": "CAMBRIDGE, MASS.|2016",
+    "score": true
    },
    "actors": [
     {
@@ -3351,16 +3329,16 @@
    "see": "Tracking: a driving-school car, the instructor shows the far-hand grip, Dave copies it beside her",
    "set": "c",
    "light": "exterior-sunny",
-   "move": "track",
+   "move": "pushIn",
    "subject": [
-    40,
-    1.2,
-    7.4
+    39.6,
+    1.1,
+    7.5
    ],
    "size": "full",
    "angle": 180,
    "transition": "cut",
-   "follow": "dave",
+   "follow": null,
    "actors": [
     {
      "id": "x2",
@@ -3448,20 +3426,13 @@
     3.98
    ],
    "size": "medium",
-   "angle": 10,
+   "angle": 70,
    "transition": "cut",
-   "arc": -40,
-   "height": 0.35,
-   "board": {
-    "text": "MONDAY",
-    "pos": [
-     27,
-     0,
-     6.6
-    ]
-   },
+   "arc": 35,
+   "height": 0.4,
    "state": {
-    "door": 0
+    "door": 0,
+    "board": "MONDAY"
    },
    "actors": [
     {
@@ -3511,6 +3482,16 @@
        "at": 1.41,
        "deg": 35
       }
+     ],
+     "grip": [
+      {
+       "at": 0,
+       "grip": "wheel"
+      },
+      {
+       "at": 0.762,
+       "grip": "handleFar"
+      }
      ]
     }
    ]
@@ -3524,18 +3505,18 @@
    "light": "exterior-sunny",
    "move": "lowAngle",
    "subject": [
-    22,
+    23.0,
     1.0,
-    3.15
+    3.3
    ],
    "size": "full",
-   "angle": 100,
+   "angle": 150,
    "transition": "cut",
    "actors": [
     {
      "id": "r3",
      "pos": [
-      30,
+      27,
       0,
       3.15
      ],
@@ -3547,7 +3528,7 @@
        3.15
       ],
       "to": [
-       30,
+       27,
        0,
        3.15
       ],
@@ -3615,9 +3596,20 @@
        "mouth": "grin",
        "brows": "flat"
       }
+     ],
+     "grip": [
+      {
+       "at": 0,
+       "grip": "handleFar"
+      },
+      {
+       "at": 1.178,
+       "grip": null
+      }
      ]
     }
-   ]
+   ],
+   "distK": 1.3
   },
   {
    "id": "b28",
@@ -3633,7 +3625,7 @@
     3.98
    ],
    "size": "close",
-   "angle": 200,
+   "angle": 100,
    "transition": "cut",
    "state": {
     "door": 0
@@ -3675,7 +3667,16 @@
        "brows": "angry"
       }
      ],
-     "shakeHead": 1.181
+     "grip": [
+      {
+       "at": 0,
+       "grip": null
+      },
+      {
+       "at": 1.181,
+       "grip": null
+      }
+     ]
     }
    ]
   },
@@ -3693,9 +3694,9 @@
     3.6
    ],
    "size": "full",
-   "angle": 200,
+   "angle": 150,
    "transition": "cut",
-   "arc": -35,
+   "arc": 30,
    "height": 0.5,
    "anim": [
     {
@@ -3743,6 +3744,16 @@
        "at": 0,
        "deg": 35
       }
+     ],
+     "grip": [
+      {
+       "at": 0,
+       "grip": "handleFar"
+      },
+      {
+       "at": 1.0,
+       "grip": null
+      }
      ]
     }
    ]
@@ -3754,7 +3765,7 @@
    "see": "Insert on the door handle like the opening; dusk falls; Dave's left hand twitches toward it",
    "set": "c",
    "light": "golden-hour",
-   "move": "insert",
+   "move": "raw",
    "subject": [
     24.2,
     1.0,
@@ -3796,9 +3807,38 @@
        "mouth": "grin",
        "brows": "flat"
       }
+     ],
+     "grip": [
+      {
+       "at": 0,
+       "grip": "wheel"
+      },
+      {
+       "at": 1.0,
+       "grip": "handle"
+      }
      ]
     }
-   ]
+   ],
+   "camera": {
+    "from": [
+     26.2,
+     1.55,
+     4.0
+    ],
+    "to": [
+     25.6,
+     1.5,
+     3.95
+    ],
+    "look": [
+     24.1,
+     1.2,
+     3.75
+    ],
+    "fov": 40,
+    "ease": "ios"
+   }
   },
   {
    "id": "b31",
@@ -3916,6 +3956,12 @@
        "eyes": "smug",
        "mouth": "grin",
        "brows": "oneup"
+      }
+     ],
+     "grip": [
+      {
+       "at": 0,
+       "grip": "handle"
       }
      ]
     }

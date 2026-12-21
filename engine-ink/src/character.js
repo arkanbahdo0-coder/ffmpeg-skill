@@ -37,7 +37,8 @@ export const POSES={
   shrugPalms:{armL:[[0,0],[-36,126],[-170,84]],armR:m([[0,0],[-36,126],[-170,84]]),handL:'palm',handR:'palm'},
   thinkChin:{armL:[[0,0],[-30,124],[120,120]],armR:m([[0,0],[-20,150],[95,-90]]),handR:'fist'},
   drink:{armL:[[0,0],[-60,120],[-22,225]],armR:[[0,0],[150,60],[-20,-50]]},
-  drive:{armL:[[0,0],[-120,66],[-76,8]],armR:m([[0,0],[-120,66],[-76,8]]),handL:'fist',handR:'fist'},  // Hände am Lenkrad (10 und 2 Uhr), mit sitDir:0
+  drive:{armL:[[0,0],[-120,66],[-76,8]],armR:m([[0,0],[-120,66],[-76,8]]),handL:'fist',handR:'fist'},
+  reachAcross:{armL:A.down,armR:[[0,0],[-70,160],[-250,130]],handR:'fist'},   // Dutch Reach: rechte Hand greift quer über den Körper (ferne Hand)  // Hände am Lenkrad (10 und 2 Uhr), mit sitDir:0
   thumbsUp:{armL:A.down,armR:m([[0,0],[-30,150],[-96,10]]),handR:'thumb'},
   scratch:{armL:A.down,armR:m([[0,0],[-150,-60],[-30,-300]]),backR:true},
   peace:{armL:A.down,armR:m([[0,0],[-70,110],[-120,-70]]),handR:'peace'},
@@ -309,6 +310,11 @@ export function drawProp(x,p,hl,hr,rot,s){x.save();x.strokeStyle=INK;x.lineWidth
     x.fillStyle=dark?'#f2c230':'#231a17';x.font='900 40px Poppins';(L[2]).forEach((t,i)=>x.fillText(t,0,-h/2+100+i*52));
     if(p==='plan'){x.strokeStyle='#1f4f7a';x.lineWidth=6;x.strokeRect(-110,-60,220,150);for(let i=0;i<3;i++){x.strokeRect(-90+i*68,-35,44,50)}x.strokeRect(-25,30,50,60);x.beginPath();x.moveTo(-125,-60);x.lineTo(0,-95);x.lineTo(125,-60);x.stroke()}}
   else if(p==='pen'){x.translate(hr[0],hr[1]);x.rotate(rot);x.lineWidth=7;x.strokeStyle=INK;x.fillStyle='#2b2b33';x.beginPath();x.moveTo(-8,-120);x.lineTo(8,-120);x.lineTo(4,10);x.lineTo(0,26);x.lineTo(-4,10);x.closePath();x.fill();x.stroke();x.fillStyle='#e6f0ff';x.beginPath();x.moveTo(-6,-150);x.quadraticCurveTo(-50,-210,-14,-260);x.quadraticCurveTo(10,-200,6,-150);x.fill();x.stroke()}
+  else if(p==='apple'){x.translate(hr[0],hr[1]-40);x.rotate(rot);x.fillStyle='#d8322a';x.lineWidth=7;x.beginPath();x.arc(0,0,46,0,7);x.fill();x.stroke();
+    x.fillStyle='rgba(255,255,255,.45)';x.beginPath();x.arc(-16,-16,12,0,7);x.fill();x.strokeStyle=INK;x.lineWidth=6;x.beginPath();x.moveTo(0,-44);x.lineTo(6,-70);x.stroke();x.fillStyle='#3f9a3a';x.beginPath();x.ellipse(24,-60,18,9,-.4,0,7);x.fill();x.stroke()}
+  else if(p==='book'){x.translate(mid[0],mid[1]-60);x.rotate(rot);x.fillStyle='#c9342b';x.lineWidth=8;x.fillRect(-130,-170,260,320);x.strokeRect(-130,-170,260,320);x.fillStyle='#fbf8ef';x.fillRect(-130,150,260,22);x.strokeRect(-130,150,260,22);
+    x.fillStyle='#f2c230';x.fillRect(-110,-150,220,8);x.fillRect(-110,122,220,8);x.fillStyle='#fbf6e6';x.textAlign='center';x.textBaseline='middle';
+    const L=((s&&s.note)||'BOOK').split('|');L.forEach((l,i)=>{x.font=`900 ${l.length>8?40:54}px Poppins`;x.fillText(l,0,-60+i*70-(L.length-1)*20)})}
   else if(p==='key'){x.translate(hr[0],hr[1]);x.rotate(rot);x.fillStyle='#e6b94a';x.lineWidth=7;x.beginPath();x.arc(0,-150,46,0,7);x.fill();x.stroke();x.fillStyle='#7a5a20';x.beginPath();x.arc(0,-150,18,0,7);x.fill();x.stroke();
     x.fillStyle='#e6b94a';x.fillRect(-11,-106,22,140);x.strokeRect(-11,-106,22,140);x.fillRect(11,0,34,16);x.strokeRect(11,0,34,16);x.fillRect(11,-30,26,14);x.strokeRect(11,-30,26,14);
     x.fillStyle='#fbf8ef';x.beginPath();x.moveTo(-40,-196);x.lineTo(-90,-250);x.lineTo(-30,-262);x.closePath();x.fill();x.stroke()}
