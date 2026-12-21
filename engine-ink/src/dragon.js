@@ -2,6 +2,7 @@
 // Weiche Form: jede Ebene wird als Maske gemalt, weichgezeichnet und per Schwelle geschärft. Dadurch verschmelzen Kopf, Rumpf,
 // Beine und Schwanz zu einer durchgehenden Kurve; die Tuschekontur ist die verdickte Maske (gleiche Breite wie Dave).
 // Schatten: weiche Sichel auf der lichtabgewandten Seite (Prinzip aus cartoon-shorts-kit, Code eigen).
+// Gewählter Entwurf: B „Tropfen“ (A und C: Commit 51a417a6). Ansichten front, q (schräg vorne), side; Posen sit, stand; vier Gesichter.
 // Koordinaten: x nach rechts, y nach oben negativ, Boden y=0, Maßstab wie Dave (820 px/m).
 const INK='#1c1614',OL=12,S=1300,OX=700,OY=1120;
 const cv=()=>{const c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d',{willReadFrequently:true});return {c,x}};
@@ -31,63 +32,75 @@ function layer(out,{shape,inner,color,shade,blur=16,light=[-.6,-.8],sh=26,ol=OL,
 
 const line=(x,w,f,c=INK)=>{x.strokeStyle=c;x.lineWidth=w;x.lineCap='round';x.lineJoin='round';x.beginPath();f(x);x.stroke()};
 // Auge wie bei Dave: großes Weiß, dicke Kontur, schweres Lid in Hautfarbe; größere Pupille für „süß“
-function eye(x,cx,cy,rx,ry,{lid=.2,look=[0,0],skin,pr=.52,tilt=0}){const e=new Path2D();e.ellipse(cx,cy,rx,ry,0,0,7);x.fillStyle='#fff';x.fill(e);x.save();x.clip(e);const px=cx+look[0]*rx*.35,py=cy+ry*.12+look[1]*ry*.35;
-  x.fillStyle=INK;x.beginPath();x.ellipse(px,py,rx*pr,ry*pr*1.08,0,0,7);x.fill();x.fillStyle='#fff';el(x,px-rx*.17,py-ry*.22,rx*.17,ry*.17);el(x,px+rx*.17,py+ry*.2,rx*.08,ry*.08);
+function eye(x,cx,cy,rx,ry,{lid=.2,look=[0,0],skin,pr=.52,tilt=0,red=0}){const e=new Path2D();e.ellipse(cx,cy,rx,ry,0,0,7);x.fillStyle='#fff';x.fill(e);x.save();x.clip(e);const px=cx+look[0]*rx*.35,py=cy+ry*.12+look[1]*ry*.35;
+  x.fillStyle=INK;x.beginPath();x.ellipse(px,py,rx*pr,ry*pr*1.08,0,0,7);x.fill();if(red>0){x.save();x.globalAlpha=red;x.shadowColor='#ff2010';x.shadowBlur=26;line(x,rx*.17,q=>q.ellipse(px,py,rx*pr*.78,ry*pr*.84,0,0,7),'#ff2a18');line(x,rx*.06,q=>q.ellipse(px,py,rx*pr*.78,ry*pr*.84,0,0,7),'#ffc0a0');x.restore()}
+  x.fillStyle=red>.5?'#ffd8c8':'#fff';el(x,px-rx*.17,py-ry*.22,rx*.17,ry*.17);el(x,px+rx*.17,py+ry*.2,rx*.08,ry*.08);
   const ly=cy-ry+2*ry*lid;x.fillStyle=skin;x.beginPath();x.moveTo(cx-rx-9,ly+tilt);x.quadraticCurveTo(cx,ly-ry*.2,cx+rx+9,ly-tilt);x.lineTo(cx+rx+9,cy-ry*1.4);x.lineTo(cx-rx-9,cy-ry*1.4);x.closePath();x.fill();x.restore();
   x.strokeStyle=INK;x.lineWidth=OL;x.stroke(e);x.save();x.beginPath();x.ellipse(cx,cy,rx+7,ry+7,0,0,7);x.clip();line(x,13,q=>{q.moveTo(cx-rx-2,ly+tilt);q.quadraticCurveTo(cx,ly-ry*.2,cx+rx+2,ly-tilt)});x.restore()}
 const tooth=(x,cx,cy,w,h)=>{const p=new Path2D();p.moveTo(cx-w,cy);p.quadraticCurveTo(cx-w*.7,cy+h*.9,cx,cy+h);p.quadraticCurveTo(cx+w*.7,cy+h*.9,cx+w,cy);p.closePath();x.fillStyle='#fff';x.fill(p);x.strokeStyle=INK;x.lineWidth=7;x.lineJoin='round';x.stroke(p)};
 const spot=(x,c,...L)=>{x.fillStyle=c;for(const [a,b,r,s=.8,rot=0] of L)el(x,a,b,r,r*s,rot)};
 const toes=(x,cx,y=-6)=>{for(const k of [-1,1])line(x,8,q=>{q.moveTo(cx+k*15,y-4);q.quadraticCurveTo(cx+k*15+3,y-16,cx+k*14,y-25)})};
 
-const C={a:{g:'#4ecb71',d:'#2b9a63',far:'#36ad62',spot:'#2fae68',belly:'#f7eeb0',horn:'#ffd27a',hs:'#d9953f',wing:'#8be08f',ws:'#3fae6d'},
-  b:{g:'#58c96a',d:'#2c8f66',far:'#3da75f',spot:'#2f9f6e',belly:'#fbe9b8',horn:'#fff0cf',hs:'#cfae7a',wing:'#ffb45c',ws:'#d97f34'},
-  c:{g:'#7bd05a',d:'#3f9a4c',far:'#58b04c',spot:'#48ab54',belly:'#fdf2c4',horn:'#f6a96b',hs:'#c9713c',wing:'#4fb98f',ws:'#2f8a72'}};
+const C={g:'#58c96a',d:'#2c8f66',far:'#3da75f',spot:'#2f9f6e',belly:'#fbe9b8',horn:'#fff0cf',hs:'#cfae7a',wing:'#ffb45c',ws:'#d97f34'};
+export const FACES={innocent:{lid:.05,pr:.62,mouth:'smile',look:[.1,-.12]},happy:{lid:.05,pr:.6,mouth:'open',look:[.1,.05]},shock:{lid:0,pr:.3,mouth:'o',look:[0,0]},cursed:{lid:.3,pr:.55,mouth:'grin',tilt:-15,look:[.1,.1]}};
+// Glühende Adern: verästelte Linien, auf Kopf und Rumpf beschnitten
+function veins(x,L,k){if(k<=0)return;x.save();x.shadowColor='#ff1808';x.shadowBlur=22;for(const [w,c,a] of [[17,'#b00c10',.75],[9,'#ff2a14',1],[3.5,'#ffd0a0',1]]){x.globalAlpha=a*k;for(const p of L)line(x,w*(p.w||1),q=>{q.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length-1;i++)q.quadraticCurveTo(p[i][0],p[i][1],(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2);q.lineTo(...p[p.length-1])},c)}x.restore()}
+const th=(a,w)=>Object.assign(a,{w});
+// Zustand st: view 'front'|'q'|'side', pose 'sit'|'stand', face, lid, look, headRot, walk (px Laufweg), flap, tail, curse 0..1, t
+export function drawDragon(x,st={}){init();const {view='q',pose='sit',face='innocent',t=0}=st;let L=st.light||[-.6,-.8];const F={...FACES[face]};const cu=st.curse||0,c=C;const pulse=cu*(.78+.22*Math.sin(t*8));
+  const ly=(o)=>layer(x,{light:L,...o});const blink=(t%2.9)<.09&&face!=='shock';const lid=st.lid??(blink?1:F.lid);const look=st.look||F.look;
+  const sway=Math.sin(t*3.2)*16*(st.tail??1),flap=st.flap??Math.sin(t*3)*.08,br=Math.sin(t*2.4)*3;const W=st.walk;const bob=W!=null?-Math.abs(Math.sin(W/150*Math.PI))*14:0;
+  // Füße: im Stand fest; beim Gehen steht der Fuß in der Standphase auf dem Boden (Versatz = -Laufweg), dann schwingt er vor
+  const foot=(ph)=>{if(W==null)return [0,0];const A=view==='side'?62:24,u=((W/(4*A)+ph)%1+1)%1;if(view!=='side'){return u<.5?[0,0]:[0,-Math.sin((u-.5)*2*Math.PI)*46]}return u<.5?[A-4*A*u,0]:[-A+4*A*(u-.5),-Math.sin((u-.5)*2*Math.PI)*44]};
+  const leg=(q,hx,hy,fx,ph,r=[64,50,46],toe=16)=>{const [dx,dy]=foot(ph);tube(q,[[hx,hy+bob],[(hx+fx+dx)/2+(dy?14:4),(hy-40)/2+dy*.7+bob*.5],[fx+dx,-36+dy]],r);el(q,fx+dx+toe,-26+dy,r[2]+14,31)};
+  const toe=(fx,ph,o=16)=>{const [dx,dy]=foot(ph);toes(x,fx+dx+o+4,-6+dy)};
+  const tail=q=>{const b=[-418+sway*.7,-170];tube(q,[[-150,-100+bob],[-290,-52],[-388+sway*.3,-84],b],[88,46,30,18]);path(q,p=>{const a=(X,Y)=>[X+sway,Y];p.moveTo(...a(-428,-352));p.bezierCurveTo(...a(-456,-296),...a(-506,-256),...a(-552,-206));p.bezierCurveTo(...a(-506,-214),...a(-466,-204),...a(-428,-158));p.bezierCurveTo(...a(-394,-204),...a(-356,-218),...a(-306,-216));p.bezierCurveTo(...a(-346,-262),...a(-394,-298),...a(-428,-352))})};
+  const wingShape=(q,rx,ry,m=1,rot=0)=>{q.save();q.translate(rx,ry+bob);q.rotate(m*(flap+rot));q.scale(m,1);path(q,p=>{p.moveTo(0,0);p.bezierCurveTo(-20,-140,-160,-250,-304,-242);p.bezierCurveTo(-282,-208,-290,-176,-322,-150);p.bezierCurveTo(-274,-142,-256,-116,-266,-80);p.bezierCurveTo(-216,-86,-192,-62,-192,-24);p.bezierCurveTo(-140,-36,-70,-20,0,0)});q.restore()};
+  const wing=(rx,ry,m=1,rot=0)=>{ly({color:c.wing,shade:c.ws,blur:9,sh:14,shape:q=>wingShape(q,rx,ry,m,rot)});x.save();x.translate(rx,ry+bob);x.rotate(m*(flap+rot));x.scale(m,1);line(x,8,p=>{p.moveTo(-110,-110);p.bezierCurveTo(-160,-152,-210,-170,-258,-180);p.moveTo(-110,-80);p.bezierCurveTo(-150,-100,-186,-110,-222,-112)},c.ws);x.restore()};
+  // ---- Rumpf je Ansicht ----
+  if(view==='front'){
+    wing(-60,-230,1);wing(60,-230,-1);
+    ly({color:c.far,shade:c.d,blur:13,shape:q=>{tube(q,[[90,-90],[230,-60],[318,-120],[322+sway*.5,-200]],[70,40,26,16]);path(q,p=>{const a=(X,Y)=>[X+sway*.6,Y];p.moveTo(...a(330,-350));p.bezierCurveTo(...a(300,-296),...a(256,-262),...a(214,-220));p.bezierCurveTo(...a(258,-226),...a(292,-214),...a(324,-176));p.bezierCurveTo(...a(356,-214),...a(392,-226),...a(436,-222));p.bezierCurveTo(...a(396,-262),...a(358,-300),...a(330,-350))})}});
+    ly({color:c.g,shade:c.d,blur:16,flatFoot:true,shape:q=>{el(q,0,-226+bob,132,150+br);el(q,0,-122+bob,166,112);leg(q,-118,-110,-134,.5,[62,54,48],-8);leg(q,118,-110,134,0,[62,54,48],8);leg(q,-56,-170,-58,0,[56,48,46],0);leg(q,56,-170,58,.5,[56,48,46],0)},
+      inner:q=>{q.fillStyle=c.belly;q.beginPath();q.ellipse(0,-220+bob,82,128,0,0,7);q.fill();spot(q,c.spot,[-126,-226,20],[132,-190,24],[-140,-120,18]);veins(q,[[[-120,-150],[-84,-190],[-60,-250],[-20,-280]],th([[-84,-190],[-36,-196],[-8,-230]],.7),[[118,-130],[86,-180],[70,-240],[30,-262]],th([[86,-180],[40,-172],[20,-140]],.7)],pulse)}});
+    toe(-134,.5,-12);toe(134,0,4);toe(-58,0,-4);toe(58,.5,-4)
+  }else if(pose==='sit'&&view==='q'){wing(-40,-220);
+    ly({color:c.far,shade:c.d,flatFoot:true,shape:q=>{tube(q,[[92,-220],[108,-120],[110,-36]],[52,44,42]);el(q,126,-24,56,30)}});
+    ly({color:c.g,shade:c.d,blur:13,flatFoot:true,shape:q=>{el(q,-26,-230,124,140+br,.1);el(q,-76,-118,160,120);tail(q);tube(q,[[30,-240],[34,-130],[34,-36]],[62,48,46]);el(q,50,-26,60,32);el(q,-76,-30,92,36)},
+      inner:q=>{q.fillStyle=c.belly;q.beginPath();q.ellipse(64,-226,70,124,.08,0,7);q.fill();spot(q,c.spot,[-142,-256,26],[-196,-184,30],[-120,-206,15],[-286,-58,17],[-360,-72,13]);
+        veins(q,[[[-300,-60],[-236,-96],[-190,-160],[-140,-196],[-96,-270],[-40,-300]],th([[-190,-160],[-150,-130],[-100,-150]],.7),th([[-140,-196],[-80,-210],[-46,-250]],.7),[[36,-60],[28,-120],[52,-176],[40,-240],[72,-290]],th([[52,-176],[92,-196],[104,-240]],.7),th([[-420,-200],[-404,-130],[-340,-80],[-300,-60]],.8)],pulse)}});
+    line(x,10,p=>{p.moveTo(-186,-92);p.bezierCurveTo(-176,-168,-68,-186,-28,-100)});toes(x,68);toes(x,-30)
+  }else{const sd=view==='side';
+    if(sd)wing(-40,-270,1,.06);else wing(-60,-250,1,.04);
+    ly({color:c.far,shade:c.d,blur:13,flatFoot:true,shape:q=>{leg(q,sd?84:104,-190,sd?92:122,.5,[58,46,43]);leg(q,-130,-170,sd?-104:-86,0,[66,48,43])}});
+    ly({color:c.g,shade:c.d,blur:15,flatFoot:true,shape:q=>{el(q,-60,-196+bob,168,118+br);el(q,20,-250+bob,118,130,.2);tail(q);leg(q,34,-190,sd?34:44,0,[70,52,47]);leg(q,-150,-160,sd?-164:-162,.5,[84,55,48])},
+      inner:q=>{q.fillStyle=c.belly;q.beginPath();if(sd)q.ellipse(104,-220+bob,50,120,.25,0,7);else q.ellipse(74,-226+bob,72,118,.15,0,7);q.fill();spot(q,c.spot,[-140,-280,28],[-196,-214,24],[-96,-236,15],[-270,-68,17],[-350,-70,13]);
+        veins(q,[[[-300,-60],[-230,-110],[-180,-190],[-110,-210],[-60,-280]],th([[-180,-190],[-160,-120],[-172,-70]],.8),th([[-110,-210],[-70,-160],[-20,-170]],.7),[[36,-60],[30,-130],[56,-190],[40,-260]],th([[56,-190],[96,-206],[106,-250]],.7),th([[-420,-200],[-404,-130],[-340,-80],[-300,-60]],.8)],pulse)}});
+    toe(sd?34:44,0);toe(sd?-164:-162,.5)}
+  // ---- Kopf (dreht um den Hals) ----
+  const hr=(st.headRot||0)+Math.sin(t*1.7)*.02,hy=(st.headDY||0)+bob*1.3+br;const H=(q,f)=>{q.save();q.translate(0,-400+hy);q.rotate(hr);q.translate(0,400);f(q);q.restore()};
+  const fr=view==='front',sd=view==='side';
+  ly({color:c.horn,shade:c.hs,blur:9,sh:12,shape:q=>H(q,q=>{if(fr){for(const m of [-1,1])tube(q,[[m*84,-690],[m*112,-748],[m*168,-770]],[37,28,14])}else{tube(q,[[-70,-688],[-112,-740],[-172,-746]],[38,29,14]);tube(q,sd?[[30,-712],[10,-768],[-42,-790]]:[[104,-704],[92,-762],[46,-796]],[34,26,13])}})});
+  ly({color:c.g,shade:c.d,blur:24,sh:32,shape:q=>H(q,q=>{if(fr){el(q,0,-552,192,182);el(q,0,-462,208,122);el(q,0,-430,140,86)}else if(sd){el(q,4,-552,186,182);el(q,40,-466,186,118);el(q,160,-444,112,80)}else{el(q,20,-552,190,182);el(q,26,-462,204,122);el(q,110,-440,128,90)}}),
+    inner:q=>H(q,q=>{spot(q,c.spot,...(fr?[[-60,-716,36,.65],[4,-728,18,.7],[-138,-650,26],[142,-640,20]]:[[-22,-716,36,.65],[-88,-656,28],[-132,-584,17],[44,-722,18,.7]]));
+      spot(q,'rgba(255,166,150,.85)',...(fr?[[-140,-446,32,.6],[140,-446,32,.6]]:sd?[[24,-440,34,.6]]:[[-84,-442,34,.6],[212,-448,20,.9]]));
+      veins(q,fr?[[[-190,-560],[-168,-620],[-120,-664],[-60,-676]],th([[-120,-664],[-104,-710]],.7),[[190,-540],[172,-620],[116,-672]],th([[172,-620],[180,-660]],.7),[[-190,-440],[-120,-400],[-80,-360]],[[190,-440],[130,-396],[96,-352]]]
+        :[[[-160,-520],[-128,-600],[-74,-640],[-50,-700]],th([[-128,-600],[-150,-650]],.7),th([[-74,-640],[-20,-664],[30,-700]],.8),[[-170,-470],[-110,-440],[-60,-390],[0,-370]],th([[-110,-440],[-90,-480]],.7),...(sd?[]:[[[204,-620],[160,-664],[100,-680]]])],pulse)})});
+  H(x,x=>{const E=(cx,cy,rx,ry,m,lk=look)=>eye(x,cx,cy,rx,ry,{skin:c.g,lid,look:lk,pr:F.pr,tilt:(F.tilt||4)*m,red:pulse});
+    if(fr){E(-82,-548,76,92,1);E(82,-548,76,92,-1)}else if(sd){E(98,-556,62,92,-.6,[look[0]+.35,look[1]])}else{E(4,-548,78,94,1,[look[0]+.15,look[1]]);E(170,-552,60,90,-1)}
+    const nx=fr?0:sd?222:131,ny=fr?-436:-440;line(x,9,p=>{if(sd){p.moveTo(nx,-470);p.quadraticCurveTo(nx+10,-478,nx+16,-468)}else{p.moveTo(nx-19,ny);p.lineTo(nx-15,ny+6);p.moveTo(nx+19,ny-1);p.lineTo(nx+17,ny+5)}});
+    const x0=fr?-88:sd?104:24,x1=fr?88:sd?250:204,my=-410,mx=(x0+x1)/2,mw=x1-x0,m=st.mouth||F.mouth;
+    if(m==='smile'){tooth(x,x1-52,my+27,13,23);line(x,11,p=>{p.moveTo(x0,my);p.bezierCurveTo(x0+mw*.2,my+44,x1-mw*.3,my+38,x1,my-2)})}
+    else if(m==='o'){x.fillStyle='#5a1420';x.beginPath();x.ellipse(mx,my+16,mw*.16,34,0,0,7);x.fill();line(x,11,p=>p.ellipse(mx,my+16,mw*.16,34,0,0,7))}
+    else{const p=new Path2D();p.moveTo(x0,my-4);p.quadraticCurveTo(mx,my+(m==='open'?16:22),x1,my-6);p.bezierCurveTo(x1-mw*.1,my+(m==='open'?82:56),x0+mw*.16,my+(m==='open'?86:62),x0,my-4);p.closePath();x.fillStyle='#5a1420';x.fill(p);x.save();x.clip(p);x.fillStyle='#ff7f7a';el(x,mx,my+74,mw*.3,30);x.restore();
+      if(m==='open')tooth(x,x1-50,my+4,13,24);else{tooth(x,x1-44,my+4,14,30);tooth(x,x0+44,my+4,14,30)}x.strokeStyle=INK;x.lineWidth=11;x.lineJoin='round';x.stroke(p)}})}
 
-export const DESIGNS={
-  // A „Bohne“: runder breiter Kopf, kurze Hörnchen, Tropfenspitze am Schwanz, steht schräg nach rechts
-  a(x,L){const c=C.a;
-    layer(x,{light:L,color:c.far,shade:c.d,flatFoot:true,shape:q=>{tube(q,[[78,-170],[98,-90],[104,-34]],[62,50,46]);el(q,116,-24,58,30);tube(q,[[-120,-170],[-104,-90],[-100,-34]],[70,48,44]);el(q,-84,-24,56,30)}});
-    layer(x,{light:L,color:c.g,shade:c.d,blur:13,flatFoot:true,shape:q=>{el(q,-34,-190,170,138);tube(q,[[-120,-150],[-250,-88],[-362,-104],[-416,-196]],[106,58,38,20]);path(q,p=>{p.moveTo(-410,-164);p.bezierCurveTo(-500,-206,-512,-290,-446,-392);p.bezierCurveTo(-366,-316,-342,-226,-410,-164)});tube(q,[[24,-170],[36,-90],[38,-36]],[74,56,52]);el(q,54,-26,66,32);tube(q,[[-158,-170],[-176,-90],[-176,-36]],[88,58,52]);el(q,-160,-26,66,32)},
-      inner:q=>{q.fillStyle=c.belly;q.beginPath();q.ellipse(84,-176,94,122,.25,0,7);q.fill();spot(q,c.spot,[-196,-200,30],[-232,-140,17],[-150,-262,22],[-330,-104,16],[-434,-250,16,1.5])}});
-    layer(x,{light:L,color:c.wing,shade:c.ws,blur:9,sh:14,shape:q=>path(q,p=>{p.moveTo(-92,-232);p.bezierCurveTo(-120,-330,-206,-416,-316,-428);p.bezierCurveTo(-300,-396,-312,-366,-338,-346);p.bezierCurveTo(-296,-340,-282,-316,-288,-284);p.bezierCurveTo(-246,-292,-222,-276,-218,-248);p.bezierCurveTo(-180,-262,-130,-250,-92,-232)})});
-    line(x,8,p=>{p.moveTo(-122,-262);p.bezierCurveTo(-170,-320,-226,-350,-268,-362);p.moveTo(-132,-256);p.bezierCurveTo(-170,-282,-204,-296,-240,-302)},c.ws);
-    toes(x,72);toes(x,-142);
-    layer(x,{light:L,color:c.horn,shade:c.hs,blur:9,sh:12,shape:q=>{tube(q,[[-104,-584],[-134,-642],[-122,-684]],[38,29,16]);tube(q,[[142,-592],[178,-646],[170,-690]],[36,27,15])}});
-    layer(x,{light:L,color:c.g,shade:c.d,blur:24,sh:32,shape:q=>{el(q,18,-472,232,164);el(q,44,-410,226,130);el(q,110,-380,150,92)},
-      inner:q=>{spot(q,c.spot,[-46,-612,44,.6],[30,-622,22,.6],[-160,-530,30,1.1],[-186,-456,16,1.1]);spot(q,'rgba(255,166,150,.85)',[-108,-388,34,.6],[236,-396,22,.9])}});
-    eye(x,-32,-470,76,86,{skin:c.g,lid:.05,look:[.3,.05],pr:.6});eye(x,152,-474,68,84,{skin:c.g,lid:.05,look:[.15,.05],pr:.6});
-    line(x,9,p=>{p.moveTo(76,-384);p.lineTo(80,-378);p.moveTo(114,-386);p.lineTo(112,-380)});
-    tooth(x,46,-332,13,23);line(x,11,p=>{p.moveTo(4,-350);p.quadraticCurveTo(44,-316,96,-334);p.quadraticCurveTo(146,-318,176,-354)})},
-
-  // B „Tropfen“: hoher Kopf, nach hinten geschwungene Hörner, großer Flügel, sitzt; Pfeilspitze am Schwanz
-  b(x,L){const c=C.b;
-    layer(x,{light:L,color:c.wing,shade:c.ws,blur:9,sh:14,shape:q=>path(q,p=>{p.moveTo(-40,-220);p.bezierCurveTo(-60,-360,-200,-470,-344,-462);p.bezierCurveTo(-322,-428,-330,-396,-362,-370);p.bezierCurveTo(-314,-362,-296,-336,-306,-300);p.bezierCurveTo(-256,-306,-232,-282,-232,-244);p.bezierCurveTo(-180,-256,-110,-240,-40,-220)})});
-    line(x,8,p=>{p.moveTo(-150,-330);p.bezierCurveTo(-200,-372,-250,-390,-298,-400);p.moveTo(-150,-300);p.bezierCurveTo(-190,-320,-226,-330,-262,-332)},c.ws);
-    layer(x,{light:L,color:c.far,shade:c.d,flatFoot:true,shape:q=>{tube(q,[[92,-220],[108,-120],[110,-36]],[52,44,42]);el(q,126,-24,56,30)}});
-    layer(x,{light:L,color:c.g,shade:c.d,blur:13,flatFoot:true,shape:q=>{el(q,-26,-230,124,140,.1);el(q,-76,-118,160,120);tube(q,[[-180,-90],[-300,-50],[-390,-84],[-418,-170]],[88,46,30,18]);path(q,p=>{p.moveTo(-428,-352);p.bezierCurveTo(-456,-296,-506,-256,-552,-206);p.bezierCurveTo(-506,-214,-466,-204,-428,-158);p.bezierCurveTo(-394,-204,-356,-218,-306,-216);p.bezierCurveTo(-346,-262,-394,-298,-428,-352)});tube(q,[[30,-240],[34,-130],[34,-36]],[62,48,46]);el(q,50,-26,60,32);el(q,-76,-30,92,36)},
-      inner:q=>{q.fillStyle=c.belly;q.beginPath();q.ellipse(64,-226,70,124,.08,0,7);q.fill();spot(q,c.spot,[-142,-256,26],[-196,-184,30],[-120,-206,15],[-286,-58,17],[-360,-72,13])}});
-    line(x,10,p=>{p.moveTo(-186,-92);p.bezierCurveTo(-176,-168,-68,-186,-28,-100)});toes(x,68);toes(x,-30);
-    layer(x,{light:L,color:c.horn,shade:c.hs,blur:9,sh:12,shape:q=>{tube(q,[[-70,-688],[-112,-740],[-172,-746]],[38,29,14]);tube(q,[[104,-704],[92,-762],[46,-796]],[34,26,13])}});
-    layer(x,{light:L,color:c.g,shade:c.d,blur:24,sh:32,shape:q=>{el(q,20,-552,190,182);el(q,26,-462,204,122);el(q,110,-440,128,90)},
-      inner:q=>{spot(q,c.spot,[-22,-716,36,.65],[-88,-656,28],[-132,-584,17],[44,-722,18,.7]);spot(q,'rgba(255,166,150,.85)',[-84,-442,34,.6],[212,-448,20,.9])}});
-    eye(x,4,-548,78,94,{skin:c.g,lid:.05,look:[.3,.08],pr:.6});eye(x,170,-552,60,90,{skin:c.g,lid:.05,look:[.15,.08],pr:.6});
-    line(x,9,p=>{p.moveTo(112,-440);p.lineTo(116,-434);p.moveTo(150,-442);p.lineTo(148,-436)});
-    tooth(x,152,-383,13,23);line(x,11,p=>{p.moveTo(24,-410);p.bezierCurveTo(60,-366,150,-372,204,-412)})},
-
-  // C „Birne“: Kopf und Rumpf eine Form ohne Hals, Flügel am Rücken, Unterbiss-Zahn, rundes Pik am Schwanz
-  c(x,L){const c=C.c;
-    layer(x,{light:L,color:c.far,shade:c.d,flatFoot:true,shape:q=>{tube(q,[[90,-150],[96,-80],[98,-34]],[60,46,44]);el(q,114,-24,56,30);tube(q,[[-104,-150],[-92,-80],[-88,-34]],[60,46,44]);el(q,-72,-24,56,30)}});
-    layer(x,{light:L,color:c.horn,shade:c.hs,blur:9,sh:12,shape:q=>{tube(q,[[-46,-548],[-70,-604],[-54,-646]],[36,28,17]);tube(q,[[150,-556],[184,-608],[176,-650]],[34,26,16])}});
-    layer(x,{light:L,color:c.g,shade:c.d,blur:13,sh:34,flatFoot:true,shape:q=>{path(q,p=>{p.moveTo(40,-586);p.bezierCurveTo(190,-592,278,-500,272,-396);p.bezierCurveTo(268,-300,190,-256,166,-200);p.bezierCurveTo(150,-90,60,-62,-60,-66);p.bezierCurveTo(-190,-70,-240,-150,-226,-262);p.bezierCurveTo(-216,-420,-130,-586,40,-586)});
-      tube(q,[[-180,-140],[-296,-84],[-396,-104],[-438,-190]],[86,52,36,20]);path(q,p=>{p.moveTo(-452,-388);p.bezierCurveTo(-470,-322,-544,-306,-540,-240);p.bezierCurveTo(-536,-190,-470,-186,-448,-214);p.lineTo(-448,-160);p.lineTo(-424,-160);p.lineTo(-428,-214);p.bezierCurveTo(-394,-184,-338,-200,-344,-250);p.bezierCurveTo(-350,-308,-426,-324,-452,-388)});tube(q,[[24,-150],[32,-80],[34,-36]],[74,54,50]);el(q,50,-26,64,32);tube(q,[[-160,-160],[-174,-86],[-174,-36]],[86,58,52]);el(q,-158,-26,66,32)},
-      inner:q=>{q.fillStyle=c.belly;q.beginPath();q.moveTo(20,-296);q.bezierCurveTo(90,-246,190,-266,250,-296);q.bezierCurveTo(230,-190,190,-90,90,-78);q.bezierCurveTo(0,-90,-20,-216,20,-296);q.fill();spot(q,c.spot,[6,-574,46,.6],[78,-582,22,.6],[-98,-496,30,1],[-150,-420,20,1],[-196,-160,28,.9],[-262,-104,16],[-344,-96,14]);spot(q,'rgba(255,170,140,.9)',[-52,-352,34,.6],[254,-366,18,1])}});
-    layer(x,{light:L,color:c.wing,shade:c.ws,blur:9,sh:14,shape:q=>path(q,p=>{p.moveTo(-84,-226);p.bezierCurveTo(-112,-330,-206,-420,-322,-432);p.bezierCurveTo(-304,-400,-314,-368,-342,-348);p.bezierCurveTo(-298,-340,-282,-314,-290,-282);p.bezierCurveTo(-246,-290,-222,-272,-218,-242);p.bezierCurveTo(-176,-256,-126,-246,-84,-226)})});
-    line(x,8,p=>{p.moveTo(-118,-258);p.bezierCurveTo(-168,-318,-226,-350,-270,-364);p.moveTo(-128,-250);p.bezierCurveTo(-168,-278,-204,-292,-240,-298)},c.ws);
-    toes(x,68);toes(x,-140);
-    eye(x,30,-446,74,84,{skin:c.g,lid:.05,look:[.3,.08],pr:.6});eye(x,194,-448,60,80,{skin:c.g,lid:.05,look:[.12,.08],pr:.6});
-    line(x,9,p=>{p.moveTo(110,-362);p.lineTo(114,-356);p.moveTo(146,-364);p.lineTo(144,-358)});
-    line(x,11,p=>{p.moveTo(24,-326);p.quadraticCurveTo(80,-286,140,-296);p.quadraticCurveTo(200,-288,230,-326)});p0(x)}
-};
-// kleiner Zahn von unten (Unterbiss), nur Entwurf C
-function p0(x){const p=new Path2D();p.moveTo(56,-303);p.quadraticCurveTo(60,-330,72,-334);p.quadraticCurveTo(84,-326,86,-297);p.closePath();x.fillStyle='#fff';x.fill(p);x.strokeStyle=INK;x.lineWidth=7;x.stroke(p)}
-export function drawDragon(x,design='a',{light=[-.6,-.8]}={}){init();DESIGNS[design](x,light)}
+// ---- Figur in der 3D-Welt: Tafel zur Kamera, echter Schlagschatten (wie makeCharacter), Kontaktschatten setzt das Set ----
+export function makeDragon(THREE,parent){const P=820,c=document.createElement('canvas');c.width=1300;c.height=1160;const x=c.getContext('2d');const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=8;
+  const geo=new THREE.PlaneGeometry(1300/P,1160/P);geo.translate(0,(1160/2-40)/P,0);const G=new THREE.Group();parent.add(G);
+  const mat=new THREE.MeshBasicMaterial({map,alphaTest:.5});const m=new THREE.Mesh(geo,mat);m.userData.noAO=true;G.add(m);
+  const sh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map,alphaTest:.5,colorWrite:false,depthWrite:false,shadowSide:THREE.DoubleSide}));sh.castShadow=true;sh.userData.noAO=true;sh.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map,alphaTest:.5});G.add(sh);
+  const mk=new THREE.Mesh(geo,new THREE.ShaderMaterial({uniforms:{map:{value:map}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D map;varying vec2 vUv;void main(){if(texture2D(map,vUv).a<.5)discard;gl_FragColor=vec4(1.);}'}));mk.layers.set(2);mk.userData.noAO=true;m.add(mk);
+  return {G,mat,update(st,{pos,scale,cam,origin,toLight}){G.visible=scale>.01;if(!G.visible)return;G.position.set(...pos);G.scale.setScalar(scale);const wx=cam.position.x-origin.x-pos[0],wz=cam.position.z-origin.z-pos[2];m.rotation.y=Math.atan2(wx,wz);sh.rotation.y=Math.atan2(toLight[0],toLight[2]);
+    const rx=Math.cos(m.rotation.y)*toLight[0]-Math.sin(m.rotation.y)*toLight[2];const f=st.flip?-1:1,l=Math.hypot(rx,toLight[1]);
+    x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,1300,1160);x.translate(st.flip?560:740,1120);x.scale(f,1);drawDragon(x,{...st,light:[rx/l*f,-toLight[1]/l]});map.needsUpdate=true}}}

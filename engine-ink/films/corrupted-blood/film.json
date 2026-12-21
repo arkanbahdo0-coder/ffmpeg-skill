@@ -3,7 +3,7 @@
  "fps": 30,
  "width": 1080,
  "height": 1920,
- "duration": 9,
+ "duration": 31.15,
  "smaa": true,
  "dof": 3,
  "look": "toy",
@@ -34,8 +34,7 @@
    "8",
    "Far",
    "Safe"
-  ],
-  "hideAfter": 5.07
+  ]
  },
  "sets": [
   {
@@ -169,49 +168,85 @@
    "t0": 0,
    "t1": 3.2,
    "noAim": true,
-   "dof": 2,
+   "dof": 1.5,
    "camera": {
     "from": [
-     0.85,
-     1.0,
-     -1.5
+     0,
+     1.05,
+     -0.3
     ],
     "to": [
-     0.5,
-     1.05,
-     0.75
+     0,
+     1.15,
+     1.6
     ],
     "look": [
-     0.05,
-     0.95,
+     0,
+     0.92,
      -5.6
     ],
     "lookTo": [
-     0.05,
-     1.0,
-     -3.2
+     0,
+     0.95,
+     -3.4
     ],
-    "fov": 38,
-    "ease": "lin"
+    "fov": 40,
+    "ease": "lin",
+    "shake": [
+     {
+      "at": 0.18,
+      "amp": 0.05,
+      "dur": 0.4
+     },
+     {
+      "at": 2.05,
+      "amp": 0.04,
+      "dur": 0.4
+     }
+    ]
    },
+   "dust": [
+    {
+     "at": 0.2,
+     "pos": [
+      0.1,
+      0.05,
+      -5.6
+     ],
+     "size": 0.45,
+     "n": 9,
+     "dur": 0.9
+    },
+    {
+     "at": 2.05,
+     "pos": [
+      -0.1,
+      0.05,
+      -6.0
+     ],
+     "size": 0.45,
+     "n": 9,
+     "dur": 0.9
+    }
+   ],
    "actors": [
     {
      "id": "dave",
      "pos": [
-      -0.36,
+      -0.62,
       0,
-      -5.6
+      -4.7
      ],
      "walk": {
       "from": [
-       -0.36,
+       -0.62,
        0,
-       -5.6
+       -4.7
       ],
       "to": [
-       -0.36,
+       -0.62,
        0,
-       -3.0
+       -2.6
       ],
       "t": [
        0,
@@ -265,9 +300,9 @@
     {
      "id": "p1",
      "pos": [
-      0.12,
+      0.05,
       0,
-      -7.6
+      -5.7
      ],
      "poses": [
       {
@@ -275,7 +310,7 @@
        "pose": "stand"
       },
       {
-       "at": 0.85,
+       "at": -0.27,
        "pose": "shock"
       }
      ],
@@ -287,13 +322,13 @@
        "brows": "flat"
       },
       {
-       "at": 0.85,
+       "at": -0.27,
        "eyes": "wide",
        "mouth": "o",
        "brows": "raised"
       },
       {
-       "at": 1.3,
+       "at": 0.18,
        "eyes": "sleep",
        "mouth": "o",
        "brows": "worried"
@@ -301,19 +336,24 @@
      ],
      "lie": [
       {
-       "at": 1.0,
+       "at": -0.12,
        "v": 1,
        "frames": 9
       }
      ],
-     "lieDir": -1
+     "lieDir": -1,
+     "curse": -1,
+     "dissolve": {
+      "at": 1.0,
+      "dur": 0.7
+     }
     },
     {
      "id": "p2",
      "pos": [
-      0.55,
+      0.1,
       0,
-      -8.8
+      -6.1
      ],
      "poses": [
       {
@@ -321,7 +361,7 @@
        "pose": "stand"
       },
       {
-       "at": 1.85,
+       "at": 1.6,
        "pose": "shock"
       }
      ],
@@ -333,13 +373,13 @@
        "brows": "flat"
       },
       {
-       "at": 1.85,
+       "at": 1.6,
        "eyes": "wide",
        "mouth": "o",
        "brows": "raised"
       },
       {
-       "at": 2.3,
+       "at": 2.05,
        "eyes": "sleep",
        "mouth": "o",
        "brows": "worried"
@@ -347,33 +387,54 @@
      ],
      "lie": [
       {
-       "at": 2.0,
+       "at": 1.75,
        "v": 1,
        "frames": 9
       }
      ],
-     "lieDir": 1
+     "lieDir": 1,
+     "curse": 1.2
     }
    ],
    "state": {
-    "petS": 0.85,
-    "petGlow": 1,
-    "petX": 0.45,
-    "petYaw": 8,
-    "hex": [
+    "petS": 0.92,
+    "petX": 0.62,
+    "petView": "front",
+    "petCurse": 0.9,
+    "petFace": "innocent",
+    "mist": [
      {
       "pet": true,
       "at": -1,
-      "h": 1.2,
-      "back": 0.75
+      "h": 1.1,
+      "k": 0.8
+     }
+    ],
+    "arcs": [
+     {
+      "from": "pet",
+      "to": [
+       0.1,
+       1.0,
+       -6.0
+      ],
+      "at": 1.0
+     }
+    ],
+    "skel": [
+     {
+      "x": -0.6,
+      "z": -5.7,
+      "ry": 1.45,
+      "at": 1.3
      }
     ]
    },
    "anim": [
     {
      "key": "petZ",
-     "from": -5.0,
-     "to": -2.4,
+     "from": -4.4,
+     "to": -2.3,
      "t0": 0,
      "t1": 3.2,
      "ease": "lin"
@@ -381,7 +442,7 @@
     {
      "key": "petWalk",
      "from": 0.01,
-     "to": 2.6,
+     "to": 2.1,
      "t0": 0,
      "t1": 3.2,
      "ease": "lin"
@@ -389,52 +450,162 @@
    ]
   },
   {
-   "id": "h2",
+   "id": "x",
    "set": "q",
    "lighting": "exterior-sunny",
    "size": "wide",
    "t0": 3.2,
-   "t1": 5.07,
+   "t1": 27.1,
+   "noAim": true,
+   "camera": {
+    "from": [
+     0,
+     2,
+     5
+    ],
+    "look": [
+     0,
+     1,
+     -3
+    ],
+    "fov": 42
+   },
+   "actors": [
+    {
+     "id": "m1",
+     "pos": [
+      1.5,
+      0,
+      -6.5
+     ],
+     "pose": "stand",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ]
+    },
+    {
+     "id": "m2",
+     "pos": [
+      -1.5,
+      0,
+      -6.7
+     ],
+     "pose": "stand",
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      }
+     ]
+    }
+   ],
+   "state": {
+    "petS": 0
+   },
+   "anim": []
+  },
+  {
+   "id": "j",
+   "set": "q",
+   "lighting": "exterior-sunny",
+   "size": "medium",
+   "t0": 27.1,
+   "t1": 29.6,
    "noAim": true,
    "dof": 1,
    "camera": {
     "from": [
-     0.35,
-     1.25,
-     1.9
+     -0.05,
+     1.75,
+     5.3
     ],
     "to": [
-     0.3,
-     2.5,
-     3.4
+     0.05,
+     1.95,
+     4.0
     ],
     "look": [
      0.05,
-     1.0,
-     -3.4
+     0.95,
+     -1.2
     ],
     "lookTo": [
      0.05,
      0.85,
-     -3.4
+     -2.2
     ],
-    "fov": 42,
+    "fov": 38,
     "ease": "ios",
     "shake": [
      {
-      "at": 0.2,
-      "amp": 0.05,
-      "dur": 0.5
+      "at": 0.7,
+      "amp": 0.035,
+      "dur": 0.3
+     },
+     {
+      "at": 1.2,
+      "amp": 0.035,
+      "dur": 0.3
+     },
+     {
+      "at": 1.65,
+      "amp": 0.035,
+      "dur": 0.3
      }
     ]
    },
+   "dust": [
+    {
+     "at": 1.22,
+     "pos": [
+      -0.07999999999999996,
+      0.05,
+      -0.9
+     ],
+     "size": 0.45,
+     "n": 8,
+     "dur": 0.8,
+     "color": "#a08c88"
+    },
+    {
+     "at": 1.72,
+     "pos": [
+      0.35,
+      0.05,
+      -2.5
+     ],
+     "size": 0.45,
+     "n": 8,
+     "dur": 0.8,
+     "color": "#a08c88"
+    },
+    {
+     "at": 2.17,
+     "pos": [
+      -0.07999999999999996,
+      0.05,
+      -4.1
+     ],
+     "size": 0.45,
+     "n": 8,
+     "dur": 0.8,
+     "color": "#a08c88"
+    }
+   ],
    "actors": [
     {
      "id": "dave",
      "pos": [
-      -0.3,
+      -0.62,
       0,
-      -2.9
+      0.3
      ],
      "poses": [
       {
@@ -442,7 +613,7 @@
        "pose": "stand"
       },
       {
-       "at": 0.95,
+       "at": 0.75,
        "pose": "shock"
       }
      ],
@@ -450,11 +621,11 @@
       {
        "at": 0,
        "eyes": "dot",
-       "mouth": "grin",
+       "mouth": "smile",
        "brows": "raised"
       },
       {
-       "at": 0.95,
+       "at": 0.72,
        "eyes": "wide",
        "mouth": "o",
        "brows": "worried"
@@ -496,103 +667,11 @@
      ]
     },
     {
-     "id": "p3",
-     "pos": [
-      -1.4,
-      0,
-      -1.9
-     ],
-     "poses": [
-      {
-       "at": 0,
-       "pose": "stand"
-      },
-      {
-       "at": 0.19999999999999998,
-       "pose": "shock"
-      }
-     ],
-     "faces": [
-      {
-       "at": 0,
-       "eyes": "happy",
-       "mouth": "smile",
-       "brows": "flat"
-      },
-      {
-       "at": 0.19999999999999998,
-       "eyes": "wide",
-       "mouth": "o",
-       "brows": "raised"
-      },
-      {
-       "at": 0.6499999999999999,
-       "eyes": "sleep",
-       "mouth": "o",
-       "brows": "worried"
-      }
-     ],
-     "lie": [
-      {
-       "at": 0.35,
-       "v": 1,
-       "frames": 9
-      }
-     ],
-     "lieDir": 1
-    },
-    {
-     "id": "p4",
-     "pos": [
-      1.85,
-      0,
-      -2.9
-     ],
-     "poses": [
-      {
-       "at": 0,
-       "pose": "stand"
-      },
-      {
-       "at": 0.44999999999999996,
-       "pose": "shock"
-      }
-     ],
-     "faces": [
-      {
-       "at": 0,
-       "eyes": "happy",
-       "mouth": "smile",
-       "brows": "flat"
-      },
-      {
-       "at": 0.44999999999999996,
-       "eyes": "wide",
-       "mouth": "o",
-       "brows": "raised"
-      },
-      {
-       "at": 0.8999999999999999,
-       "eyes": "sleep",
-       "mouth": "o",
-       "brows": "worried"
-      }
-     ],
-     "lie": [
-      {
-       "at": 0.6,
-       "v": 1,
-       "frames": 9
-      }
-     ],
-     "lieDir": -1
-    },
-    {
      "id": "p1",
      "pos": [
-      -1.75,
+      0.62,
       0,
-      -4.6
+      -0.9
      ],
      "poses": [
       {
@@ -600,7 +679,7 @@
        "pose": "stand"
       },
       {
-       "at": 0.65,
+       "at": 0.6799999999999999,
        "pose": "shock"
       }
      ],
@@ -612,13 +691,13 @@
        "brows": "flat"
       },
       {
-       "at": 0.65,
+       "at": 0.6799999999999999,
        "eyes": "wide",
        "mouth": "o",
        "brows": "raised"
       },
       {
-       "at": 1.1,
+       "at": 1.2,
        "eyes": "sleep",
        "mouth": "o",
        "brows": "worried"
@@ -626,19 +705,24 @@
      ],
      "lie": [
       {
-       "at": 0.8,
+       "at": 0.9199999999999999,
        "v": 1,
        "frames": 9
       }
      ],
-     "lieDir": 1
+     "lieDir": -1,
+     "curse": 0.7,
+     "dissolve": {
+      "at": 1.35,
+      "dur": 0.6
+     }
     },
     {
      "id": "p2",
      "pos": [
-      1.75,
+      -0.35,
       0,
-      -4.9
+      -2.5
      ],
      "poses": [
       {
@@ -646,7 +730,7 @@
        "pose": "stand"
       },
       {
-       "at": 0.85,
+       "at": 1.18,
        "pose": "shock"
       }
      ],
@@ -658,13 +742,13 @@
        "brows": "flat"
       },
       {
-       "at": 0.85,
+       "at": 1.18,
        "eyes": "wide",
        "mouth": "o",
        "brows": "raised"
       },
       {
-       "at": 1.3,
+       "at": 1.7,
        "eyes": "sleep",
        "mouth": "o",
        "brows": "worried"
@@ -672,252 +756,235 @@
      ],
      "lie": [
       {
-       "at": 1.0,
+       "at": 1.42,
        "v": 1,
        "frames": 9
       }
      ],
-     "lieDir": -1
+     "lieDir": 1,
+     "curse": 1.2,
+     "dissolve": {
+      "at": 1.85,
+      "dur": 0.6
+     }
+    },
+    {
+     "id": "p3",
+     "pos": [
+      0.62,
+      0,
+      -4.1
+     ],
+     "poses": [
+      {
+       "at": 0,
+       "pose": "stand"
+      },
+      {
+       "at": 1.63,
+       "pose": "shock"
+      }
+     ],
+     "faces": [
+      {
+       "at": 0,
+       "eyes": "happy",
+       "mouth": "smile",
+       "brows": "flat"
+      },
+      {
+       "at": 1.63,
+       "eyes": "wide",
+       "mouth": "o",
+       "brows": "raised"
+      },
+      {
+       "at": 2.15,
+       "eyes": "sleep",
+       "mouth": "o",
+       "brows": "worried"
+      }
+     ],
+     "lie": [
+      {
+       "at": 1.8699999999999999,
+       "v": 1,
+       "frames": 9
+      }
+     ],
+     "lieDir": -1,
+     "curse": 1.65,
+     "dissolve": {
+      "at": 2.3,
+      "dur": 0.6
+     }
     }
    ],
    "state": {
-    "petS": 0.85,
-    "petGlow": 1,
-    "petX": 0.5,
-    "petZ": -2.35,
-    "petYaw": 12,
-    "waveX": 0.5,
-    "waveZ": -2.35,
-    "hex": [
+    "petS": 1,
+    "petX": 0.42,
+    "petZ": 1.0,
+    "petCurse": 0,
+    "petFace": "innocent",
+    "spotX": -0.1,
+    "spotZ": 0.6,
+    "mist": [
      {
       "pet": true,
-      "at": -1,
-      "h": 1.35,
-      "back": 0.75
+      "at": 0.05,
+      "h": 1.25
      },
      {
-      "x": -1.45,
-      "z": -1.7,
-      "at": 0.25,
-      "end": 0.75
+      "x": 0.62,
+      "z": -0.9,
+      "at": 0.7,
+      "end": 2.0,
+      "h": 1.8,
+      "k": 0.8
      },
      {
-      "x": 1.55,
-      "z": -1.9,
-      "at": 0.45,
-      "end": 1.0
+      "x": -0.35,
+      "z": -2.5,
+      "at": 1.2,
+      "end": 2.5,
+      "h": 1.8,
+      "k": 0.8
      },
      {
-      "x": -1.7,
-      "z": -4.9,
-      "at": 0.65,
-      "end": 1.2
+      "x": 0.62,
+      "z": -4.1,
+      "at": 1.65,
+      "end": 2.95,
+      "h": 1.8,
+      "k": 0.8
+     }
+    ],
+    "arcs": [
+     {
+      "from": "pet",
+      "to": [
+       0.62,
+       1.05,
+       -0.85
+      ],
+      "at": 0.5
      },
      {
-      "x": 1.7,
-      "z": -5.0,
-      "at": 0.8,
-      "end": 1.4
+      "from": [
+       0.62,
+       1.05,
+       -0.85
+      ],
+      "to": [
+       -0.35,
+       1.05,
+       -2.45
+      ],
+      "at": 1.0
+     },
+     {
+      "from": [
+       -0.35,
+       1.05,
+       -2.45
+      ],
+      "to": [
+       0.62,
+       1.05,
+       -4.05
+      ],
+      "at": 1.45
+     }
+    ],
+    "skel": [
+     {
+      "x": -0.13,
+      "z": -0.9,
+      "ry": 1.5,
+      "at": 1.5
+     },
+     {
+      "x": 0.4,
+      "z": -2.5,
+      "ry": -1.5,
+      "at": 2.0
+     },
+     {
+      "x": -0.13,
+      "z": -4.1,
+      "ry": 1.5,
+      "at": 2.45
      }
     ]
    },
    "anim": [
     {
-     "key": "wave",
+     "key": "petCurse",
      "from": 0,
-     "to": 9,
-     "t0": 0.15,
-     "t1": 1.6,
-     "ease": "ios"
+     "to": 1,
+     "t0": 0.05,
+     "t1": 0.4
+    },
+    {
+     "key": "gloom",
+     "from": 0,
+     "to": 1,
+     "t0": 0.1,
+     "t1": 0.9
     }
    ]
   },
   {
-   "id": "w",
+   "id": "k",
    "set": "q",
    "lighting": "exterior-sunny",
    "size": "wide",
-   "t0": 5.07,
-   "t1": 7,
+   "t0": 29.6,
+   "t1": 31.15,
    "noAim": true,
-   "dof": 0,
+   "dof": 0.6,
    "camera": {
     "from": [
-     1.5,
-     4.4,
-     9.5
+     0,
+     2.1,
+     4.6
     ],
     "to": [
-     0.8,
-     3.6,
-     7
+     0,
+     3.7,
+     6.2
     ],
     "look": [
      0,
-     2.3,
-     -5
+     0.8,
+     -3.2
     ],
-    "fov": 50,
+    "lookTo": [
+     0,
+     0.35,
+     -3.6
+    ],
+    "fov": 42,
     "ease": "ios"
    },
    "actors": [
     {
      "id": "dave",
      "pos": [
-      0.1,
+      -0.55,
       0,
-      -0.6
+      0.2
      ],
-     "pose": "stand",
+     "pose": "shock",
      "faces": [
       {
        "at": 0,
-       "eyes": "happy",
-       "mouth": "smile",
-       "brows": "flat"
+       "eyes": "wide",
+       "mouth": "o",
+       "brows": "worried"
       }
      ]
     },
-    {
-     "id": "p1",
-     "pos": [
-      -1.7,
-      0,
-      -1.2
-     ],
-     "pose": "stand",
-     "faces": [
-      {
-       "at": 0,
-       "eyes": "happy",
-       "mouth": "smile",
-       "brows": "flat"
-      }
-     ]
-    },
-    {
-     "id": "p2",
-     "pos": [
-      2.0,
-      0,
-      -2.4
-     ],
-     "pose": "stand",
-     "faces": [
-      {
-       "at": 0,
-       "eyes": "happy",
-       "mouth": "smile",
-       "brows": "flat"
-      }
-     ]
-    },
-    {
-     "id": "p3",
-     "pos": [
-      -1.2,
-      0,
-      -5.6
-     ],
-     "pose": "stand",
-     "faces": [
-      {
-       "at": 0,
-       "eyes": "happy",
-       "mouth": "smile",
-       "brows": "flat"
-      }
-     ]
-    },
-    {
-     "id": "p4",
-     "pos": [
-      -1.9,
-      0,
-      0.6
-     ],
-     "pose": "stand",
-     "faces": [
-      {
-       "at": 0,
-       "eyes": "happy",
-       "mouth": "smile",
-       "brows": "flat"
-      }
-     ]
-    },
-    {
-     "id": "m1",
-     "pos": [
-      1.5,
-      0,
-      -6.5
-     ],
-     "pose": "stand",
-     "faces": [
-      {
-       "at": 0,
-       "eyes": "happy",
-       "mouth": "smile",
-       "brows": "flat"
-      }
-     ]
-    },
-    {
-     "id": "m2",
-     "pos": [
-      -1.5,
-      0,
-      -6.7
-     ],
-     "pose": "stand",
-     "faces": [
-      {
-       "at": 0,
-       "eyes": "happy",
-       "mouth": "smile",
-       "brows": "flat"
-      }
-     ]
-    }
-   ],
-   "state": {
-    "petS": 0.92,
-    "petX": 0.95,
-    "petZ": -0.1,
-    "petYaw": 10
-   },
-   "anim": []
-  },
-  {
-   "id": "e",
-   "set": "q",
-   "lighting": "exterior-sunny",
-   "size": "close",
-   "t0": 7,
-   "t1": 9,
-   "noAim": true,
-   "dof": 4,
-   "camera": {
-    "from": [
-     1.3,
-     0.95,
-     3.1
-    ],
-    "to": [
-     -0.4,
-     0.85,
-     3.0
-    ],
-    "look": [
-     0,
-     0.6,
-     0
-    ],
-    "fov": 32,
-    "ease": "ios"
-   },
-   "actors": [
     {
      "id": "m1",
      "pos": [
@@ -955,25 +1022,64 @@
    ],
    "state": {
     "petS": 1,
-    "petX": 0,
-    "petZ": 0,
-    "petYaw": 8,
-    "hex": [
+    "petX": 0.5,
+    "petZ": 0.6,
+    "petCurse": 1,
+    "petFace": "innocent",
+    "gloom": 1,
+    "spotX": 0,
+    "spotZ": 0.4,
+    "mist": [
      {
       "pet": true,
-      "at": 1,
-      "h": 1.5,
-      "back": 0.8
+      "at": -1,
+      "h": 1.2
+     },
+     {
+      "x": -1.6,
+      "z": -5,
+      "at": -1,
+      "h": 1.7,
+      "k": 0.6
+     },
+     {
+      "x": 1.5,
+      "z": -3.6,
+      "at": -1,
+      "h": 1.7,
+      "k": 0.6
      }
+    ],
+    "skelAvoid": [
+     [
+      -0.55,
+      0.3,
+      0.62
+     ],
+     [
+      0.45,
+      0.7,
+      0.75
+     ],
+     [
+      1.5,
+      -6.5,
+      0.45
+     ],
+     [
+      -1.5,
+      -6.7,
+      0.45
+     ]
     ]
    },
    "anim": [
     {
-     "key": "petGlow",
-     "from": 0,
+     "key": "skelFill",
+     "from": 0.25,
      "to": 1,
-     "t0": 1.0,
-     "t1": 1.2
+     "t0": 0,
+     "t1": 0.75
     }
    ]
   }

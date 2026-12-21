@@ -1,10 +1,13 @@
 // Set: eigener Fantasy-Marktplatz (Corrupted Blood, 21.12.2026). Eigene Formen, keine fremden Modelle oder Logos.
 // Platz x -9..9, z -11..13; Stadttor hinten bei z=-11, Straße läuft auf z zur Kamera. Enthält Haustier (Echse) und Fluch-Effekt.
-// Zustand: petX, petZ, petY, petYaw (Grad, 0 = zur Kamera), petS (0 = weg), petGlow 0..1, petWalk (m, Laufweg), wave (Radius der Fluchwelle), waveX, waveZ,
-//          hex:[{x,z,at,end?,h?,back?}] = Fluch-Aura an einer Figur ab Shot-Zeit at; pet:true statt x,z = am Haustier.
+// Zustand: petX, petZ, petY, petS (Größe, 0 = weg), petCurse 0..1, petWalk (m, Laufweg), petView front|q|side, petPose sit|stand, petFace, petFlip, petHead (rad),
+//          gloom 0..1 (Markt dunkler und kühler, Dave und Drache bleiben hell), dazu mist/arcs/skel/skelFill (siehe src/curse.js).
 import * as THREE from 'three';
 import {box,cyl,sph,at,outline,tex,rng,dabs,INK} from '../common.js';
 import {sky} from './karoo.js';
+import {makeDragon} from '../dragon.js';
+import {makeCurseFX,makeSkeletons} from '../curse.js';
+import {blob} from '../common.js';
 
 const std=(color,o={})=>new THREE.MeshStandardMaterial({color,roughness:.75,...o});
 const rep=(t,u,v)=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(u,v);t.anisotropy=8;return t};
@@ -59,43 +62,7 @@ function stall(G,{x,z,ry,a,b,goods,plank}){const A=new THREE.Group();A.position.
   for(let k=0;k<3;k++){const bx=box(.72,.2,.6,wood,{bevel:.02});at(bx,-.82+k*.82,1.06,.32,0,.25);A.add(bx);const col=goods[k%goods.length];for(let i=0;i<14;i++){const m=new THREE.Mesh(S,std(col));const q=.075+r()*.02;m.scale.setScalar(q);m.position.set(-1.08+k*.82+(i%5)*.13,1.2+(i>9?.1:0)-Math.floor(i/5)*.03,.14+Math.floor(i/5)*.17);m.castShadow=true;A.add(m)}}
   for(let k=0;k<5;k++){const bt=cyl(.05,.08,.2,std(['#e0453a','#3f8fe0','#8a4fd0','#3fb06a','#f2b01e'][k]),12);at(bt,-1.05+k*.5,2.1,-.8);A.add(bt)}const sh=box(2.5,.06,.3,wood);at(sh,0,1.97,-.8);A.add(sh);return A}
 
-// ---- Haustier: pummelige Echse mit Hörnchen (eigene Figur), blickt nach +z ----
-export function makePet(parent){const G=new THREE.Group();parent.add(G);const B=new THREE.Group();G.add(B);const mats=[];
-  const M=(c,o)=>{const m=std(c,{roughness:.55,...o});m.userData.base=new THREE.Color(c);mats.push(m);return m};
-  const skin=M('#35c98d'),dark=M('#1f9a78'),belly=M('#fff0a8'),horn=M('#ff9a2e'),white=new THREE.MeshStandardMaterial({color:'#fff',roughness:.3,emissive:'#fff',emissiveIntensity:.25}),black=new THREE.MeshStandardMaterial({color:'#17110f',roughness:.2});
-  const el=(m,x,y,z,sx,sy,sz,p=B,ol=1.05)=>{const e=sph(1,m);e.scale.set(sx,sy,sz);e.position.set(x,y,z);p.add(e);if(ol)outline(e,ol,1);return e};
-  el(skin,0,.42,0,.33,.31,.4);el(belly,0,.38,.13,.25,.25,.31,B,0);
-  const legs=[];for(const [x,z] of [[-.23,.2],[.23,.2],[-.25,-.22],[.25,-.22]]){const L=new THREE.Group();L.position.set(x,.3,z);B.add(L);el(skin,0,-.12,0,.105,.17,.115,L);el(skin,0,-.25,.06,.12,.065,.15,L);for(const k of [-1,0,1])el(horn,k*.065,-.265,.19,.03,.028,.035,L,0);legs.push(L)}
-  const tail=[];let P=B;for(let i=0;i<6;i++){const T=new THREE.Group();T.position.set(0,i?0:.38,i?-.135:-.3);P.add(T);const q=.19-.027*i;el(i%2?dark:skin,0,0,-.07,q,q*.92,.13,T,1.06);tail.push(T);P=T}
-  const tip=new THREE.Mesh(new THREE.ConeGeometry(.09,.2,10),horn);tip.rotation.x=-Math.PI/2;tip.position.z=-.22;P.add(tip);outline(tip,1.1,1);
-  for(let i=0;i<4;i++){const c=new THREE.Mesh(new THREE.ConeGeometry(.075,.17,8),horn);c.position.set(0,.74-.05*i,.05-.13*i);c.rotation.x=-.35-.12*i;B.add(c);outline(c,1.12,1)}
-  const H=new THREE.Group();H.position.set(0,.82,.27);B.add(H);el(skin,0,0,0,.33,.285,.3,H,1.04);el(belly,0,-.1,.18,.225,.125,.17,H,1.04);
-  const lids=[];for(const s of [-1,1]){el(white,s*.155,.1,.2,.125,.145,.1,H,1.07);el(black,s*.14,.1,.288,.062,.08,.03,H,0);el(white,s*.12,.135,.312,.022,.026,.012,H,0);
-    const h=new THREE.Mesh(new THREE.ConeGeometry(.07,.2,10),horn);h.position.set(s*.19,.3,-.03);h.rotation.z=-s*.4;H.add(h);outline(h,1.1,1);
-    el(dark,s*.05,-.055,.345,.014,.012,.01,H,0);const lid=el(skin,s*.155,.125,.21,.132,.15,.103,H,0);lids.push(lid);
-    const ear=el(dark,s*.33,.0,-.06,.1,.055,.035,H,1.08);ear.rotation.z=s*.5}
-  const mouth=new THREE.Mesh(new THREE.TorusGeometry(.105,.012,6,20,Math.PI*.8),black);mouth.rotation.z=Math.PI*1.1;mouth.position.set(0,-.07,.335);mouth.rotation.x=.12;H.add(mouth);
-  for(const s of [-1,1]){const f=new THREE.Mesh(new THREE.ConeGeometry(.02,.05,6),white);f.rotation.x=Math.PI;f.position.set(s*.07,-.155,.325);H.add(f)}
-  const li=new THREE.PointLight(0xff2010,0,3.2,1.4);li.position.set(0,.12,.95);G.add(li);const red=new THREE.Color('#ff2a18');
-  return {G,set({x=0,y=0,z=0,yaw=0,s=1,glow=0,walk=0},t){G.visible=s>.01;G.position.set(x,y,z);G.rotation.y=yaw*Math.PI/180;G.scale.setScalar(Math.max(.001,s));const ph=walk/.16;const mv=walk>0?1:0;
-    legs.forEach((L,i)=>L.rotation.x=mv*Math.sin(ph+(i===0||i===3?0:Math.PI))*.7);B.position.y=mv*Math.abs(Math.sin(ph))*.05;B.scale.y=1+.02*Math.sin(t*4);H.rotation.z=.07*Math.sin(t*2.1);H.rotation.x=mv*.05*Math.sin(ph*2);
-    tail.forEach((T,i)=>{T.rotation.y=.22*Math.sin(t*5-i*.6);T.rotation.x=.12});const bl=(t%2.7)<.1;lids.forEach(l=>l.visible=bl);
-    const p=glow*(.75+.25*Math.sin(t*9));for(const m of mats){m.color.copy(m.userData.base).lerp(red,.05*glow);m.emissive.copy(red);m.emissiveIntensity=.05*p}li.intensity=.8*p}}}
-
-// ---- Fluch: Aura-Tafel hinter der Figur + kreisende rote Tropfen; Welle über den Boden ----
-function makeCurse(G){const gt=tex(256,256,x=>{const g=x.createRadialGradient(128,128,10,128,128,128);g.addColorStop(0,'rgba(255,60,30,.95)');g.addColorStop(.45,'rgba(255,20,20,.5)');g.addColorStop(1,'rgba(255,0,0,0)');x.fillStyle=g;x.fillRect(0,0,256,256)});
-  const dg=new THREE.SphereGeometry(1,10,8),dm=new THREE.MeshBasicMaterial({color:'#ff2418'}),ink=new THREE.MeshBasicMaterial({color:INK,side:THREE.BackSide});const pool=[];
-  const make=()=>{const g=new THREE.Group();G.add(g);const a=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:gt,transparent:true,depthWrite:false,fog:false}));a.userData.noAO=true;g.add(a);
-    const d=[...Array(14)].map(()=>{const m=new THREE.Mesh(dg,dm);const o=new THREE.Mesh(dg,ink);o.scale.setScalar(1.28);m.add(o);g.add(m);return m});return {g,a,d}};
-  const ring=new THREE.Mesh(new THREE.RingGeometry(.8,1,72),new THREE.MeshBasicMaterial({color:'#ff2418',transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.userData.noAO=true;G.add(ring);
-  const wt=tex(16,128,(x,W,H)=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,40,20,0)');g.addColorStop(1,'rgba(255,40,20,.8)');x.fillStyle=g;x.fillRect(0,0,W,H)});
-  const wall=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.8,72,1,true),new THREE.MeshBasicMaterial({map:wt,transparent:true,side:THREE.DoubleSide,depthWrite:false}));wall.userData.noAO=true;G.add(wall);
-  return {set(list,wave,wx,wz,t,lt,cam,origin){while(pool.length<list.length)pool.push(make());pool.forEach((p,i)=>{const h=list[i];const u=h?Math.min(1,(lt-h.at)/.18):-1;p.g.visible=!!h&&u>0&&!(h.end&&lt>h.end);if(!p.g.visible)return;const H=h.h||1.7,y=h.y||0;p.g.position.set(h.x,y,h.z);
-      const back=new THREE.Vector3(h.x+origin.x-cam.position.x,0,h.z+origin.z-cam.position.z).normalize().multiplyScalar(h.back??.35);p.a.position.set(back.x,H*.5,back.z);p.a.quaternion.copy(cam.quaternion);const pul=1+.08*Math.sin(t*9+i);p.a.scale.set(H*1.15*u*pul,H*1.35*u*pul,1);
-      p.d.forEach((m,k)=>{const r=rng(k*31+i*7+5),v=(t*(.5+r()*.5)+r())%1,an=r()*6.28+t*2.2,R=H*.36*(.8+r()*.4);m.position.set(Math.cos(an)*R,v*H*1.05,Math.sin(an)*R);const q=(.022+.03*r())*Math.sin(Math.PI*v)*u*(H/1.7+.15)*(h.pet?.55:1);m.scale.set(q,q*1.35,q)})});
-    ring.visible=wall.visible=wave>.05;if(wave>.05){ring.position.set(wx,.03,wz);ring.scale.setScalar(wave);wall.position.set(wx,.4,wz);wall.scale.set(wave,1,wave)}}}}
-
-export function buildSquare(scene,origin,opts={}){const G=new THREE.Group();G.position.copy(origin);scene.add(G);sky(G,{seed:77,R:90}).mesh.material.color.setRGB(.62,.86,1.3);const r=rng(5);
+export function buildSquare(scene,origin,opts={}){const G=new THREE.Group();G.position.copy(origin);scene.add(G);const skyM=sky(G,{seed:77,R:90}).mesh.material;const r=rng(5);
   const gr=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({map:rep(cobbleTex(),13,13),roughness:.9}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;G.add(gr);
   const stone=new THREE.MeshStandardMaterial({map:rep(stoneTex(),.28,.28),roughness:.9});const T1=rep(tileTex('#d2543a'),2,2),T2=rep(tileTex('#2f8f9a'),2,2),T3=rep(tileTex('#7a56b8'),2,2);const plank=plankTex();
   // Häuser
@@ -129,8 +96,18 @@ export function buildSquare(scene,origin,opts={}){const G=new THREE.Group();G.po
   const PC=['#e0453a','#ffd23f','#2f8fd0','#3fb06a','#ff8a2e','#8a4fd0'];const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute([-.17,0,0,.17,0,0,0,-.42,0],3));pg.computeVertexNormals();
   for(const [z,y,s] of [[-8.4,5.2,1.1],[-4.6,5.4,1.3],[-.6,5.3,1.2],[3.6,7.4,1.2],[8,7.6,1.2]]){const pts=[];for(let i=0;i<=30;i++){const u=i/30*2-1;pts.push(new THREE.Vector3(u*7.4,y-s*(1-u*u),z))}
     const c=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,.018,5),std('#3a241a'));G.add(c);for(let i=1;i<30;i++){const m=new THREE.Mesh(pg,new THREE.MeshStandardMaterial({color:PC[(i+Math.round(z+9))%6],side:THREE.DoubleSide,roughness:.8}));m.position.copy(pts[i]);m.rotation.y=(r()-.5)*.5;m.castShadow=true;G.add(m)}}
-  const pet=makePet(G),curse=makeCurse(G);
-  const sun={toLight:[.45,.8,.55],center:[0,0,-2],extent:15,dist:30,far:70,mapSize:4096,ambI:opts.ambI??1.9};
-  return {G,origin,outdoor:true,R:90,fog:{'exterior-sunny':[0xd8e6f4,45,130]},lighting:{'exterior-sunny':sun},
-    apply(o,t,preset,cam,lt){pet.set({x:o.petX||0,y:o.petY||0,z:o.petZ||0,yaw:o.petYaw||0,s:o.petS??0,glow:o.petGlow||0,walk:o.petWalk||0},t);curse.set((o.hex||[]).map(h=>h.pet?{...h,x:o.petX||0,z:o.petZ||0}:h),o.wave||0,o.waveX||0,o.waveZ||0,t,lt,cam,origin);
+  const pet=makeDragon(THREE,G),fx=makeCurseFX(G),petBlob=blob(1.15,.42,.62);G.add(petBlob);
+  const skel=makeSkeletons(G,(x,z)=>z<-10.6?Math.abs(x)<1.05:Math.hypot(x+4.1,z+2.2)>2&&!(Math.abs(x)>1.5&&Math.abs(x)<4.3&&z<-6.3)&&!(x>3.2&&z>-4.8&&z<-2)&&!(x>4.4&&z>1.2)&&!(x<-4.2&&z>1.8));
+  const petL=new THREE.PointLight(0xff2a14,0,4.5,1.5);G.add(petL);const spot=new THREE.SpotLight(0xffe6c8,0,16,.42,.7,1.4);spot.position.set(0,8,3);G.add(spot,spot.target);
+  const toL=[.45,.8,.55];const sun={toLight:toL,center:[0,0,-2],extent:15,dist:30,far:70,mapSize:4096,ambI:opts.ambI??1.9};
+  const fog={'exterior-sunny':[0xd8e6f4,45,130]},F0=new THREE.Color(0xd8e6f4),F1=new THREE.Color(0x141c38),K1=new THREE.Color(0x7f9cff),H1=new THREE.Color(0x3a4c8c),tc=new THREE.Color();const mix=(a,b,u)=>a+(b-a)*u;
+  return {G,origin,outdoor:true,R:90,fog,lighting:{'exterior-sunny':sun},
+    // Lichtstimmung des Ausbruchs: Sonne und Himmel kühl und dunkel, Lichtkegel auf Dave und Drache
+    tune(lig,o){const g=o.gloom||0;lig._b??=lig.G.children.filter(l=>l.isLight).map(l=>({l,i:l.intensity,c:l.color.clone()}));for(const {l,i,c} of lig._b){const hemi=l.isHemisphereLight;l.intensity=i*mix(1,hemi?.42:.2,g);l.color.copy(c).lerp(hemi?H1:K1,g*.85)}},
+    apply(o,t,preset,cam,lt){const g=o.gloom||0,x=o.petX||0,y=o.petY||0,z=o.petZ||0,s=o.petS??0,cu=o.petCurse||0;
+      skyM.color.setRGB(mix(.62,.05,g),mix(.86,.08,g),mix(1.3,.24,g));tc.copy(F0).lerp(F1,g);fog['exterior-sunny'][0]=tc.getHex();fog['exterior-sunny'][1]=mix(45,14,g);
+      pet.mat.color.setRGB(1.12,1.08,1.02);pet.update({view:o.petView||'q',pose:o.petPose||'sit',face:o.petFace||'innocent',flip:o.petFlip,headRot:o.petHead||0,walk:o.petWalk?o.petWalk*820/(s||1):undefined,curse:cu,t},{pos:[x,y,z],scale:s,cam,origin,toLight:toL});
+      petBlob.visible=s>.01&&!y;petBlob.position.set(x-(o.petFlip?-.08:.08)*s,.012,z);petBlob.scale.set(s,s,1);petL.position.set(x,.5,z+.5);petL.intensity=5*cu*s*(.8+.2*Math.sin(t*8));
+      spot.target.position.set(o.spotX??(x*.5),0,o.spotZ??z);spot.position.set((o.spotX??0)*.6+1,8,(o.spotZ??z)+3.5);spot.intensity=170*g;
+      fx.update(o,t,lt,cam,origin,[x,y+.62*s,z+.12]);skel.update(o,lt);
       jets.forEach((m,i)=>{const u=(t*.9+i/24*3)%1,an=i/8*6.28;m.position.set(Math.cos(an)*(.7+u*.35),1.75-1.15*u*u,Math.sin(an)*(.7+u*.35))})}}}

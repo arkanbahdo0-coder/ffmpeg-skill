@@ -2,6 +2,7 @@
 // plus unsichtbare Schatten-Silhouette, die zum Licht zeigt. Erweitert: Cast-Definition (Frisur, Hut, Extras),
 // Laufzyklus, Lippen-Formen, Handrequisiten.
 import * as THREE from 'three';
+import {rng} from './common.js';
 import {eagleTextures} from './eagle.js';
 import {drawBlob} from './blob.js';
 import {drawHuman,setHumanInk} from './human.js';
@@ -376,6 +377,15 @@ export function drawProp(x,p,hl,hr,rot,s){x.save();x.strokeStyle=INK;x.lineWidth
     x.fillStyle='#5a5f6a';x.beginPath();x.arc(0,-140,34,0,7);x.fill();x.stroke();x.fillStyle='#2f6fd8';x.fillRect(-22,-90,44,34);x.strokeRect(-22,-90,44,34)}
   x.restore()}
 
+// Fluch: rote, pulsierende Kontur um die ganze Figur + leichter Rotstich (Corrupted Blood, 22.12.2026)
+let _cu=null;function curseFx(x,canvas,k){_cu=_cu||Object.assign(document.createElement('canvas'),{width:CW,height:CH});const q=_cu.getContext('2d');q.globalCompositeOperation='copy';q.drawImage(canvas,0,0);q.globalCompositeOperation='source-in';q.fillStyle=k>.8?'#ff4a2c':'#f0201a';q.fillRect(0,0,CW,CH);
+  x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-atop';x.fillStyle=`rgba(255,30,20,${.22*k})`;x.fillRect(0,0,CW,CH);x.globalCompositeOperation='destination-over';const r=9+11*k;for(let i=0;i<20;i++){const a=i/20*6.2832;x.drawImage(_cu,Math.cos(a)*r,Math.sin(a)*r)}x.restore()}
+// Auflösen: Rauschschwelle frisst die Figur weg, glühender Rand
+let _bn=null;function burnAway(x,k){const w=160,h=240;if(!_bn){const r=rng(99),g=s=>{const c=Math.ceil(w/s)+2,d=[...Array(c*(Math.ceil(h/s)+2))].map(()=>r());return (X,Y)=>{const i=Math.floor(X/s),j=Math.floor(Y/s),f=X/s-i,e=Y/s-j;return (d[j*c+i]*(1-f)+d[j*c+i+1]*f)*(1-e)+(d[(j+1)*c+i]*(1-f)+d[(j+1)*c+i+1]*f)*e}};const a=g(22),b=g(9),c=g(4);_bn={n:Float32Array.from({length:w*h},(_,i)=>{const X=i%w,Y=Math.floor(i/w);return a(X,Y)*.55+b(X,Y)*.3+c(X,Y)*.15}),c:Object.assign(document.createElement('canvas'),{width:w,height:h})}}
+  const q=_bn.c.getContext('2d');const th=.12+k*.8;const im=q.createImageData(w,h);const put=(f)=>{for(let i=0;i<w*h;i++)f(_bn.n[i],i*4);q.putImageData(im,0,0)};x.save();x.setTransform(1,0,0,1,0,0);
+  put((n,i)=>{const b=n<th+.1;im.data[i]=255;im.data[i+1]=n<th+.045?210:60;im.data[i+2]=n<th+.045?130:20;im.data[i+3]=b?255:0});x.globalCompositeOperation='source-atop';x.drawImage(_bn.c,0,0,CW,CH);
+  put((n,i)=>{im.data[i+3]=n<th?255:0});x.globalCompositeOperation='destination-out';x.drawImage(_bn.c,0,0,CW,CH);x.restore()}
+
 export function makeCharacter(scene,{name='actor'}={}){
   const canvas=document.createElement('canvas');canvas.width=CW;canvas.height=CH;
   const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=8;map.generateMipmaps=true;
@@ -395,7 +405,7 @@ export function makeCharacter(scene,{name='actor'}={}){
     place(pos,cam,lightDir,scale=1){mesh.position.copy(pos);sh.position.copy(pos);mesh.scale.setScalar(scale);sh.scale.setScalar(scale);
       mesh.rotation.y=Math.atan2(cam.position.x-pos.x,cam.position.z-pos.z);
       sh.rotation.y=Math.atan2(lightDir.x,lightDir.z)},
-    draw(state){drawChar(this.ctx,state);map.needsUpdate=true}};
+    draw(state){drawChar(this.ctx,state);if(state.curse)curseFx(this.ctx,canvas,state.curse);if(state.dissolve)burnAway(this.ctx,state.dissolve);map.needsUpdate=true}};
 }
 
 // POV: Strich-Arme kommen von unten ins Bild und halten ein Requisit (für Ego-Perspektive, SPEC 4.4)

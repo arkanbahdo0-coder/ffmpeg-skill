@@ -144,13 +144,14 @@ function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=
     const gk=Array.isArray(a.grip)?(keyAt(a.grip,lt)||{}).grip:a.grip;   // grip:'wheel' oder [{at,grip}] (Pose-Wechsel im Shot)
     if(gk&&set.grips&&set.grips[gk])pose=gripPose(ch.mesh,camera,set.grips[gk],pose);
     const P=lig.P;const isB=cast.body==='blob';if(!ch.isToon){if(ch.mat.toneMapped===isB){ch.mat.toneMapped=!isB;ch.mat.needsUpdate=true}
-    if(TOY&&isB)ch.mat.color.setScalar((FILM.grade||{}).blobGain||1);else ch.mat.color.setRGB(...P.tint.map(v=>v*(isB?(P.blobTint??.62):1)))}
+    if(TOY&&isB)ch.mat.color.setScalar((FILM.grade||{}).blobGain||1);else ch.mat.color.setRGB(...P.tint.map(v=>v*(isB?(P.blobTint??.62):1)));
+    const gl=set.tune&&a.id!=='dave'?(stateAt(s,lt).gloom||0):0;if(gl){const q=a.curse!=null&&lt>=a.curse?.8:.5;ch.mat.color.multiply(new THREE.Color().setRGB(lerp(1,q*.85,gl),lerp(1,q*.9,gl),lerp(1,q*1.15,gl)))}}   // Ausbruch: Statisten dunkler und kühler, Dave bleibt hell
     let lie=0;if(a.lie!=null){if(typeof a.lie==='number')lie=a.lie;else{let v=0;for(const k of a.lie){if(lt<k.at)break;const fr=(k.frames||8)/FPS;const u=clamp((lt-k.at)/fr);v=lerp(k.from??v,k.v,E.ios?E.ios(u):u);if(u<1){break}}lie=v}}
     if(bikeLie!=null){lie=bikeLie;if(a.lieDir==null)a.lieDir=1}
-    ch.draw({pedal,dizzy:a.dizzy!=null&&lt>=a.dizzy,freeArms:a.freeArms,cast,sq,lie,lieDir:a.lieDir,halo:a.halo??set.halo??null,trolley:a.trolley?{dir:a.trolley.dir||1,handle:a.trolley.handle??-1,wheel:wdist/.07}:null,tilt:btl,pose,face,walk,sit:a.sit,light:lightSide(lig.toLight),rim:a.rim===false?null:P.rim,
+    ch.draw({curse:a.curse!=null&&lt>=a.curse?.75+.25*Math.sin((lt-a.curse)*14):0,dissolve:a.dissolve?clamp((lt-a.dissolve.at)/(a.dissolve.dur||.6)):0,pedal,dizzy:a.dizzy!=null&&lt>=a.dizzy,freeArms:a.freeArms,cast,sq,lie,lieDir:a.lieDir,halo:a.halo??set.halo??null,trolley:a.trolley?{dir:a.trolley.dir||1,handle:a.trolley.handle??-1,wheel:wdist/.07}:null,tilt:btl,pose,face,walk,sit:a.sit,light:lightSide(lig.toLight),rim:a.rim===false?null:P.rim,
       prop:prk?prk.prop:a.prop,propDir:a.propDir,paintCol:a.paintCol,note:(prk&&prk.note)||a.note,turn:a.twist&&lt>=a.twist[0].at?Math.sign(a.twist[0].deg):undefined,bigProp:a.bigProp,nope:a.nope&&lt>=a.nope,sitDir:a.sitDir,belt:a.belt,propRot:prk?prk.rot||0:a.propRot||0,propBehind:a.propBehind,
       sweat:a.sweat!=null&&lt>=a.sweat?(lt-a.sweat)*FPS:null,sig:a.sig?clamp((lt-a.sig)*3):0,t,thumb:a.thumb&&lt>=a.thumb,lean:a.lean||0,armFwd:a.armFwd||0,dance:a.dance?(a.danceT==null||lt>=a.danceT):false,bow:a.bow?Math.min(1,Math.max(0,(lt-(a.bowT||0))*2.5))*(a.bow===true?1:a.bow):0,bend:a.bend||null});if(ch.isToon)ch.setGain(toonGain(lig));
-    ch.blob.visible=a.blob!==false;ch.blob.position.set(wp.x,set.origin.y+(a.floorY||0)+.006,wp.z);ch.blob.scale.setScalar(sc)})}
+    ch.blob.visible=a.blob!==false;ch.blob.position.set(wp.x,set.origin.y+(a.floorY||0)+.006,wp.z);ch.blob.scale.setScalar(sc);if(a.curse!=null&&lie)ch.blob.scale.set(sc*(1+1.5*lie),sc*(1+.4*lie),sc);if(a.dissolve&&lt>=a.dissolve.at)ch.blob.scale.multiplyScalar(1-.45*clamp((lt-a.dissolve.at)/(a.dissolve.dur||.6)))})}
 
 // ---- Hände an 3D-Griffpunkte (z. B. Lenkrad): Punkt -> Strahl von der Kamera -> Billboard-Ebene -> Canvas-Pixel -> Arm-Pose ----
 // Schulter und ARMSCALE wie in human.js (FX 640, FY 1860, SHO 800, Schulter ±106, +30)
@@ -176,7 +177,7 @@ function renderShot(s,t,extra={}){const set=SETS[s.set];const lig=LIGHTS[s.set+'
   camera.position.copy(p);camera.fov=c.fov;camera.near=s.near||.05;camera.far=s.far||set.far||200;camera.updateProjectionMatrix();camera.up.set(0,1,0);camera.lookAt(l);
   if(c.roll)camera.rotateZ(c.roll*Math.PI/180);
   if(extra.yaw)camera.rotateY(extra.yaw);
-  const lt=t-s.t0;set.apply(stateAt(s,lt),t,s.lighting,camera,lt);
+  const lt=t-s.t0;const S0=stateAt(s,lt);set.apply(S0,t,s.lighting,camera,lt);if(set.tune)set.tune(lig,S0);
   setupActors(s,t,lig,set);setPOV(s,t,lig);DUST.update(s,t,set,camera);
   if(set.fog){const f=set.fog[s.lighting]||set.fog[s.lighting.split('@')[0]]||(s.lighting==='golden-hour'?set.fog.gold:set.fog.day);if(!scene.fog)scene.fog=new THREE.Fog(f[0],f[1],f[2]);scene.fog.color.set(f[0]);scene.fog.near=f[1];scene.fog.far=f[2]}else scene.fog=null;
   const P=lig.P;const FG=FILM.grade||{};renderer.toneMappingExposure=(s.exposure||P.exposure)*(FG.exposure||1);scene.background=new THREE.Color(P.bg);
