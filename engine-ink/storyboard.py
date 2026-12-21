@@ -3,7 +3,7 @@
 Aufruf:  python3 storyboard.py films/<slug>/storyboard.json   (schreibt films/<slug>/film.json, druckt Planwerte)
 
 storyboard.json:
-  {slug, format: "story"|"explainer", words?: "vo/cap_words.json", cast:{..} | castFile, sets:[..], grade?, captions?, dof?,
+  {slug, format: "story"|"explainer", words?: "vo/cap_words.json", vo?: "vo/vo.flac", cast:{..} | castFile, sets:[..], grade?, captions?, dof?,
    beats:[{id, t0, t1 | w0,w1 (Wort-Indizes), say (Sprache, nur Doku), see (was man sieht), set, light,
            move: establish|pushIn|pullOut|orbit|lowAngle|highAngle|track|insert|flyover|still|raw,
            subject:[x,y,z] (Blickziel), size: wide|full|medium|close|xclose, angle (Grad um das Ziel, 0 = Kamera bei +z),
@@ -89,6 +89,7 @@ def build(path):
           'ink':'#1c1614','sets':SB['sets'],'grade':SB.get('grade',{'exposure':1.0,'sat':1.0,'charSat':1.0,'contrast':1.0,'scurve':0,'ink':0,'gamma':1.06}),
           'captions':SB.get('captions',{'y':1344,'emph':[]}),'shots':shots}
     if words:film['wordsFile']=SB['words']
+    if SB.get('vo'):film['vo']=SB['vo']   # Stimme wie in build_film.py (z. B. vo/vo.flac)
     else:film['words']=[]
     if SB.get('vo'):film['vo']=SB['vo']
     json.dump(film,open(os.path.join(D,'film.json'),'w'),indent=1)
