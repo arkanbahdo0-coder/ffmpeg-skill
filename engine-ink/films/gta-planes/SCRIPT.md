@@ -1,6 +1,6 @@
 # GTA San Andreas: Why planes keep crashing next to you
 
-## Sprechtext (Englisch, rund 45 s)
+## Sprechtext (Englisch, 63 s, 221 Wörter)
 In GTA San Andreas, planes fall out of the sky. Somehow, they always fall next to you.
 
 You're walking through the desert. Boom. You're parking your car. Boom.
@@ -10,6 +10,10 @@ Some players blamed their luck stat. Collect more horseshoes, get fewer crashes.
 The real reason is dumber. The game keeps creating small planes near you, so they can fly past. Before each one, it checks the path ahead. But checking was slow. It only checked a few thin lines. The body, and the wingtips.
 
 Anything skinny in between? Invisible. Trees. Poles. Boom.
+
+And that wasn't all. Some planes spawned too slow, so they dropped right away. Others took off before the map had finished loading. The game sees open desert. One second later, there's a tower.
+
+The developer knew about all of it. Speedrunners hated the crashes. He even thought about removing the planes. But he left them in.
 
 Then, nearly twenty years later, a modder pointed out something worse. The check had a bug. It looked at the wrong part of the map. The game saw a clear sky, where there was a mountain.
 
@@ -29,16 +33,10 @@ You're not cursed. The game was just trying to look alive. And that's why, in GT
 | Der Entwickler wusste nichts davon | bestätigt | https://twitter.com/ObbeVermeij/status/1775231954062889421 |
 | "embarrassing" | aus Bericht | https://www.gamesradar.com/20-years-later-gta-san-andreas-developer-comes-face-to-face-with-the-embarrassing-bug-behind-the-games-infamous-plane-crashes |
 
-Weitere Ursachen laut Entwickler, im Video weggelassen: falsche Startgeschwindigkeit, Karte lädt zu spät.
+| Manche Flugzeuge starteten zu langsam und sackten ab; Karte war noch nicht geladen, Gebäude tauchte danach auf | Entwickler laut Bericht | GamesRadar, NME und Kotaku (Links oben) |
+| Speedrunner ärgerten sich, Entfernen wurde überlegt | Entwickler laut Bericht | dieselben Berichte |
+
+Die Beiträge auf X waren nur gekürzt lesbar, der Rest stammt aus den Berichten.
 
 ## Szenen
-| # | Inhalt | Kamera | Neu oder Bibliothek |
-|---|---|---|---|
-| 1 | Hook: Flugzeug streift Mast und explodiert hinter Dave, er rennt los | rückwärts vor Dave her | Set desert neu; run, startle, shake, dust |
-| 2 | Dave geht, Boom; Dave parkt, Boom | seitlich, dann hoch | walk, Straße aus city |
-| 3 | Hufeisen im Arm, trotzdem Boom (Gag) | Zufahrt | neue Pose mit Hufeisen |
-| 4 | Flugzeug erscheint aus dem Nichts, drei Prüfstrahlen, Mast dazwischen | halb von oben | Strahlen neu |
-| 5 | Mast knickt, Boom | mitfliegend | snap neu |
-| 6 | Falsches Kartenfeld mit Haken, Berg direkt vor dem Flugzeug | Schwenk vom Feld zum Berg | tile, peak neu |
-| 7 | Entwickler-Figur (nur Rücken, keine echte Person) am Rechner, Handy blinkt | nah | lab |
-| 8 | Dave atmet auf, Schatten eines Flugzeugs wächst, Loop zu 1 | wie 1 | walk, lookAround |
+Stehen mit Zeiten und Kameras in `make_film.py` (26 Einstellungen, alle im Set `desert`).

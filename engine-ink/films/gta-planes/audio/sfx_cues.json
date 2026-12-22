@@ -1,0 +1,326 @@
+[
+{
+"t": 0,
+"why": "Flugzeug"
+},
+{
+"t": 0.63,
+"why": "Mast oder Kaktus"
+},
+{
+"t": 1.74,
+"why": "Explosion"
+},
+{
+"t": 1.75,
+"why": "Explosion Nachhall"
+},
+{
+"t": 3.64,
+"why": "Flugzeug"
+},
+{
+"t": 4.38,
+"why": "Explosion"
+},
+{
+"t": 4.39,
+"why": "Explosion Nachhall"
+},
+{
+"t": 5.78,
+"why": "Flugzeug"
+},
+{
+"t": 6.37,
+"why": "Explosion"
+},
+{
+"t": 6.38,
+"why": "Explosion Nachhall"
+},
+{
+"t": 7.67,
+"why": "Flugzeug"
+},
+{
+"t": 8.11,
+"why": "Explosion"
+},
+{
+"t": 8.12,
+"why": "Explosion Nachhall"
+},
+{
+"t": 9.68,
+"why": "Plopp"
+},
+{
+"t": 10.8,
+"why": "Hufeisen"
+},
+{
+"t": 10.97,
+"why": "Hufeisen"
+},
+{
+"t": 11.14,
+"why": "Hufeisen"
+},
+{
+"t": 11.31,
+"why": "Hufeisen"
+},
+{
+"t": 11.48,
+"why": "Hufeisen"
+},
+{
+"t": 11.65,
+"why": "Hufeisen"
+},
+{
+"t": 11.82,
+"why": "Hufeisen"
+},
+{
+"t": 11.99,
+"why": "Hufeisen"
+},
+{
+"t": 12.16,
+"why": "Hufeisen"
+},
+{
+"t": 14.1,
+"why": "Stempel"
+},
+{
+"t": 16.65,
+"why": "Flugzeug"
+},
+{
+"t": 16.65,
+"why": "Plopp"
+},
+{
+"t": 17.15,
+"why": "Flugzeug"
+},
+{
+"t": 17.15,
+"why": "Plopp"
+},
+{
+"t": 17.6,
+"why": "Flugzeug"
+},
+{
+"t": 17.6,
+"why": "Plopp"
+},
+{
+"t": 19.27,
+"why": "Flugzeug"
+},
+{
+"t": 20.34,
+"why": "Prüfstrahl"
+},
+{
+"t": 21.33,
+"why": "Flugzeug"
+},
+{
+"t": 22.63,
+"why": "Flugzeug"
+},
+{
+"t": 22.98,
+"why": "Prüfstrahl"
+},
+{
+"t": 25.67,
+"why": "Flugzeug"
+},
+{
+"t": 28.14,
+"why": "Mast oder Kaktus"
+},
+{
+"t": 28.85,
+"why": "Mast oder Kaktus"
+},
+{
+"t": 29.41,
+"why": "Explosion"
+},
+{
+"t": 29.42,
+"why": "Explosion Nachhall"
+},
+{
+"t": 31.35,
+"why": "Plopp"
+},
+{
+"t": 31.38,
+"why": "Flugzeug"
+},
+{
+"t": 33.1,
+"why": "Flugzeug"
+},
+{
+"t": 33.64,
+"why": "Explosion"
+},
+{
+"t": 33.65,
+"why": "Explosion Nachhall"
+},
+{
+"t": 34.1,
+"why": "Flugzeug"
+},
+{
+"t": 38.79,
+"why": "Plopp"
+},
+{
+"t": 39.4,
+"why": "Explosion"
+},
+{
+"t": 39.41,
+"why": "Explosion Nachhall"
+},
+{
+"t": 39.5,
+"why": "Flugzeug"
+},
+{
+"t": 41.81,
+"why": "Flugzeug"
+},
+{
+"t": 42.35,
+"why": "Explosion"
+},
+{
+"t": 42.36,
+"why": "Explosion Nachhall"
+},
+{
+"t": 43.03,
+"why": "Plopp"
+},
+{
+"t": 45.18,
+"why": "Stempel"
+},
+{
+"t": 46.76,
+"why": "Plopp"
+},
+{
+"t": 49.9,
+"why": "Stempel"
+},
+{
+"t": 50.33,
+"why": "Flugzeug"
+},
+{
+"t": 50.68,
+"why": "Haken"
+},
+{
+"t": 51.93,
+"why": "Flugzeug"
+},
+{
+"t": 54.08,
+"why": "Explosion"
+},
+{
+"t": 54.09,
+"why": "Explosion Nachhall"
+},
+{
+"t": 55.5,
+"why": "Haken"
+},
+{
+"t": 58.0,
+"why": "Flugzeug"
+},
+{
+"t": 58.2,
+"why": "Flugzeug"
+},
+{
+"t": 61.43,
+"why": "Flugzeug"
+},
+{
+"t": 1.74,
+"why": "Schritt"
+},
+{
+"t": 1.97,
+"why": "Schritt"
+},
+{
+"t": 2.2,
+"why": "Schritt"
+},
+{
+"t": 2.43,
+"why": "Schritt"
+},
+{
+"t": 2.66,
+"why": "Schritt"
+},
+{
+"t": 2.89,
+"why": "Schritt"
+},
+{
+"t": 3.22,
+"why": "Schritt"
+},
+{
+"t": 3.45,
+"why": "Schritt"
+},
+{
+"t": 5.36,
+"why": "Schritt"
+},
+{
+"t": 5.82,
+"why": "Schritt"
+},
+{
+"t": 41.45,
+"why": "Schritt"
+},
+{
+"t": 41.68,
+"why": "Schritt"
+},
+{
+"t": 41.91,
+"why": "Schritt"
+},
+{
+"t": 42.14,
+"why": "Schritt"
+},
+{
+"t": 0,
+"why": "Auftakt"
+}
+]

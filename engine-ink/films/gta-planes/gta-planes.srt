@@ -1,0 +1,231 @@
+1
+00:00:00,000 --> 00:00:01,270
+In GTA San Andreas,
+
+2
+00:00:01,520 --> 00:00:02,910
+planes fall out of the sky.
+
+3
+00:00:03,180 --> 00:00:03,480
+Somehow,
+
+4
+00:00:03,480 --> 00:00:05,030
+they always fall next to you.
+
+5
+00:00:05,220 --> 00:00:06,210
+You're walking through the desert.
+
+6
+00:00:06,380 --> 00:00:06,790
+Boom.
+
+7
+00:00:07,100 --> 00:00:07,950
+You're parking your car.
+
+8
+00:00:08,120 --> 00:00:08,550
+Boom.
+
+9
+00:00:08,920 --> 00:00:10,450
+Some players blamed their luck stat.
+
+10
+00:00:10,660 --> 00:00:11,670
+Collect more horseshoes,
+
+11
+00:00:11,720 --> 00:00:12,530
+get fewer crashes.
+
+12
+00:00:12,860 --> 00:00:14,470
+The developer says: that's a myth.
+
+13
+00:00:14,660 --> 00:00:15,990
+The real reason is dumber.
+
+14
+00:00:16,180 --> 00:00:17,680
+The game keeps creating small planes
+
+15
+00:00:17,680 --> 00:00:18,080
+near you,
+
+16
+00:00:18,080 --> 00:00:19,110
+so they can fly past.
+
+17
+00:00:19,320 --> 00:00:20,170
+Before each one,
+
+18
+00:00:20,220 --> 00:00:21,330
+it checks the path ahead.
+
+19
+00:00:21,420 --> 00:00:22,510
+But checking was slow.
+
+20
+00:00:22,700 --> 00:00:23,700
+It only checked a few thin
+
+21
+00:00:23,700 --> 00:00:24,230
+lines.
+
+22
+00:00:24,480 --> 00:00:24,820
+The body,
+
+23
+00:00:24,820 --> 00:00:25,720
+and the wingtips.
+
+24
+00:00:25,720 --> 00:00:27,090
+Anything skinny in between?
+
+25
+00:00:27,400 --> 00:00:27,970
+Invisible.
+
+26
+00:00:28,140 --> 00:00:28,480
+Trees.
+
+27
+00:00:28,480 --> 00:00:29,420
+Poles.
+
+28
+00:00:29,420 --> 00:00:29,830
+Boom.
+
+29
+00:00:30,180 --> 00:00:31,070
+And that wasn't all.
+
+30
+00:00:31,220 --> 00:00:32,810
+Some planes spawned too slow,
+
+31
+00:00:32,860 --> 00:00:33,970
+so they dropped right away.
+
+32
+00:00:34,160 --> 00:00:35,320
+Others took off before the map
+
+33
+00:00:35,320 --> 00:00:36,110
+had finished loading.
+
+34
+00:00:36,300 --> 00:00:37,610
+The game sees open desert.
+
+35
+00:00:37,860 --> 00:00:38,610
+One second later,
+
+36
+00:00:38,700 --> 00:00:39,370
+there's a tower.
+
+37
+00:00:39,560 --> 00:00:40,900
+The developer knew about all of
+
+38
+00:00:40,900 --> 00:00:41,170
+it.
+
+39
+00:00:41,400 --> 00:00:42,770
+Speedrunners hated the crashes.
+
+40
+00:00:43,020 --> 00:00:44,100
+He even thought about removing the
+
+41
+00:00:44,100 --> 00:00:44,570
+planes.
+
+42
+00:00:44,720 --> 00:00:45,650
+But he left them in.
+
+43
+00:00:45,820 --> 00:00:46,230
+Then,
+
+44
+00:00:46,240 --> 00:00:47,410
+nearly twenty years later,
+
+45
+00:00:47,580 --> 00:00:49,050
+a modder pointed out something worse.
+
+46
+00:00:49,260 --> 00:00:50,250
+The check had a bug.
+
+47
+00:00:50,420 --> 00:00:51,320
+It looked at the wrong part
+
+48
+00:00:51,320 --> 00:00:51,890
+of the map.
+
+49
+00:00:52,020 --> 00:00:53,410
+The game saw a clear sky,
+
+50
+00:00:53,600 --> 00:00:54,280
+where there was a mountain.
+
+51
+00:00:54,280 --> 00:00:55,600
+The guy who wrote that code
+
+52
+00:00:55,600 --> 00:00:56,470
+learned it on Twitter.
+
+53
+00:00:56,640 --> 00:00:57,750
+He called it embarrassing.
+
+54
+00:00:58,060 --> 00:00:58,730
+You're not cursed.
+
+55
+00:00:58,960 --> 00:00:59,880
+The game was just trying to
+
+56
+00:00:59,880 --> 00:01:00,490
+look alive.
+
+57
+00:01:00,620 --> 00:01:01,470
+And that's why,
+
+58
+00:01:01,540 --> 00:01:02,940
+in GTA San Andreas...

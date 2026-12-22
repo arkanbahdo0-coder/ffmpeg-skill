@@ -1,0 +1,10 @@
+In GTA San Andreas, planes fall out of the sky. Somehow, they always fall next to you.
+You're walking through the desert. Boom. You're parking your car. Boom.
+Some players blamed their luck stat. Collect more horseshoes, get fewer crashes. The developer says: that's a myth.
+The real reason is dumber. The game keeps creating small planes near you, so they can fly past. Before each one, it checks the path ahead. But checking was slow. It only checked a few thin lines. The body, and the wingtips.
+Anything skinny in between? Invisible. Trees. Poles. Boom.
+And that wasn't all. Some planes spawned too slow, so they dropped right away. Others took off before the map had finished loading. The game sees open desert. One second later, there's a tower.
+The developer knew about all of it. Speedrunners hated the crashes. He even thought about removing the planes. But he left them in.
+Then, nearly twenty years later, a modder pointed out something worse. The check had a bug. It looked at the wrong part of the map. The game saw a clear sky, where there was a mountain.
+The guy who wrote that code learned it on Twitter. He called it embarrassing.
+You're not cursed. The game was just trying to look alive. And that's why, in GTA San Andreas...

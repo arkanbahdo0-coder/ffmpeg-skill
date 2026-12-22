@@ -83,7 +83,7 @@ function signalPole(G,x,z,ry,armLen=4.2){const g=new THREE.Group();g.position.se
   return heads}
 
 // ---------- Heldenauto mit Innenraum und Fahrertür (+z-Seite) ----------
-function heroCar(G,{col='#c62f2f'}={}){const g=new THREE.Group();G.add(g);const body=flat(col,{rough:.3,metal:.2}),blk=flat('#22252a',{rough:.6}),seatM=flat('#3a2f2a',{rough:.8}),chrome=flat('#cfd3d8',{rough:.25,metal:.7});
+export function heroCar(G,{col='#c62f2f'}={}){const g=new THREE.Group();G.add(g);const body=flat(col,{rough:.3,metal:.2}),blk=flat('#22252a',{rough:.6}),seatM=flat('#3a2f2a',{rough:.8}),chrome=flat('#cfd3d8',{rough:.25,metal:.7});
   const glass=new THREE.MeshStandardMaterial({color:'#9fc2dc',roughness:.05,metalness:.1,transparent:true,opacity:.14,depthWrite:false});
   const L=4.5,Wd=1.86;put(g,rbox(L,.26,Wd,blk,.08),0,.42,0);
   put(g,rbox(1.3,.66,Wd,body,.2),1.6,.72,0);put(g,rbox(1.2,.66,Wd,body,.2),-1.65,.74,0);   // Motorhaube / Heck
