@@ -1,12 +1,18 @@
 # TAGESABLAUF: täglicher Gaming-Short
 
-Läuft täglich um 10:00 Uhr (Europe/Berlin) ohne Zuschauer. Entscheide selbst, frag nicht nach, stopp bei Schritt 10. Klappt ein Schritt nicht, steht das im Bericht; nichts erfinden, nichts still überspringen. Pfade und Befehle: KURZSTART.md.
+Läuft täglich um 10:00 Uhr (Europe/Berlin) in einem festen Chat, der sich jeden Tag selbst neu plant, ohne Zuschauer. Verlass dich nicht auf den alten Chatverlauf, sondern nur auf die Dateien im Repo. Entscheide selbst, frag nicht nach, stopp bei Schritt 10. Klappt ein Schritt nicht, steht das im Bericht; nichts erfinden, nichts still überspringen. Pfade und Befehle: KURZSTART.md.
+
+## Zeitplan (vor Schritt 1)
+- THEMEN.md, Zeile „Zeitplan“: Steht dort „pausiert“, nichts planen, nichts bauen, kurz melden.
+- Mit `list_triggers` prüfen, ob für den nächsten Tag schon ein Lauf geplant ist. Wenn nicht, mit `send_later` genau einen anlegen: morgen 10:00 Uhr `[Europe/Berlin]`, Name „Täglicher Gaming-Short (dieser Chat)“, gleicher Text wie heute. Es darf immer nur einen geplanten Lauf geben; doppelte löschen. Die alte Aufgabe „Täglicher Gaming-Short“ bleibt ausgeschaltet.
+- Schreibe ich „Pause“: offenen Lauf löschen, keinen neuen planen, in THEMEN.md „pausiert“ eintragen und pushen. Schreibe ich „Weiter“: „aktiv“ eintragen, pushen und den nächsten Lauf für 10:00 Uhr planen.
 
 ## Schritt 1 bis 10
 
 **1. Umgebung prüfen.**
-- Klon von main nach `/home/user/ffmpeg-skill`, Schreibzugriff testen: `git push --dry-run origin HEAD:refs/heads/zugriffstest`. Bei 403 mit `add_repo` (`access: push`) versuchen. Fehlt das Werkzeug, weiterarbeiten, bei Schritt 8 `git bundle create <thema>.bundle origin/<engine-branch>..HEAD` samt THEMEN.md mit `SendUserFile` schicken und im Bericht oben melden: „Repo in der geplanten Aufgabe hinterlegen“.
-- Fehlt ElevenLabs (`account_get_usage`), weiterarbeiten und im Bericht melden: „Connector in der geplanten Aufgabe hinterlegen“. Meldet Gemini 503, bis zu 5-mal mit 20 s Pause wiederholen, sonst selbst prüfen und melden.
+- Nach einem Neustart der Umgebung fehlende Klone selbst nachholen: main nach `/home/user/ffmpeg-skill`, Engine-Branch nach KURZSTART.md, „Befehle“. Sonst `git pull --rebase` auf main.
+- Schreibzugriff testen: `git push --dry-run origin HEAD:refs/heads/zugriffstest`. Bei 403 mit `add_repo` (`access: push`) anhängen.
+- Klappt Push oder ElevenLabs nicht, weiterarbeiten und oben im Bericht melden. Meldet Gemini 503, bis zu 5-mal mit 20 s Pause wiederholen, sonst selbst prüfen und melden.
 - Prüfen: Gemini (eine kurze Frage zu einem Bild), Blender (`blender5 -b --version`), Node (`/opt/node24/bin/node -v`), Python-Pakete, ElevenLabs-Guthaben (`account_get_usage`, kostet nichts).
 - Fehlendes über `tools/setup_workspace.sh` vom Engine-Branch nachholen (Blender fehlt in jeder neuen Sitzung). Erst starten, wenn Schritt 2 grünes Licht gibt.
 - find-skills in diese Sitzung legen (geprüfter Stand, nur Text):
@@ -15,7 +21,7 @@ mkdir -p ~/.claude/skills/find-skills && curl -sf https://raw.githubusercontent.
 echo "d542de73019c0b1158bd8e16318ec9085bd8a76489cbe2e1516e097a0f72041b  $HOME/.claude/skills/find-skills/SKILL.md" | sha256sum -c
 ```
 
-**2. THEMEN.md lesen.** Stehen dort schon 2 Videos mit Status „wartet auf Okay“, kein neues anfangen: nur kurz melden, welche warten, und stoppen.
+**2. THEMEN.md lesen.** Stehen dort schon 2 Videos mit Status „wartet auf Okay“, kein neues anfangen: nur kurz melden, welche warten, mit ihrer Nummer, und stoppen.
 
 **3. Thema wählen.** Drei Ideen aus verschiedenen Themenarten und Spielen (Reserve in THEMEN.md zählt mit), je mit Quellen und Themen-Check. Vergleiche: Bildstärke, klare Folge im Hook, Quellenlage, was bei uns anders ist, Machbarkeit mit vorhandenen Sets. Wähl selbst die beste, die anderen kommen als Reserve in THEMEN.md. Das ersetzt nur im Tagesablauf die Regel, dass ich auswähle. Aufrufe holen:
 ```bash
@@ -38,9 +44,10 @@ curl -s -m 25 -A "Mozilla/5.0" -H "Accept-Language: en" "https://www.youtube.com
 
 **10. STOPP.** Keine Stimme, kein ganzes Video, kein Upload.
 
-## Wenn ich im selben Chat „Okay“ schreibe
+## Wenn ich „Okay“ schreibe
+„Okay“ gilt für das zuletzt gezeigte Video. Warten zwei, stehen ihre Nummern aus THEMEN.md im Bericht, und ich antworte zum Beispiel „Okay 1“. Stand und Dateien aus THEMEN.md und dem Projektbranch lesen, nicht aus dem Chatverlauf.
 1. Guthaben prüfen. Reicht es, Stimme erzeugen (ein Take), Szenen fertig bauen, Vorschau in niedriger Auflösung rendern. Reicht es nicht, melden und stoppen. In THEMEN.md Status auf „in Arbeit“ setzen.
 2. Gemini schaut und hört die Vorschau: Verständlichkeit, Pausen, Musik gegen Stimme, Geräusche, Bildfehler. Reines Audio vorher in ein schwarzes MP4 packen (NEXT-CHAT-PROMPT.md, „Gemini hört kein reines Audio“). Gemeldete Fehler selbst nachprüfen.
 3. Wichtige Fehler beheben, erst dann einmal in voller Qualität rendern, `tools/qa_short.py` laufen lassen, mir das Video schicken und den Status auf „gemacht“ setzen.
 
-Schreibe ich „Nein“ oder „verworfen“: Thema in THEMEN.md unter „Verworfen“ mit Grund eintragen, Branch stehen lassen.
+Schreibe ich „Nein“ oder „verworfen“ (bei zwei wartenden mit Nummer): Thema in THEMEN.md unter „Verworfen“ mit Grund eintragen, Branch stehen lassen.

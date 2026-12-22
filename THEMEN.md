@@ -1,11 +1,13 @@
 # THEMEN
 
-Status: **wartet auf Okay** (Standbilder und Testclip fertig, zählt für die Grenze von 2), **in Arbeit**, **gemacht**. Nach jedem Lauf aktualisieren.
+Status: **wartet auf Okay** (Standbilder und Testclip fertig, zählt für die Grenze von 2), **in Arbeit**, **gemacht**. Nach jedem Lauf aktualisieren. Jedes neue Video bekommt die nächste freie Nummer.
+
+**Zeitplan: aktiv** (täglich 10:00 Uhr Europe/Berlin, „Pause“ und „Weiter“: TAGESABLAUF.md)
 
 ## Aktuell
-| Datum | Thema | Spiel | Branch | Status |
-|---|---|---|---|---|
-| 22.12.2026 | Corrupted Blood | World of Warcraft | projekt-corrupted-blood | in Arbeit (anderer Chat, nicht anfassen) |
+| Nr. | Datum | Thema | Spiel | Branch | Status |
+|---|---|---|---|---|---|
+| – | 22.12.2026 | Corrupted Blood | World of Warcraft | projekt-corrupted-blood | in Arbeit (anderer Chat, nicht anfassen) |
 
 ## Offen (Reserve)
 Aus dem Trockenlauf vom 22.12.2026. Aufrufe am selben Tag aus der YouTube-Suche. Vor dem Skript jede Aussage an der Originalquelle prüfen.

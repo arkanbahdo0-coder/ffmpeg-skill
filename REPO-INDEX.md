@@ -35,6 +35,8 @@ Lokal: `A=/home/user/arkanbahdo0-coder`, Engine: `K=/home/user/koepenick-film`. 
 | [Tone.js](https://github.com/Tonejs/Tone.js) | eigene Musik | `films/<thema>/audio/score_tone.js`, `node tests/tone_render.mjs` | MIT | **nutzen** |
 | [librosa](https://github.com/arkanbahdo0-coder/librosa) | Geräusch-Einsätze prüfen | läuft in `$K/tools/qa_short.py` | ISC | nutzen |
 | [matchering](https://github.com/sergree/matchering) | Musik an eine Referenz angleichen | `import matchering` | GPL-3 (nur Werkzeug) | nutzen |
+| [Kokoro](https://github.com/hexgrad/kokoro) ([Modell und Stimmen](https://huggingface.co/hexgrad/Kokoro-82M)) | kostenlose Stimme `am_fenrir`, rund 32 s Rechenzeit für 8 s Ton | Python 3.12 mit `torch==2.8.0` (CPU) und `kokoro`; `KPipeline(lang_code="a")`, danach `atempo` rund 1,15 | Apache-2.0 | nutzen, sobald ich die Stimme wähle |
+| [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) ([Modell und Stimmen](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice)) | kostenlose Stimme `Ryan` mit Regieanweisung, rund 50–170 s für 8–9 s Ton | `pip install qwen-tts`; `generate_custom_voice(…, instruct="Calm male documentary narrator …")`, danach `atempo` rund 1,4 | Apache-2.0 | nutzen, sobald ich die Stimme wähle |
 | [voicestudio](https://github.com/arkanbahdo0-coder/voicestudio) | Stimme lokal, Ersatz für ElevenLabs (ungetestet) | README | AGPL-3 | nur nachlesen |
 | **6 UNTERTITEL** | | | | |
 | [ffmpeg-skill](https://github.com/arkanbahdo0-coder/ffmpeg-skill) (main) | SRT-Spur einbetten | `python3 /home/user/ffmpeg-skill/scripts/caption.py in.mp4 --mode mux --srt x.srt:eng -o out.mp4` | MIT | nutzen (Pflicht) |

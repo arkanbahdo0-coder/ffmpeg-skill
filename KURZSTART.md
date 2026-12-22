@@ -33,7 +33,9 @@ Täglicher Lauf: TAGESABLAUF.md. Details: NEXT-CHAT-PROMPT.md, Abschnitte „Qua
 
 ## Stimme und Ton
 - ElevenLabs, Stimme `pNInz6obpgDQGcFmaJgB`, genau ein Take, erst nach meinem Okay. Vorher `account_get_usage`: Rest muss die Skriptlänge in Zeichen plus 20 % decken. Dann `asetrate=44100*1.28,aresample=44100`, Wortzeiten mit faster-whisper „small“ (Audio über `soundfile` laden).
-- Stand 22.12.2026: Free-Tarif, 3.140 von 10.000 Zeichen übrig, neu am 18.01.2027. Ein langes Skript braucht rund 1.300 Zeichen. **Der Free-Tarif enthält keine Lizenz für kommerzielle Nutzung:** bei jeder Abgabe daran erinnern.
+- Stand 22.12.2026: Free-Tarif, 3.140 von 10.000 Zeichen übrig, neu am 18.01.2027. Ein langes Skript braucht rund 1.300 Zeichen.
+- **Stimmen aus dem kostenlosen ElevenLabs-Tarif dürfen nie monetarisiert werden, auch nicht nach einem späteren Abo,** und brauchen „elevenlabs.io“ oder „11.ai“ im Titel ([Quelle](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform)). Das gilt auch für den vorhandenen Take von Corrupted Blood. Bei jeder Abgabe daran erinnern.
+- Kostenlose Stimmen, am 22.12.2026 mit 4 Sätzen getestet (Kokoro, Qwen3-TTS), laufen ohne Grafikkarte: REPO-INDEX.md, Abschnitt 5. Noch nicht als Ersatz freigegeben, erst nach meiner Wahl.
 - Geräusche aus sfx-kit, Musik mit Tone.js, −14 LUFS, höchstens −1 dBTP.
 
 ## Prüfungen
