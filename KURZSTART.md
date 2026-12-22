@@ -1,6 +1,6 @@
 # KURZSTART (Stand 22.12.2026)
 
-**Engine-Branch: `projekt-corrupted-blood`** (nur lesen; dort arbeitet ein anderer Chat). Neue Filme zweigen davon ab: `projekt-<thema>`. Wechselt der Engine-Branch, nur diese Zeile ändern.
+**Engine-Branch: `engine`** (seit 22.12.2026, abgezweigt von `projekt-corrupted-blood` bei 8e93d1b). Neue Filme zweigen davon ab: `projekt-<thema>`. Fertige Bewegungen, Effekte und Kulissen: `engine-ink/BIBLIOTHEK.md`. `projekt-corrupted-blood` nur lesen; ist der Film fertig, die neuen Teile einmal nach `engine` übernehmen.
 
 ## Nische
 Kanal „Die seltsame Seite von Games“, faceless Shorts für englischsprachige Gamer. Pro Video genau ein Thema: (1) Bug, Glitch oder Lag mit guter Geschichte, (2) Hidden Feature oder versteckte Regel, (3) Mysterium, (4) Easter Egg oder Geheimnis.
@@ -39,16 +39,16 @@ Täglicher Lauf: TAGESABLAUF.md. Details: NEXT-CHAT-PROMPT.md, Abschnitte „Qua
 - Geräusche aus sfx-kit, Musik mit Tone.js, −14 LUFS, höchstens −1 dBTP.
 
 ## Prüfungen
-- Standbilder: `tools/shot_preflight.py` (Ziel Kanten 15 %, Detail 3 %, Luma ≥ 0,30), Durchdringungen, angeschnittene Schrift, Untertitel nie über Gesicht oder Text.
+- Standbilder: `tools/shot_preflight.py` (Luma ≥ 0,30), Durchdringungen, angeschnittene Schrift, Untertitel nie über Gesicht oder Text.
 - Film: `tools/qa_short.py`, `check.py` 0 Fehler und 0 Warnungen, Kontaktbogen im Halbsekunden-Raster selbst ansehen.
 - Bekannte Fehlalarme von `qa_short.py`: „Länge ≥ 61 s“ bei kurzen Shorts, Schnittband 15–21 bei Story-Format.
 - „Getestet“ und „nur Theorie“ trennen, Schwächen ehrlich nennen.
 
 ## Befehle
 ```bash
-M=/home/user/ffmpeg-skill; K=/home/user/koepenick-film; B=projekt-corrupted-blood
+M=/home/user/ffmpeg-skill; K=/home/user/koepenick-film; B=engine
 git -C $M fetch --depth 50 origin $B:refs/remotes/origin/$B
-git -C $M worktree add -b projekt-<thema> $K origin/$B      # eigener Branch vom Engine-Branch
+git -C $M worktree add -b projekt-<thema> $K origin/$B      # gibt es $K schon: git -C $K switch -c projekt-<thema> origin/$B
 nohup bash $K/tools/setup_workspace.sh > /tmp/setup.log 2>&1 &   # einige Minuten, Statusliste am Ende
 cd $K/engine-ink && PATH=/opt/node24/bin:$PATH npm ci
 python3 storyboard.py films/<slug>/storyboard.json          # schreibt film.json, prüft den Stil

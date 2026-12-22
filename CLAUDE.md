@@ -2,8 +2,8 @@
 
 Gilt für alle Aufgaben rund um meine Videos, nicht für die Entwicklung des Werkzeugs ffmpeg-skill.
 
-**Lesen:** nur diese Datei, KURZSTART.md, REPO-INDEX.md und VIRAL-REFERENZEN.md. PLAYBOOK.md und NEXT-CHAT-PROMPT.md nie ganz lesen, sondern gezielt nach Abschnitt durchsuchen (`grep -n '^#' PLAYBOOK.md`, dann mit dem Read-Werkzeug nur diesen Teil). Für den täglichen Lauf zusätzlich TAGESABLAUF.md und THEMEN.md.
-**Bei Widerspruch gilt:** CLAUDE.md, dann TAGESABLAUF.md (nur im täglichen Lauf), KURZSTART.md, NEXT-CHAT-PROMPT.md, PLAYBOOK.md.
+**Lesen:** AGENT.md, diese Datei, KURZSTART.md, REPO-INDEX.md und VIRAL-REFERENZEN.md. PLAYBOOK.md und NEXT-CHAT-PROMPT.md nie ganz lesen, sondern gezielt nach Abschnitt durchsuchen (`grep -n '^#' PLAYBOOK.md`, dann mit dem Read-Werkzeug nur diesen Teil). Für den täglichen Lauf zusätzlich TAGESABLAUF.md und THEMEN.md.
+**Bei Widerspruch gilt:** AGENT.md vor allen anderen Regeldateien, dann CLAUDE.md, dann TAGESABLAUF.md (nur im täglichen Lauf), KURZSTART.md, NEXT-CHAT-PROMPT.md, PLAYBOOK.md.
 **Branches:** Auf main liegen die Regeldateien, Engine und Filme auf Projektbranches (aktueller Engine-Branch: KURZSTART.md). Auf main nur Regeldateien ändern, Commit mit `[skip ci]`. Fremde Projektbranches nur lesen.
 
 Pflicht bei jedem Video, ohne dass ich danach frage:
