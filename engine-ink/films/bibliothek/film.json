@@ -1,0 +1,817 @@
+{
+ "slug": "bibliothek",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration": 16.8,
+ "smaa": true,
+ "dof": 3,
+ "look": "toy",
+ "ink": "#1c1614",
+ "grade": {
+  "exposure": 1.3,
+  "sat": 1.0,
+  "charSat": 1.0,
+  "contrast": 1.05,
+  "scurve": 0,
+  "ink": 0,
+  "gamma": 1.15
+ },
+ "captions": {
+  "y": 1560
+ },
+ "idle": true,
+ "words": [
+  {
+   "text": "walk",
+   "start": 0.01,
+   "end": 2.6
+  },
+  {
+   "text": "run",
+   "start": 2.61,
+   "end": 4.4
+  },
+  {
+   "text": "idle",
+   "start": 4.41,
+   "end": 6.6000000000000005
+  },
+  {
+   "text": "lookAround",
+   "start": 6.609999999999999,
+   "end": 8.8
+  },
+  {
+   "text": "startle",
+   "start": 8.81,
+   "end": 10.4
+  },
+  {
+   "text": "fall",
+   "start": 10.41,
+   "end": 12.4
+  },
+  {
+   "text": "fx",
+   "start": 12.41,
+   "end": 15.0
+  },
+  {
+   "text": "skelFill",
+   "start": 15.01,
+   "end": 16.8
+  }
+ ],
+ "cast": {
+  "dave": {
+   "name": "Dave (red beanie, blue tee, grey trousers, white sneakers)",
+   "body": "human",
+   "color": "#1f5ad6",
+   "hat": {
+    "type": "beanie",
+    "color": "#f01616"
+   },
+   "hair": {
+    "style": "messy",
+    "color": "#7a4420"
+   }
+  },
+  "p1": {
+   "name": "Player (helmet, red cape)",
+   "body": "human",
+   "color": "#8a96a8",
+   "pants": "#4a4038",
+   "skin": "#f0bd90",
+   "hair": {
+    "style": "short",
+    "color": "#3a2416"
+   },
+   "cape": "#c8402f",
+   "hat": {
+    "type": "helm",
+    "color": "#c3ccd8",
+    "band": "#8a94a4"
+   }
+  },
+  "p2": {
+   "name": "Player (wizard hat)",
+   "body": "human",
+   "color": "#6a4fc0",
+   "pants": "#3a3560",
+   "skin": "#c98d62",
+   "hair": {
+    "style": "long",
+    "color": "#2a1a14"
+   },
+   "cape": "#4a3596",
+   "hat": {
+    "type": "wizard",
+    "color": "#6a4fc0",
+    "band": "#ffd23f"
+   }
+  },
+  "p3": {
+   "name": "Player (green hood)",
+   "body": "human",
+   "color": "#5f8f4a",
+   "pants": "#5a4632",
+   "skin": "#f2c6a0",
+   "hair": {
+    "style": "messy",
+    "color": "#b5652a"
+   },
+   "cape": "#2f6f3f",
+   "hat": {
+    "type": "hood",
+    "color": "#3f8f4a"
+   }
+  },
+  "p4": {
+   "name": "Player (teal cape)",
+   "body": "human",
+   "color": "#e8dcc6",
+   "pants": "#5a4a6a",
+   "skin": "#8a5a3a",
+   "hair": {
+    "style": "short",
+    "color": "#1c1614"
+   },
+   "cape": "#1f8f9a"
+  }
+ },
+ "shots": [
+  {
+   "id": "gehen",
+   "set": "q",
+   "lighting": "exterior-sunny",
+   "size": "full",
+   "t0": 0,
+   "t1": 2.6,
+   "noAim": true,
+   "dof": 1,
+   "camera": {
+    "ease": "ios",
+    "from": [
+     0,
+     1.4,
+     6.2
+    ],
+    "to": [
+     0,
+     1.4,
+     5.7
+    ],
+    "look": [
+     0,
+     1.0,
+     0
+    ],
+    "lookTo": [
+     0,
+     1.0,
+     0
+    ],
+    "fov": 44
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      -1.2,
+      0,
+      0
+     ],
+     "moves": [
+      {
+       "move": "walk",
+       "at": 0,
+       "dur": 2.4
+      }
+     ]
+    },
+    {
+     "id": "p1",
+     "pos": [
+      1.5,
+      0,
+      -1.6
+     ],
+     "moves": [
+      {
+       "move": "walk",
+       "at": 0.1,
+       "dur": 2.4,
+       "dir": 180,
+       "speed": 0.8
+      }
+     ]
+    }
+   ],
+   "state": {
+    "petS": 0
+   },
+   "anim": []
+  },
+  {
+   "id": "rennen",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "full",
+   "t0": 2.6,
+   "t1": 4.4,
+   "noAim": true,
+   "dof": 1,
+   "camera": {
+    "ease": "ios",
+    "from": [
+     16.6,
+     1.5,
+     1.4
+    ],
+    "look": [
+     12.2,
+     1.0,
+     7.9
+    ],
+    "fov": 46,
+    "follow": {
+     "actor": "dave",
+     "k": 1,
+     "lookK": 1,
+     "lag": 0.05
+    }
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      13,
+      0.15,
+      7.6
+     ],
+     "moves": [
+      {
+       "move": "walk",
+       "at": 0,
+       "dur": 0.5
+      },
+      {
+       "move": "run",
+       "at": 0.5,
+       "dur": 1.3
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "pos": [
+      10.9,
+      0.15,
+      8.8
+     ],
+     "moves": [
+      {
+       "move": "run",
+       "at": 0,
+       "dur": 1.8,
+       "speed": 2.9
+      }
+     ]
+    }
+   ],
+   "state": {
+    "parked": false,
+    "heroCar": false
+   },
+   "anim": []
+  },
+  {
+   "id": "stehen",
+   "set": "q",
+   "lighting": "exterior-sunny",
+   "size": "full",
+   "t0": 4.4,
+   "t1": 6.6,
+   "noAim": true,
+   "dof": 1,
+   "camera": {
+    "ease": "ios",
+    "from": [
+     0,
+     1.4,
+     5.2
+    ],
+    "to": [
+     0,
+     1.4,
+     4.8
+    ],
+    "look": [
+     0,
+     1.0,
+     0
+    ],
+    "lookTo": [
+     0,
+     1.0,
+     0
+    ],
+    "fov": 44
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      -0.62,
+      0,
+      0
+     ],
+     "moves": [
+      {
+       "move": "idle",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "pos": [
+      0.62,
+      0,
+      -0.2
+     ],
+     "moves": [
+      {
+       "move": "idle",
+       "at": 0,
+       "pose": "hip"
+      }
+     ]
+    }
+   ],
+   "state": {
+    "petS": 0
+   },
+   "anim": []
+  },
+  {
+   "id": "umschauen",
+   "set": "q",
+   "lighting": "exterior-sunny",
+   "size": "full",
+   "t0": 6.6,
+   "t1": 8.8,
+   "noAim": true,
+   "dof": 1,
+   "camera": {
+    "ease": "ios",
+    "from": [
+     0,
+     1.5,
+     4.6
+    ],
+    "to": [
+     0,
+     1.5,
+     4.1
+    ],
+    "look": [
+     0,
+     1.05,
+     0
+    ],
+    "lookTo": [
+     0,
+     1.15,
+     0
+    ],
+    "fov": 44
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      -0.5,
+      0,
+      0
+     ],
+     "moves": [
+      {
+       "move": "lookAround",
+       "at": 0.1,
+       "dur": 2
+      }
+     ]
+    },
+    {
+     "id": "p4",
+     "pos": [
+      0.65,
+      0,
+      -0.5
+     ],
+     "moves": [
+      {
+       "move": "lookAround",
+       "at": 0.1,
+       "dur": 2
+      }
+     ]
+    }
+   ],
+   "state": {
+    "petS": 0
+   },
+   "anim": []
+  },
+  {
+   "id": "erschrecken",
+   "set": "q",
+   "lighting": "exterior-sunny",
+   "size": "full",
+   "t0": 8.8,
+   "t1": 10.4,
+   "noAim": true,
+   "dof": 1,
+   "camera": {
+    "ease": "ios",
+    "from": [
+     0,
+     1.4,
+     5.6
+    ],
+    "to": [
+     0,
+     1.4,
+     5.2
+    ],
+    "look": [
+     0,
+     1.1,
+     0
+    ],
+    "lookTo": [
+     0,
+     1.1,
+     0
+    ],
+    "fov": 44,
+    "shake": [
+     {
+      "at": 0.42,
+      "amp": 0.05,
+      "dur": 0.35
+     }
+    ]
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      -0.4,
+      0,
+      0
+     ],
+     "moves": [
+      {
+       "move": "startle",
+       "at": 0.4,
+       "dir": 0
+      }
+     ]
+    },
+    {
+     "id": "p1",
+     "pos": [
+      0.7,
+      0,
+      -0.4
+     ],
+     "moves": [
+      {
+       "move": "startle",
+       "at": 0.55,
+       "dur": 1.0,
+       "dir": 180,
+       "amp": 0.7
+      }
+     ]
+    }
+   ],
+   "state": {
+    "petS": 0
+   },
+   "anim": [],
+   "fx": {
+    "color": "#5dff7a",
+    "arcs": [
+     {
+      "from": [
+       2.2,
+       2.6,
+       -1
+      ],
+      "to": [
+       0.05,
+       0.9,
+       0.1
+      ],
+      "at": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "umfallen",
+   "set": "q",
+   "lighting": "exterior-sunny",
+   "size": "full",
+   "t0": 10.4,
+   "t1": 12.4,
+   "noAim": true,
+   "dof": 1,
+   "camera": {
+    "ease": "ios",
+    "from": [
+     0,
+     1.5,
+     5.6
+    ],
+    "to": [
+     0,
+     1.35,
+     5.2
+    ],
+    "look": [
+     0,
+     0.9,
+     0
+    ],
+    "lookTo": [
+     0,
+     0.8,
+     0
+    ],
+    "fov": 44,
+    "shake": [
+     {
+      "at": 0.9,
+      "amp": 0.04,
+      "dur": 0.3
+     }
+    ]
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      0.15,
+      0,
+      0.4
+     ],
+     "moves": [
+      {
+       "move": "fall",
+       "at": 0.3,
+       "dir": 180
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "pos": [
+      0.5,
+      0,
+      -2.4
+     ],
+     "moves": [
+      {
+       "move": "fall",
+       "at": 0.75,
+       "dir": 0,
+       "speed": 0.8
+      }
+     ]
+    }
+   ],
+   "state": {
+    "petS": 0
+   },
+   "anim": [],
+   "dust": [
+    {
+     "at": 0.88,
+     "pos": [
+      -0.45,
+      0.05,
+      0.5
+     ],
+     "size": 0.5,
+     "n": 9,
+     "dur": 0.8,
+     "color": "#d8c4a0"
+    }
+   ]
+  },
+  {
+   "id": "nebel",
+   "set": "c",
+   "lighting": "exterior-sunny",
+   "size": "full",
+   "t0": 12.4,
+   "t1": 15.0,
+   "noAim": true,
+   "dof": 1,
+   "camera": {
+    "ease": "ios",
+    "from": [
+     22,
+     1.5,
+     0.4
+    ],
+    "to": [
+     21.9,
+     1.5,
+     1.0
+    ],
+    "look": [
+     21.75,
+     1.05,
+     7.4
+    ],
+    "lookTo": [
+     21.75,
+     1.0,
+     7.4
+    ],
+    "fov": 44
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      20.7,
+      0.15,
+      7.2
+     ],
+     "moves": [
+      {
+       "move": "walk",
+       "at": 0,
+       "dur": 1.0,
+       "dir": 0,
+       "speed": 0.6
+      },
+      {
+       "move": "startle",
+       "at": 1.0,
+       "dur": 1.4,
+       "dir": 0
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "pos": [
+      22.6,
+      0.15,
+      7.6
+     ],
+     "moves": [
+      {
+       "move": "idle",
+       "at": 0
+      },
+      {
+       "move": "fall",
+       "at": 0.75,
+       "dir": 0
+      }
+     ],
+     "curse": 0.6,
+     "dissolve": {
+      "at": 1.55,
+      "dur": 0.6
+     }
+    }
+   ],
+   "state": {
+    "parked": false,
+    "heroCar": false
+   },
+   "anim": [],
+   "fx": {
+    "mist": [
+     {
+      "actor": "p3",
+      "at": 0.3,
+      "end": 2.0,
+      "h": 1.7
+     }
+    ],
+    "arcs": [
+     {
+      "from": "dave",
+      "to": "p3",
+      "at": 0.45
+     }
+    ]
+   }
+  },
+  {
+   "id": "skelette",
+   "set": "q",
+   "lighting": "exterior-sunny",
+   "size": "full",
+   "t0": 15.0,
+   "t1": 16.8,
+   "noAim": true,
+   "dof": 1,
+   "camera": {
+    "ease": "ios",
+    "from": [
+     0,
+     2.2,
+     5.2
+    ],
+    "to": [
+     0,
+     2.9,
+     5.9
+    ],
+    "look": [
+     0,
+     1.0,
+     -2
+    ],
+    "lookTo": [
+     0,
+     0.9,
+     -2.4
+    ],
+    "fov": 44
+   },
+   "actors": [
+    {
+     "id": "dave",
+     "pos": [
+      0,
+      0,
+      1.2
+     ],
+     "moves": [
+      {
+       "move": "lookAround",
+       "at": 0.1,
+       "dur": 1.7
+      }
+     ]
+    }
+   ],
+   "state": {
+    "petS": 0
+   },
+   "anim": [],
+   "fx": {
+    "skelFill": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2,
+      1
+     ]
+    ],
+    "skelAvoid": [
+     [
+      0,
+      1.5,
+      1.0
+     ]
+    ]
+   }
+  }
+ ],
+ "sets": [
+  {
+   "id": "q",
+   "type": "square",
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "c",
+   "type": "city",
+   "origin": [
+    0,
+    0,
+    400
+   ]
+  }
+ ]
+}

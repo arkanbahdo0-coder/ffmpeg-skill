@@ -9,7 +9,7 @@ import {makePost} from './post.js';
 import {makeLighting} from './lights.js';
 import {boilUpdate,blob,rng} from './common.js';
 import {buildStudy} from './sets/study.js';
-import {featureEdges} from './featureEdges.js';import {makeDust} from './dust.js';
+import {featureEdges} from './featureEdges.js';import {makeDust} from './dust.js';import {motionAt,motionOffset,plantFeet} from './motions.js';import {makeStageFX} from './stagefx.js';
 const BUILDERS={study:buildStudy};
 try{const m=await import('./sets/hall.js');BUILDERS.hall=m.buildHall}catch(e){}
 try{const m=await import('./sets/street.js');BUILDERS.street=m.buildStreet}catch(e){}
@@ -31,7 +31,7 @@ const scene=new THREE.Scene();scene.background=new THREE.Color(0x101018);
 const camera=new THREE.PerspectiveCamera(45,W/H,.05,200);
 
 // ---- Sets + Licht (jedes Set an eigenem Weltursprung, nur das aktive ist sichtbar) ----
-const DUST=makeDust(scene);const SETS={},LIGHTS={};const FEAT=q.has('feat')||!!FILM.featureEdges;const FW=+(q.get('featw')||0);const ML=FW?await import('meshline'):null;const MERGE=FW?(await import('three/addons/utils/BufferGeometryUtils.js')).mergeGeometries:null;
+const DUST=makeDust(scene),STAGE=makeStageFX(scene);const SETS={},LIGHTS={};const FEAT=q.has('feat')||!!FILM.featureEdges;const FW=+(q.get('featw')||0);const ML=FW?await import('meshline'):null;const MERGE=FW?(await import('three/addons/utils/BufferGeometryUtils.js')).mergeGeometries:null;
 FILM.sets.forEach((sd,i)=>{const o=new THREE.Vector3(...(sd.origin||[i*60,0,0]));const s=BUILDERS[sd.type](scene,o,sd.opts||{});if(FEAT)featureEdges(s.G,{angle:+(q.get('feat'))||30,op:+(q.get('featop')||.5),width:FW,ML,merge:MERGE,res:new THREE.Vector2(W,H)});s.G.visible=false;SETS[sd.id]=s;
   for(const [pr,lo] of Object.entries(s.lighting)){LIGHTS[sd.id+'|'+pr]=makeLighting(scene,pr,{origin:o,...lo})}});
 await Promise.all(Object.values(SETS).map(s=>s.ready).filter(Boolean));   // asynchrone Set-Bilder (z. B. KI-Horizont) vor dem ersten Frame
@@ -71,7 +71,7 @@ function camKeys(c,e){if(!c._pc){const K=c.keys;c._pc=new THREE.CatmullRomCurve3
   const A=c._at,n=A.length;let i=0;while(i<n-2&&e>A[i+1])i++;const f=clamp((e-A[i])/((A[i+1]-A[i])||1));const u=(i+f)/(n-1);
   const fa=c.keys[i].fov??c.fov??45,fb=c.keys[i+1].fov??fa;return [c._pc.getPoint(u),c._lc.getPoint(u),lerp(fa,fb,E.ios(f))]}
 // Position einer Figur im Shot zur Zeit lt (für follow), gleiche Rechnung wie setupActors ohne Laufzyklus
-function actorPosAt(s,id,lt){const a=(s.actors||[]).find(x=>x.id===id);if(!a)return new THREE.Vector3();if(!a.walk)return V3(a.pos);const [w0,w1]=a.walk.t;const k=clamp((lt-w0)/(w1-w0));
+function actorPosAt(s,id,lt){const a=(s.actors||[]).find(x=>x.id===id);if(!a)return new THREE.Vector3();if(a.moves){const o=motionOffset(a.moves,lt,(a.scale||FILM.cast[id].scale||1)*1.15);return V3(a.pos).add(new THREE.Vector3(o[0],0,o[1]))}if(!a.walk)return V3(a.pos);const [w0,w1]=a.walk.t;const k=clamp((lt-w0)/(w1-w0));
   return V3(a.walk.from).lerp(V3(a.walk.to),a.walk.ease?E[a.walk.ease](k):k)}
 function camFor(s,t){const c=s.camera,lt=t-s.t0,D=s.t1-s.t0;const u=lt/D;const e=(E[c.ease]||E.nat)(u);
   let p,l,fov;
@@ -95,6 +95,9 @@ const BIKES=[];
 function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=false});TPOOL.forEach(c=>c.show(false));BIKES.forEach(b=>b.G.visible=false);
   const lt=t-s.t0;(s.actors||[]).forEach((a,i)=>{const ch=chFor(a,i);const cast=FILM.cast[a.id];const sc=(a.scale||cast.scale||1)*1.15;
     let pos=V3(a.pos);let walk=null;let wdist=0;let walkYaw=null;
+    // Bewegungs-Bibliothek: a.moves (motions.js); ohne a.moves läuft alles wie bisher
+    const mo=a.moves?motionAt(a.moves,lt,{id:a.id,i,t,sc,side:([x,z])=>clamp(new THREE.Vector3(1,0,0).applyQuaternion(camera.quaternion).dot(new THREE.Vector3(x,0,z))*1.6,-1,1)}):null;let ground=null;
+    if(mo){pos.x+=mo.off[0];pos.z+=mo.off[2];ground=pos.clone().add(set.origin);pos.y+=mo.off[1]}
     if(a.walk){const [w0,w1]=a.walk.t;const k=clamp((lt-w0)/(w1-w0));const ek=a.walk.ease?E[a.walk.ease](k):k;pos=V3(a.walk.from).lerp(V3(a.walk.to),ek);
       const dist=V3(a.walk.from).distanceTo(V3(a.walk.to))*ek;wdist=dist;const moving=lt>w0&&lt<w1;
       if((moving||a.walk.always)&&!a.walk.ride&&!a.bike){const sp=V3(a.walk.to).sub(V3(a.walk.from));const pr=sp.clone().project(camera).x-new THREE.Vector3().project(camera).x;
@@ -116,22 +119,22 @@ function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=
     let btl=a.tilt||0,bdy=0;if(a.bob){let pdy=0,ptl=btl;for(const k of a.bob){if(lt<k.at)break;const e=E.ios(clamp((lt-k.at)/((k.frames||6)/FPS)));const ndy=k.dy??pdy,ntl=k.tilt??ptl;
       bdy=lerp(pdy,ndy,e);btl=lerp(ptl,ntl,e);pdy=ndy;ptl=ntl}wp.y+=bdy}
     // Pose (Snap über 4 Frames mit easeOutBack)
-    const pk=a.poses||[{at:0,pose:a.pose||'stand'}];let pi=-1;for(let k=0;k<pk.length;k++)if(lt>=pk[k].at)pi=k;pi=Math.max(0,pi);
-    const P1=POSES[pk[pi].pose]||POSES.stand;let pose=P1;
-    if(pi>0){const P0=POSES[pk[pi-1].pose]||POSES.stand;const k=(lt-pk[pi].at)/((pk[pi].frames||4)/FPS);if(k<1)pose=lerpPose(P0,P1,E.oback(k))}
+    const pk=a.poses||[{at:0,pose:a.pose||(mo?'auto':'stand')}];const PO=n=>mo&&n==='auto'?mo.pose:POSES[n]||POSES.stand;let pi=-1;for(let k=0;k<pk.length;k++)if(lt>=pk[k].at)pi=k;pi=Math.max(0,pi);
+    const P1=PO(pk[pi].pose);let pose=P1;
+    if(pi>0){const P0=PO(pk[pi-1].pose);const k=(lt-pk[pi].at)/((pk[pi].frames||4)/FPS);if(k<1)pose=lerpPose(P0,P1,E.oback(k))}
     if(walk&&(pk[pi].pose==='walk'||!a.poses)){const sw=Math.sin(walk.phase)*60;pose={armL:[[0,0],[-60+sw*.5,120],[-22+sw,225]],armR:[[0,0],[60-sw*.5,120],[22-sw,225]]}}
     // Leben (film.idle): Kopf, Arme und Gewicht pendeln leicht, damit niemand einfriert; a.still:true schaltet es für einen Gag ab
-    const alive=FILM.idle&&!a.still&&!a.lie?1:0,ph=t*2.1+i*1.9;let headTilt=alive*.045*Math.sin(ph*.8);
+    if(mo)btl+=mo.tilt;const alive=FILM.idle&&!a.still&&!a.lie&&!mo?1:0,ph=t*2.1+i*1.9;let headTilt=alive*.045*Math.sin(ph*.8)+(mo?mo.headTilt:0);
     if(alive&&!walk){const w=Math.sin(ph)*13,v=Math.cos(ph*1.1)*9,mv=q=>q.map((p,k)=>[p[0]+w*k*.6,p[1]+v*k*.6]);pose={...pose,armL:mv(pose.armL),armR:mv(pose.armR)};btl+=.014*Math.sin(ph*.7)}
     // gaze:[{at,x,frames}] – Blick/Kopfdrehung -1 (links im Bild) .. 1 (rechts), weich überblendet
-    let look=alive*.1*Math.sin(ph*.45),gp=0;for(const k of a.gaze||[]){if(lt<k.at)break;const e=E.ios(clamp((lt-k.at)/((k.frames||8)/FPS)));const v=lerp(gp,k.x,e);if(e<1){gp=v;break}gp=k.x}look+=gp;
+    let look=alive*.1*Math.sin(ph*.45),gp=0;for(const k of a.gaze||[]){if(lt<k.at)break;const e=E.ios(clamp((lt-k.at)/((k.frames||8)/FPS)));const v=lerp(gp,k.x,e);if(e<1){gp=v;break}gp=k.x}look+=gp;if(mo)look+=mo.look;
     // Gesicht (Sofortwechsel), Blinzeln
-    const fk=keyAt(a.faces,lt)||{eyes:'dot',mouth:'line'};const face={look:look*1.5,...fk};
-    const bs=rng(i*31+s.i*7)();const bp=2.6+bs*1.2;if(((lt+bs*2)%bp)<2/FPS&&['dot','smug','side'].includes(face.eyes))face.eyes='sleep';
+    const fk=keyAt(a.faces,lt)||(mo&&mo.face)||{eyes:'dot',mouth:'line'};const face={look:look*1.5,...fk};
+    const bs=rng(i*31+s.i*7)();const bp=2.6+bs*1.2;if((mo?mo.blink:((lt+bs*2)%bp)<2/FPS)&&['dot','smug','side'].includes(face.eyes))face.eyes='sleep';
     // Lippenbewegung: in talk-Fenstern wechselt der Mund ~9x/s (deterministisch, vokal/konsonant-artig)
     for(const [a0,a1] of a.talk||[])if(lt>=a0&&lt<a1){const k=Math.floor((lt-a0)*9);const rr=rng(k*13+i*101+s.i*977)();face.mouth=['talk-a','talk-e','talk-o','closed','talk-a','closed'][Math.floor(rr*6)]}
     // Squash: Atmen + Aufprall/Hit
-    let sq=1+.015*Math.sin(lt*2*Math.PI*.4+i);
+    let sq=mo?mo.sq:1+.015*Math.sin(lt*2*Math.PI*.4+i);const jy0=wp.y;
     for(const h of a.hits||[]){const f=(lt-h)*FPS;if(f>=0&&f<2)sq=.86;else if(f>=2&&f<6)sq=lerp(1.08,sq,(f-2)/4)}
     for(const h of a.pops||[]){const f=(lt-h)*FPS;if(f>=0&&f<3)sq=lerp(1,1.14,f/3);else if(f>=3&&f<8)sq=lerp(1.14,sq,E.oback((f-3)/5))}
     // Rennen: Vorlage in Laufrichtung + Hüpfen im Schrittakt
@@ -146,15 +149,17 @@ function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=
     const prk=keyAt(a.props,lt);
     ch.show(true);let yaw=a.yaw||0;if(a.turn){yaw=a.turn[0].yaw;for(let k=1;k<a.turn.length;k++){const q=a.turn[k];if(lt>=q.at)yaw=lerp(a.turn[k-1].yaw,q.yaw,E.ios(clamp((lt-q.at)/((q.frames||8)/FPS))))}}
     ch.place(wp,camera,lig.preset==='stage-spot'?lig.key.position.clone().sub(wp).normalize():lig.toLight,sc,{yaw,abs:a.abs,walkYaw:a.faceWalk===false?null:walkYaw});
+    if(mo&&mo.gait){ground.y+=wp.y-jy0;walk={...mo.gait,feet:plantFeet(ch.mesh,camera,ground,mo.gait,btl,sq)}}
     const gk=Array.isArray(a.grip)?(keyAt(a.grip,lt)||{}).grip:a.grip;   // grip:'wheel' oder [{at,grip}] (Pose-Wechsel im Shot)
     if(gk&&set.grips&&set.grips[gk])pose=gripPose(ch.mesh,camera,set.grips[gk],pose);
     const P=lig.P;const isB=cast.body==='blob';if(!ch.isToon){if(ch.mat.toneMapped===isB){ch.mat.toneMapped=!isB;ch.mat.needsUpdate=true}
     if(TOY&&isB)ch.mat.color.setScalar((FILM.grade||{}).blobGain||1);else ch.mat.color.setRGB(...P.tint.map(v=>v*(isB?(P.blobTint??.62):1)));
     const gl=set.tune&&a.id!=='dave'?(stateAt(s,lt).gloom||0):0;if(gl){const q=a.curse!=null&&lt>=a.curse?.8:.5;ch.mat.color.multiply(new THREE.Color().setRGB(lerp(1,q*.85,gl),lerp(1,q*.9,gl),lerp(1,q*1.15,gl)))}}   // Ausbruch: Statisten dunkler und kühler, Dave bleibt hell
     let lie=0;if(a.lie!=null){if(typeof a.lie==='number')lie=a.lie;else{let v=0;for(const k of a.lie){if(lt<k.at)break;const fr=(k.frames||8)/FPS;const u=clamp((lt-k.at)/fr);v=lerp(k.from??v,k.v,E.ios?E.ios(u):u);if(u<1){break}}lie=v}}
+    if(mo&&mo.lie){lie=mo.lie}
     if(bikeLie!=null){lie=bikeLie;if(a.lieDir==null)a.lieDir=1}
-    ch.draw({look,headTilt,curse:a.curse!=null&&lt>=a.curse?.75+.25*Math.sin((lt-a.curse)*14):0,dissolve:a.dissolve?clamp((lt-a.dissolve.at)/(a.dissolve.dur||.6)):0,pedal,dizzy:a.dizzy!=null&&lt>=a.dizzy,freeArms:a.freeArms,cast,sq,lie,lieDir:a.lieDir,halo:a.halo??set.halo??null,trolley:a.trolley?{dir:a.trolley.dir||1,handle:a.trolley.handle??-1,wheel:wdist/.07}:null,tilt:btl,pose,face,walk,sit:a.sit,light:lightSide(lig.toLight),rim:a.rim===false?null:P.rim,
-      prop:prk?prk.prop:a.prop,propDir:a.propDir,paintCol:a.paintCol,note:(prk&&prk.note)||a.note,turn:a.twist&&lt>=a.twist[0].at?Math.sign(a.twist[0].deg):undefined,bigProp:a.bigProp,nope:a.nope&&lt>=a.nope,sitDir:a.sitDir,belt:a.belt,propRot:prk?prk.rot||0:a.propRot||0,propBehind:a.propBehind,
+    ch.draw({look,headTilt,curse:a.curse!=null&&lt>=a.curse?.75+.25*Math.sin((lt-a.curse)*14):0,dissolve:a.dissolve?clamp((lt-a.dissolve.at)/(a.dissolve.dur||.6)):0,pedal,dizzy:a.dizzy!=null&&lt>=a.dizzy,freeArms:a.freeArms,cast,sq,lie,lieDir:a.lieDir??(mo&&mo.lie?mo.lieDir:undefined),halo:a.halo??set.halo??null,trolley:a.trolley?{dir:a.trolley.dir||1,handle:a.trolley.handle??-1,wheel:wdist/.07}:null,tilt:btl,pose,face,walk,sit:a.sit,light:lightSide(lig.toLight),rim:a.rim===false?null:P.rim,
+      prop:prk?prk.prop:a.prop,propDir:a.propDir,paintCol:a.paintCol,note:(prk&&prk.note)||a.note,turn:a.twist&&lt>=a.twist[0].at?Math.sign(a.twist[0].deg):mo&&mo.gait?mo.turn:undefined,bigProp:a.bigProp,nope:a.nope&&lt>=a.nope,sitDir:a.sitDir,belt:a.belt,propRot:prk?prk.rot||0:a.propRot||0,propBehind:a.propBehind,
       sweat:a.sweat!=null&&lt>=a.sweat?(lt-a.sweat)*FPS:null,sig:a.sig?clamp((lt-a.sig)*3):0,t,thumb:a.thumb&&lt>=a.thumb,lean:a.lean||0,armFwd:a.armFwd||0,dance:a.dance?(a.danceT==null||lt>=a.danceT):false,bow:a.bow?Math.min(1,Math.max(0,(lt-(a.bowT||0))*2.5))*(a.bow===true?1:a.bow):0,bend:a.bend||null});if(ch.isToon)ch.setGain(toonGain(lig));
     ch.blob.visible=a.blob!==false;ch.blob.position.set(wp.x,set.origin.y+(a.floorY||0)+.006,wp.z);ch.blob.scale.setScalar(sc);if(a.curse!=null&&lie)ch.blob.scale.set(sc*(1+1.5*lie),sc*(1+.4*lie),sc);if(a.dissolve&&lt>=a.dissolve.at)ch.blob.scale.multiplyScalar(1-.45*clamp((lt-a.dissolve.at)/(a.dissolve.dur||.6)))})}
 
@@ -183,7 +188,7 @@ function renderShot(s,t,extra={}){const set=SETS[s.set];const lig=LIGHTS[s.set+'
   if(c.roll)camera.rotateZ(c.roll*Math.PI/180);
   if(extra.yaw)camera.rotateY(extra.yaw);
   const lt=t-s.t0;const S0=stateAt(s,lt);set.apply(S0,t,s.lighting,camera,lt);if(set.tune)set.tune(lig,S0);
-  setupActors(s,t,lig,set);setPOV(s,t,lig);DUST.update(s,t,set,camera);
+  setupActors(s,t,lig,set);setPOV(s,t,lig);DUST.update(s,t,set,camera);STAGE.update(s,t,set,camera,actorPosAt);
   if(set.fog){const f=set.fog[s.lighting]||set.fog[s.lighting.split('@')[0]]||(s.lighting==='golden-hour'?set.fog.gold:set.fog.day);if(!scene.fog)scene.fog=new THREE.Fog(f[0],f[1],f[2]);scene.fog.color.set(f[0]);scene.fog.near=f[1];scene.fog.far=f[2]}else scene.fog=null;
   const P=lig.P;const FG=FILM.grade||{};renderer.toneMappingExposure=(s.exposure||P.exposure)*(FG.exposure||1);scene.background=new THREE.Color(P.bg);
   post.bgBlur.uniforms.amt.value=s.dof??FILM.dof??0;

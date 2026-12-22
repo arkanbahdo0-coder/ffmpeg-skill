@@ -14,7 +14,9 @@ const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*model
 const premul={transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor};
 const FRONT=8;                                            // renderOrder: nach Figuren
 
-export function makeCurseFX(G){
+// opts.tint: Farbe statt Rot (stagefx.js); ohne tint bleiben die Shader unverändert
+const recolor=(m,c)=>{m.uniforms.uTint={value:new THREE.Color(c)};m.fragmentShader='uniform vec3 uTint;'+m.fragmentShader.replace(/\}\s*$/,'float tl=dot(gl_FragColor.rgb,vec3(.8,.1,.1)),tw=min(gl_FragColor.g,gl_FragColor.b);gl_FragColor.rgb=uTint*tl+vec3(tw);}');return m};
+export function makeCurseFX(G,{tint=null}={}){const add0=G.add.bind(G);if(tint)G.add=(...o)=>{o.forEach(q=>q.traverse(n=>{if(n.material&&n.material.isShaderMaterial)recolor(n.material,tint);if(n.isPointLight)n.color.set(tint)}));return add0(...o)};
   const plane=new THREE.PlaneGeometry(1,1);
   const mistM=(front)=>new THREE.ShaderMaterial({...premul,uniforms:{t:{value:0},k:{value:0},s:{value:0}},vertexShader:VS,fragmentShader:`uniform float t,k,s;varying vec2 vUv;${NOISE}
    void main(){vec2 p=(vUv-vec2(.5,${front?'.2':'.42'}))*vec2(2.,${front?'3.4':'2.1'});float an=atan(p.y,p.x),r=length(p);vec2 q=vUv*3.2+vec2(s*7.,s*3.-t*.55);vec2 w=vec2(fbm(q+vec2(t*.3,0.)),fbm(q+vec2(5.2,-t*.25)));

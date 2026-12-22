@@ -30,7 +30,7 @@ export function drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth}){
   // Füße kreisen um die Kurbel (95 px), Fäuste am Lenker. Seitenansicht ab |dir|>.3.
   const pd=s.pedal, pdir=pd&&Math.abs(pd.dir)>.3?Math.sign(pd.dir):0;if(pd)x.translate(0,263);
   const wk=s.walk;const turn=s.turn??(pd?pdir:(wk&&Math.abs(wk.dir)>.35?Math.sign(wk.dir):0));
-  const drop=wk?(1-Math.abs(Math.cos(wk.phase)))*12:0;const hipY=FY-HIP+drop;
+  const drop=wk&&!wk.feet?(1-Math.abs(Math.cos(wk.phase)))*12:0;const hipY=FY-HIP+drop;
   if(c.cape)cape(x,c.cape,FX,FY,s);
   // ---- Beine ----
   const legs=[];
@@ -38,6 +38,7 @@ export function drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth}){
     if(wk){const p=wk.phase+(sd>0?Math.PI:0),amp=wk.amp||1;
       if(turn){fx=FX+sd*16+Math.sin(p)*120*turn*amp;fy=FY-SOCK+20-Math.max(0,Math.cos(p))*70*amp;bend=-turn;fd=turn}  // Knie zeigt in Laufrichtung (vorher -turn-Fehler: Knie knickte nach hinten)
       else{fy=FY-SOCK+20-Math.max(0,Math.cos(p))*60*amp;bend=sd}}
+    const pf=wk&&wk.feet&&wk.feet[sd<0?0:1];if(pf){fx=pf.x;fy=pf.y-SOCK+20;fd=pf.d;bend=turn?-turn:sd*.3}   // feste Fußabdrücke aus motions.js
     if(s.sit&&s.sitDir===0){fx=FX+sd*118;fy=hipY+236;bend=sd;fd=sd}   // frontal sitzend: Knie zur Kamera, nach außen, Unterschenkel hängen
     else if(s.sit){const d=s.sitDir||1;fx=FX+sd*70+170*d;fy=FY-SOCK+20-150;bend=-d;fd=d}   // Knie nach vorn-oben; sitDir -1 = Beine nach links
     if(pd){const an=pd.phase+(sd>0?Math.PI:0),cy=FY-263;
@@ -46,7 +47,7 @@ export function drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth}){
   // Hosenbund (unter dem Shirtsaum)
   x.fillStyle=pants;x.strokeStyle=INK;x.lineWidth=OL;x.beginPath();x.roundRect(FX-104,hipY-50,208,100,34);x.fill();x.stroke();
   for(const g of legs){const LEG=Math.hypot(132-46,(FY-SOCK+20)-(FY-HIP-6))/2+1;const k=joint(g.hip,g.foot,LEG,LEG,g.bend);
-    {const lx=g.foot[0]-k[0],ly=g.foot[1]-k[1],ll=Math.hypot(lx,ly)||1;drawShoe(x,g.foot[0],g.foot[1],g.fd,shoes,socks,skin,!!turn&&!s.sit,(FY-SOCK+20)-g.foot[1])}
+    {const lx=g.foot[0]-k[0],ly=g.foot[1]-k[1],ll=Math.hypot(lx,ly)||1;drawShoe(x,g.foot[0],g.foot[1],g.fd,shoes,socks,skin,!!turn&&!s.sit,wk&&wk.feet?wk.feet[g.sd<0?0:1].lift:(FY-SOCK+20)-g.foot[1])}
     limb(x,[g.hip,k],88,pants);limb(x,[k,g.foot],78,pants,'butt');x.fillStyle=pants;x.beginPath();x.arc(k[0],k[1],40,0,7);x.fill();
     x.strokeStyle=shade(pants,.8);x.lineWidth=4;x.lineCap='round';x.beginPath();x.moveTo(g.hip[0]-g.sd*26,g.hip[1]+40);x.lineTo(k[0]-g.sd*22,k[1]-50);x.stroke();
     // Saum, Socke, Schuh
