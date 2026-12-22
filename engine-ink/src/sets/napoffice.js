@@ -2,6 +2,7 @@
 // Fenster in der Rückwand: Nachmittagslicht; Aussicht = opts.bg (KI-Horizont, BG_PROMPTS.md) oder gemalter Platzhalter.
 // Zustände: clock (Stunde, Standard 15), zzz (0..1, Zzz-Schild über der Tastatur), screen ('sheet'|'off')
 import * as THREE from 'three';
+import {makePanel} from '../panel.js';
 import {box,cyl,sph,at,outline,paint,tex,rng,dabs,planeWith,glow,room,wallTex,books,frame} from '../common.js';
 export const R={x0:-2.6,x1:2.6,z0:-2.0,z1:3.4,h:2.9};
 export const DESK={x:0,z:-.15,y:.74};
@@ -105,10 +106,17 @@ export function buildNapOffice(scene,origin,opts={}){
   const zT=tex(512,256,(c,w,h)=>{c.clearRect(0,0,w,h);c.font='800 170px Poppins';c.textAlign='center';c.textBaseline='middle';c.lineWidth=22;c.strokeStyle='#1c1614';c.fillStyle='#ffffff';
     c.save();c.translate(w/2,h/2);c.rotate(-.12);c.strokeText('Zzz',0,0);c.fillText('Zzz',0,0);c.restore()});
   const zzz=new THREE.Mesh(new THREE.PlaneGeometry(.5,.25),new THREE.MeshBasicMaterial({map:zT,transparent:true,depthWrite:false,toneMapped:false}));zzz.userData.noAO=true;G.add(zzz);
+  // opts.dev: Entwicklerbüro. Wandbildschirm zeigt eine Tür: state game:[[Sekunde,Öffnung 0..1],...], lock:[[Sekunde,0|1],...], dazu panel (src/panel.js) und clock als Liste [[Sekunde,Stunde],...]
+  let dev=null;if(opts.dev){mon.visible=false;const cv=document.createElement('canvas');cv.width=700;cv.height=460;const T=new THREE.CanvasTexture(cv);T.colorSpace=THREE.SRGBColorSpace;const fb=box(1.5,1.02,.08,paint('#1c1614',{seed:760,rough:.4}),{bevel:.03});at(fb,-.8,1.6,R.z0+.08);G.add(outline(fb,1.02,1,{boil:false}));
+    const sc=new THREE.Mesh(new THREE.PlaneGeometry(1.38,.9),new THREE.MeshBasicMaterial({map:T,toneMapped:false}));sc.position.set(-.8,1.6,R.z0+.125);sc.userData.noAO=true;G.add(sc);
+    const P=makePanel(G),kf=(K,t)=>{let i=0;while(i<K.length-1&&K[i+1][0]<=t)i++;const[a,u]=K[i],n=K[i+1];return n&&t>a?u+(n[1]-u)*(t-a)/(n[0]-a):u};let key='';
+    dev=(o,lt)=>{const d=o.game?kf(o.game,lt):0,l=o.lock?kf(o.lock,lt)>.5:true,k=d.toFixed(2)+l;P.set(o.panel,lt);if(k===key)return;key=k;const c=cv.getContext('2d');c.fillStyle='#2f9c94';c.fillRect(0,0,700,460);c.strokeStyle='rgba(20,18,40,.35)';c.lineWidth=4;for(let i=0;i<=700;i+=70){c.beginPath();c.moveTo(i,0);c.lineTo(i,380);c.stroke()}for(let i=0;i<=380;i+=70){c.beginPath();c.moveTo(0,i);c.lineTo(700,i);c.stroke()}
+      c.fillStyle='#c9b79a';c.fillRect(0,380,700,80);c.fillStyle='#ff8a2e';c.fillRect(230,90,240,292);c.fillStyle='#d98a4e';c.fillRect(256,116,188,266);c.lineWidth=8;c.strokeStyle='#1c1614';const w=188*(1-d*.8);c.beginPath();c.moveTo(256,116);c.lineTo(256+w,116+d*26);c.lineTo(256+w,382-d*18);c.lineTo(256,382);c.closePath();c.fillStyle='#5f7486';c.fill();c.stroke();c.fillStyle='#ffc62e';c.fillRect(256+w*.78,245,w*.14,16);
+      c.fillStyle='#241f2c';c.fillRect(300,26,100,54);c.fillStyle=l?'#ff2f3f':'#4dff6a';c.beginPath();c.arc(350,53,20,0,7);c.fill();T.needsUpdate=true}}
   return {G,R,origin,
     lighting:{'toy-interior':{toLight:[.55,.7,-.45],center:[0,1,-.5],extent:3.8,practicals:[{pos:[DESK.x+.62,DESK.y+.3,DESK.z-.42],color:'#ffd59a',intensity:.9,distance:3.0}]},
               'day-interior-window':{toLight:[.55,.7,-.45],center:[0,1,-.5],extent:3.8}},
-    apply(o,t,preset,cam,lt){const h=o.clock??15;if(h!==clockH){drawClock(h);clockH=h}
+    apply(o,t,preset,cam,lt){let h=o.clock??15;if(Array.isArray(h)){const[[a,u],[b,v]]=h,k=Math.min(1,Math.max(0,(lt-a)/(b-a)));h=u+(v-u)*k}if(dev)dev(o,lt);if(h!==clockH){drawClock(h);clockH=h}
       const z=o.zzz||0;zzz.visible=z>0;zzz.position.set(DESK.x+.1,DESK.y+.45+z*.25,DESK.z-.35);zzz.scale.setScalar(.4+.6*Math.min(1,z));if(cam)zzz.quaternion.copy(cam.quaternion);
       scr.visible=o.screen!=='off'}};
 }
