@@ -1,21 +1,21 @@
 # GTA San Andreas: Why planes keep crashing next to you
 
 ## Sprechtext (Englisch, rund 45 s)
-In GTA San Andreas, planes fall out of the sky. And somehow, they always fall next to you.
+In GTA San Andreas, planes fall out of the sky. Somehow, they always fall next to you.
 
 You're walking through the desert. Boom. You're parking your car. Boom.
 
 Some players blamed their luck stat. Collect more horseshoes, get fewer crashes. The developer says: that's a myth.
 
-The real reason is dumber. The game keeps creating small planes near you, just so they can fly past. Before each one, it checks the path ahead. But checking was slow. So it only checked a few thin lines. The body, and the wingtips.
+The real reason is dumber. The game keeps creating small planes near you, so they can fly past. Before each one, it checks the path ahead. But checking was slow. It only checked a few thin lines. The body, and the wingtips.
 
 Anything skinny in between? Invisible. Trees. Poles. Boom.
 
-Then, nearly twenty years later, a modder pointed out something worse. The check had a bug. It looked at the wrong part of the map. So the game saw a clear sky, where there was a mountain.
+Then, nearly twenty years later, a modder pointed out something worse. The check had a bug. It looked at the wrong part of the map. The game saw a clear sky, where there was a mountain.
 
 The guy who wrote that code learned it on Twitter. He called it embarrassing.
 
-So you're not cursed. The game was just trying to look alive. And that's why, in GTA San Andreas...
+You're not cursed. The game was just trying to look alive. And that's why, in GTA San Andreas...
 
 ## Belege
 | Aussage | Status | Quelle |
