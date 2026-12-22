@@ -1,0 +1,3 @@
+{"sounds":[{"name":"SFX Kit by Wyzowl","files":["whoosh-slow-medium","whoosh-fast-medium","impact-deep-hard","impact-heavy-firm","impact-light-hard","shimmer-medium-bright","pop-large-in","notification-success-chime"],"license":"CC0-1.0","url":"https://github.com/wyzowl/sfx-kit"}],
+"code":[{"name":"threejs-game-skills (Schneestaub, src/dust.js)","license":"MIT"}],
+"note":"Musik, Schritte, Wind, Glitzern und Fuchslaut selbst erzeugt (audio/mix.py). Dave nach KI-Vorlagen des Nutzers, siehe characters/dave/README.md. Fuchs, Set und Truhe selbst gebaut."}

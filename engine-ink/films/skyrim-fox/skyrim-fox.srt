@@ -1,0 +1,235 @@
+1
+00:00:00,000 --> 00:00:00,710
+In Skyrim,
+
+2
+00:00:00,820 --> 00:00:01,630
+if you see a fox,
+
+3
+00:00:01,880 --> 00:00:02,510
+follow it.
+
+4
+00:00:02,640 --> 00:00:03,710
+It will lead you to treasure.
+
+5
+00:00:04,060 --> 00:00:05,550
+Players swore this was real.
+
+6
+00:00:05,880 --> 00:00:07,090
+Chase a fox through the wild,
+
+7
+00:00:07,200 --> 00:00:07,800
+and you end up at a
+
+8
+00:00:07,800 --> 00:00:08,170
+camp.
+
+9
+00:00:08,400 --> 00:00:08,870
+A ruin.
+
+10
+00:00:09,140 --> 00:00:10,190
+A chest full of gold.
+
+11
+00:00:10,420 --> 00:00:10,870
+Again.
+
+12
+00:00:11,180 --> 00:00:11,710
+And again.
+
+13
+00:00:12,180 --> 00:00:13,610
+Then the developers heard the rumor,
+
+14
+00:00:13,700 --> 00:00:14,670
+shortly after launch.
+
+15
+00:00:14,880 --> 00:00:16,110
+So they started an investigation.
+
+16
+00:00:16,640 --> 00:00:17,950
+Who made the foxes do this?
+
+17
+00:00:18,100 --> 00:00:19,110
+They asked around the studio.
+
+18
+00:00:19,540 --> 00:00:20,210
+Nobody did.
+
+19
+00:00:20,440 --> 00:00:21,790
+The fox isn't leading you anywhere.
+
+20
+00:00:21,980 --> 00:00:23,210
+It's just running away from you.
+
+21
+00:00:23,360 --> 00:00:24,260
+That's the only thing it can
+
+22
+00:00:24,260 --> 00:00:24,610
+do.
+
+23
+00:00:25,000 --> 00:00:25,980
+But here's the strange part.
+
+24
+00:00:25,980 --> 00:00:27,150
+To move around,
+
+25
+00:00:27,340 --> 00:00:29,020
+every character in Skyrim uses an
+
+26
+00:00:29,020 --> 00:00:29,930
+invisible floor,
+
+27
+00:00:30,020 --> 00:00:30,850
+made of triangles.
+
+28
+00:00:31,220 --> 00:00:31,990
+Out in the wild,
+
+29
+00:00:32,020 --> 00:00:33,110
+there's not much to bump into.
+
+30
+00:00:33,240 --> 00:00:34,570
+So the triangles are huge.
+
+31
+00:00:34,880 --> 00:00:35,820
+But a camp is full of
+
+32
+00:00:35,820 --> 00:00:36,190
+stuff.
+
+33
+00:00:36,400 --> 00:00:36,830
+Tents.
+
+34
+00:00:36,960 --> 00:00:37,330
+Walls.
+
+35
+00:00:37,520 --> 00:00:37,910
+Barrels.
+
+36
+00:00:38,180 --> 00:00:39,450
+So the triangles are tiny.
+
+37
+00:00:39,700 --> 00:00:40,600
+And the fox doesn't want to
+
+38
+00:00:40,600 --> 00:00:41,660
+be a hundred meters away from
+
+39
+00:00:41,660 --> 00:00:41,970
+you.
+
+40
+00:00:42,040 --> 00:00:42,800
+It wants to be a hundred
+
+41
+00:00:42,800 --> 00:00:43,830
+triangles away.
+
+42
+00:00:44,080 --> 00:00:44,670
+In the open,
+
+43
+00:00:44,820 --> 00:00:45,550
+that takes forever.
+
+44
+00:00:45,840 --> 00:00:46,370
+In a camp?
+
+45
+00:00:46,600 --> 00:00:47,390
+A few quick steps.
+
+46
+00:00:47,700 --> 00:00:48,980
+So the fox runs straight for
+
+47
+00:00:48,980 --> 00:00:49,650
+the triangles.
+
+48
+00:00:49,880 --> 00:00:51,040
+And that's usually where the treasure
+
+49
+00:00:51,040 --> 00:00:51,470
+is.
+
+50
+00:00:51,700 --> 00:00:52,590
+Nobody planned it.
+
+51
+00:00:52,660 --> 00:00:53,440
+No secret code.
+
+52
+00:00:53,440 --> 00:00:54,980
+Just a scared little animal,
+
+53
+00:00:54,980 --> 00:00:56,070
+counting triangles.
+
+54
+00:00:56,240 --> 00:00:57,340
+So you thought you'd found a
+
+55
+00:00:57,340 --> 00:00:57,770
+guide.
+
+56
+00:00:57,880 --> 00:00:59,260
+The fox thought you'd never stop
+
+57
+00:00:59,260 --> 00:00:59,930
+chasing it.
+
+58
+00:00:59,980 --> 00:01:00,830
+And that's why,
+
+59
+00:01:00,900 --> 00:01:01,620
+in Skyrim...

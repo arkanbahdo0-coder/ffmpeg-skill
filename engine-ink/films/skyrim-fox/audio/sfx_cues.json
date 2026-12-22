@@ -1,0 +1,998 @@
+[
+{
+"t": 0.05,
+"why": "Fuchspfote"
+},
+{
+"t": 0.18,
+"why": "Fuchspfote"
+},
+{
+"t": 0.31,
+"why": "Fuchspfote"
+},
+{
+"t": 0.44,
+"why": "Fuchspfote"
+},
+{
+"t": 0.57,
+"why": "Fuchspfote"
+},
+{
+"t": 0.7,
+"why": "Fuchspfote"
+},
+{
+"t": 0.83,
+"why": "Fuchspfote"
+},
+{
+"t": 0.96,
+"why": "Fuchspfote"
+},
+{
+"t": 1.09,
+"why": "Fuchspfote"
+},
+{
+"t": 1.22,
+"why": "Fuchspfote"
+},
+{
+"t": 1.35,
+"why": "Fuchspfote"
+},
+{
+"t": 1.48,
+"why": "Fuchspfote"
+},
+{
+"t": 1.61,
+"why": "Fuchspfote"
+},
+{
+"t": 1.74,
+"why": "Fuchspfote"
+},
+{
+"t": 1.87,
+"why": "Fuchspfote"
+},
+{
+"t": 2.0,
+"why": "Fuchspfote"
+},
+{
+"t": 2.13,
+"why": "Fuchspfote"
+},
+{
+"t": 2.26,
+"why": "Fuchspfote"
+},
+{
+"t": 2.39,
+"why": "Fuchspfote"
+},
+{
+"t": 3.13,
+"why": "Truhe"
+},
+{
+"t": 3.16,
+"why": "Gold"
+},
+{
+"t": 4.8,
+"why": "Anzeige"
+},
+{
+"t": 5.85,
+"why": "Fuchspfote"
+},
+{
+"t": 5.98,
+"why": "Fuchspfote"
+},
+{
+"t": 6.11,
+"why": "Fuchspfote"
+},
+{
+"t": 6.24,
+"why": "Fuchspfote"
+},
+{
+"t": 6.37,
+"why": "Fuchspfote"
+},
+{
+"t": 6.5,
+"why": "Fuchspfote"
+},
+{
+"t": 6.63,
+"why": "Fuchspfote"
+},
+{
+"t": 6.76,
+"why": "Fuchspfote"
+},
+{
+"t": 6.89,
+"why": "Fuchspfote"
+},
+{
+"t": 7.02,
+"why": "Fuchspfote"
+},
+{
+"t": 7.18,
+"why": "Fuchspfote"
+},
+{
+"t": 7.31,
+"why": "Fuchspfote"
+},
+{
+"t": 7.44,
+"why": "Fuchspfote"
+},
+{
+"t": 7.57,
+"why": "Fuchspfote"
+},
+{
+"t": 7.7,
+"why": "Fuchspfote"
+},
+{
+"t": 7.83,
+"why": "Fuchspfote"
+},
+{
+"t": 9.29,
+"why": "Truhe"
+},
+{
+"t": 9.32,
+"why": "Gold"
+},
+{
+"t": 10.38,
+"why": "Fuchspfote"
+},
+{
+"t": 10.51,
+"why": "Fuchspfote"
+},
+{
+"t": 10.64,
+"why": "Fuchspfote"
+},
+{
+"t": 10.77,
+"why": "Fuchspfote"
+},
+{
+"t": 10.9,
+"why": "Fuchspfote"
+},
+{
+"t": 11.15,
+"why": "Fuchspfote"
+},
+{
+"t": 11.28,
+"why": "Fuchspfote"
+},
+{
+"t": 11.41,
+"why": "Fuchspfote"
+},
+{
+"t": 11.54,
+"why": "Fuchspfote"
+},
+{
+"t": 11.67,
+"why": "Fuchspfote"
+},
+{
+"t": 11.8,
+"why": "Fuchspfote"
+},
+{
+"t": 11.93,
+"why": "Fuchspfote"
+},
+{
+"t": 12.8,
+"why": "Anzeige"
+},
+{
+"t": 15.14,
+"why": "Anzeige"
+},
+{
+"t": 18.03,
+"why": "Anzeige"
+},
+{
+"t": 19.54,
+"why": "Stempel"
+},
+{
+"t": 20.42,
+"why": "Fuchspfote"
+},
+{
+"t": 20.55,
+"why": "Fuchspfote"
+},
+{
+"t": 20.68,
+"why": "Fuchspfote"
+},
+{
+"t": 20.81,
+"why": "Fuchspfote"
+},
+{
+"t": 20.94,
+"why": "Fuchspfote"
+},
+{
+"t": 21.07,
+"why": "Fuchspfote"
+},
+{
+"t": 21.2,
+"why": "Fuchspfote"
+},
+{
+"t": 21.33,
+"why": "Fuchspfote"
+},
+{
+"t": 21.46,
+"why": "Fuchspfote"
+},
+{
+"t": 21.59,
+"why": "Fuchspfote"
+},
+{
+"t": 21.72,
+"why": "Fuchspfote"
+},
+{
+"t": 21.95,
+"why": "Fuchspfote"
+},
+{
+"t": 22.08,
+"why": "Fuchspfote"
+},
+{
+"t": 22.21,
+"why": "Fuchspfote"
+},
+{
+"t": 22.34,
+"why": "Fuchspfote"
+},
+{
+"t": 22.47,
+"why": "Fuchspfote"
+},
+{
+"t": 22.6,
+"why": "Fuchspfote"
+},
+{
+"t": 22.73,
+"why": "Fuchspfote"
+},
+{
+"t": 22.86,
+"why": "Fuchspfote"
+},
+{
+"t": 22.99,
+"why": "Fuchspfote"
+},
+{
+"t": 23.12,
+"why": "Fuchspfote"
+},
+{
+"t": 23.62,
+"why": "Anzeige"
+},
+{
+"t": 29.02,
+"why": "Dreiecke erscheinen"
+},
+{
+"t": 36.35,
+"why": "Lagerteil landet"
+},
+{
+"t": 36.91,
+"why": "Lagerteil landet"
+},
+{
+"t": 37.47,
+"why": "Lagerteil landet"
+},
+{
+"t": 38.15,
+"why": "Dreiecke erscheinen"
+},
+{
+"t": 40.71,
+"why": "Maßband"
+},
+{
+"t": 40.76,
+"why": "Anzeige"
+},
+{
+"t": 41.16,
+"why": "Stempel"
+},
+{
+"t": 42.62,
+"why": "Anzeige"
+},
+{
+"t": 44.05,
+"why": "Fuchspfote"
+},
+{
+"t": 44.18,
+"why": "Fuchspfote"
+},
+{
+"t": 44.31,
+"why": "Fuchspfote"
+},
+{
+"t": 44.44,
+"why": "Fuchspfote"
+},
+{
+"t": 44.57,
+"why": "Fuchspfote"
+},
+{
+"t": 44.7,
+"why": "Fuchspfote"
+},
+{
+"t": 44.83,
+"why": "Fuchspfote"
+},
+{
+"t": 44.96,
+"why": "Fuchspfote"
+},
+{
+"t": 45.09,
+"why": "Fuchspfote"
+},
+{
+"t": 45.22,
+"why": "Fuchspfote"
+},
+{
+"t": 45.35,
+"why": "Fuchspfote"
+},
+{
+"t": 45.48,
+"why": "Fuchspfote"
+},
+{
+"t": 45.61,
+"why": "Fuchspfote"
+},
+{
+"t": 44.0,
+"why": "Anzeige"
+},
+{
+"t": 45.77,
+"why": "Anzeige"
+},
+{
+"t": 45.92,
+"why": "Fuchspfote"
+},
+{
+"t": 46.05,
+"why": "Fuchspfote"
+},
+{
+"t": 46.18,
+"why": "Fuchspfote"
+},
+{
+"t": 46.31,
+"why": "Fuchspfote"
+},
+{
+"t": 46.44,
+"why": "Fuchspfote"
+},
+{
+"t": 46.57,
+"why": "Fuchspfote"
+},
+{
+"t": 46.7,
+"why": "Fuchspfote"
+},
+{
+"t": 46.83,
+"why": "Fuchspfote"
+},
+{
+"t": 46.96,
+"why": "Fuchspfote"
+},
+{
+"t": 47.09,
+"why": "Fuchspfote"
+},
+{
+"t": 47.17,
+"why": "100 erreicht"
+},
+{
+"t": 47.68,
+"why": "Fuchspfote"
+},
+{
+"t": 47.81,
+"why": "Fuchspfote"
+},
+{
+"t": 47.94,
+"why": "Fuchspfote"
+},
+{
+"t": 48.07,
+"why": "Fuchspfote"
+},
+{
+"t": 48.2,
+"why": "Fuchspfote"
+},
+{
+"t": 48.33,
+"why": "Fuchspfote"
+},
+{
+"t": 48.46,
+"why": "Fuchspfote"
+},
+{
+"t": 48.59,
+"why": "Fuchspfote"
+},
+{
+"t": 48.72,
+"why": "Fuchspfote"
+},
+{
+"t": 48.85,
+"why": "Fuchspfote"
+},
+{
+"t": 48.98,
+"why": "Fuchspfote"
+},
+{
+"t": 49.11,
+"why": "Fuchspfote"
+},
+{
+"t": 49.24,
+"why": "Fuchspfote"
+},
+{
+"t": 49.37,
+"why": "Fuchspfote"
+},
+{
+"t": 49.5,
+"why": "Fuchspfote"
+},
+{
+"t": 50.6,
+"why": "Truhe"
+},
+{
+"t": 50.63,
+"why": "Gold"
+},
+{
+"t": 51.73,
+"why": "Anzeige"
+},
+{
+"t": 52.76,
+"why": "Stempel"
+},
+{
+"t": 54.88,
+"why": "Anzeige"
+},
+{
+"t": 56.22,
+"why": "Fuchspfote"
+},
+{
+"t": 56.35,
+"why": "Fuchspfote"
+},
+{
+"t": 56.48,
+"why": "Fuchspfote"
+},
+{
+"t": 56.61,
+"why": "Fuchspfote"
+},
+{
+"t": 56.74,
+"why": "Fuchspfote"
+},
+{
+"t": 56.87,
+"why": "Fuchspfote"
+},
+{
+"t": 57.0,
+"why": "Fuchspfote"
+},
+{
+"t": 57.13,
+"why": "Fuchspfote"
+},
+{
+"t": 57.26,
+"why": "Fuchspfote"
+},
+{
+"t": 57.39,
+"why": "Fuchspfote"
+},
+{
+"t": 57.52,
+"why": "Fuchspfote"
+},
+{
+"t": 57.65,
+"why": "Fuchspfote"
+},
+{
+"t": 57.85,
+"why": "Fuchspfote"
+},
+{
+"t": 57.98,
+"why": "Fuchspfote"
+},
+{
+"t": 58.11,
+"why": "Fuchspfote"
+},
+{
+"t": 58.24,
+"why": "Fuchspfote"
+},
+{
+"t": 58.37,
+"why": "Fuchspfote"
+},
+{
+"t": 58.5,
+"why": "Fuchspfote"
+},
+{
+"t": 58.63,
+"why": "Fuchspfote"
+},
+{
+"t": 58.76,
+"why": "Fuchspfote"
+},
+{
+"t": 58.89,
+"why": "Fuchspfote"
+},
+{
+"t": 59.02,
+"why": "Fuchspfote"
+},
+{
+"t": 59.15,
+"why": "Fuchspfote"
+},
+{
+"t": 59.28,
+"why": "Fuchspfote"
+},
+{
+"t": 59.41,
+"why": "Fuchspfote"
+},
+{
+"t": 59.54,
+"why": "Fuchspfote"
+},
+{
+"t": 59.67,
+"why": "Fuchspfote"
+},
+{
+"t": 59.8,
+"why": "Fuchspfote"
+},
+{
+"t": 59.95,
+"why": "Fuchspfote"
+},
+{
+"t": 60.08,
+"why": "Fuchspfote"
+},
+{
+"t": 60.21,
+"why": "Fuchspfote"
+},
+{
+"t": 60.34,
+"why": "Fuchspfote"
+},
+{
+"t": 60.47,
+"why": "Fuchspfote"
+},
+{
+"t": 60.6,
+"why": "Fuchspfote"
+},
+{
+"t": 60.73,
+"why": "Fuchspfote"
+},
+{
+"t": 60.86,
+"why": "Fuchspfote"
+},
+{
+"t": 60.99,
+"why": "Fuchspfote"
+},
+{
+"t": 61.12,
+"why": "Fuchspfote"
+},
+{
+"t": 61.25,
+"why": "Fuchspfote"
+},
+{
+"t": 61.38,
+"why": "Fuchspfote"
+},
+{
+"t": 61.51,
+"why": "Fuchspfote"
+},
+{
+"t": 0.12,
+"why": "Schritt im Schnee"
+},
+{
+"t": 0.35,
+"why": "Schritt im Schnee"
+},
+{
+"t": 0.58,
+"why": "Schritt im Schnee"
+},
+{
+"t": 0.81,
+"why": "Schritt im Schnee"
+},
+{
+"t": 1.04,
+"why": "Schritt im Schnee"
+},
+{
+"t": 1.27,
+"why": "Schritt im Schnee"
+},
+{
+"t": 1.5,
+"why": "Schritt im Schnee"
+},
+{
+"t": 1.73,
+"why": "Schritt im Schnee"
+},
+{
+"t": 1.96,
+"why": "Schritt im Schnee"
+},
+{
+"t": 2.19,
+"why": "Schritt im Schnee"
+},
+{
+"t": 2.42,
+"why": "Schritt im Schnee"
+},
+{
+"t": 1.1,
+"why": "Fuchs erschrickt"
+},
+{
+"t": 5.92,
+"why": "Schritt im Schnee"
+},
+{
+"t": 6.14,
+"why": "Schritt im Schnee"
+},
+{
+"t": 6.38,
+"why": "Schritt im Schnee"
+},
+{
+"t": 6.6,
+"why": "Schritt im Schnee"
+},
+{
+"t": 6.83,
+"why": "Schritt im Schnee"
+},
+{
+"t": 7.25,
+"why": "Schritt im Schnee"
+},
+{
+"t": 7.48,
+"why": "Schritt im Schnee"
+},
+{
+"t": 10.45,
+"why": "Schritt im Schnee"
+},
+{
+"t": 10.68,
+"why": "Schritt im Schnee"
+},
+{
+"t": 10.91,
+"why": "Schritt im Schnee"
+},
+{
+"t": 11.21,
+"why": "Schritt im Schnee"
+},
+{
+"t": 11.45,
+"why": "Schritt im Schnee"
+},
+{
+"t": 11.67,
+"why": "Schritt im Schnee"
+},
+{
+"t": 11.9,
+"why": "Schritt im Schnee"
+},
+{
+"t": 15.03,
+"why": "Schritt im Schnee"
+},
+{
+"t": 15.49,
+"why": "Schritt im Schnee"
+},
+{
+"t": 15.95,
+"why": "Schritt im Schnee"
+},
+{
+"t": 15.5,
+"why": "Fuchs erschrickt"
+},
+{
+"t": 17.54,
+"why": "Fuchs erschrickt"
+},
+{
+"t": 20.6,
+"why": "Schritt im Schnee"
+},
+{
+"t": 21.06,
+"why": "Schritt im Schnee"
+},
+{
+"t": 21.52,
+"why": "Schritt im Schnee"
+},
+{
+"t": 20.76,
+"why": "Fuchs erschrickt"
+},
+{
+"t": 22.01,
+"why": "Schritt im Schnee"
+},
+{
+"t": 22.24,
+"why": "Schritt im Schnee"
+},
+{
+"t": 22.47,
+"why": "Schritt im Schnee"
+},
+{
+"t": 22.7,
+"why": "Schritt im Schnee"
+},
+{
+"t": 22.93,
+"why": "Schritt im Schnee"
+},
+{
+"t": 23.16,
+"why": "Schritt im Schnee"
+},
+{
+"t": 29.22,
+"why": "Fuchs erschrickt"
+},
+{
+"t": 31.36,
+"why": "Schritt im Schnee"
+},
+{
+"t": 31.82,
+"why": "Schritt im Schnee"
+},
+{
+"t": 32.28,
+"why": "Schritt im Schnee"
+},
+{
+"t": 32.74,
+"why": "Schritt im Schnee"
+},
+{
+"t": 44.12,
+"why": "Schritt im Schnee"
+},
+{
+"t": 44.34,
+"why": "Schritt im Schnee"
+},
+{
+"t": 44.58,
+"why": "Schritt im Schnee"
+},
+{
+"t": 44.8,
+"why": "Schritt im Schnee"
+},
+{
+"t": 45.03,
+"why": "Schritt im Schnee"
+},
+{
+"t": 45.27,
+"why": "Schritt im Schnee"
+},
+{
+"t": 45.49,
+"why": "Schritt im Schnee"
+},
+{
+"t": 50.63,
+"why": "Fuchs erschrickt"
+},
+{
+"t": 56.4,
+"why": "Schritt im Schnee"
+},
+{
+"t": 56.86,
+"why": "Schritt im Schnee"
+},
+{
+"t": 57.32,
+"why": "Schritt im Schnee"
+},
+{
+"t": 57.47,
+"why": "Fuchs erschrickt"
+},
+{
+"t": 57.91,
+"why": "Schritt im Schnee"
+},
+{
+"t": 58.14,
+"why": "Schritt im Schnee"
+},
+{
+"t": 58.38,
+"why": "Schritt im Schnee"
+},
+{
+"t": 58.6,
+"why": "Schritt im Schnee"
+},
+{
+"t": 58.83,
+"why": "Schritt im Schnee"
+},
+{
+"t": 59.06,
+"why": "Schritt im Schnee"
+},
+{
+"t": 59.29,
+"why": "Schritt im Schnee"
+},
+{
+"t": 59.52,
+"why": "Schritt im Schnee"
+},
+{
+"t": 59.75,
+"why": "Schritt im Schnee"
+},
+{
+"t": 60.02,
+"why": "Schritt im Schnee"
+},
+{
+"t": 60.24,
+"why": "Schritt im Schnee"
+},
+{
+"t": 60.48,
+"why": "Schritt im Schnee"
+},
+{
+"t": 60.7,
+"why": "Schritt im Schnee"
+},
+{
+"t": 60.94,
+"why": "Schritt im Schnee"
+},
+{
+"t": 61.16,
+"why": "Schritt im Schnee"
+},
+{
+"t": 61.39,
+"why": "Schritt im Schnee"
+},
+{
+"t": 0,
+"why": "Auftakt"
+}
+]
