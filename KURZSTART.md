@@ -33,7 +33,7 @@ Täglicher Lauf: TAGESABLAUF.md. Details: NEXT-CHAT-PROMPT.md, Abschnitte „Qua
 
 ## Stimme und Ton
 - ElevenLabs, Stimme `pNInz6obpgDQGcFmaJgB`, genau ein Take, erst nach meinem Okay. Vorher `account_get_usage`: Rest muss die Skriptlänge in Zeichen plus 20 % decken. Dann `asetrate=44100*1.28,aresample=44100`, Wortzeiten mit faster-whisper „small“ (Audio über `soundfile` laden).
-- Stand 22.12.2026: Free-Tarif, 1.889 von 10.000 Zeichen übrig, neu am 18.01.2027. Ein Skript für 63 s braucht rund 1.250 Zeichen.
+- Stand 22.12.2026: Free-Tarif, 698 von 10.000 Zeichen übrig (reicht für kein volles Video), neu am 18.01.2027. Ein Skript für 63 s braucht rund 1.250 Zeichen.
 - **Stimmen aus dem kostenlosen ElevenLabs-Tarif dürfen nie monetarisiert werden, auch nicht nach einem späteren Abo,** und brauchen „elevenlabs.io“ oder „11.ai“ im Titel ([Quelle](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform)). Das gilt auch für den vorhandenen Take von Corrupted Blood. Bei jeder Abgabe daran erinnern.
 - Kostenlose Stimmen, am 22.12.2026 mit 4 Sätzen getestet (Kokoro, Qwen3-TTS), laufen ohne Grafikkarte: REPO-INDEX.md, Abschnitt 5. Entscheidung vom 22.12.2026: Die ElevenLabs-Stimme bleibt, weil sie im Trend ist. Die kostenlosen nur nutzen, wenn ich es sage.
 - Geräusche aus sfx-kit, Musik mit Tone.js, −14 LUFS, höchstens −1 dBTP.
@@ -44,6 +44,9 @@ Täglicher Lauf: TAGESABLAUF.md. Details: NEXT-CHAT-PROMPT.md, Abschnitte „Qua
 - Bekannter Fehlalarm von `qa_short.py`: Schnittband 15–21 bei Story-Format.
 - Explosionen und Pointen brauchen mindestens 0,5 s bis zum nächsten Schnitt, sonst sieht man sie nicht.
 - Anzeigetafeln mittig über Dave setzen, seitlich werden sie im Hochformat angeschnitten.
+- Figur und Tier im selben Bild: höchstens 2,5 m nebeneinander, Kamera mindestens 5,5 m weg, sonst ist eins abgeschnitten.
+- Längere Erklärsätze: Dave läuft oder schaut sich um, das Tier wechselt die Pose, sonst stehen beide still.
+- Läuft ein Standbild-Test endlos: `TO=60000` davor setzen und die Zeilen `[pageerror]` lesen.
 - Muss Text nachträglich dazu: nur den fehlenden Absatz aufnehmen und mit `films/gta-planes/vo/build_vo.py` einsetzen (gleicht Lautheit und Klang an).
 - „Getestet“ und „nur Theorie“ trennen, Schwächen ehrlich nennen.
 

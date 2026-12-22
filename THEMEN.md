@@ -9,6 +9,7 @@ Status: **wartet auf Okay** (Standbilder und Testclip fertig, zählt für die Gr
 |---|---|---|---|---|---|
 | – | 22.12.2026 | Corrupted Blood | World of Warcraft | projekt-corrupted-blood | in Arbeit (anderer Chat, nicht anfassen) |
 | 1 | 22.12.2026 | Warum Flugzeuge immer neben dir abstürzen | GTA San Andreas | projekt-gta-planes | gemacht (22.12.2026, 63 s) |
+| 2 | 22.12.2026 | Warum Füchse dich zum Schatz führen | Skyrim | projekt-skyrim-fox | gemacht (22.12.2026, 62 s) |
 
 ## Offen (Reserve)
 Aus dem Trockenlauf vom 22.12.2026. Aufrufe am selben Tag aus der YouTube-Suche. Vor dem Skript jede Aussage an der Originalquelle prüfen.
