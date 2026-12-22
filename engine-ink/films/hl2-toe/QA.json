@@ -2,262 +2,201 @@
  "check": {
   "fails": 0,
   "warns": 1,
-  "lufs": -14.1,
-  "tp": -1.0
+  "lufs": -14.2,
+  "tp": -1.3
  },
- "analyze2": "hl2-toe_1080p.mp4      Bewegung Median  2.6 | stehend   5% | Hell 160 S\u00e4tt 162 | Kontrast 48.5 | Kanten 13.4% | Schwarz 0.1% | Schnitte 45",
- "detail": "/home/user/koepenick-film/engine-ink/films/hl2-toe/hl2-toe_1080p.mp4: edge pixels median 3.03% (p10 0.86, p90 4.35), laplacian median 105 (p10 22, p90 197), 62 frames",
- "look": "0- 3s luma 0.389 black 0.095 white 0.587  dark 0/12\n 3- 6s luma 0.574 black 0.135 white 0.846  dark 0/12\n 6- 9s luma 0.584 black 0.040 white 0.897  dark 0/12\n 9-12s luma 0.448 black 0.033 white 0.780  dark 0/12\n12-15s luma 0.546 black 0.132 white 0.851  dark 0/12\n15-18s luma 0.487 black 0.123 white 0.832  dark 0/12\n18-21s luma 0.457 black 0.097 white 0.796  dark 0/12\n21-24s luma 0.438 black 0.112 white 0.793  dark 0/12\n24-27s luma 0.486 black 0.120 white 0.788  dark 0/12\n27-30s luma 0.431 black 0.132 white 0.737  dark 0/12\n30-33s luma 0.403 black 0.108 white 0.669  dark 0/12\n33-36s luma 0.408 black 0.085 white 0.788  dark 3/12\n36-39s luma 0.274 black 0.038 white 0.585  dark 4/12\n39-42s luma 0.380 black 0.036 white 0.720  dark 2/12\n42-45s luma 0.295 black 0.080 white 0.602  dark 0/12\n45-48s luma 0.554 black 0.171 white 0.858  dark 0/12\n48-51s luma 0.382 black 0.033 white 0.731  dark 0/12\n51-54s luma 0.464 black 0.134 white 0.753  dark 0/12\n54-57s luma 0.354 black 0.038 white 0.749  dark 0/12\n57-60s luma 0.389 black 0.056 white 0.770  dark 0/12\n60-63s luma 0.386 black 0.111 white 0.594  dark 0/8\nALL brightness 0.435 black 0.105 white 0.782 dark 3.6% light 0.0%",
+ "analyze2": "hl2-toe_1080p.mp4      Bewegung Median  3.1 | stehend   3% | Hell 158 S\u00e4tt 163 | Kontrast 50.6 | Kanten 14.2% | Schwarz 0.2% | Schnitte 45",
+ "detail": "/home/user/koepenick-film/engine-ink/films/hl2-toe/hl2-toe_1080p.mp4: edge pixels median 2.97% (p10 1.91, p90 4.26), laplacian median 133 (p10 22, p90 199), 62 frames",
+ "look": "0- 3s luma 0.433 black 0.074 white 0.874  dark 0/12\n 3- 6s luma 0.573 black 0.139 white 0.856  dark 0/12\n 6- 9s luma 0.573 black 0.040 white 0.898  dark 0/12\n 9-12s luma 0.388 black 0.035 white 0.816  dark 0/12\n12-15s luma 0.461 black 0.130 white 0.820  dark 0/12\n15-18s luma 0.550 black 0.143 white 0.880  dark 0/12\n18-21s luma 0.507 black 0.136 white 0.866  dark 0/12\n21-24s luma 0.397 black 0.107 white 0.820  dark 0/12\n24-27s luma 0.441 black 0.072 white 0.811  dark 0/12\n27-30s luma 0.448 black 0.116 white 0.769  dark 0/12\n30-33s luma 0.399 black 0.089 white 0.787  dark 0/12\n33-36s luma 0.352 black 0.097 white 0.581  dark 0/12\n36-39s luma 0.306 black 0.052 white 0.595  dark 3/12\n39-42s luma 0.405 black 0.036 white 0.763  dark 0/12\n42-45s luma 0.296 black 0.074 white 0.588  dark 0/12\n45-48s luma 0.548 black 0.171 white 0.857  dark 0/12\n48-51s luma 0.368 black 0.035 white 0.813  dark 0/12\n51-54s luma 0.427 black 0.128 white 0.765  dark 0/12\n54-57s luma 0.392 black 0.052 white 0.791  dark 0/12\n57-60s luma 0.446 black 0.035 white 0.825  dark 0/12\n60-63s luma 0.498 black 0.145 white 0.875  dark 0/8\nALL brightness 0.438 black 0.106 white 0.816 dark 1.2% light 0.0%",
  "shots": [
   {
    "shot": "hook",
    "set": "n",
+   "luma": 0.42,
+   "edges": 1.57
+  },
+  {
+   "shot": "zeh",
+   "set": "n",
    "luma": 0.29,
-   "edges": 1.32
+   "edges": 0.99
   },
   {
    "shot": "hook2",
    "set": "n",
-   "luma": 0.55,
-   "edges": 3.44
+   "luma": 0.56,
+   "edges": 3.79
   },
   {
    "shot": "knock",
    "set": "n",
-   "luma": 0.57,
+   "luma": 0.59,
    "edges": 4.4
-  },
-  {
-   "shot": "opens",
-   "set": "n",
-   "luma": 0.62,
-   "edges": 4.62
   },
   {
    "shot": "nine",
    "set": "n",
    "luma": 0.59,
-   "edges": 3.31
+   "edges": 3.22
   },
   {
    "shot": "valve",
-   "set": "n",
-   "luma": 0.42,
-   "edges": 2.99
+   "set": "o",
+   "luma": 0.38,
+   "edges": 2.97
   },
   {
    "shot": "dev",
-   "set": "n",
-   "luma": 0.56,
-   "edges": 4.07
-  },
-  {
-   "shot": "stuck",
-   "set": "n",
-   "luma": 0.54,
-   "edges": 3.31
+   "set": "o",
+   "luma": 0.39,
+   "edges": 2.55
   },
   {
    "shot": "slam",
    "set": "n",
-   "luma": 0.47,
-   "edges": 2.39
-  },
-  {
-   "shot": "lock",
-   "set": "n",
-   "luma": 0.47,
-   "edges": 1.54
+   "luma": 0.57,
+   "edges": 3.56
   },
   {
    "shot": "gate",
    "set": "n",
+   "luma": 0.53,
+   "edges": 4.56
+  },
+  {
+   "shot": "trapped",
+   "set": "n",
    "luma": 0.54,
-   "edges": 4.71
-  },
-  {
-   "shot": "fwd",
-   "set": "n",
-   "luma": 0.51,
-   "edges": 3.21
-  },
-  {
-   "shot": "back",
-   "set": "n",
-   "luma": 0.41,
-   "edges": 3.79
+   "edges": 3.59
   },
   {
    "shot": "nobody",
-   "set": "n",
-   "luma": 0.37,
-   "edges": 2.82
+   "set": "o",
+   "luma": 0.4,
+   "edges": 3.11
   },
   {
    "shot": "orig",
-   "set": "n",
-   "luma": 0.48,
-   "edges": 3.22
-  },
-  {
-   "shot": "built",
-   "set": "n",
-   "luma": 0.48,
-   "edges": 3.37
+   "set": "o",
+   "luma": 0.39,
+   "edges": 2.79
   },
   {
    "shot": "broken",
    "set": "n",
-   "luma": 0.49,
-   "edges": 3.21
-  },
-  {
-   "shot": "looked",
-   "set": "n",
-   "luma": 0.29,
-   "edges": 1.14
+   "luma": 0.5,
+   "edges": 3.52
   },
   {
    "shot": "trav",
    "set": "n",
-   "luma": 0.44,
-   "edges": 1.77
-  },
-  {
-   "shot": "culprit",
-   "set": "n",
-   "luma": 0.54,
-   "edges": 3.58
+   "luma": 0.46,
+   "edges": 3.33
   },
   {
    "shot": "second",
    "set": "n",
-   "luma": 0.41,
-   "edges": 4.55
+   "luma": 0.42,
+   "edges": 3.24
   },
   {
    "shot": "close",
    "set": "n",
-   "luma": 0.38,
-   "edges": 2.02
+   "luma": 0.39,
+   "edges": 2.01
   },
   {
    "shot": "hit",
    "set": "n",
-   "luma": 0.26,
-   "edges": 1.1
-  },
-  {
-   "shot": "bounce",
-   "set": "n",
-   "luma": 0.52,
-   "edges": 3.29
+   "luma": 0.32,
+   "edges": 1.36
   },
   {
    "shot": "always",
    "set": "n",
    "luma": 0.26,
-   "edges": 1.78
+   "edges": 1.8
   },
   {
    "shot": "why",
-   "set": "n",
-   "luma": 0.24,
-   "edges": 0.99
+   "set": "o",
+   "luma": 0.38,
+   "edges": 2.72
   },
   {
    "shot": "phys",
    "set": "n",
    "luma": 0.42,
-   "edges": 4.49
+   "edges": 4.45
   },
   {
    "shot": "turns",
    "set": "n",
    "luma": 0.28,
-   "edges": 1.11
-  },
-  {
-   "shot": "frac",
-   "set": "n",
-   "luma": 0.31,
-   "edges": 0.93
+   "edges": 0.86
   },
   {
    "shot": "past",
    "set": "n",
    "luma": 0.62,
-   "edges": 4.19
+   "edges": 4.23
   },
   {
    "shot": "new",
-   "set": "n",
-   "luma": 0.43,
-   "edges": 3.05
+   "set": "o",
+   "luma": 0.39,
+   "edges": 3.02
   },
   {
    "shot": "less",
    "set": "n",
-   "luma": 0.31,
-   "edges": 0.63
-  },
-  {
-   "shot": "again",
-   "set": "n",
-   "luma": 0.46,
-   "edges": 2.37
+   "luma": 0.34,
+   "edges": 1.21
   },
   {
    "shot": "fix",
    "set": "n",
    "luma": 0.56,
-   "edges": 2.74
+   "edges": 2.85
   },
   {
    "shot": "mm",
    "set": "n",
-   "luma": 0.34,
-   "edges": 1.61
+   "luma": 0.35,
+   "edges": 1.77
   },
   {
    "shot": "notime",
-   "set": "n",
-   "luma": 0.31,
-   "edges": 1.61
-  },
-  {
-   "shot": "toe",
-   "set": "n",
-   "luma": 0.3,
-   "edges": 1.72
+   "set": "o",
+   "luma": 0.38,
+   "edges": 3.06
   },
   {
    "shot": "math",
    "set": "n",
-   "luma": 0.53,
-   "edges": 4.07
+   "luma": 0.52,
+   "edges": 4.19
   },
   {
    "shot": "loop",
    "set": "n",
-   "luma": 0.37,
-   "edges": 2.66
+   "luma": 0.49,
+   "edges": 2.18
   }
  ],
  "cuts": {
-  "detected": 39,
-  "per_min": 37.8,
-  "planned_per_min": 36.8,
-  "hook_per_min": 38.0,
-  "rest_per_min": 37.6,
+  "detected": 29,
+  "per_min": 28.1,
+  "planned_per_min": 27.1,
+  "hook_per_min": 30.0,
+  "rest_per_min": 26.3,
   "hook_s": 30
  },
  "audio_proof": {
   "corr": 0.9996,
   "order_ok": true,
-  "mix_raw": "16:28:37",
-  "mix": "16:28:40",
-  "mp4": "16:30:20"
- },
- "tp_at": 13.16
+  "mix_raw": "16:38:08",
+  "mix": "17:01:35",
+  "mp4": "17:03:18"
+ }
 }

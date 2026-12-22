@@ -33,4 +33,4 @@ Alles aus dem eigenen Thread von Tom Forsyth (früher Valve), 21.11.2025, vollst
 - Zeitreise: nur Schein, im Video so aufgelöst. Größe von Drehung und Verschiebung im Bild übertrieben.
 
 ## Szenen
-39 Einstellungen im Set `station`, Zeiten und Kameras in `make_film.py`.
+29 Einstellungen: Spielszenen im Set `station`, Entwickler-Szenen im Büro (`napoffice` mit `opts.dev`). Zeiten und Kameras in `make_film.py`.
