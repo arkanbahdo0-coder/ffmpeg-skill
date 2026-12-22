@@ -1,0 +1,23 @@
+In Half-Life 2, one guard's toe almost broke the whole game.
+
+A guard knocks on a door. It opens. You walk in. And for nine years, that just worked.
+
+Then, in 2013, Valve rebuilt the game. A developer started from the beginning... and got stuck.
+
+The door rattled. It slammed shut. And it locked itself. The gate behind him was closed, too. No way forward. No way back.
+
+But nobody had touched that code.
+
+So they took the original version, from 2004, and built it again. And now the original was broken, too. It looked like the bug had traveled back in time.
+
+The culprit? A second guard, behind the door. He stood a tiny bit too close. The door hit his toe, bounced back, and locked.
+
+But his toe had always been in the way. So why did it ever work?
+
+Because the door and the guard are real physics objects. The door hits his toe, and he turns. Just a fraction of a degree. And that was enough. The door swings past.
+
+But the new version did its math slightly differently. Now he turned a tiny bit less. And the door bounced back.
+
+The fix? They moved the guard. By about one millimeter.
+
+So, no time travel. Just one toe, and some very tiny math. And that's how, in Half-Life 2...
