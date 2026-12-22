@@ -117,3 +117,9 @@ Entfallen: Schalttafel, wiederbelebter Spieler.
 - Die Hefte tragen nur Fachgebiet und Jahr (EPIDEMIOLOGY, INFECTIOUS DISEASES, 2007), keine nachgebauten Titelseiten.
 - Server-Neustart als ausgehender Bildschirm mit Ladebalken.
 - Heimweg: Beide laufen auf die Kamera zu und enden in der Bildaufteilung des ersten Bilds, damit der Loop schließt.
+
+## Vorschau (22.12.2026, wartet auf Freigabe)
+
+- `review/vorschau_540.mp4` (66,0 s, −14 LUFS), `review/uebersicht.jpg` (ein Bild je Einstellung), `review/lauftest_drache.mp4` (halbe Geschwindigkeit).
+- Gemini (Fassung vor der Korrekturrunde): 9 von 10. Behoben: Forscher zu starr, Hefte vor der Kurve, Füße in Skeletten, hartes Musikende. Nicht übernommen: „grüner Schriftzug bei 0:20“, den gibt es im Bild nicht.
+- Selbst gefunden und behoben: Dave tritt im Hook auf den Schädel, leeres Bild bei 0:31, Nebelrest bei 0:57, zweimal erhobene Arme hintereinander.
