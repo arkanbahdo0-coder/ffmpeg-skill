@@ -1,0 +1,263 @@
+{
+ "check": {
+  "fails": 0,
+  "warns": 1,
+  "lufs": -14.1,
+  "tp": -1.0
+ },
+ "analyze2": "hl2-toe_1080p.mp4      Bewegung Median  2.6 | stehend   5% | Hell 160 S\u00e4tt 162 | Kontrast 48.5 | Kanten 13.4% | Schwarz 0.1% | Schnitte 45",
+ "detail": "/home/user/koepenick-film/engine-ink/films/hl2-toe/hl2-toe_1080p.mp4: edge pixels median 3.03% (p10 0.86, p90 4.35), laplacian median 105 (p10 22, p90 197), 62 frames",
+ "look": "0- 3s luma 0.389 black 0.095 white 0.587  dark 0/12\n 3- 6s luma 0.574 black 0.135 white 0.846  dark 0/12\n 6- 9s luma 0.584 black 0.040 white 0.897  dark 0/12\n 9-12s luma 0.448 black 0.033 white 0.780  dark 0/12\n12-15s luma 0.546 black 0.132 white 0.851  dark 0/12\n15-18s luma 0.487 black 0.123 white 0.832  dark 0/12\n18-21s luma 0.457 black 0.097 white 0.796  dark 0/12\n21-24s luma 0.438 black 0.112 white 0.793  dark 0/12\n24-27s luma 0.486 black 0.120 white 0.788  dark 0/12\n27-30s luma 0.431 black 0.132 white 0.737  dark 0/12\n30-33s luma 0.403 black 0.108 white 0.669  dark 0/12\n33-36s luma 0.408 black 0.085 white 0.788  dark 3/12\n36-39s luma 0.274 black 0.038 white 0.585  dark 4/12\n39-42s luma 0.380 black 0.036 white 0.720  dark 2/12\n42-45s luma 0.295 black 0.080 white 0.602  dark 0/12\n45-48s luma 0.554 black 0.171 white 0.858  dark 0/12\n48-51s luma 0.382 black 0.033 white 0.731  dark 0/12\n51-54s luma 0.464 black 0.134 white 0.753  dark 0/12\n54-57s luma 0.354 black 0.038 white 0.749  dark 0/12\n57-60s luma 0.389 black 0.056 white 0.770  dark 0/12\n60-63s luma 0.386 black 0.111 white 0.594  dark 0/8\nALL brightness 0.435 black 0.105 white 0.782 dark 3.6% light 0.0%",
+ "shots": [
+  {
+   "shot": "hook",
+   "set": "n",
+   "luma": 0.29,
+   "edges": 1.32
+  },
+  {
+   "shot": "hook2",
+   "set": "n",
+   "luma": 0.55,
+   "edges": 3.44
+  },
+  {
+   "shot": "knock",
+   "set": "n",
+   "luma": 0.57,
+   "edges": 4.4
+  },
+  {
+   "shot": "opens",
+   "set": "n",
+   "luma": 0.62,
+   "edges": 4.62
+  },
+  {
+   "shot": "nine",
+   "set": "n",
+   "luma": 0.59,
+   "edges": 3.31
+  },
+  {
+   "shot": "valve",
+   "set": "n",
+   "luma": 0.42,
+   "edges": 2.99
+  },
+  {
+   "shot": "dev",
+   "set": "n",
+   "luma": 0.56,
+   "edges": 4.07
+  },
+  {
+   "shot": "stuck",
+   "set": "n",
+   "luma": 0.54,
+   "edges": 3.31
+  },
+  {
+   "shot": "slam",
+   "set": "n",
+   "luma": 0.47,
+   "edges": 2.39
+  },
+  {
+   "shot": "lock",
+   "set": "n",
+   "luma": 0.47,
+   "edges": 1.54
+  },
+  {
+   "shot": "gate",
+   "set": "n",
+   "luma": 0.54,
+   "edges": 4.71
+  },
+  {
+   "shot": "fwd",
+   "set": "n",
+   "luma": 0.51,
+   "edges": 3.21
+  },
+  {
+   "shot": "back",
+   "set": "n",
+   "luma": 0.41,
+   "edges": 3.79
+  },
+  {
+   "shot": "nobody",
+   "set": "n",
+   "luma": 0.37,
+   "edges": 2.82
+  },
+  {
+   "shot": "orig",
+   "set": "n",
+   "luma": 0.48,
+   "edges": 3.22
+  },
+  {
+   "shot": "built",
+   "set": "n",
+   "luma": 0.48,
+   "edges": 3.37
+  },
+  {
+   "shot": "broken",
+   "set": "n",
+   "luma": 0.49,
+   "edges": 3.21
+  },
+  {
+   "shot": "looked",
+   "set": "n",
+   "luma": 0.29,
+   "edges": 1.14
+  },
+  {
+   "shot": "trav",
+   "set": "n",
+   "luma": 0.44,
+   "edges": 1.77
+  },
+  {
+   "shot": "culprit",
+   "set": "n",
+   "luma": 0.54,
+   "edges": 3.58
+  },
+  {
+   "shot": "second",
+   "set": "n",
+   "luma": 0.41,
+   "edges": 4.55
+  },
+  {
+   "shot": "close",
+   "set": "n",
+   "luma": 0.38,
+   "edges": 2.02
+  },
+  {
+   "shot": "hit",
+   "set": "n",
+   "luma": 0.26,
+   "edges": 1.1
+  },
+  {
+   "shot": "bounce",
+   "set": "n",
+   "luma": 0.52,
+   "edges": 3.29
+  },
+  {
+   "shot": "always",
+   "set": "n",
+   "luma": 0.26,
+   "edges": 1.78
+  },
+  {
+   "shot": "why",
+   "set": "n",
+   "luma": 0.24,
+   "edges": 0.99
+  },
+  {
+   "shot": "phys",
+   "set": "n",
+   "luma": 0.42,
+   "edges": 4.49
+  },
+  {
+   "shot": "turns",
+   "set": "n",
+   "luma": 0.28,
+   "edges": 1.11
+  },
+  {
+   "shot": "frac",
+   "set": "n",
+   "luma": 0.31,
+   "edges": 0.93
+  },
+  {
+   "shot": "past",
+   "set": "n",
+   "luma": 0.62,
+   "edges": 4.19
+  },
+  {
+   "shot": "new",
+   "set": "n",
+   "luma": 0.43,
+   "edges": 3.05
+  },
+  {
+   "shot": "less",
+   "set": "n",
+   "luma": 0.31,
+   "edges": 0.63
+  },
+  {
+   "shot": "again",
+   "set": "n",
+   "luma": 0.46,
+   "edges": 2.37
+  },
+  {
+   "shot": "fix",
+   "set": "n",
+   "luma": 0.56,
+   "edges": 2.74
+  },
+  {
+   "shot": "mm",
+   "set": "n",
+   "luma": 0.34,
+   "edges": 1.61
+  },
+  {
+   "shot": "notime",
+   "set": "n",
+   "luma": 0.31,
+   "edges": 1.61
+  },
+  {
+   "shot": "toe",
+   "set": "n",
+   "luma": 0.3,
+   "edges": 1.72
+  },
+  {
+   "shot": "math",
+   "set": "n",
+   "luma": 0.53,
+   "edges": 4.07
+  },
+  {
+   "shot": "loop",
+   "set": "n",
+   "luma": 0.37,
+   "edges": 2.66
+  }
+ ],
+ "cuts": {
+  "detected": 39,
+  "per_min": 37.8,
+  "planned_per_min": 36.8,
+  "hook_per_min": 38.0,
+  "rest_per_min": 37.6,
+  "hook_s": 30
+ },
+ "audio_proof": {
+  "corr": 0.9996,
+  "order_ok": true,
+  "mix_raw": "16:28:37",
+  "mix": "16:28:40",
+  "mp4": "16:30:20"
+ },
+ "tp_at": 13.16
+}
