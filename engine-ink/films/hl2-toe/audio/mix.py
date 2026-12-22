@@ -38,7 +38,7 @@ def snare():
     t=np.arange(int(.2*SR))/SR;return (np.diff(R.normal(0,1,len(t)+1))*.5+np.sin(2*np.pi*190*t)*.7)*np.exp(-t*24)
 B=60/118;M=np.zeros((N,2));BAR=B*4;bars=int(DUR/BAR)+1   # 4/4, e-Moll
 BS=[40,40,36,38];CH=[[52,59,64,67],[52,59,64,71],[48,55,64,67],[50,57,62,66]];ME=[[76,0,0,79,78,0,74,0],[76,0,0,0,71,0,74,0],[72,0,0,76,74,0,71,0],[74,0,78,0,81,0,0,0]]
-sec=lambda t:'dark' if T['nobody']<=t<T['phys'] else 'thin' if T['stuck']<=t<T['nobody'] else 'full'
+sec=lambda t:'dark' if T['nobody']<=t<T['phys'] else 'thin' if T['dev']<=t<T['nobody'] else 'full'
 for b in range(bars):
     t=b*BAR;q=b%4;k=sec(t+.1)
     add(M,t,pad(CH[q],BAR+.4),.10 if k=='full' else .18)
