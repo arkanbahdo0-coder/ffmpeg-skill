@@ -33,7 +33,10 @@ Täglicher Lauf: TAGESABLAUF.md. Details: NEXT-CHAT-PROMPT.md, Abschnitte „Qua
 
 ## Stimme und Ton
 - ElevenLabs, Stimme `pNInz6obpgDQGcFmaJgB`, genau ein Take, erst nach meinem Okay. Vorher `account_get_usage`: Rest muss die Skriptlänge in Zeichen plus 20 % decken. Dann `asetrate=44100*1.28,aresample=44100`, Wortzeiten mit faster-whisper „small“ (Audio über `soundfile` laden).
-- Stand 22.12.2026: Free-Tarif, 698 von 10.000 Zeichen übrig (reicht für kein volles Video), neu am 18.01.2027. Ein Skript für 63 s braucht rund 1.250 Zeichen.
+- Stand 22.12.2026, 17:35 Uhr: Free-Tarif, anderes Konto als vorher, 8.817 von 10.000 Zeichen übrig, neu am 18.01.2027. Ein Skript für 62 s braucht rund 1.200 Zeichen.
+- Hängt eine Aufnahme länger als 5 Minuten auf `pending`: nicht neu starten. Dem Nutzer Text, Stimme „Adam - Dominant, Firm“ und Modell Eleven v4 geben, er erzeugt sie selbst und lädt die MP3 hoch.
+- Während die Stimme fehlt: Szenen mit geschätzten Wortzeiten bauen und an Standbildern prüfen, danach nur `make_film.py` neu laufen lassen.
+- Schon bei der Szenenliste höchstens 28 Einstellungen pro Minute planen. Nr. 1 bis 3 lagen mit 29 bis 38 Schnitten über dem Ziel.
 - **Stimmen aus dem kostenlosen ElevenLabs-Tarif dürfen nie monetarisiert werden, auch nicht nach einem späteren Abo,** und brauchen „elevenlabs.io“ oder „11.ai“ im Titel ([Quelle](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform)). Das gilt auch für den vorhandenen Take von Corrupted Blood. Bei jeder Abgabe daran erinnern.
 - Kostenlose Stimmen, am 22.12.2026 mit 4 Sätzen getestet (Kokoro, Qwen3-TTS), laufen ohne Grafikkarte: REPO-INDEX.md, Abschnitt 5. Entscheidung vom 22.12.2026: Die ElevenLabs-Stimme bleibt, weil sie im Trend ist. Die kostenlosen nur nutzen, wenn ich es sage.
 - Geräusche aus sfx-kit, Musik mit Tone.js, −14 LUFS, höchstens −1 dBTP.
