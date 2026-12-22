@@ -23,7 +23,7 @@ if(JSON.stringify(FILM.cast||{}).includes('"sprite"')||FILM.spriteCrowd){const {
 const W=FILM.width||1080,H=FILM.height||1920,FPS=FILM.fps||30;
 const WORDS=FILM.words||(await (await fetch(`films/${slug}/${FILM.wordsFile}`)).json()).words;
 await document.fonts.load('800 74px Poppins');await document.fonts.load('700 30px Poppins');await document.fonts.load('800 150px Poppins');await document.fonts.ready;
-const renderer=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});renderer.setPixelRatio(1);renderer.setSize(W,H);
+const renderer=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});renderer.setPixelRatio(1);const PX=+(q.get('px')||1),RW=Math.round(W*PX),RH=Math.round(H*PX);renderer.setSize(RW,RH);   // ?px=.5 = Vorschau in halber Auflösung
 const TOY=FILM.look==='toy';renderer.toneMapping=TOY?THREE.NeutralToneMapping:THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.shadowMap.enabled=true;renderer.localClippingEnabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
 document.getElementById('stage').prepend(renderer.domElement);
@@ -44,7 +44,7 @@ scene.add(camera);const povC=document.createElement('canvas');povC.width=W;povC.
 const povM=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:povT,transparent:true,alphaTest:.5,depthTest:false,depthWrite:false}));povM.renderOrder=999;povM.userData.noAO=true;povM.visible=false;camera.add(povM);
 function setPOV(s,t,lig){const p=s.pov;if(!p){povM.visible=false;return}const lt=t-s.t0;const d=.3;const h=2*d*Math.tan(camera.fov*Math.PI/360);povM.scale.set(h*W/H,h,1);povM.position.set(0,0,-d);
   drawPOV(povX,W,H,{prop:p.prop,rot:(p.rot||0)+Math.sin(lt*2.1)*.02,t,sig:p.sig!=null?clamp((lt-p.sig)*3):0,lift:p.lift?E.oback(clamp(lt/.25)):0});povT.needsUpdate=true;povM.material.color.setRGB(...lig.P.tint.map(v=>Math.min(1,v)));povM.visible=true}
-const post=makePost(renderer,scene,camera,W,H,{ao:q.get('ao')!=='0',bloom:.5,geo:+(q.get('geo')||FILM.geoEdges||0),n8ao:(q.has('n8ao')||FILM.n8ao)?await import('n8ao'):null,n8cfg:JSON.parse(q.get('n8cfg')||'{}')});
+const post=makePost(renderer,scene,camera,RW,RH,{ao:q.get('ao')!=='0',bloom:.5,geo:+(q.get('geo')||FILM.geoEdges||0),n8ao:(q.has('n8ao')||FILM.n8ao)?await import('n8ao'):null,n8cfg:JSON.parse(q.get('n8cfg')||'{}')});
 if(q.has('smaa')||FILM.smaa)post.useSMAA(await import('postprocessing'));if(post.geoInk&&q.get('geodbg'))post.geoInk.uniforms.dbg.value=1;
 const out2=document.createElement('canvas');out2.width=W;out2.height=H;const o2=out2.getContext('2d');
 const acc=document.createElement('canvas');acc.width=W;acc.height=H;const ac=acc.getContext('2d');
@@ -120,8 +120,13 @@ function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=
     const P1=POSES[pk[pi].pose]||POSES.stand;let pose=P1;
     if(pi>0){const P0=POSES[pk[pi-1].pose]||POSES.stand;const k=(lt-pk[pi].at)/((pk[pi].frames||4)/FPS);if(k<1)pose=lerpPose(P0,P1,E.oback(k))}
     if(walk&&(pk[pi].pose==='walk'||!a.poses)){const sw=Math.sin(walk.phase)*60;pose={armL:[[0,0],[-60+sw*.5,120],[-22+sw,225]],armR:[[0,0],[60-sw*.5,120],[22-sw,225]]}}
+    // Leben (film.idle): Kopf, Arme und Gewicht pendeln leicht, damit niemand einfriert; a.still:true schaltet es für einen Gag ab
+    const alive=FILM.idle&&!a.still&&!a.lie?1:0,ph=t*2.1+i*1.9;let headTilt=alive*.045*Math.sin(ph*.8);
+    if(alive&&!walk){const w=Math.sin(ph)*13,v=Math.cos(ph*1.1)*9,mv=q=>q.map((p,k)=>[p[0]+w*k*.6,p[1]+v*k*.6]);pose={...pose,armL:mv(pose.armL),armR:mv(pose.armR)};btl+=.014*Math.sin(ph*.7)}
+    // gaze:[{at,x,frames}] – Blick/Kopfdrehung -1 (links im Bild) .. 1 (rechts), weich überblendet
+    let look=alive*.1*Math.sin(ph*.45),gp=0;for(const k of a.gaze||[]){if(lt<k.at)break;const e=E.ios(clamp((lt-k.at)/((k.frames||8)/FPS)));const v=lerp(gp,k.x,e);if(e<1){gp=v;break}gp=k.x}look+=gp;
     // Gesicht (Sofortwechsel), Blinzeln
-    const fk=keyAt(a.faces,lt)||{eyes:'dot',mouth:'line'};const face={...fk};
+    const fk=keyAt(a.faces,lt)||{eyes:'dot',mouth:'line'};const face={look:look*1.5,...fk};
     const bs=rng(i*31+s.i*7)();const bp=2.6+bs*1.2;if(((lt+bs*2)%bp)<2/FPS&&['dot','smug','side'].includes(face.eyes))face.eyes='sleep';
     // Lippenbewegung: in talk-Fenstern wechselt der Mund ~9x/s (deterministisch, vokal/konsonant-artig)
     for(const [a0,a1] of a.talk||[])if(lt>=a0&&lt<a1){const k=Math.floor((lt-a0)*9);const rr=rng(k*13+i*101+s.i*977)();face.mouth=['talk-a','talk-e','talk-o','closed','talk-a','closed'][Math.floor(rr*6)]}
@@ -148,7 +153,7 @@ function setupActors(s,t,lig,set){POOL.forEach(c=>{c.show(false);c.blob.visible=
     const gl=set.tune&&a.id!=='dave'?(stateAt(s,lt).gloom||0):0;if(gl){const q=a.curse!=null&&lt>=a.curse?.8:.5;ch.mat.color.multiply(new THREE.Color().setRGB(lerp(1,q*.85,gl),lerp(1,q*.9,gl),lerp(1,q*1.15,gl)))}}   // Ausbruch: Statisten dunkler und kühler, Dave bleibt hell
     let lie=0;if(a.lie!=null){if(typeof a.lie==='number')lie=a.lie;else{let v=0;for(const k of a.lie){if(lt<k.at)break;const fr=(k.frames||8)/FPS;const u=clamp((lt-k.at)/fr);v=lerp(k.from??v,k.v,E.ios?E.ios(u):u);if(u<1){break}}lie=v}}
     if(bikeLie!=null){lie=bikeLie;if(a.lieDir==null)a.lieDir=1}
-    ch.draw({curse:a.curse!=null&&lt>=a.curse?.75+.25*Math.sin((lt-a.curse)*14):0,dissolve:a.dissolve?clamp((lt-a.dissolve.at)/(a.dissolve.dur||.6)):0,pedal,dizzy:a.dizzy!=null&&lt>=a.dizzy,freeArms:a.freeArms,cast,sq,lie,lieDir:a.lieDir,halo:a.halo??set.halo??null,trolley:a.trolley?{dir:a.trolley.dir||1,handle:a.trolley.handle??-1,wheel:wdist/.07}:null,tilt:btl,pose,face,walk,sit:a.sit,light:lightSide(lig.toLight),rim:a.rim===false?null:P.rim,
+    ch.draw({look,headTilt,curse:a.curse!=null&&lt>=a.curse?.75+.25*Math.sin((lt-a.curse)*14):0,dissolve:a.dissolve?clamp((lt-a.dissolve.at)/(a.dissolve.dur||.6)):0,pedal,dizzy:a.dizzy!=null&&lt>=a.dizzy,freeArms:a.freeArms,cast,sq,lie,lieDir:a.lieDir,halo:a.halo??set.halo??null,trolley:a.trolley?{dir:a.trolley.dir||1,handle:a.trolley.handle??-1,wheel:wdist/.07}:null,tilt:btl,pose,face,walk,sit:a.sit,light:lightSide(lig.toLight),rim:a.rim===false?null:P.rim,
       prop:prk?prk.prop:a.prop,propDir:a.propDir,paintCol:a.paintCol,note:(prk&&prk.note)||a.note,turn:a.twist&&lt>=a.twist[0].at?Math.sign(a.twist[0].deg):undefined,bigProp:a.bigProp,nope:a.nope&&lt>=a.nope,sitDir:a.sitDir,belt:a.belt,propRot:prk?prk.rot||0:a.propRot||0,propBehind:a.propBehind,
       sweat:a.sweat!=null&&lt>=a.sweat?(lt-a.sweat)*FPS:null,sig:a.sig?clamp((lt-a.sig)*3):0,t,thumb:a.thumb&&lt>=a.thumb,lean:a.lean||0,armFwd:a.armFwd||0,dance:a.dance?(a.danceT==null||lt>=a.danceT):false,bow:a.bow?Math.min(1,Math.max(0,(lt-(a.bowT||0))*2.5))*(a.bow===true?1:a.bow):0,bend:a.bend||null});if(ch.isToon)ch.setGain(toonGain(lig));
     ch.blob.visible=a.blob!==false;ch.blob.position.set(wp.x,set.origin.y+(a.floorY||0)+.006,wp.z);ch.blob.scale.setScalar(sc);if(a.curse!=null&&lie)ch.blob.scale.set(sc*(1+1.5*lie),sc*(1+.4*lie),sc);if(a.dissolve&&lt>=a.dissolve.at)ch.blob.scale.multiplyScalar(1-.45*clamp((lt-a.dissolve.at)/(a.dissolve.dur||.6)))})}
@@ -187,7 +192,7 @@ function renderShot(s,t,extra={}){const set=SETS[s.set];const lig=LIGHTS[s.set+'
   if(TOY){gu.grain.value=0}post.render();}
 
 // Shot + Übergänge + Bewegungsunschärfe in die 2D-Akkumulation
-function blurPass(fn,n){for(let k=0;k<n;k++){fn(k/n);ac.globalAlpha=1/(k+1);ac.drawImage(renderer.domElement,0,0)}ac.globalAlpha=1}
+function blurPass(fn,n){for(let k=0;k<n;k++){fn(k/n);ac.globalAlpha=1/(k+1);ac.drawImage(renderer.domElement,0,0,W,H)}ac.globalAlpha=1}
 function composeAt(t,i){const s=shotAt(t);const lt=t-s.t0;const dt=1/FPS;
   // Whip aus diesem Shot heraus (letzte Frames) / in diesen Shot hinein (erste Frames)
   const nx=s.next;const WF=TR_FR.whip/FPS;
@@ -198,10 +203,10 @@ function composeAt(t,i){const s=shotAt(t);const lt=t-s.t0;const dt=1/FPS;
   // Snap-Zoom: 4 Frames mit Unschärfe
   const sn=s.camera.snap;if(sn&&lt>=sn.at&&lt<sn.at+(sn.frames||4)/FPS){blurPass(f=>renderShot(s,t+f*dt*.35),4);return}
   if(s.blur){blurPass(f=>renderShot(s,t+f*dt),s.blur);return}
-  renderShot(s,t);ac.globalAlpha=1;ac.drawImage(renderer.domElement,0,0);
+  renderShot(s,t);ac.globalAlpha=1;ac.drawImage(renderer.domElement,0,0,W,H);
   // Überblendung: vorheriger Shot läuft weiter und wird ausgeblendet
   const DF=(s.dissolveFrames||TR_FR.dissolve)/FPS;
-  if(s.transitionIn==='dissolve'&&s.prev&&lt<DF){const a=1-lt/DF;o2.drawImage(acc,0,0);renderShot(s.prev,t);ac.drawImage(renderer.domElement,0,0);
+  if(s.transitionIn==='dissolve'&&s.prev&&lt<DF){const a=1-lt/DF;o2.drawImage(acc,0,0);renderShot(s.prev,t);ac.drawImage(renderer.domElement,0,0,W,H);
     ac.globalAlpha=1-a;ac.drawImage(o2.canvas,0,0);ac.globalAlpha=1}}
 
 // ---- Untertitel ----
@@ -219,12 +224,24 @@ function iris(t){const I=FILM.iris;if(!I||t<I.t0)return;const k=clamp((t-I.t0)/I
   const r=rng(Math.floor(t*FPS/2)*17);const N=64;for(let j=N;j>=0;j--){const a=j/N*Math.PI*2;const rr=Math.max(0,rad*(1+(r()-.5)*.018));o2.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}
   o2.fill('evenodd');if(rad>2){o2.strokeStyle='#231a17';o2.lineWidth=14;o2.beginPath();o2.arc(cx,cy,rad,0,7);o2.stroke()}o2.restore()}
 
+// Server-Neustart: Bild fällt wie ein alter Bildschirm zusammen, Ladebalken, geht wieder an. crt:{off,dark,on,end}
+function crt(t,c){if(t<c.off||t>=c.end)return;const im=()=>o2.drawImage(acc,0,0);o2.save();o2.fillStyle='#050608';o2.fillRect(0,0,W,H);
+  const k=t<c.dark?1-(t-c.off)/(c.dark-c.off):t>=c.on?(t-c.on)/(c.end-c.on):0;
+  if(k>0){const sy=Math.max(.004,E.ios(clamp((k-.35)/.65))),sx=clamp(k/.35);o2.translate(W/2,H*.45);o2.scale(sx,sy);o2.translate(-W/2,-H*.45);im();o2.fillStyle=`rgba(235,250,255,${.9*(1-sy)})`;o2.fillRect(0,0,W,H)}
+  else{const u=clamp((t-c.dark)/(c.on-c.dark));o2.strokeStyle='#7dffb0';o2.lineWidth=8;o2.strokeRect(W/2-260,H*.45-28,520,56);o2.fillStyle='#7dffb0';o2.fillRect(W/2-246,H*.45-14,492*u,28)}
+  o2.restore()}
+// Kopfkreise je Shot für tests/heads.mjs (ohne Rendern): Bildkoordinaten, Entfernung, Liegen
+window.heads=function(i){const t=i/FPS,s=shotAt(t),c=camFor(s,t),lt=t-s.t0;camera.position.copy(c.p);camera.fov=c.fov;camera.updateProjectionMatrix();camera.up.set(0,1,0);camera.lookAt(c.l);camera.updateMatrixWorld();
+  const pr=(x,y,z,r)=>{const v=V3([x,y,z]),d=v.distanceTo(c.p);v.project(camera);return {x:(v.x*.5+.5)*W,y:(-v.y*.5+.5)*H,r:r/(d*Math.tan(c.fov*Math.PI/360))*H/2,d}};const S=stateAt(s,lt);
+  return {shot:s.id,cap:s.capY||0,heads:(s.actors||[]).map(a=>{const p=actorPosAt(s,a.id,lt),sc=(a.scale||FILM.cast[a.id].scale||1)*1.15;const lie=(Array.isArray(a.lie)?a.lie.some(k=>lt>=k.at):!!a.lie);return {id:a.id,lie,...pr(p.x,p.y+1.33*sc,p.z,.33*sc)}}),pet:(S.petS||0)>.2?pr(S.petX||0,(S.petY||0)+.62*S.petS,S.petZ||0,.32*S.petS):null}};
+
 window.renderFrame=function(i,{noCaption=false}={}){const t0=performance.now();const t=i/FPS;
   boilUpdate(i);post.grade.uniforms.seed.value=i*1.618;
   composeAt(t,i);
   o2.globalAlpha=1;o2.drawImage(acc,0,0);
   if(FILM.flash)for(const f of FILM.flash){const k=(t-f.t)*FPS;if(k>=0&&k<(f.frames||2)){o2.fillStyle=f.color||'#fff';o2.globalAlpha=.85*(1-k/(f.frames||2));o2.fillRect(0,0,W,H);o2.globalAlpha=1}}
   iris(t);
+  if(FILM.crt)crt(t,FILM.crt);
   CAPY=FILM.shots.find(q=>t>=q.t0&&t<q.t1)?.capY||0;const [w,wi]=wordAt(t);
   if(w&&!noCaption&&q.get('cap')!=='0'){const f=(t-w.start)*FPS;const em=EMPH.has(wi);const sc=f<4?lerp(.6,1,E.oback(f/4)):1;caption(w.text,sc*(em?1.15:1),em?'#ffd84a':'#fff')}
   window.LASTMS=performance.now()-t0;return out2.toDataURL('image/jpeg',.93)};

@@ -49,9 +49,9 @@ const th=(a,w)=>Object.assign(a,{w});
 // Zustand st: view 'front'|'q'|'side', pose 'sit'|'stand', face, lid, look, headRot, walk (px Laufweg), flap, tail, curse 0..1, t
 export function drawDragon(x,st={}){init();const {view='q',pose='sit',face='innocent',t=0}=st;let L=st.light||[-.6,-.8];const F={...FACES[face]};const cu=st.curse||0,c=C;const pulse=cu*(.78+.22*Math.sin(t*8));
   const ly=(o)=>layer(x,{light:L,...o});const blink=((t+1.3)%2.9)<.09&&face!=='shock';const lid=st.lid??(blink?1:F.lid);const look=st.look||F.look;
-  const sway=Math.sin(t*3.2)*16*(st.tail??1),flap=st.flap??Math.sin(t*3)*.08,br=Math.sin(t*2.4)*3;const W=st.walk;const bob=W!=null?-Math.abs(Math.sin(W/150*Math.PI))*14:0;
+  const sway=(Math.sin(t*4.4)*24+Math.sin(t*1.7)*10)*(st.tail??1),flap=st.flap??Math.sin(t*3)*.08,br=Math.sin(t*2.4)*3;const W=st.walk;const bob=W!=null?-Math.abs(Math.sin(W/150*Math.PI))*14:0;
   // Füße: im Stand fest; beim Gehen steht der Fuß in der Standphase auf dem Boden (Versatz = -Laufweg), dann schwingt er vor
-  const foot=(ph)=>{if(W==null)return [0,0];const A=view==='side'?62:24,u=((W/(4*A)+ph)%1+1)%1;if(view!=='side'){return u<.5?[0,0]:[0,-Math.sin((u-.5)*2*Math.PI)*46]}return u<.5?[A-4*A*u,0]:[-A+4*A*(u-.5),-Math.sin((u-.5)*2*Math.PI)*44]};
+  const foot=(ph)=>{if(W==null)return [0,0];const A=view==='side'?80:24,u=((W/(4*A)+ph)%1+1)%1;if(view!=='side'){return u<.5?[0,0]:[0,-Math.sin((u-.5)*2*Math.PI)*46]}return u<.5?[A-4*A*u,0]:[-A+4*A*(u-.5),-Math.sin((u-.5)*2*Math.PI)*60]};
   const leg=(q,hx,hy,fx,ph,r=[64,50,46],toe=16)=>{const [dx,dy]=foot(ph);tube(q,[[hx,hy+bob],[(hx+fx+dx)/2+(dy?14:4),(hy-40)/2+dy*.7+bob*.5],[fx+dx,-36+dy]],r);el(q,fx+dx+toe,-26+dy,r[2]+14,31)};
   const toe=(fx,ph,o=16)=>{const [dx,dy]=foot(ph);toes(x,fx+dx+o+4,-6+dy)};
   const tail=q=>{const b=[-418+sway*.7,-170];tube(q,[[-150,-100+bob],[-290,-52],[-388+sway*.3,-84],b],[88,46,30,18]);path(q,p=>{const a=(X,Y)=>[X+sway,Y];p.moveTo(...a(-428,-352));p.bezierCurveTo(...a(-456,-296),...a(-506,-256),...a(-552,-206));p.bezierCurveTo(...a(-506,-214),...a(-466,-204),...a(-428,-158));p.bezierCurveTo(...a(-394,-204),...a(-356,-218),...a(-306,-216));p.bezierCurveTo(...a(-346,-262),...a(-394,-298),...a(-428,-352))})};
@@ -69,16 +69,16 @@ export function drawDragon(x,st={}){init();const {view='q',pose='sit',face='inno
     ly({color:c.g,shade:c.d,blur:13,flatFoot:true,shape:q=>{el(q,-26,-230,124,140+br,.1);el(q,-76,-118,160,120);tail(q);tube(q,[[30,-240],[34,-130],[34,-36]],[62,48,46]);el(q,50,-26,60,32);el(q,-76,-30,92,36)},
       inner:q=>{q.fillStyle=c.belly;q.beginPath();q.ellipse(64,-226,70,124,.08,0,7);q.fill();spot(q,c.spot,[-142,-256,26],[-196,-184,30],[-120,-206,15],[-286,-58,17],[-360,-72,13]);
         veins(q,[[[-300,-60],[-236,-96],[-190,-160],[-140,-196],[-96,-270],[-40,-300]],th([[-190,-160],[-150,-130],[-100,-150]],.7),th([[-140,-196],[-80,-210],[-46,-250]],.7),[[36,-60],[28,-120],[52,-176],[40,-240],[72,-290]],th([[52,-176],[92,-196],[104,-240]],.7),th([[-420,-200],[-404,-130],[-340,-80],[-300,-60]],.8)],pulse)}});
-    line(x,10,p=>{p.moveTo(-186,-92);p.bezierCurveTo(-176,-168,-68,-186,-28,-100)});toes(x,68);toes(x,-30)
-  }else{const sd=view==='side';
+    toes(x,68);ly({color:c.g,shade:c.d,blur:13,flatFoot:true,shape:q=>{el(q,-112,-116,92,88,-.25);tube(q,[[-120,-70],[-96,-44],[-50,-34]],[60,42,34]);el(q,-34,-30,66,34)},inner:q=>{spot(q,c.spot,[-150,-150,24],[-96,-176,14]);veins(q,[[[-190,-120],[-140,-130],[-100,-96],[-50,-60]],th([[-140,-130],[-110,-164]],.7)],pulse)}});toes(x,-6);toes(x,-34)
+  }else{const sd=view==='side',up=sd&&W!=null?-62:0,rx=up?-14:0,ry=up?-24:0;   // Gang von der Seite: Rumpf höher, damit die Beine frei laufen
     if(sd)wing(-40,-270,1,.06);else wing(-60,-250,1,.04);
     ly({color:c.far,shade:c.d,blur:13,flatFoot:true,shape:q=>{leg(q,sd?84:104,-190,sd?92:122,.5,[58,46,43]);leg(q,-130,-170,sd?-104:-86,0,[66,48,43])}});
-    ly({color:c.g,shade:c.d,blur:15,flatFoot:true,shape:q=>{el(q,-60,-196+bob,168,118+br);el(q,20,-250+bob,118,130,.2);tail(q);leg(q,34,-190,sd?34:44,0,[70,52,47]);leg(q,-150,-160,sd?-164:-162,.5,[84,55,48])},
-      inner:q=>{q.fillStyle=c.belly;q.beginPath();if(sd)q.ellipse(104,-220+bob,50,120,.25,0,7);else q.ellipse(74,-226+bob,72,118,.15,0,7);q.fill();spot(q,c.spot,[-140,-280,28],[-196,-214,24],[-96,-236,15],[-270,-68,17],[-350,-70,13]);
+    ly({color:c.g,shade:c.d,blur:15,flatFoot:true,shape:q=>{el(q,-60,-196+bob+up,168,118+br+ry);el(q,20,-250+bob+up*.4,118+rx,130+ry,.2);q.save();q.translate(0,up+bob);tail(q);q.restore();leg(q,34,-190,sd?34:44,0,[70,52,47]);leg(q,-150,-160,sd?-164:-162,.5,[84,55,48])},
+      inner:q=>{q.translate(0,up*.8);q.fillStyle=c.belly;q.beginPath();if(sd)q.ellipse(104,-220+bob,50,up?96:120,.25,0,7);else q.ellipse(74,-226+bob,72,118,.15,0,7);q.fill();spot(q,c.spot,[-140,-280,28],[-196,-214,24],[-96,-236,15],[-270,-68,17],[-350,-70,13]);
         veins(q,[[[-300,-60],[-230,-110],[-180,-190],[-110,-210],[-60,-280]],th([[-180,-190],[-160,-120],[-172,-70]],.8),th([[-110,-210],[-70,-160],[-20,-170]],.7),[[36,-60],[30,-130],[56,-190],[40,-260]],th([[56,-190],[96,-206],[106,-250]],.7),th([[-420,-200],[-404,-130],[-340,-80],[-300,-60]],.8)],pulse)}});
     toe(sd?34:44,0);toe(sd?-164:-162,.5)}
   // ---- Kopf (dreht um den Hals) ----
-  const hr=(st.headRot||0)+Math.sin(t*1.7)*.02,hy=(st.headDY||0)+bob*1.3+br;const H=(q,f)=>{q.save();q.translate(0,-400+hy);q.rotate(hr);q.translate(0,400);f(q);q.restore()};
+  const hr=(st.headRot||0)+Math.sin(t*1.5)*.05,hy=(st.headDY||0)+bob*1.3+br;const H=(q,f)=>{q.save();q.translate(0,-400+hy);q.rotate(hr);q.translate(0,400);f(q);q.restore()};
   const fr=view==='front',sd=view==='side';
   ly({color:c.horn,shade:c.hs,blur:9,sh:12,shape:q=>H(q,q=>{if(fr){for(const m of [-1,1])tube(q,[[m*84,-690],[m*112,-748],[m*168,-770]],[37,28,14])}else{tube(q,[[-70,-688],[-112,-740],[-172,-746]],[38,29,14]);tube(q,sd?[[30,-712],[10,-768],[-42,-790]]:[[104,-704],[92,-762],[46,-796]],[34,26,13])}})});
   ly({color:c.g,shade:c.d,blur:24,sh:32,shape:q=>H(q,q=>{if(fr){el(q,0,-552,192,182);el(q,0,-462,208,122);el(q,0,-430,140,86)}else if(sd){el(q,4,-552,186,182);el(q,40,-466,186,118);el(q,160,-444,112,80)}else{el(q,20,-552,190,182);el(q,26,-462,204,122);el(q,110,-440,128,90)}}),

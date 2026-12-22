@@ -4,7 +4,7 @@ python3 tools/qa_short.py <slug> <film.mp4> [--skip-geo]
 
 Bündelt, was bisher einzeln lief (PLAYBOOK §7, „Repo-Tests“):
   ffmpeg-skill check.py --platform youtube-shorts (Ziel 0 Fehler, 0 Warnungen)
-  tools/analyze2.py (Kanten ~15 %, Schwarz < 15 %)          style-short detail.py (Median; Spiers 2,6 %, Havasu 3,9 %)
+  tools/analyze2.py (Schwarz < 15 %)                       style-short detail.py (Median; Spiers 2,6 %, Havasu 3,9 %)
   style-short look.py (3-s-Abschnitte „dark“)               Kanten/Luma je Shot aus der MP4 (film.json)
   PySceneDetect (Schnitte/min 15–21; Whip/Dissolve werden nicht erkannt)
   librosa: kurze Geräusche (sfx_cues.json kind=hit) als Einsatz in sfx_only*.wav gefunden, Pegel relativ zum Mix
@@ -34,7 +34,7 @@ dur = film['duration']; verdict('Länge', dur >= 61, f'{dur:.2f} s', '≥ 61 s')
 r = run([sys.executable, f'{ROOT}/tools/analyze2.py', mp4]).stdout
 k = re.search(r'Kanten\s+([\d.]+)%', r); s = re.search(r'Schwarz\s+([\d.]+)%', r)
 R['analyze2'] = r.strip(); ke, sw = float(k.group(1)), float(s.group(1))
-verdict('Kanten (analyze2)', ke >= 13, f'{ke:.1f} %', '~15 %'); verdict('Schwarz (analyze2)', sw < 15, f'{sw:.1f} %', '< 15 %')
+verdict('Schwarz (analyze2)', sw < 15, f'{sw:.1f} %', '< 15 %')
 r = run([sys.executable, f'{SS}/detail.py', mp4]).stdout; d = re.search(r'median ([\d.]+)% \(p10 ([\d.]+)', r)
 R['detail'] = r.strip(); verdict('Detail-Median (detail.py)', float(d.group(1)) >= 3.0, f'{d.group(1)} % (p10 {d.group(2)})', '≥ 3 % (Spiers 2,6)')
 r = run([sys.executable, f'{SS}/look.py', mp4]).stdout; dark = [l.split('luma')[0].strip() for l in r.splitlines() if re.search(r'dark ([1-9]\d*)/(\d+)', l) and int(re.search(r'dark (\d+)/(\d+)', l).group(1)) * 2 > int(re.search(r'dark (\d+)/(\d+)', l).group(2))]

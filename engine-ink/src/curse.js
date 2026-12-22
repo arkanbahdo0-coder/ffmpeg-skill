@@ -33,7 +33,7 @@ export function makeCurseFX(G){
      vec3 col=vec3(2.8,.5,.25)*e+vec3(4.,3.2,2.6)*c+vec3(1.6,.05,.05)*ring;gl_FragColor=vec4(col*o,clamp(e+c+ring*.5,0.,1.)*o*.8);}`}));f.renderOrder=FRONT+3;f.userData.noAO=true;f.frustumCulled=false;G.add(f);arcs.push({m,f})}return arcs[i]};
   // Funken
   const MAX=900,pg=new THREE.BufferGeometry(),pp=new Float32Array(MAX*3),pa=new Float32Array(MAX*2);pg.setAttribute('position',new THREE.BufferAttribute(pp,3));pg.setAttribute('a',new THREE.BufferAttribute(pa,2));
-  const pts=new THREE.Points(pg,new THREE.ShaderMaterial({...premul,vertexShader:'attribute vec2 a;varying float o;void main(){vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=a.x*1920.*projectionMatrix[1][1]*.5/-m.z;o=a.y;}',
+  const pts=new THREE.Points(pg,new THREE.ShaderMaterial({...premul,vertexShader:`attribute vec2 a;varying float o;void main(){vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=a.x*${(1920*(+new URLSearchParams(location.search).get('px')||1)).toFixed(1)}*projectionMatrix[1][1]*.5/-m.z;o=a.y;}`,
     fragmentShader:'varying float o;void main(){float r=length(gl_PointCoord-.5)*2.;float g=smoothstep(1.,0.,r),c=smoothstep(.45,.1,r);gl_FragColor=vec4((vec3(1.4,.10,.04)*g*g+vec3(3.,1.9,1.)*c)*o,(g*g*.4+c)*o);}'}));pts.frustumCulled=false;pts.renderOrder=FRONT+1;pts.userData.noAO=true;G.add(pts);
   const hit=new THREE.PointLight(0xff3018,0,6,1.5);G.add(hit);
   const P=(A,B,h,u)=>[A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u+h*4*u*(1-u),A[2]+(B[2]-A[2])*u];

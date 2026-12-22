@@ -126,7 +126,7 @@ Befunde:
 29. Vor dem Rendern die Planwerte gegen Regel 26 prüfen.
 
 **Look und Bewegung (Ziel: Handwerk der Vorbilder)**
-30. Konturen: dicke, saubere schwarze Linien an Figuren und Requisiten. Kantenanteil Ziel ca. 15 % (Emu War: 11 %).
+30. Konturen: dicke, saubere schwarze Linien an Figuren und Requisiten. Kein Zielwert für den Kantenanteil (Nutzer, 22.12.2026): Leerer Boden ist okay, wenn der Blickpunkt klar ist.
 31. Licht und Schatten: eine starke Hauptlichtquelle mit Schlagschatten, warmer Randlicht-Akzent, Bodenkontakt-Schatten bei jeder Figur.
 32. Tiefe: drei Ebenen, damit Kamerabewegung sichtbar wird. Tiefenunschärfe nur bei Makro- und Großaufnahmen.
 33. Kamera sichtbar bewegen: Ziel mindestens 25 % Bildgrößenänderung pro Shot, sanft ein- und ausgefahren.

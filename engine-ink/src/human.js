@@ -78,6 +78,7 @@ export function drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth}){
   x.beginPath();x.moveTo(FX-60,top+110);x.quadraticCurveTo(FX-40,top+170,FX-58,top+220);x.moveTo(FX+40,bot-80);x.quadraticCurveTo(FX+20,bot-40,FX+34,bot-8);x.stroke();
   if(ex.tag){x.save();x.translate(FX+48,top+120);x.rotate(-.05);x.fillStyle='#fbf7ee';x.fillRect(-56,-24,112,48);x.lineWidth=5;x.strokeStyle=INK;x.strokeRect(-56,-24,112,48);
     x.fillStyle=INK;x.font='700 28px Poppins';x.textAlign='center';x.textBaseline='middle';x.fillText(ex.tag,0,2);x.restore()}
+  if(ex.plus){x.strokeStyle=INK;x.lineWidth=46;x.lineCap='butt';const c=[FX,top+150];x.beginPath();x.moveTo(c[0]-46,c[1]);x.lineTo(c[0]+46,c[1]);x.moveTo(c[0],c[1]-46);x.lineTo(c[0],c[1]+46);x.stroke();x.strokeStyle=ex.plus;x.lineWidth=30;x.beginPath();x.moveTo(c[0]-38,c[1]);x.lineTo(c[0]+38,c[1]);x.moveTo(c[0],c[1]-38);x.lineTo(c[0],c[1]+38);x.stroke()}   // Heiler-Kreuz
   if(ex.badge){x.fillStyle='#e6c04a';x.strokeStyle=INK;x.lineWidth=5;x.beginPath();x.arc(FX-58,top+100,20,0,7);x.fill();x.stroke()}
   if(s.belt){x.lineCap='butt';x.strokeStyle=INK;x.lineWidth=58;x.beginPath();x.moveTo(FX+150,top-30);x.lineTo(FX-130,bot-10);x.stroke();   // Sicherheitsgurt: linke Schulter -> rechte Hüfte
     x.strokeStyle='#2b2e34';x.lineWidth=36;x.stroke()}
@@ -93,7 +94,7 @@ export function drawHuman(x,s,c,{FX,FY,POSES,drawProp,drawMouth}){
   if(H&&H.style!=='none')hairBack(x,H,capped);
   const hp=new Path2D();hp.ellipse(0,0,RX,RY*1.02,0,0,7);x.fillStyle=skin;x.fill(hp);
   x.strokeStyle=INK;x.lineWidth=OL;x.stroke(hp);
-  x.save();if(turn){x.translate(turn*RX*.28,0);x.scale(.86,1)}face(x,s.face||{},skin,ex,drawMouth);x.restore();
+  x.save();if(turn){x.translate(turn*RX*.28,0);x.scale(.86,1)}else if(s.look){x.translate(s.look*RX*.24,0);x.scale(1-.1*Math.min(1,Math.abs(s.look)),1)}face(x,s.face||{},skin,ex,drawMouth);x.restore();
   if(H&&H.style!=='none')hairFront(x,H,capped);
   if(capped)beanie(x,c.hat.color||'#f01616',L);else if(c.hat)fantasyHat(x,c.hat);
   // kein Kopf-Randlicht: lag als Bogen sichtbar im Gesicht (Probe-Frame Nappuccino)

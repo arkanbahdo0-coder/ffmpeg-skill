@@ -105,4 +105,4 @@ Entfallen: Schalttafel, wiederbelebter Spieler.
 - Händler (NPCs) lächeln weiter und bleiben im Nebel stehen: Sie können laut Skript nicht sterben.
 - Im ersten Bild ist der Drache schon verflucht (rote Adern), das Gesicht bleibt unschuldig.
 - Der Markt wird erst beim Ausbruch dunkel, der Hook bleibt hell.
-- Offen: Kantenanteil der neuen Bilder 7,5–13,8 % (Ziel 15 %); Drache noch nicht im Laufen in der Seitenansicht als Clip geprüft; Testclip ohne Geräusche.
+- Offen: Drache noch nicht im Laufen in der Seitenansicht als Clip geprüft; Testclip ohne Geräusche.

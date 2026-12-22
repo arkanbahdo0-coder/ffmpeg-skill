@@ -75,7 +75,6 @@ Danach die storyspezifischen Teile ersetzen (siehe Abschnitt 4).
 - **Helligkeit:** 150–160.
 - **Sättigung:** 110–120.
 - **Kontrast:** ≥ 46.
-- **Kantendichte:** ≥ 11 %.
 - **Farbe:** Kein reines Schwarz, Schatten blau oder violett.
 - **Ton:**
   - −14 LUFS, LRA ≤ 3, True Peak ≤ −1 dBTP.
@@ -419,7 +418,7 @@ Der Nutzer hat 2 Havasu-Screenshots neben 5 Bilder erfolgreicher Roblox-Story-Sh
 
 Erkenntnisse (gemessen):
 - „Düster“ heißt bei uns NICHT dunkel (wir sind heller), sondern grau, ausgewaschen und „schmutzig“: Grade `sat=.85`, `ink=.7` (schwarze Tuschekanten), `scurve=.6`, Körnung, Punkt-/Ring-/Strichtexturen auf Stein, Sand, Wasser.
-- Die Referenzen haben halb so viele Kanten (3–6 %): Detail kommt aus vielen Gegenständen, nicht aus Linien. Das alte Ziel „Kanten ~15 % (analyze2)“ hat die schmutzigen Texturen gefördert und gilt für den neuen Look nicht mehr.
+- Die Referenzen haben halb so viele Kanten (3–6 %): Detail kommt aus vielen Gegenständen, nicht aus Linien. Es gibt keinen Zielwert für den Kantenanteil.
 - Eigene Fehldeutung korrigiert: Ein dominanter Farbton ist kein Problem (Referenz „Axt nah“ ist 81 % Orange und wirkt freundlich). Entscheidend ist sauber gegen verrauscht.
 - Ganzer Havasu-Film (alle 4 s): Farbigkeit-Median 57, kräftig 27 % – also nicht überall blass; Problem sind Nebel-/Grau-Shots und Schwarz-Median 17,7 % (Tuschekanten, Untertitel-Kontur, Iris am Ende).
 
@@ -616,7 +615,7 @@ Für uns: Konturfarbe der Blobs dunkelbraun (z. B. #2b1d16) statt Schwarz testen
 
 ## Look und Bewegung: Regeln 30–37 (Nutzer, 19.12.2026)
 Handwerk übernehmen, keine Figuren, Sets oder Logos kopieren (Regel 2 PLAYBOOK).
-30. **Konturen:** dicke, saubere schwarze Linien an Figuren und Requisiten. Kantenanteil Ziel ca. 15 % (Emu War: 11 %, zu wenig). Test pro Film in `qa_short`.
+30. **Konturen:** dicke, saubere schwarze Linien an Figuren und Requisiten. Kein Zielwert für den Kantenanteil (Nutzer, 22.12.2026): Leerer Boden ist okay, wenn der Blickpunkt klar ist.
 31. **Licht und Schatten:** eine starke Hauptlichtquelle mit Schlagschatten, warmer Randlicht-Akzent, Bodenkontakt-Schatten bei jeder Figur.
 32. **Tiefe:** drei Ebenen (vorn, Mitte, hinten), damit Kamerabewegung sichtbar wird. Tiefenunschärfe nur in Makro- und Großaufnahmen, nicht als Standard (Renderzeit, PLAYBOOK Look-Test).
 33. **Kamera sichtbar bewegen:** Ziel mindestens 25 % Bildgrößenänderung pro Shot, sanft ein- und ausgefahren (ease). Emu War bewegte sich im Median nur etwa 1 px pro Frame: das ist zu still.
