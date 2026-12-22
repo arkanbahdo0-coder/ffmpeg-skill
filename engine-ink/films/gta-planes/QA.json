@@ -1,0 +1,184 @@
+{
+ "check": {
+  "fails": 0,
+  "warns": 1,
+  "lufs": -14.1,
+  "tp": -1.2
+ },
+ "analyze2": "gta-planes_1080p.mp4   Bewegung Median  3.1 | stehend   4% | Hell 187 S\u00e4tt 137 | Kontrast 53.2 | Kanten 15.4% | Schwarz 0.1% | Schnitte 36",
+ "detail": "/home/user/koepenick-film/engine-ink/films/gta-planes/gta-planes_1080p.mp4: edge pixels median 1.96% (p10 1.09, p90 2.70), laplacian median 118 (p10 72, p90 177), 63 frames",
+ "look": "0- 3s luma 0.545 black 0.241 white 0.793  dark 0/12\n 3- 6s luma 0.535 black 0.153 white 0.787  dark 0/12\n 6- 9s luma 0.550 black 0.114 white 0.818  dark 0/12\n 9-12s luma 0.510 black 0.049 white 0.792  dark 0/12\n12-15s luma 0.521 black 0.040 white 0.804  dark 0/12\n15-18s luma 0.527 black 0.101 white 0.806  dark 0/12\n18-21s luma 0.548 black 0.159 white 0.814  dark 0/12\n21-24s luma 0.524 black 0.183 white 0.791  dark 0/12\n24-27s luma 0.532 black 0.178 white 0.798  dark 0/12\n27-30s luma 0.544 black 0.185 white 0.784  dark 0/12\n30-33s luma 0.525 black 0.189 white 0.794  dark 0/12\n33-36s luma 0.555 black 0.201 white 0.801  dark 0/12\n36-39s luma 0.563 black 0.259 white 0.790  dark 0/12\n39-42s luma 0.533 black 0.169 white 0.843  dark 0/12\n42-45s luma 0.496 black 0.040 white 0.795  dark 0/12\n45-48s luma 0.519 black 0.040 white 0.803  dark 0/12\n48-51s luma 0.521 black 0.040 white 0.805  dark 0/12\n51-54s luma 0.481 black 0.150 white 0.801  dark 0/12\n54-57s luma 0.515 black 0.205 white 0.843  dark 0/12\n57-60s luma 0.541 black 0.211 white 0.794  dark 0/12\n60-63s luma 0.542 black 0.216 white 0.792  dark 0/12\nALL brightness 0.530 black 0.155 white 0.797 dark 0.0% light 0.4%",
+ "shots": [
+  {
+   "shot": "hook",
+   "set": "d",
+   "luma": 0.54,
+   "edges": 1.66
+  },
+  {
+   "shot": "again",
+   "set": "d",
+   "luma": 0.54,
+   "edges": 1.58
+  },
+  {
+   "shot": "walk",
+   "set": "d",
+   "luma": 0.55,
+   "edges": 2.3
+  },
+  {
+   "shot": "park",
+   "set": "d",
+   "luma": 0.56,
+   "edges": 1.91
+  },
+  {
+   "shot": "luck",
+   "set": "d",
+   "luma": 0.53,
+   "edges": 1.4
+  },
+  {
+   "shot": "shoes",
+   "set": "d",
+   "luma": 0.5,
+   "edges": 2.64
+  },
+  {
+   "shot": "myth",
+   "set": "d",
+   "luma": 0.55,
+   "edges": 1.98
+  },
+  {
+   "shot": "dumb",
+   "set": "d",
+   "luma": 0.49,
+   "edges": 1.96
+  },
+  {
+   "shot": "spawn",
+   "set": "d",
+   "luma": 0.54,
+   "edges": 1.83
+  },
+  {
+   "shot": "check",
+   "set": "d",
+   "luma": 0.58,
+   "edges": 1.83
+  },
+  {
+   "shot": "slow",
+   "set": "d",
+   "luma": 0.49,
+   "edges": 2.49
+  },
+  {
+   "shot": "scan",
+   "set": "d",
+   "luma": 0.52,
+   "edges": 3.07
+  },
+  {
+   "shot": "skinny",
+   "set": "d",
+   "luma": 0.54,
+   "edges": 2.45
+  },
+  {
+   "shot": "wasnt",
+   "set": "d",
+   "luma": 0.5,
+   "edges": 1.98
+  },
+  {
+   "shot": "drop",
+   "set": "d",
+   "luma": 0.53,
+   "edges": 2.26
+  },
+  {
+   "shot": "tower",
+   "set": "d",
+   "luma": 0.56,
+   "edges": 2.03
+  },
+  {
+   "shot": "knew",
+   "set": "d",
+   "luma": 0.51,
+   "edges": 2.61
+  },
+  {
+   "shot": "speed",
+   "set": "d",
+   "luma": 0.56,
+   "edges": 1.78
+  },
+  {
+   "shot": "remove",
+   "set": "d",
+   "luma": 0.46,
+   "edges": 1.86
+  },
+  {
+   "shot": "then",
+   "set": "d",
+   "luma": 0.52,
+   "edges": 1.07
+  },
+  {
+   "shot": "bug",
+   "set": "d",
+   "luma": 0.51,
+   "edges": 1.25
+  },
+  {
+   "shot": "wrong",
+   "set": "d",
+   "luma": 0.51,
+   "edges": 3.11
+  },
+  {
+   "shot": "peak",
+   "set": "d",
+   "luma": 0.45,
+   "edges": 1.52
+  },
+  {
+   "shot": "phone",
+   "set": "d",
+   "luma": 0.52,
+   "edges": 2.19
+  },
+  {
+   "shot": "alive",
+   "set": "d",
+   "luma": 0.54,
+   "edges": 1.84
+  },
+  {
+   "shot": "loop",
+   "set": "d",
+   "luma": 0.55,
+   "edges": 2.27
+  }
+ ],
+ "cuts": {
+  "detected": 30,
+  "per_min": 28.6,
+  "planned_per_min": 23.8,
+  "hook_per_min": 32.0,
+  "rest_per_min": 25.5,
+  "hook_s": 30
+ },
+ "audio_proof": {
+  "corr": 0.9996,
+  "order_ok": true,
+  "mix_raw": "12:42:34",
+  "mix": "13:02:05",
+  "mp4": "13:02:08"
+ }
+}
