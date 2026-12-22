@@ -175,7 +175,7 @@ S('la',51.25,'l',C([.5,1.85,3.3],[.03,1.7,2.55],[.05,1.45,-.4],[0,1.42,0],42),
  {},[an('bookA',.01,1,.8,1.25,'ios'),an('bookB',.01,1,1.25,1.65,'ios')],back=1.0,up=0.2)
 # 25 Helfer
 S('rl',54.8,'q',C([-.4,1.2,2.7],[.2,1.15,2.3],[0,1.15,-1.5],[.1,1.05,-1.5],42),
- [go('h1',(-1.5,-1.6),(-.45,-1.3),[0,.55],poses=ps((0,'walk',1),(.6,'give',6)),faces=[f(0,'dot','frown','worried'),f(.65,'happy','smile','worried')],gaze=g((0,.8,1))),A('p1',.8,-1.5,lie=[{'at':0,'v':1,'frames':1},{'at':.75,'v':0,'frames':12}],lieDir=-1,faces=[f(0,'sleep','o','worried'),f(.8,'dot','smile','raised')],curse=0,gaze=g((0,-.8,1)))],
+ [go('h1',(-1.5,-1.6),(-.45,-1.3),[0,.55],poses=ps((0,'walk',1),(.6,'give',6)),faces=[f(0,'dot','frown','worried'),f(.65,'happy','smile','worried')],gaze=g((0,.8,1))),A('p1',.8,-1.5,lie=[{'at':-1,'v':1,'frames':1},{'at':.75,'v':0,'frames':12}],lieDir=-1,faces=[f(0,'sleep','o','worried'),f(.8,'dot','smile','raised')],curse=0,gaze=g((0,-.8,1)))],
  {'gloom':.35,'spotZ':-1.4,'mist':[{'x':.4,'z':-1.6,'at':-1,'h':1.0,'k':.6}]},back=1.1,up=0.15)
 # 26 Schaulustige drängen nach vorn
 S('ga',56.05,'q',C([0,1.3,3.2],[0,1.3,2.5],[0,1.3,-2],[0,1.28,-2],42),
