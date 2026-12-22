@@ -55,9 +55,12 @@ Der Skelettboden liegt fest bei x -6,4..6,4 und z -17..4,4 um den Set-Ursprung. 
 | Forschungszimmer | Labor mit Büchern | `{"id":"l","type":"square","origin":[240,0,0],"opts":{"room":"lab"}}` |
 | Straße | Stadt mit Läden, Gehweg z 6..10 auf Höhe 0,15 | `{"id":"c","type":"city","origin":[0,0,400]}`, im Shot `"state":{"parked":false,"heroCar":false}` |
 | Wüstenstraße | Fluchtstraße nach -z mit Masten, Tankstelle, Felsen | `{"id":"d","type":"desert","origin":[0,0,0]}`, Zustände unten |
+| Schneelager | Tannen, Zelte, Feuer, Schatztruhe, Ruine bei (-15,-20), freie Wildnis | `{"id":"n","type":"snow","origin":[0,0,0]}`, Zustände unten |
 | Straße bei Nacht | Laternen, Leuchtreklame | `"opts":{"night":true}` und im Shot `"lighting":"night-street"`, Beispiel in `films/city-cine` |
 
 - Wüste, alles in `state`: `fly` Flugzeug auf Bahn (mit `scan` Prüfstrahlen), `boom` Explosion, `trail` Rauchfahne, `snap` Mast knickt, `tower` Funkturm, `tile` Kartenfeld, `peak` Berg, `car`, `shoes` Hufeisenhaufen, `panel` schwebende Anzeige mit Balken und Stempel. Felder im Kopf von `src/sets/desert.js`, Muster `films/gta-planes/make_film.py` (Branch `projekt-gta-planes`).
+- Schnee, alles in `state`: `fox` bis 3 Füchse auf Bahn (Posen run, stand, sit, front, away, Augen dot, wide, smug, closed), `chest`, `chestAt`, `nav` Dreiecks-Boden breitet sich aus, `lit` Dreiecke unter dem Fuchs leuchten, `prop` Lagerteile ploppen auf, `meter` Maßband, `camp:false` ohne Lager, `panel` Anzeige mit Zähler (`count`) und Stempel. Felder im Kopf von `src/sets/snow.js`, Muster `films/skyrim-fox/make_film.py` (Branch `projekt-skyrim-fox`).
+- Kulisse hinter der Szene wechseln: Tabelle `YAW` am Ende desselben Musters dreht Kamera, Figuren und Tafeln gemeinsam.
 - Explosion komplett = `boom` + drei Schichten `dust` (Funktion `fire` im Muster) + `camera.shake`. Danach mindestens 0,5 s bis zum Schnitt.
 - Licht im Shot: `"lighting":"exterior-sunny"`. Der Gehweg der Straße liegt vor den Läden im Schatten.
 - Blick von der Fahrbahn auf den Gehweg geht nach +z: `dir` 0 läuft dann im Bild nach links.
