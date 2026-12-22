@@ -7,7 +7,7 @@ Es fasst alles zusammen, was bei Cheval (Short), Stace (Short) und Köpenick (Lo
 
 ## 0. Rollen, Sprache, feste Regeln
 
-- **Short-Länge: 35–45 s oder 65–70 s** (Nutzer, 21.12.2026). Ersetzt die frühere Regel „mindestens 61 s“ und alle älteren Längenangaben in dieser Datei und in SPEC.
+- **Short-Länge: immer mindestens 61 s, Ziel 62–70 s** (Nutzer, 22.12.2026). Ersetzt alle anderen Längenangaben in dieser Datei und in SPEC.
 
 - **Schnitt und Kamera (Nutzer, 19.12.2026, gilt für jeden Chat):** Schnittrate nach Format: Erklärung 10–18 Schnitte/min (Shot-Median ≥ 2,8 s), Story mit Pointen 20–35 Schnitte/min (Shot-Median 1,8–3 s); Abwechslung durch Aktion im Bild statt Schnitt; Kamera entweder klar sichtbar fahren oder bewusst ruhig, keine Mini-Drifts. Planwerte aus `film.json` vor dem Rendern prüfen. Begründung und Messwerte: Abschnitt „Bestätigung 19.12.2026“ am Ende.
 

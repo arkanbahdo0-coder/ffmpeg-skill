@@ -6,7 +6,7 @@
 Kanal „Die seltsame Seite von Games“, faceless Shorts für englischsprachige Gamer. Pro Video genau ein Thema: (1) Bug, Glitch oder Lag mit guter Geschichte, (2) Hidden Feature oder versteckte Regel, (3) Mysterium, (4) Easter Egg oder Geheimnis.
 - Ein bekanntes Spiel, ein konkreter Moment, keine Listen. Das Spiel ist in den ersten 2 Sekunden klar (Name im ersten Satz, im Bild erkennbar).
 - Mit mir Deutsch, kurz. Skript, Stimme, Untertitel, Einblendungen, Titel, Beschreibung, Hashtags: Englisch.
-- Länge **35–45 s** (130–165 Wörter) oder **65–70 s** (240–260 Wörter). Ältere Angaben „mindestens 61 s“ gelten nicht mehr.
+- Länge **immer mindestens 61 s**, Ziel 62–70 s (215–260 Wörter). Kurze Videos mit 35–45 s gibt es nicht mehr (Nutzer, 22.12.2026).
 - Aufbau: Hook mit Folge → Problem wird schlimmer → Wendung → echte Erklärung → Loop zum Anfang.
 
 ## Fakten und Rechte
@@ -41,7 +41,7 @@ Täglicher Lauf: TAGESABLAUF.md. Details: NEXT-CHAT-PROMPT.md, Abschnitte „Qua
 ## Prüfungen
 - Standbilder: `tools/shot_preflight.py` (Luma ≥ 0,30), Durchdringungen, angeschnittene Schrift, Untertitel nie über Gesicht oder Text.
 - Film: `tools/qa_short.py`, `check.py` 0 Fehler und 0 Warnungen, Kontaktbogen im Halbsekunden-Raster selbst ansehen.
-- Bekannte Fehlalarme von `qa_short.py`: „Länge ≥ 61 s“ bei kurzen Shorts, Schnittband 15–21 bei Story-Format.
+- Bekannter Fehlalarm von `qa_short.py`: Schnittband 15–21 bei Story-Format.
 - „Getestet“ und „nur Theorie“ trennen, Schwächen ehrlich nennen.
 
 ## Befehle

@@ -60,7 +60,7 @@ Repo: arkanbahdo0-coder/ffmpeg-skill, Branch main, nach /home/user/ffmpeg-skill.
 
 ## REGELN FÜR DAS VIDEO
 - Themen: Bugs und Lags, versteckte Features, Mysterien, Easter Eggs. Ein bekanntes Spiel, ein konkreter Moment, keine Listen.
-- 35 bis 45 s (130 bis 165 Wörter) oder 65 bis 70 s (240 bis 260 Wörter).
+- Jedes Video mindestens 61 s lang, Ziel 62 bis 70 s (215 bis 260 Wörter). Kürzere Videos gibt es nicht mehr (Nutzer, 22.12.2026).
 - Hook, schlimmer, Wendung, Erklärung, Loop zum Anfang.
 - Das erste Bild zeigt schon das Problem. Der Name des Spiels ist in den ersten 2 Sekunden zu hören und zu lesen.
 - Keine Figur steht länger als 1 Sekunde still, außer als Gag. Effekte nacheinander, das Auge folgt immer nur einer Sache.
