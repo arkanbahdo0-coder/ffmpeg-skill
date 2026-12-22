@@ -62,7 +62,7 @@ good(25.9);bad(26.85)
 dark(T['j'],T['t1']);lute(T['t1'],T['ta'],[Am,E],[69,71,72,0,76,0,75,76, 77,76,74,0,71,0,68,0],g=.32);dark(T['ta'],45.58)
 lute(T['sh'],T['la']-.1,[F_,G,C,C],happy[16:]+happy[:16],perc=True)
 lute(T['la'],T['ck'],[Am,F_,Dm,E],g=.2,bass=.22,perc=False);lute(T['ck'],62.75,[F_,G],g=.2,bass=.25,perc=False)
-good(62.95);good(63.6,(74,77,81));lute(64.0,DUR,[F_,G,C],None,g=.28)
+good(62.95);good(63.6,(74,77,81));lute(64.0,65.25,[F_,G],None,g=.28);[add(M,65.3+i*.05,pluck(x,.7,.996),.3) for i,x in enumerate((48,60,64,67,72))]
 # --- Geräusche ---
 S=np.zeros((N,2));cues=[]
 def sfx(t,f,d,why,ln=None,pan=0):
@@ -120,7 +120,7 @@ V=load('../vo/vo.flac')[:N];V=np.pad(V,(0,N-len(V)))
 w=int(.02*SR);lv=np.sqrt(np.convolve(V**2,np.ones(w)/w,'same'))[::480];act=(lv>.012).astype(float);k=np.exp(-np.arange(-20,30)**2/160.);duck=np.interp(np.arange(N)/480,np.arange(len(act)),np.clip(np.convolve(act,k/k.sum()*1.6,'same'),0,1))
 rms=lambda x:np.sqrt((x**2).mean());vr=rms(V[abs(V)>.01])
 M*=vr*db(-11)/rms(M);M*=(1-duck*(1-db(-5)))[:,None]
-fade=np.ones(N);n=int(.25*SR);fade[-n:]=np.linspace(1,.3,n);M*=fade[:,None]
+fade=np.ones(N);n=int(.45*SR);fade[-n:]=np.linspace(1,0,n);M*=fade[:,None]
 S*=vr/db(-9)*1.15;S*=(1-duck*(1-db(-3)))[:,None]
 X=M+S+V[:,None];g=.89/max(.89,abs(X).max())
 for p,x in(('mix_raw.wav',X),('music_only.wav',M),('sfx_only.wav',S)):wr(p,x*g)

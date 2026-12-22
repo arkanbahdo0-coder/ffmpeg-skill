@@ -47,10 +47,10 @@ C=lambda a,b,l,m,fov=42,**k:{'from':a,'to':b,'look':l,'lookTo':m,'fov':fov,'ease
 
 # 1 Hook: Katastrophe im ersten Bild, Markt bleibt hell
 S('h1',0,'q',C([0,1.9,1.1],[0,1.5,2.6],[0,.85,-5.6],[0,1.15,-3.6],44,ease='lin',shake=[sh(.16,.05,.4),sh(2.35)]),
- [go('dave',(-.72,-4.7),(-.72,-3.0),[0,3.2],always=True,faces=[f(0,'dot','grin','raised')],gaze=g((0,0,1),(1.3,.7,10),(2.2,0,8))),
+ [go('dave',(-.72,-4.7),(-.8,-3.35),[0,3.2],always=True,faces=[f(0,'dot','grin','raised')],gaze=g((0,0,1),(1.3,.7,10),(2.2,0,8))),
   {**V('p1',-.2,-6.9,-.2,1,hold=.1),'dissolve':{'at':1.1,'dur':.6}},A('p4',.55,-2.7,lie=1,lieDir=-1,curse=-1,faces=[f(0,'sleep','o','worried')],dissolve={'at':1.2,'dur':.6}),
   {**V('p2',-.05,-8.2,1.9,1),'walk':{'from':[2.5,0,-8.2],'to':[-.05,0,-8.2],'t':[.35,1.65],'run':True}}],
- {'petS':.88,'petX':.62,'petView':'front','petCurse':.9,'petFace':'innocent','mist':[{'pet':True,'at':-2,'h':1.5},{'x':0,'z':-2.5,'at':-2,'end':1.6,'h':.8,'k':.5}],'skel':[bone(-.2,-6.9,1,1.4),bone(.55,-2.7,-1,1.4)],'arcs':[{'from':'pet','to':[-.05,1.05,-8.1],'at':1.75}]},
+ {'petS':.88,'petX':.62,'petView':'front','petCurse':.9,'petFace':'innocent','mist':[{'pet':True,'at':-2,'h':1.5},{'x':0,'z':-2.5,'at':-2,'end':1.6,'h':.8,'k':.5}],'skel':[bone(-.2,-6.9,1,1.4),bone(.85,-2.55,-1,1.4)],'arcs':[{'from':'pet','to':[-.05,1.05,-8.1],'at':1.75}]},
  [an('petZ',-4.4,-2.85,0,3.2,'lin'),an('petWalk',.01,1.55,0,3.2,'lin')],dust=[puff(.12,.5,-6.8),puff(2.3,.6,-8.1)])
 # 2 Spieler fallen nacheinander, Händler nicht
 vs=[('p1',.55,-3.6,.1,-1),('p3',.0,-5.2,.65,1),('p2',.75,-6.6,1.2,-1)]
@@ -116,13 +116,13 @@ S('j',27.4,'q',C([.12,1.75,5.7],[.12,1.8,5.3],[.12,1.3,-1.2],[.12,1.28,-1.4],42,
  [an('petCurse',.2,1,0,.2),an('gloom',0,1,0,.7),an('petHead',0,.22,1.1,1.5),an('petLookX',0,.45,.9,1.3)],dust=[puff(a+.62,x+d*.6,z,.4,'#a08c88') for _,x,z,a,d in hits],back=1.3,up=0.05)
 # 14 Skelette bis zum Tor
 S('k',29.85,'q',C([0,2.1,4.7],[0,3.5,5.9],[0,1.2,-3.2],[0,1.0,-3.6],44),
- [A('dave',-.6,.2,poses=ps((0,'stand',4),(.2,'shock',4),(.75,'stand',9)),faces=[f(0,'wide','o','raised'),f(.75,'wide','frown','worried')],gaze=g((0,-.6,1),(.35,.6,9),(.95,1,8))),A('m1',2.0,-6.5,faces=[f(0,'happy','smile')],gaze=g((0,-.5,1)),pose='wave')],
- {'petS':.95,'petX':.55,'petZ':.6,'petFlip':True,'petCurse':1,'gloom':1,'spotX':0,'spotZ':.4,'mist':[{'pet':True,'at':-1,'h':1.2},{'x':1.5,'z':-3.6,'at':-1,'h':1.6,'k':.6}],'skelAvoid':[[-.6,.45,.75],[.55,.85,.9],[2.0,-6.5,.45],[-2.6,-6.7,.45]]},
+ [A('dave',-.6,.2,poses=ps((0,'stand',4),(.6,'shrugPalms',8)),faces=[f(0,'wide','o','raised'),f(.75,'wide','frown','worried')],gaze=g((0,-.6,1),(.35,.6,9),(.95,1,8))),A('m1',2.0,-6.5,faces=[f(0,'happy','smile')],gaze=g((0,-.5,1)),pose='wave')],
+ {'petS':.95,'petX':.55,'petZ':.6,'petFlip':True,'petCurse':1,'gloom':1,'spotX':0,'spotZ':.4,'mist':[{'pet':True,'at':-1,'h':1.2},{'x':1.5,'z':-3.6,'at':-1,'h':1.6,'k':.6}],'skelAvoid':[[-.6,.5,1.0],[.55,.85,.95],[2.0,-6.5,.45],[-2.6,-6.7,.45]]},
  [an('skelFill',.12,1,0,.6),an('petHead',0,.2,.5,.9)],size='wide',dof=.6)
 # 15 Dave rennt zum Händler
 S('m1',31.15,'q',C([.2,1.35,-1.6],[.9,1.35,-2.3],[.2,1.35,-6],[1.2,1.3,-6.2],44),
- [go('dave',(-1.3,-3.9),(.62,-5.35),[0,1.15],run=True,faces=[f(0,'wide','shout','worried'),f(1.3,'wide','o','raised'),f(1.95,'dot','frown','raised')],gaze=g((0,.3,1),(1.2,.9,6))),A('m1',1.75,-6.1,poses=ps((0,'stand',4),(1.25,'wave',6),(1.8,'thumbsUp',6)),faces=[f(0,'happy','smile')],gaze=g((0,-.7,1)))],
- {'gloom':.6,'skelFill':.45,'spotX':1,'spotZ':-5.6,'skelAvoid':[[1.75,-5.9,.7],[-1.3,-3.9,.6],[-.3,-4.6,.6],[.62,-5.1,.75]]},back=1.1,up=0)
+ [go('dave',(-.75,-4.2),(.62,-5.35),[0,1.0],run=True,faces=[f(0,'wide','shout','worried'),f(1.3,'wide','o','raised'),f(1.95,'dot','frown','raised')],gaze=g((0,.3,1),(1.2,.9,6))),A('m1',1.75,-6.1,poses=ps((0,'stand',4),(1.25,'wave',6),(1.8,'thumbsUp',6)),faces=[f(0,'happy','smile')],gaze=g((0,-.7,1)))],
+ {'gloom':.6,'skelFill':.45,'spotX':1,'spotZ':-5.6,'skelAvoid':[[1.75,-5.9,.7],[-.75,-4.0,.7],[-.1,-4.6,.6],[.62,-5.1,.75]]},back=1.1,up=0)
 # 16 Händler steckt an, stirbt aber nicht
 S('m2',33.5,'q',C([1.8,1.5,-1.5],[1.0,1.5,-1.4],[1.2,1.3,-6],[1.15,1.3,-6],42,shake=[sh(2.45,.03)]),
  [A('m1',1.75,-6.1,poses=ps((0,'stand',4),(1.0,'shrugPalms',6),(1.75,'wave',6),(2.6,'thumbsUp',6)),faces=[f(0,'happy','smile'),f(1.7,'happy','grin')],curse=.35,gaze=g((0,0,1),(1.6,-.8,8),(2.8,0,8))),
@@ -152,7 +152,7 @@ S('ta',43.1,'q',C([0,1.0,3.4],[.15,.95,2.9],[0,1.1,-1],[.1,1.0,-1],42),
  [an('petX',-1.35,.55,0,2.15,'lin'),an('petZ',-.75,.75,0,2.15,'lin'),an('petWalk',.01,2.1,0,2.15,'lin'),an('tapeBreak',0,1,1.5,1.75)],back=1.1,up=0)
 # 21 Server-Neustart (Bildröhre), danach heller leerer Markt
 S('s1',45.25,'q',C([0,3.6,5.2],[0,3.9,5.0],[0,1.0,-3],[0,1.0,-3],44),
- [A('dave',-.55,-.3,poses=ps((0,'stand',4),(.1,'shrug',6)),faces=[f(0,'wide','frown','worried')],gaze=g((0,.7,1)))],{'gloom':1,'skelFill':.7,'petS':.9,'petX':.5,'petZ':.1,'petFlip':True,'petCurse':1,'skelAvoid':[[-.55,0,.7],[.5,.3,.85]],'mist':[{'pet':True,'at':-1,'h':1.2}]},size='wide')
+ [A('dave',-.55,-.3,poses=ps((0,'stand',4),(.1,'shrug',6)),faces=[f(0,'wide','frown','worried')],gaze=g((0,.7,1)))],{'gloom':1,'skelFill':.7,'petS':.9,'petX':.5,'petZ':.1,'petFlip':True,'petCurse':1,'skelAvoid':[[-.55,.05,1.0],[.5,.3,.9]],'mist':[{'pet':True,'at':-1,'h':1.2}]},size='wide')
 S('s2',46.05,'q',C([0,3.6,5.2],[0,3.3,4.9],[0,1.0,-3],[0,1.0,-3],44),
  [A('dave',-.55,-.3,poses=ps((0,'stand',4),(.35,'shrugPalms',5)),faces=[f(0,'dot','o','raised')],gaze=g((0,-.7,1),(.25,.7,6)))],{'petS':.9,'petX':.5,'petZ':.1,'petFlip':True,'petCurse':1,'mist':[{'pet':True,'at':-1,'h':1.2,'k':.7}]},size='wide')
 # 22 Patch: Schild, Rot verschwindet
@@ -165,8 +165,8 @@ S('hi',49.1,'q',C([0,1.0,2.8],[0,1.35,3.4],[0,1.8,-1],[0,1.75,-1],44),
  [A('dave',0,-.9,poses=ps((0,'stand',4),(.5,'raise',7)),faces=[f(0,'dot','smile','raised'),f(.6,'happy','grin','raised')],jump=[{'at':1.45,'h':.18,'dur':.35}]),A('p1',1.05,-3.8,pose='raise',faces=[f(0,'happy','grin')]),A('p2',-1.15,-4.2,pose='raise',faces=[f(0,'happy','grin')])],
  {'petS':.62,'petX':0,'petZ':-.75,'petView':'front','petFace':'happy'},[an('petY',.35,1.72,.42,.8,'oback'),an('petHead',-.15,.15,.8,1.8)],back=0.7)
 # 24 Zwei Fachartikel 2007
-S('la',51.25,'l',C([.35,1.75,3.1],[-.12,1.65,2.6],[.05,1.45,-.4],[0,1.42,0],42),
- [{**A('sc',0,-.75,poses=ps((0,'crossArms',4),(1.0,'shrugPalms',5),(1.9,'pointUp',7),(2.7,'present',7)),faces=[f(0,'dot','smile','raised'),f(1.15,'wide','o','raised'),f(1.9,'dot','talk-e','raised'),f(2.7,'happy','smile','raised')],talk=[[1.9,3.2]],gaze=g((0,-.6,1),(1.0,-.6,5),(1.5,.7,6),(2.1,0,8),(2.8,-.6,8))),'pos':[0,.28,-.75]}],
+S('la',51.25,'l',C([.5,1.85,3.3],[.03,1.7,2.55],[.05,1.45,-.4],[0,1.42,0],42),
+ [{**A('sc',0,-.75,poses=ps((0,'crossArms',4),(.45,'thinkChin',5),(.95,'shock',3),(1.4,'shrugPalms',5),(1.95,'pointUp',6),(2.45,'sweep',6),(2.95,'raise',6)),jump=[{'at':1.2,'h':.12,'dur':.3},{'at':1.6,'h':.12,'dur':.3}],bob=[{'at':.4,'tilt':.07,'frames':8},{'at':1.9,'tilt':-.07,'frames':8},{'at':2.4,'tilt':.07,'frames':8},{'at':2.95,'tilt':-.05,'frames':8}],faces=[f(0,'dot','smile','raised'),f(1.15,'wide','o','raised'),f(1.9,'dot','talk-e','raised'),f(2.7,'happy','smile','raised')],talk=[[1.9,3.2]],gaze=g((0,-.6,1),(1.0,-.6,5),(1.5,.7,6),(2.1,0,8),(2.8,-.6,8))),'pos':[0,.28,-.75]}],
  {},[an('bookA',.01,1,.8,1.25,'ios'),an('bookB',.01,1,1.25,1.65,'ios')],back=1.0,up=0.2)
 # 25 Helfer
 S('rl',54.8,'q',C([-.4,1.2,2.7],[.2,1.15,2.3],[0,1.15,-1.5],[.1,1.05,-1.5],42),
@@ -176,7 +176,7 @@ S('rl',54.8,'q',C([-.4,1.2,2.7],[.2,1.15,2.3],[0,1.15,-1.5],[.1,1.05,-1.5],42),
 S('ga',56.05,'q',C([0,1.3,3.2],[0,1.3,2.5],[0,1.3,-2],[0,1.28,-2],42),
  [go('p2',(-.95,-5.0),(-.62,-1.5),[0,.95],poses=ps((0,'walk',1),(1.05,'pointYou',6),(1.9,'thinkChin',7)),faces=[f(0,'wide','o','raised'),f(1.6,'dot','smirk','raised')],gaze=g((0,.3,1),(1.2,.9,8),(2.2,0,8))),go('p3',(.7,-5.8),(.62,-1.8),[0,1.1],poses=ps((0,'walk',1),(1.3,'shock',5),(1.9,'stand',8)),faces=[f(0,'wide','smile','raised'),f(1.3,'wide','o','raised')],gaze=g((0,-.3,1),(1.9,-.8,9)),jump=[{'at':2.2,'h':.15,'dur':.35}]),
   go('p4',(0,-7.6),(0,-3.6),[.1,1.3],poses=ps((0,'walk',1),(1.45,'wave',6)),faces=[f(0,'wide','smile','raised')],jump=[{'at':1.5,'h':.35,'dur':.45},{'at':2.2,'h':.35,'dur':.45}],gaze=g((0,0,1)))],
- {'gloom':.35,'spotZ':-1.5,'mist':[{'x':0,'z':1.0,'at':-1,'h':.7,'k':.6}]},back=0.3)
+ {'gloom':.35,'spotZ':-1.5},back=0.3)
 # 27 Letzte Untersuchung: kein Leuchten
 S('ck',58.95,'q',C([.1,1.15,2.5],[.05,1.05,2.0],[0,1.15,-1],[.05,1.05,-1],42),
  [A('dave',-.5,-.7,poses=ps((0,'stand',4),(.35,'hip',7),(1.5,'sweep',7),(2.2,'shrugPalms',7),(3.15,'thumbsUp',6)),bob=[{'at':.4,'tilt':.1,'frames':12},{'at':2.1,'tilt':0,'frames':10}],faces=[f(0,'dot','frown','oneup'),f(.9,'squint','closed','oneup'),f(2.1,'dot','smile','raised'),f(3.15,'happy','grin','raised')],gaze=g((0,.9,1),(2.3,0,8),(3.2,.8,8)))],
