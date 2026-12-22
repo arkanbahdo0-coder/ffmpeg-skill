@@ -8,6 +8,8 @@ Kanal „Die seltsame Seite von Games“, faceless Shorts für englischsprachige
 - Mit mir Deutsch, kurz. Skript, Stimme, Untertitel, Einblendungen, Titel, Beschreibung, Hashtags: Englisch.
 - Länge **immer mindestens 61 s**, Ziel 62–70 s (215–260 Wörter). Kurze Videos mit 35–45 s gibt es nicht mehr (Nutzer, 22.12.2026).
 - Aufbau: Hook mit Folge → Problem wird schlimmer → Wendung → echte Erklärung → Loop zum Anfang.
+- Hook: Bild 0 zeigt Dave schon mitten im Problem, die Folge steht nach 2,5 s groß da. Nie mit einem Gegenstand ohne Figur anfangen (Nutzer, 22.12.2026).
+- Kulisse: Von Anfang an zwei Schauplätze und höchstens 28 Einstellungen pro Minute planen.
 
 ## Fakten und Rechte
 - Jede Behauptung mit Quelle und Link in SCRIPT.md, Originalseite lesen. Nicht Belegtes streichen. Bei Mysterien: **bestätigt**, **Theorie** oder **Fan-Mythos**.
