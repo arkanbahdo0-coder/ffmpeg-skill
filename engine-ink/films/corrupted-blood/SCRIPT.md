@@ -59,13 +59,13 @@ Good pet. Good news. Come on, buddy. Let's go home.
 
 How a Pet Bug Started a Pandemic in a Video Game
 
-## Drache und Effekte (Stand 21.12.2026, wartet auf Freigabe)
+## Drache und Effekte (freigegeben 22.12.2026)
 
 - Drache: Entwurf B, flach in 2D (`src/dragon.js`). Ansichten vorne, schräg vorne, Seite; Gesichter unschuldig, fröhlich, erschrocken, verflucht.
 - Fluch (`src/curse.js`): dunkelroter Nebel, Funken, Bogen von Figur zu Figur, Trefferblitz, danach pulsierende rote Kontur (`curse` am Statisten).
 - Auflösen in Skelette: `dissolve` am Statisten, `skel`/`skelFill` im Set. Ein Modell, vielfach instanziert.
 - Ausbruch: `gloom` 0..1 macht den Markt dunkel und kühl; Dave und Drache bleiben hell.
-- Untertitel oben (`capY` 250 je Szene), damit sie weder Gesichter noch den Drachen berühren.
+- Untertitel oben (`capY` 400 je Szene, unter der YouTube-Anzeige), damit sie weder Gesichter noch den Drachen berühren.
 - Der Fluch springt im Testclip auf „Weaker players drop almost instantly“ (27,7–29,8 s), der volle Boden kommt auf „Skeletons fill the market“.
 
 ## Szenenliste (Zeiten aus der Aufnahme)
@@ -97,12 +97,23 @@ How a Pet Bug Started a Pandemic in a Video Game
 
 Entfallen: Schalttafel, wiederbelebter Spieler.
 
-## Offen
-- Bisher nur Standbilder (`make_stills.py` → `film.json`, `review/still_*.jpg`). Voller Storyboard-Generator, Raid-Hintergrund, Skelette, Hefte, Absperrband, Schild, Ton und Render folgen nach der Freigabe.
+## Bau (22.12.2026)
+
+- `make_film.py` erzeugt `film.json` (29 Einstellungen, genaue Zeiten stehen dort) und `vo/vo_caps.json` („World of Warcraft“ als ein Untertitel).
+- `node tests/heads.mjs corrupted-blood` meldet Köpfe hinter Daves Kopf, Köpfe oder Drache im Untertitel und angeschnittene Köpfe.
+- `audio/mix.py` erzeugt Musik (eigene Komposition), Geräusche und Mischung; `encode.sh <frames> <out.mp4> [breite]` macht das Video.
+- Vorschau: `render.mjs … "film=corrupted-blood&px=.5"`. Volle Auflösung erst nach Freigabe der Vorschau.
 
 ## Selbst entschieden (Nacht 21./22.12.2026)
 - Untertitel in Corrupted Blood oben statt in der Bildmitte, weil sie dort Gesichter und Drachen berührten.
 - Händler (NPCs) lächeln weiter und bleiben im Nebel stehen: Sie können laut Skript nicht sterben.
 - Im ersten Bild ist der Drache schon verflucht (rote Adern), das Gesicht bleibt unschuldig.
 - Der Markt wird erst beim Ausbruch dunkel, der Hook bleibt hell.
-- Offen: Drache noch nicht im Laufen in der Seitenansicht als Clip geprüft; Testclip ohne Geräusche.
+
+## Selbst entschieden (22.12.2026)
+
+- Das böse Drachengesicht kommt genau einmal, 0,4 s bei „Bad news“ (Sekunde 6).
+- Boss: eigener Steinriese mit Felskrone, nur als Schatten mit roten Augen. Keine Schlange, keine Flügel.
+- Die Hefte tragen nur Fachgebiet und Jahr (EPIDEMIOLOGY, INFECTIOUS DISEASES, 2007), keine nachgebauten Titelseiten.
+- Server-Neustart als ausgehender Bildschirm mit Ladebalken.
+- Heimweg: Beide laufen auf die Kamera zu und enden in der Bildaufteilung des ersten Bilds, damit der Loop schließt.

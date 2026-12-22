@@ -1,0 +1,474 @@
+[
+{
+"t": 0.18,
+"why": "Sturz 1"
+},
+{
+"t": 1.15,
+"why": "Skelett"
+},
+{
+"t": 1.75,
+"why": "Sprung"
+},
+{
+"t": 2.3,
+"why": "Sturz 2"
+},
+{
+"t": 3.27,
+"why": "Sprung"
+},
+{
+"t": 3.7,
+"why": "Sturz"
+},
+{
+"t": 3.95,
+"why": "Skelett"
+},
+{
+"t": 3.82,
+"why": "Sprung"
+},
+{
+"t": 4.25,
+"why": "Sturz"
+},
+{
+"t": 4.5,
+"why": "Skelett"
+},
+{
+"t": 4.37,
+"why": "Sprung"
+},
+{
+"t": 4.8,
+"why": "Sturz"
+},
+{
+"t": 5.05,
+"why": "Skelett"
+},
+{
+"t": 5.35,
+"why": "Drache freut sich"
+},
+{
+"t": 5.95,
+"why": "Refrain"
+},
+{
+"t": 6.65,
+"why": "Rückblende"
+},
+{
+"t": 8.3,
+"why": "Boss"
+},
+{
+"t": 9.5,
+"why": "Fluch lädt"
+},
+{
+"t": 10.3,
+"why": "Fluch trifft"
+},
+{
+"t": 12.9,
+"why": "Sprung"
+},
+{
+"t": 13.65,
+"why": "Sprung"
+},
+{
+"t": 12.0,
+"why": "Leben sinkt"
+},
+{
+"t": 14.35,
+"why": "Kreis"
+},
+{
+"t": 16.45,
+"why": "Drache getroffen"
+},
+{
+"t": 16.6,
+"why": "Drache quiekt"
+},
+{
+"t": 18.12,
+"why": "Drache weg"
+},
+{
+"t": 19.65,
+"why": "Stadt"
+},
+{
+"t": 21.2,
+"why": "Drache da"
+},
+{
+"t": 21.4,
+"why": "Drache"
+},
+{
+"t": 22.0,
+"why": "Fluch zurück"
+},
+{
+"t": 23.0,
+"why": "Im Nichts"
+},
+{
+"t": 26.05,
+"why": "Drache freut sich"
+},
+{
+"t": 26.85,
+"why": "Refrain"
+},
+{
+"t": 27.4,
+"why": "Markt wird dunkel"
+},
+{
+"t": 27.6,
+"why": "Sprung"
+},
+{
+"t": 28.22,
+"why": "Sturz"
+},
+{
+"t": 28.32,
+"why": "Skelett"
+},
+{
+"t": 28.35,
+"why": "Sprung"
+},
+{
+"t": 28.97,
+"why": "Sturz"
+},
+{
+"t": 29.07,
+"why": "Skelett"
+},
+{
+"t": 29.1,
+"why": "Sprung"
+},
+{
+"t": 29.72,
+"why": "Sturz"
+},
+{
+"t": 29.82,
+"why": "Skelett"
+},
+{
+"t": 29.85,
+"why": "Skelette"
+},
+{
+"t": 29.97,
+"why": "Skelette"
+},
+{
+"t": 30.09,
+"why": "Skelette"
+},
+{
+"t": 30.21,
+"why": "Skelette"
+},
+{
+"t": 30.33,
+"why": "Skelette"
+},
+{
+"t": 30.45,
+"why": "Skelette"
+},
+{
+"t": 29.9,
+"why": "Skelettfeld"
+},
+{
+"t": 31.2,
+"why": "Schritt"
+},
+{
+"t": 31.43,
+"why": "Schritt"
+},
+{
+"t": 31.66,
+"why": "Schritt"
+},
+{
+"t": 31.89,
+"why": "Schritt"
+},
+{
+"t": 32.12,
+"why": "Schritt"
+},
+{
+"t": 32.45,
+"why": "Händler"
+},
+{
+"t": 33.85,
+"why": "Händler rot"
+},
+{
+"t": 35.75,
+"why": "Weitergabe"
+},
+{
+"t": 36.6,
+"why": "Schritt"
+},
+{
+"t": 36.82,
+"why": "Schritt"
+},
+{
+"t": 37.04,
+"why": "Schritt"
+},
+{
+"t": 37.26,
+"why": "Schritt"
+},
+{
+"t": 37.48,
+"why": "Schritt"
+},
+{
+"t": 37.7,
+"why": "Schritt"
+},
+{
+"t": 38.0,
+"why": "Heiler 1"
+},
+{
+"t": 38.3,
+"why": "Heiler 2"
+},
+{
+"t": 39.0,
+"why": "Tanz"
+},
+{
+"t": 39.6,
+"why": "Tanz"
+},
+{
+"t": 40.2,
+"why": "Tanz"
+},
+{
+"t": 40.8,
+"why": "Tanz"
+},
+{
+"t": 39.75,
+"why": "Absicht"
+},
+{
+"t": 40.35,
+"why": "Absicht"
+},
+{
+"t": 41.35,
+"why": "Schritt"
+},
+{
+"t": 41.54,
+"why": "Schritt"
+},
+{
+"t": 41.73,
+"why": "Schritt"
+},
+{
+"t": 41.92,
+"why": "Schritt"
+},
+{
+"t": 42.11,
+"why": "Schritt"
+},
+{
+"t": 42.3,
+"why": "Schritt"
+},
+{
+"t": 42.49,
+"why": "Schritt"
+},
+{
+"t": 42.68,
+"why": "Schritt"
+},
+{
+"t": 42.87,
+"why": "Schritt"
+},
+{
+"t": 41.4,
+"why": "Flucht"
+},
+{
+"t": 43.2,
+"why": "Schritt"
+},
+{
+"t": 43.43,
+"why": "Schritt"
+},
+{
+"t": 43.66,
+"why": "Schritt"
+},
+{
+"t": 43.89,
+"why": "Schritt"
+},
+{
+"t": 44.12,
+"why": "Schritt"
+},
+{
+"t": 44.35,
+"why": "Schritt"
+},
+{
+"t": 43.3,
+"why": "Band"
+},
+{
+"t": 44.62,
+"why": "Band reißt"
+},
+{
+"t": 44.85,
+"why": "Drache"
+},
+{
+"t": 45.6,
+"why": "Server aus"
+},
+{
+"t": 46.2,
+"why": "Server an"
+},
+{
+"t": 47.9,
+"why": "Schild"
+},
+{
+"t": 48.55,
+"why": "Immun"
+},
+{
+"t": 48.7,
+"why": "Drache"
+},
+{
+"t": 49.6,
+"why": "Hoch damit"
+},
+{
+"t": 50.5,
+"why": "Geschichte"
+},
+{
+"t": 52.35,
+"why": "Heft 1"
+},
+{
+"t": 52.8,
+"why": "Heft 2"
+},
+{
+"t": 55.5,
+"why": "Helfer"
+},
+{
+"t": 56.15,
+"why": "Schritt"
+},
+{
+"t": 56.4,
+"why": "Schritt"
+},
+{
+"t": 56.65,
+"why": "Schritt"
+},
+{
+"t": 56.9,
+"why": "Schritt"
+},
+{
+"t": 57.6,
+"why": "Schaulustige"
+},
+{
+"t": 60.4,
+"why": "Prüfen"
+},
+{
+"t": 61.2,
+"why": "Kein Fluch"
+},
+{
+"t": 62.1,
+"why": "Drache freut sich"
+},
+{
+"t": 62.95,
+"why": "Schritt"
+},
+{
+"t": 63.33,
+"why": "Schritt"
+},
+{
+"t": 63.71,
+"why": "Schritt"
+},
+{
+"t": 64.09,
+"why": "Schritt"
+},
+{
+"t": 64.47,
+"why": "Schritt"
+},
+{
+"t": 64.85,
+"why": "Schritt"
+},
+{
+"t": 65.23,
+"why": "Schritt"
+},
+{
+"t": 65.61,
+"why": "Schritt"
+},
+{
+"t": 64.9,
+"why": "Drache"
+}
+]
