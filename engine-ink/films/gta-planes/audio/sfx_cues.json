@@ -184,15 +184,15 @@
 "why": "Flugzeug"
 },
 {
-"t": 38.79,
+"t": 38.4,
 "why": "Plopp"
 },
 {
-"t": 39.4,
+"t": 38.91,
 "why": "Explosion"
 },
 {
-"t": 39.41,
+"t": 38.92,
 "why": "Explosion Nachhall"
 },
 {
@@ -240,11 +240,11 @@
 "why": "Flugzeug"
 },
 {
-"t": 54.08,
+"t": 53.93,
 "why": "Explosion"
 },
 {
-"t": 54.09,
+"t": 53.94,
 "why": "Explosion Nachhall"
 },
 {
@@ -264,27 +264,31 @@
 "why": "Flugzeug"
 },
 {
+"t": 1.51,
+"why": "Schritt"
+},
+{
 "t": 1.74,
 "why": "Schritt"
 },
 {
-"t": 1.97,
+"t": 1.98,
 "why": "Schritt"
 },
 {
-"t": 2.2,
+"t": 2.21,
 "why": "Schritt"
 },
 {
-"t": 2.43,
+"t": 2.44,
 "why": "Schritt"
 },
 {
-"t": 2.66,
+"t": 2.67,
 "why": "Schritt"
 },
 {
-"t": 2.89,
+"t": 2.9,
 "why": "Schritt"
 },
 {

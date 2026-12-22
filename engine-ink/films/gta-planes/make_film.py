@@ -1,10 +1,10 @@
 # Ganzer Film aus den Wortzeiten in vo/vo_words.json -> film.json, vo/vo_caps.json, audio/events.json. Aufruf: python3 make_film.py
 import json
 C=json.load(open('../corrupted-blood/film.json'));V=json.load(open('vo/vo_words.json'))['words'];DUR=63.0
-V[94]['start']=28.85;V[93]['end']=28.6   # Whisper verfehlt "Poles."
+V[94]['start']=28.85;V[93]['end']=28.6;V[189]['start']=54.55   # Whisper verfehlt "Poles."
 w=lambda i:V[i]['start']
 CUT=[('hook',0),('again',10),('walk',17),('park',23),('luck',28),('shoes',34),('myth',40),('dumb',46),('spawn',51),('check',64),('slow',72),('scan',76),('skinny',88),('wasnt',96),('drop',100),('tower',110),('knew',130),('speed',137),('remove',141),('then',153),('bug',164),('wrong',169),('peak',178),('phone',189),('alive',203),('loop',214)]
-T={k:max(0,round((w(i)-.07)*30)/30) for k,i in CUT};KS=[k for k,_ in CUT];SH=[];EV=[]
+T={k:max(0,round((w(i)-.07)*30)/30) for k,i in CUT};T['phone']=54.5;KS=[k for k,_ in CUT];SH=[];EV=[]
 def fire(at,x,y,z,s=1):  # Feuer innen hell, dann orange, dann dunkler Rauch
     d=lambda a,dy,size,n,dur,c,seed:{'at':round(at+a,3),'pos':[x,y+dy*s,z],'size':size*s,'n':n,'dur':dur,'color':c,'seed':seed,'opacity':1}
     return [d(.12,1.5,2.1,13,3.0,'#8d7488',9),d(.05,.5,1.9,12,1.7,'#ff9a2e',5),d(0,.2,1.3,10,1.2,'#fff07a',7)]
@@ -28,10 +28,10 @@ SCARED=lambda a:[F('wide','o','raised',a),F('wide','shout','worried',a+.7)]
 def hook(i,b,dur=None):
     return dict(state={'sign':True,'fly':[{'path':[[4.2,8.6,-27],[3.6,6.9,-16],[3.0,4.4,-9.5],[2.1,.7,-5.4]],'at':0,'dur':b,'roll':[0,38],'hide':b}],'snap':{'i':2,'at':.36*b,'dir':1},'trail':[{'t0':.36*b,'t1':b}]})
 HC=cam([-.3,1.1,4.6],[-.1,.95,7.0],[.75,2.0,-4],[.4,1.85,-2],52,'linear')
-shot('hook',HC,[dave(-.55,.2,[('lookAround',0,.75,{}),('startle',.75,.8,{'dir':270}),('run',1.62,1.6,{'speed':2.3,'dir':84})],[F('dot','line','flat'),*SCARED(.7)])],**{**hook('hook',1.75)},booms=[(1.75,[2.1,.7,-5.4],1.35)]);ev('hook',.63,'crack')
+shot('hook',HC,[dave(-.55,.2,[('lookAround',0,.75,{}),('startle',.75,.65,{'dir':270}),('run',1.4,1.75,{'speed':2.3,'dir':84})],[F('dot','line','flat'),*SCARED(.7)])],**{**hook('hook',1.75)},booms=[(1.75,[2.1,.7,-5.4],1.35)]);ev('hook',.63,'crack')
 b=W1('again',14)+.05
-shot('again',cam([1.0,.8,4.3],[.7,.9,3.5],[-.1,1.7,-2],[-.5,1.5,-2],54),[dave(-.05,.3,[('run',0,.55,{'speed':2.0,'dir':60}),('idle',.55,.6,{}),('startle',b,1.2,{'dir':200,'amp':1.2})],[F('wide','shout','worried'),F('squint','smile','raised',.55),*SCARED(b)],[(0,'auto'),(.6,'hip'),(b,'auto')])],
- {'fly':[{'path':[[-8,9,-19],[-5.2,5.4,-9],[-2.8,.5,-3.6]],'at':b-.75,'dur':.75,'roll':[0,-40],'hide':b}],'trail':[{'t0':b-.75,'t1':b}]},booms=[(b,[-2.6,.5,-3.6],1.2)])
+shot('again',cam([1.0,.8,4.3],[.7,.9,3.5],[-.1,1.7,-2],[-.5,1.5,-2],54),[dave(-.5,.3,[('run',0,.55,{'speed':2.0,'dir':60}),('idle',.55,.6,{}),('startle',b,1.2,{'dir':200,'amp':1.2})],[F('wide','shout','worried'),F('squint','smile','raised',.55),*SCARED(b)],[(0,'auto'),(.6,'hip'),(b,'auto')])],
+ {'fly':[{'path':[[-9,9,-19],[-6.4,5.4,-9],[-3.5,.5,-4]],'at':b-.75,'dur':.75,'roll':[0,-40],'hide':b}],'trail':[{'t0':b-.75,'t1':b}]},booms=[(b,[-3.4,.5,-4],1.35)])
 b=W1('walk',22)
 shot('walk',cam([-1.6,1.3,5.6],[-.4,1.15,5.2],[-1.2,1.5,-1],[0,1.45,-1],48),[dave(-1.9,.4,[('walk',0,b,{'speed':1.25,'dir':0}),('startle',b,.6,{'dir':0,'amp':1.2})],[F('happy','smile','raised'),*SCARED(b-.05)])],
  {'fly':[{'path':[[8,9,-13],[4.4,5,-7.5],[2.0,.5,-3]],'at':b-.6,'dur':.6,'roll':[20,45],'hide':b}],'trail':[{'t0':b-.6,'t1':b}]},booms=[(b,[2.0,.5,-3],1.25)])
@@ -67,12 +67,12 @@ shot('wasnt',cam([-.5,1.6,3.2],[-.3,1.6,2.8],[0,1.45,0],[0,1.45,0],46),[dave(0,0
 dp=W1('drop',107);bo=dp+.55
 shot('drop',cam([-.3,1.2,5.2],[-.1,1.1,4.7],[.5,2.7,-3],[.4,1.9,-3],58),[dave(-.62,.3,[('idle',0,dp,{}),('startle',bo,1,{'dir':270,'amp':1.2})],[F('dot','smile','raised'),F('wide','o','raised',dp),*SCARED(bo)],[(0,'wave'),(dp,'auto')])],
  {'fly':[{'path':[[2.0,5.6,-6.5],[1.8,5.75,-5.5],[1.7,5.7,-4.9]],'at':.25,'dur':dp-.25,'roll':[0,0],'hide':dp},{'path':[[1.7,5.7,-4.9],[1.7,4.4,-4.6],[1.75,.6,-4.4]],'at':dp,'dur':.55,'roll':[0,25],'hide':bo}]},dust=poof(.22,2,5.6,-6.5,1.1),booms=[(bo,[1.75,.6,-4.4],1.3)]);ev('drop',.22,'pop')
-tw=W1('tower',129)-.15;bo=tw+.62
+tw=W1('tower',127)-.3;bo=tw+.52
 shot('tower',cam([-2.6,6.2,3.5],[-1.6,6.4,-3.5],[.4,5.6,-14],[.6,5.4,-20],58,'linear'),[],{'wires':False,'fly':[{'path':[[-.3,6.4,-2],[-.1,6.7,-9],[.1,7.0,-15],[.3,7.0,-20.2]],'at':0,'dur':bo,'roll':[0,0],'hide':bo}],'panel':{'x':-.5,'y':10.1,'z':-14,'text':'LOADING MAP...','col':'#ffc62e','at':W1('tower',113),'off':W1('tower',119),'s':2.2,'fill':.7},'tower':{'x':.3,'z':-21,'at':tw}},booms=[(bo,[.3,7.0,-20.4],1.7)]);ev('tower',tw,'pop')
 shot('knew',cam([-.3,1.6,3.4],[.1,1.6,2.9],[0,1.5,0],[.1,1.5,0],50),[dave(0,0,[('idle',0,None,{})],[F('wide','o','raised'),F('squint','frown','angry',.8)],[(0,'shock'),(.8,'crossArms')])],{'fly':[{'path':[[-9,5.5,-13],[9,6,-11]],'at':0,'dur':2.6}]})
 bo=W1('speed',140)
 shot('speed',{**cam([-1.9,1.2,5.2],[-1.9,1.2,5.2],[-2.0,1.8,0],[-2.0,1.8,0],54),'follow':{'actor':'dave','k':1,'lookK':1,'lag':.05}},[dave(-2.4,.4,[('run',0,bo,{'speed':3.0,'dir':0}),('startle',bo,.8,{'dir':0,'amp':1.3})],[F('dot','grin','angry'),*SCARED(bo)])],
- {'panel':{'x':-.9,'y':3.1,'z':-1.2,'text':'WORLD RECORD!','col':'#8dff4a','s':.85,'at':.1},'fly':[{'path':[[6,8,-12],[4.0,4,-6.5],[2.2,.5,-3.2]],'at':bo-.55,'dur':.55,'roll':[10,40],'hide':bo}],'trail':[{'t0':bo-.55,'t1':bo}]},booms=[(bo,[2.2,.5,-3.2],1.3)],stateKeys=[{'at':bo+.08,'set':{'panel':None}}])
+ {'panel':{'x':-.55,'y':3.1,'z':-1.2,'text':'WORLD RECORD!','col':'#8dff4a','s':.85,'at':.1},'fly':[{'path':[[6,8,-12],[4.0,4,-6.5],[2.2,.5,-3.2]],'at':bo-.55,'dur':.55,'roll':[10,40],'hide':bo}],'trail':[{'t0':bo-.55,'t1':bo}]},booms=[(bo,[2.2,.5,-3.2],1.3)],stateKeys=[{'at':bo+.08,'set':{'panel':None}}])
 nn=W1('remove',151)
 shot('remove',cam([0,1.5,4.9],[0,1.55,4.3],[0,1.8,-.5],[0,1.85,-.5],52),[dave(0,0,[('idle',0,None,{})],[F('happy','smile','raised'),F('dot','smile','raised',.8),F('squint','frown','worried',nn)],[(0,'raise'),(.9,'point'),(nn,'shrugPalms')])],
  {'panel':{'x':.05,'y':2.9,'z':-.9,'text':'REMOVE PLANES?','col':'#fff4de','s':.95,'at':.1,'stamp':{'text':'NOPE','at':nn}}});SH[-1]['camera']['shake']=shake(nn,.05);ev('remove',.1,'pop');ev('remove',nn,'stamp')
@@ -82,7 +82,7 @@ shot('then',cam([0,1.5,4.9],[0,1.55,4.3],[0,1.8,-.5],[0,1.85,-.5],52),[dave(0,0,
 bg=W1('bug',168)
 shot('bug',cam([0,1.5,4.6],[0,1.55,4.1],[0,1.8,-.5],[0,1.85,-.5],52),[dave(0,0,[('idle',0,None,{})],[F('side','line','oneup'),F('wide','o','raised',bg)],[(0,'pointUp'),(bg,'shock')])],{'panel':{'x':.05,'y':2.85,'z':-.9,'text':'PATH CLEAR','col':'#8dff4a','s':.85,'stamp':{'text':'BUG','at':bg}}});SH[-1]['camera']['shake']=shake(bg,.05);ev('bug',bg,'stamp')
 shot('wrong',cam([-.9,5.8,6.6],[-.6,5.5,6.0],[1.0,1.9,-12],[1.2,2.2,-12],68),[dave(1.7,-.9,[('lookAround',0,None,{})],[F('side','line','oneup')],[(0,'shrugPalms')])],{'peak':True,'tile':{'x':-1.5,'z':-2.7,'at':.35,'s':4.2},'fly':[{'path':[[.4,10.0,-11],[2.6,10.3,-16.4]],'at':0,'dur':2.2,'roll':[-8,-8]}]});ev('wrong',.35,'ding')
-bo=W1('peak',188)+.05
+bo=W1('peak',188)-.1
 shot('peak',cam([-3.2,7.2,-6],[-1.8,8.6,-13],[4.4,9.6,-25],[6.0,9.6,-28],56),[],{'peak':True,'wires':False,'panel':{'x':2.6,'y':13.6,'z':-20,'text':'CLEAR SKY','col':'#8dff4a','at':W1('peak',182)-.05,'off':bo,'s':2.0},'fly':[{'path':[[1.4,9.8,-12],[3.3,10.1,-17],[4.9,10,-21.6]],'at':0,'dur':bo,'roll':[0,0],'hide':bo}]},booms=[(bo,[4.6,9.6,-21.2],2.8)])
 # --- Schluss ---
 tw_,em=W1('phone',198),W1('phone',202)

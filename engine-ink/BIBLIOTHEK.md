@@ -54,8 +54,11 @@ Der Skelettboden liegt fest bei x -6,4..6,4 und z -17..4,4 um den Set-Ursprung. 
 | Kampfraum | dunkler Raum mit Boss-Schatten | `{"id":"r","type":"square","origin":[120,0,0],"opts":{"room":"raid"}}` |
 | Forschungszimmer | Labor mit Büchern | `{"id":"l","type":"square","origin":[240,0,0],"opts":{"room":"lab"}}` |
 | Straße | Stadt mit Läden, Gehweg z 6..10 auf Höhe 0,15 | `{"id":"c","type":"city","origin":[0,0,400]}`, im Shot `"state":{"parked":false,"heroCar":false}` |
+| Wüstenstraße | Fluchtstraße nach -z mit Masten, Tankstelle, Felsen | `{"id":"d","type":"desert","origin":[0,0,0]}`, Zustände unten |
 | Straße bei Nacht | Laternen, Leuchtreklame | `"opts":{"night":true}` und im Shot `"lighting":"night-street"`, Beispiel in `films/city-cine` |
 
+- Wüste, alles in `state`: `fly` Flugzeug auf Bahn (mit `scan` Prüfstrahlen), `boom` Explosion, `trail` Rauchfahne, `snap` Mast knickt, `tower` Funkturm, `tile` Kartenfeld, `peak` Berg, `car`, `shoes` Hufeisenhaufen, `panel` schwebende Anzeige mit Balken und Stempel. Felder im Kopf von `src/sets/desert.js`, Muster `films/gta-planes/make_film.py` (Branch `projekt-gta-planes`).
+- Explosion komplett = `boom` + drei Schichten `dust` (Funktion `fire` im Muster) + `camera.shake`. Danach mindestens 0,5 s bis zum Schnitt.
 - Licht im Shot: `"lighting":"exterior-sunny"`. Der Gehweg der Straße liegt vor den Läden im Schatten.
 - Blick von der Fahrbahn auf den Gehweg geht nach +z: `dir` 0 läuft dann im Bild nach links.
 - Weitere Sets: `ls src/sets`, Zustände stehen jeweils im Kopf der Datei.
