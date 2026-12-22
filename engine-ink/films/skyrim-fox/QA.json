@@ -1,0 +1,226 @@
+{
+ "check": {
+  "fails": 0,
+  "warns": 1,
+  "lufs": -14.1,
+  "tp": -1.3
+ },
+ "analyze2": "skyrim-fox_1080x1920.mp4 Bewegung Median  3.1 | stehend   3% | Hell 188 S\u00e4tt  85 | Kontrast 55.0 | Kanten 15.1% | Schwarz 0.1% | Schnitte 34",
+ "detail": "/tmp/claude-0/s/230516786799/scratchpad/skyrim-fox_1080x1920.mp4: edge pixels median 2.77% (p10 1.89, p90 4.56), laplacian median 216 (p10 130, p90 275), 62 frames",
+ "look": "0- 3s luma 0.724 black 0.240 white 0.953  dark 0/12\n 3- 6s luma 0.586 black 0.112 white 0.934  dark 0/12\n 6- 9s luma 0.646 black 0.216 white 0.959  dark 0/12\n 9-12s luma 0.667 black 0.217 white 0.951  dark 0/12\n12-15s luma 0.519 black 0.055 white 0.814  dark 0/12\n15-18s luma 0.513 black 0.067 white 0.853  dark 0/12\n18-21s luma 0.535 black 0.056 white 0.875  dark 0/12\n21-24s luma 0.703 black 0.182 white 0.956  dark 0/12\n24-27s luma 0.644 black 0.101 white 0.957  dark 0/12\n27-30s luma 0.738 black 0.248 white 0.961  dark 0/12\n30-33s luma 0.723 black 0.237 white 0.942  dark 0/12\n33-36s luma 0.759 black 0.334 white 0.944  dark 0/12\n36-39s luma 0.671 black 0.167 white 0.972  dark 0/12\n39-42s luma 0.695 black 0.156 white 0.954  dark 0/12\n42-45s luma 0.602 black 0.041 white 0.944  dark 0/12\n45-48s luma 0.608 black 0.037 white 0.936  dark 0/12\n48-51s luma 0.599 black 0.219 white 0.901  dark 0/12\n51-54s luma 0.492 black 0.070 white 0.791  dark 0/12\n54-57s luma 0.550 black 0.108 white 0.910  dark 0/12\n57-60s luma 0.602 black 0.195 white 0.871  dark 0/12\n60-63s luma 0.722 black 0.230 white 0.953  dark 0/7\nALL brightness 0.631 black 0.183 white 0.942 dark 0.0% light 46.6%",
+ "shots": [
+  {
+   "shot": "hook",
+   "set": "n",
+   "luma": 0.74,
+   "edges": 2.8
+  },
+  {
+   "shot": "lead",
+   "set": "n",
+   "luma": 0.67,
+   "edges": 3.1
+  },
+  {
+   "shot": "swore",
+   "set": "n",
+   "luma": 0.55,
+   "edges": 1.96
+  },
+  {
+   "shot": "wild",
+   "set": "n",
+   "luma": 0.74,
+   "edges": 3.05
+  },
+  {
+   "shot": "camp",
+   "set": "n",
+   "luma": 0.65,
+   "edges": 3.46
+  },
+  {
+   "shot": "ruin",
+   "set": "n",
+   "luma": 0.39,
+   "edges": 1.22
+  },
+  {
+   "shot": "chest",
+   "set": "n",
+   "luma": 0.62,
+   "edges": 2.82
+  },
+  {
+   "shot": "again1",
+   "set": "n",
+   "luma": 0.76,
+   "edges": 2.64
+  },
+  {
+   "shot": "again2",
+   "set": "n",
+   "luma": 0.77,
+   "edges": 1.04
+  },
+  {
+   "shot": "dev",
+   "set": "n",
+   "luma": 0.5,
+   "edges": 2.3
+  },
+  {
+   "shot": "invest",
+   "set": "n",
+   "luma": 0.5,
+   "edges": 3.39
+  },
+  {
+   "shot": "who",
+   "set": "n",
+   "luma": 0.53,
+   "edges": 2.65
+  },
+  {
+   "shot": "asked",
+   "set": "n",
+   "luma": 0.51,
+   "edges": 2.38
+  },
+  {
+   "shot": "isnt",
+   "set": "n",
+   "luma": 0.67,
+   "edges": 2.49
+  },
+  {
+   "shot": "running",
+   "set": "n",
+   "luma": 0.74,
+   "edges": 2.45
+  },
+  {
+   "shot": "only",
+   "set": "n",
+   "luma": 0.64,
+   "edges": 2.2
+  },
+  {
+   "shot": "strange",
+   "set": "n",
+   "luma": 0.57,
+   "edges": 2.46
+  },
+  {
+   "shot": "floor",
+   "set": "n",
+   "luma": 0.73,
+   "edges": 3.73
+  },
+  {
+   "shot": "bigtri",
+   "set": "n",
+   "luma": 0.74,
+   "edges": 3.72
+  },
+  {
+   "shot": "huge",
+   "set": "n",
+   "luma": 0.77,
+   "edges": 4.64
+  },
+  {
+   "shot": "stuff",
+   "set": "n",
+   "luma": 0.71,
+   "edges": 2.45
+  },
+  {
+   "shot": "tiny",
+   "set": "n",
+   "luma": 0.61,
+   "edges": 5.48
+  },
+  {
+   "shot": "meters",
+   "set": "n",
+   "luma": 0.73,
+   "edges": 2.23
+  },
+  {
+   "shot": "hundred",
+   "set": "n",
+   "luma": 0.57,
+   "edges": 3.21
+  },
+  {
+   "shot": "open",
+   "set": "n",
+   "luma": 0.64,
+   "edges": 4.56
+  },
+  {
+   "shot": "incamp",
+   "set": "n",
+   "luma": 0.58,
+   "edges": 5.54
+  },
+  {
+   "shot": "straight",
+   "set": "n",
+   "luma": 0.66,
+   "edges": 3.98
+  },
+  {
+   "shot": "loot",
+   "set": "n",
+   "luma": 0.5,
+   "edges": 2.75
+  },
+  {
+   "shot": "planned",
+   "set": "n",
+   "luma": 0.43,
+   "edges": 1.79
+  },
+  {
+   "shot": "animal",
+   "set": "n",
+   "luma": 0.55,
+   "edges": 1.66
+  },
+  {
+   "shot": "guide",
+   "set": "n",
+   "luma": 0.6,
+   "edges": 2.2
+  },
+  {
+   "shot": "foxth",
+   "set": "n",
+   "luma": 0.6,
+   "edges": 1.91
+  },
+  {
+   "shot": "loop",
+   "set": "n",
+   "luma": 0.72,
+   "edges": 2.85
+  }
+ ],
+ "cuts": {
+  "detected": 32,
+  "per_min": 31.1,
+  "planned_per_min": 31.1,
+  "hook_per_min": 34.0,
+  "rest_per_min": 28.4,
+  "hook_s": 30
+ },
+ "audio_proof": {
+  "corr": 0.9996,
+  "order_ok": true,
+  "mix_raw": "13:47:40",
+  "mix": "14:07:31",
+  "mp4": "14:09:08"
+ }
+}
