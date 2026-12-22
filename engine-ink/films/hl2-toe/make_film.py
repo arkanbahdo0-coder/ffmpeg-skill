@@ -1,5 +1,5 @@
 # Ganzer Film aus den Wortzeiten in vo/vo_words.json -> film.json, vo/vo_caps.json, audio/events.json. Aufruf: python3 make_film.py <Dauer>
-import json,sys
+import json,sys   # Dauer: 61.9
 C=json.load(open('../corrupted-blood/film.json'));V=json.load(open('vo/vo_words.json'))['words'];DUR=float(sys.argv[1])
 w=lambda i:V[i]['start']
 CUT=[('hook',0),('hook2',6),('knock',11),('opens',17),('nine',22),('valve',29),('dev',36),('stuck',42),('slam',48),('lock',51),('gate',55),('fwd',62),('back',65),('nobody',68),('orig',74),('built',82),('broken',86),('looked',93),('trav',98),('culprit',103),('second',105),('close',111),('hit',118),('bounce',123),('always',127),('why',136),('phys',142),('turns',152),('frac',160),('past',166),('new',174),('less',183),('again',190),('fix',195),('mm',201),('notime',205),('toe',209),('math',212),('loop',217)]

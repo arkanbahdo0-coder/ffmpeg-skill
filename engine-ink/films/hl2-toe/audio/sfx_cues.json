@@ -1,0 +1,306 @@
+[
+{
+"t": 1.48,
+"why": "hit"
+},
+{
+"t": 1.48,
+"why": "ring"
+},
+{
+"t": 2.22,
+"why": "slam"
+},
+{
+"t": 2.24,
+"why": "slam"
+},
+{
+"t": 2.26,
+"why": "lock"
+},
+{
+"t": 4.02,
+"why": "knock"
+},
+{
+"t": 4.22,
+"why": "knock"
+},
+{
+"t": 4.42,
+"why": "knock"
+},
+{
+"t": 4.9,
+"why": "Tür schwingt auf"
+},
+{
+"t": 4.99,
+"why": "unlock"
+},
+{
+"t": 6.4,
+"why": "pop"
+},
+{
+"t": 6.45,
+"why": "clock"
+},
+{
+"t": 9.04,
+"why": "pop"
+},
+{
+"t": 10.34,
+"why": "stamp"
+},
+{
+"t": 12.87,
+"why": "rattle"
+},
+{
+"t": 13.94,
+"why": "rattle"
+},
+{
+"t": 14.08,
+"why": "rattle"
+},
+{
+"t": 14.22,
+"why": "rattle"
+},
+{
+"t": 14.36,
+"why": "rattle"
+},
+{
+"t": 14.5,
+"why": "rattle"
+},
+{
+"t": 15.05,
+"why": "slam"
+},
+{
+"t": 15.07,
+"why": "slam"
+},
+{
+"t": 16.12,
+"why": "lock"
+},
+{
+"t": 17.33,
+"why": "gate"
+},
+{
+"t": 17.13,
+"why": "gate"
+},
+{
+"t": 18.63,
+"why": "rattle"
+},
+{
+"t": 18.73,
+"why": "rattle"
+},
+{
+"t": 18.87,
+"why": "rattle"
+},
+{
+"t": 20.43,
+"why": "pop"
+},
+{
+"t": 21.04,
+"why": "stamp"
+},
+{
+"t": 22.05,
+"why": "clock"
+},
+{
+"t": 23.42,
+"why": "pop"
+},
+{
+"t": 24.92,
+"why": "unlock"
+},
+{
+"t": 26.58,
+"why": "slam"
+},
+{
+"t": 26.6,
+"why": "slam"
+},
+{
+"t": 26.62,
+"why": "lock"
+},
+{
+"t": 27.91,
+"why": "pop"
+},
+{
+"t": 28.15,
+"why": "clock"
+},
+{
+"t": 28.72,
+"why": "pop"
+},
+{
+"t": 32.92,
+"why": "ring"
+},
+{
+"t": 34.3,
+"why": "hit"
+},
+{
+"t": 34.3,
+"why": "ring"
+},
+{
+"t": 35.02,
+"why": "slam"
+},
+{
+"t": 35.04,
+"why": "slam"
+},
+{
+"t": 35.62,
+"why": "lock"
+},
+{
+"t": 36.44,
+"why": "ring"
+},
+{
+"t": 36.8,
+"why": "pop"
+},
+{
+"t": 38.18,
+"why": "pop"
+},
+{
+"t": 40.65,
+"why": "pop"
+},
+{
+"t": 42.76,
+"why": "hit"
+},
+{
+"t": 44.25,
+"why": "pop"
+},
+{
+"t": 46.34,
+"why": "Tür schwingt auf"
+},
+{
+"t": 47.7,
+"why": "pop"
+},
+{
+"t": 48.58,
+"why": "stamp"
+},
+{
+"t": 50.26,
+"why": "hit"
+},
+{
+"t": 52.0,
+"why": "slam"
+},
+{
+"t": 52.02,
+"why": "slam"
+},
+{
+"t": 52.04,
+"why": "lock"
+},
+{
+"t": 54.55,
+"why": "zip"
+},
+{
+"t": 54.89,
+"why": "pop"
+},
+{
+"t": 55.9,
+"why": "pop"
+},
+{
+"t": 56.78,
+"why": "stamp"
+},
+{
+"t": 58.06,
+"why": "ring"
+},
+{
+"t": 58.67,
+"why": "Tür schwingt auf"
+},
+{
+"t": 5.56,
+"why": "Schritt"
+},
+{
+"t": 5.98,
+"why": "Schritt"
+},
+{
+"t": 11.58,
+"why": "Schritt"
+},
+{
+"t": 12.0,
+"why": "Schritt"
+},
+{
+"t": 12.42,
+"why": "Schritt"
+},
+{
+"t": 17.05,
+"why": "Schritt"
+},
+{
+"t": 46.55,
+"why": "Schritt"
+},
+{
+"t": 46.97,
+"why": "Schritt"
+},
+{
+"t": 58.88,
+"why": "Schritt"
+},
+{
+"t": 59.3,
+"why": "Schritt"
+},
+{
+"t": 59.72,
+"why": "Schritt"
+},
+{
+"t": 0,
+"why": "Auftakt"
+}
+]
