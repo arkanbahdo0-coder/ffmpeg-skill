@@ -1,19 +1,43 @@
 [
 {
-"t": 0.18,
-"why": "Sturz 1"
-},
-{
-"t": 1.15,
-"why": "Skelett"
-},
-{
-"t": 1.75,
+"t": 0,
 "why": "Sprung"
 },
 {
-"t": 2.3,
-"why": "Sturz 2"
+"t": 0.22,
+"why": "Sturz 1"
+},
+{
+"t": 0.55,
+"why": "Skelett"
+},
+{
+"t": 0.6,
+"why": "Sprung"
+},
+{
+"t": 1.17,
+"why": "Sturz"
+},
+{
+"t": 1.5,
+"why": "Skelett"
+},
+{
+"t": 1.45,
+"why": "Sprung"
+},
+{
+"t": 2.02,
+"why": "Sturz"
+},
+{
+"t": 2.35,
+"why": "Skelett"
+},
+{
+"t": 2.5,
+"why": "Drache"
 },
 {
 "t": 3.27,

@@ -80,7 +80,9 @@ def bones(k=6):
     return x
 def step(t,g=-27):sfx(t,'impacts/impact-light-soft',g,'Schritt')
 fall='impacts/impact-medium-soft';h=T['h1']
-sfx(.18,fall,-9,'Sturz 1');sfx(1.15,bones(),-15,'Skelett');sfx(1.75,zap(),-13,'Sprung');sfx(2.3,fall,-13,'Sturz 2')
+sfx(0,zap(),-9,'Sprung');sfx(.22,fall,-8,'Sturz 1');sfx(.55,bones(),-15,'Skelett')
+for a in(.75,1.6):sfx(a-.15,zap(),-11,'Sprung');sfx(a+.42,fall,-9,'Sturz');sfx(a+.75,bones(),-15,'Skelett')
+sfx(2.5,chirp(),-15,'Drache')
 for a in(.1,.65,1.2):
     t=T['h2']+a;sfx(t-.03,zap(),-13,'Sprung');sfx(t+.4,fall,-10,'Sturz');sfx(t+.65,bones(),-17,'Skelett')
 sfx(5.35,chirp(),-13,'Drache freut sich');sfx(5.95,'notifications/notification-failure-fall',-17,'Refrain')

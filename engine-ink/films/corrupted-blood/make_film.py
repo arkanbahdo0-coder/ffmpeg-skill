@@ -4,7 +4,7 @@ import json
 D=json.load(open('../dutch-reach/film.json'))
 W=json.load(open('vo/vo_words.json'));w=[x['start'] for x in W['words']]
 # Untertitel: „World of Warcraft“ als ganzer Name
-caps=[{**W['words'][0],'text':'World of Warcraft','end':W['words'][2]['end']}]+W['words'][3:]
+caps=[{**W['words'][0],'text':'World of Warcraft','start':-.5,'end':W['words'][2]['end']}]+W['words'][3:]
 json.dump({'words':caps},open('vo/vo_caps.json','w'))
 def H(name,shirt,pants,skin,hair,hc,cape=None,hat=None,**ex):
     d={'name':name,'body':'human','color':shirt,'pants':pants,'skin':skin,'hair':{'style':hair,'color':hc}}
@@ -17,6 +17,9 @@ cast={'dave':D['cast']['dave'],
  'p2':H('Player (wizard hat)','#6a4fc0','#3a3560','#c98d62','long','#2a1a14','#4a3596',{'type':'wizard','color':'#6a4fc0','band':'#ffd23f'}),
  'p3':H('Player (green hood)','#5f8f4a','#5a4632','#f2c6a0','messy','#b5652a','#2f6f3f',{'type':'hood','color':'#3f8f4a'}),
  'p4':H('Player (teal cape)','#e8dcc6','#5a4a6a','#8a5a3a','short','#1c1614','#1f8f9a'),
+ 'p5':H('Player (yellow hood)','#4f7fb0','#4a4038','#8a5a3a','short','#1c1614','#e0a92e',{'type':'hood','color':'#f2c230'}),
+ 'p6':H('Player (blond, blue cape)','#e9e2d0','#6a4a3a','#f0bd90','messy','#e8c25a','#2f5fb0'),
+ 'p7':H('Player (green helmet)','#8a5a9a','#3a3560','#c98d62','long','#2a1a14','#3f6f4a',{'type':'helm','color':'#6fae7a','band':'#3f6f4a'}),
  'tr':H('Troublemaker (orange wizard hat)','#ffb02e','#7a3fa0','#f0bd90','messy','#d9531e','#7a3fa0',{'type':'wizard','color':'#ff7a1e','band':'#7a3fa0'}),
  'h1':H('Healer (white hood)','#fdf8ec','#8fa8b8','#f0bd90','long','#c98a3a','#e6eef2',{'type':'hood','color':'#fdfdf6'},plus='#2fb45a'),
  'h2':H('Healer (white cap)','#fdf8ec','#8fa8b8','#8a5a3a','short','#1c1614','#e6eef2',{'type':'cap','color':'#fdfdf6','band':'#2fb45a'},plus='#2fb45a'),
@@ -45,18 +48,20 @@ def S(i,t0,set_,cam,actors,state={},anim=[],back=0,up=0,**k):   # back: Kamera w
     SHOTS.append({'id':i,'set':set_,'lighting':'exterior-sunny','size':k.pop('size','medium'),'t0':round(t0,3),'noAim':True,'dof':1,'capY':400,'camera':cam,'actors':actors,'state':{'petS':0,**state},'anim':anim,**k})
 C=lambda a,b,l,m,fov=42,**k:{'from':a,'to':b,'look':l,'lookTo':m,'fov':fov,'ease':'ios',**k}
 
-# 1 Hook: Katastrophe im ersten Bild, Markt bleibt hell
-S('h1',0,'q',C([0,1.9,1.1],[0,1.5,2.6],[0,.85,-5.6],[0,1.15,-3.6],44,ease='lin',shake=[sh(.16,.05,.4),sh(2.35)]),
- [go('dave',(-.72,-4.7),(-.8,-3.35),[0,3.2],always=True,faces=[f(0,'dot','grin','raised')],gaze=g((0,0,1),(1.3,.7,10),(2.2,0,8))),
-  {**V('p1',-.2,-6.9,-.2,1,hold=.1),'dissolve':{'at':1.1,'dur':.6}},A('p4',.55,-2.7,lie=1,lieDir=-1,curse=-1,faces=[f(0,'sleep','o','worried')],dissolve={'at':1.2,'dur':.6}),
-  {**V('p2',-.05,-8.2,1.9,1),'walk':{'from':[2.5,0,-8.2],'to':[-.05,0,-8.2],'t':[.35,1.65],'run':True}}],
- {'petS':.88,'petX':.62,'petView':'front','petCurse':.9,'petFace':'innocent','mist':[{'pet':True,'at':-2,'h':1.5},{'x':0,'z':-2.5,'at':-2,'end':1.6,'h':.8,'k':.5}],'skel':[bone(-.2,-6.9,1,1.4),bone(.85,-2.55,-1,1.4)],'arcs':[{'from':'pet','to':[-.05,1.05,-8.1],'at':1.75}]},
- [an('petZ',-4.4,-2.85,0,3.2,'lin'),an('petWalk',.01,1.55,0,3.2,'lin')],dust=[puff(.12,.5,-6.8),puff(2.3,.6,-8.1)])
+# 1 Hook: Drache groß und frei, Blitz trifft schon im ersten Bild, dann alle 0,8 s der Nächste; Dave merkt nichts. Markt bleibt hell
+hk=[('p1',-.12,-5.4,-.2,1),('p2',1.15,-6.7,.75,-1),('p3',.12,-6.9,1.6,1)]
+dead=[bone(x,z,d,a+.75) for _,x,z,a,d in hk]+[bone(.95,-8.6,-1,.5)]
+S('h1',0,'q',C([0,1.75,1.1],[0,1.7,2.4],[0,.95,-5.6],[0,1.0,-4.3],44,ease='lin',shake=[sh(a+.38,.04) for *_,a,_ in hk]),
+ [go('dave',(-.8,-4.7),(-.8,-3.4),[0,3.2],always=True,faces=[f(0,'dot','grin','raised'),f(1.7,'happy','grin','raised')]),
+  V('p1',-.12,-5.4,-.36,1,hold=.27),V(*hk[1],look=-.8),{**V(*hk[2],look=.5),'walk':{'from':[2.6,0,-7.6],'to':[.12,0,-6.9],'t':[.5,1.5],'run':True}},
+  A('p4',.95,-8.6,lie=1,lieDir=-1,curse=-1,faces=[f(0,'sleep','o','worried')],dissolve={'at':.3,'dur':.5})],
+ {'petS':.95,'petX':.44,'petView':'front','petCurse':.9,'petFace':'innocent','mist':[{'pet':True,'at':-2,'h':1.3}],'skel':dead,'arcs':[{'from':'pet','to':[x,1.05,z+.05],'at':max(a-.18,-.13)} for _,x,z,a,_ in hk]},
+ [an('petZ',-2.9,-1.6,0,3.2,'lin'),an('petWalk',.01,1.3,0,3.2,'lin'),an('petLookX',0,-.8,2.2,2.5),an('petHead',0,-.2,2.25,2.6)],dust=[puff(a+.42,x+d*.6,z) for _,x,z,a,d in hk])
 # 2 Spieler fallen nacheinander, Händler nicht
-vs=[('p1',.55,-3.6,.1,-1),('p3',.0,-5.2,.65,1),('p2',.75,-6.6,1.2,-1)]
+vs=[('p5',.55,-3.6,.1,-1),('p6',.0,-5.2,.65,1),('p7',.75,-6.6,1.2,-1)]
 S('h2',3.2,'q',C([0,1.7,2.6],[0,2.7,3.6],[0,1.35,-3.4],[0,1.25,-3.6],44,shake=[sh(a+.3) for *_,a,_ in vs]),
  [A('dave',-.72,-1.0,poses=ps((0,'stand',4),(.35,'shock',5),(1.0,'stand',9)),faces=[f(0,'dot','grin','raised'),f(.35,'wide','o','raised'),f(1.0,'wide','frown','worried')],gaze=g((0,0,1),(.3,.8,6),(1.35,.9,12))),*[V(*v) for v in vs],A('m1',2.05,-6.5,faces=[f(0,'happy','smile')],gaze=g((0,-.6,1)))],
- {'petS':.85,'petX':.62,'petZ':-.3,'petFlip':True,'petCurse':.9,'mist':[{'pet':True,'at':-2,'h':1.2}],'arcs':[{'from':'pet','to':[vs[0][1],1.05,vs[0][2]],'at':-.1},{'from':[.55,1,-3.6],'to':[.0,1.05,-5.1],'at':.45},{'from':[.0,1,-5.2],'to':[.75,1.05,-6.5],'at':1.0}],'skel':[bone(x,z,d,a+.6) for _,x,z,a,d in vs]},
+ {'petS':.85,'petX':.62,'petZ':-.3,'petFlip':True,'petCurse':.9,'mist':[{'pet':True,'at':-2,'h':1.2}],'arcs':[{'from':'pet','to':[vs[0][1],1.05,vs[0][2]],'at':-.1},{'from':[.55,1,-3.6],'to':[.0,1.05,-5.1],'at':.45},{'from':[.0,1,-5.2],'to':[.75,1.05,-6.5],'at':1.0}],'skel':[bone(x,z,d,a+.6) for _,x,z,a,d in vs]+[bone(-1.4,-7.6,1,-1),bone(1.5,-8.6,-1,-1)]},
  [],size='wide',dust=[puff(a+.4,x+d*.7,z) for _,x,z,a,d in vs],back=1.4)
 # 3 Refrain 1: Drache unschuldig, einmal kurz böse
 S('g1',5.0,'q',C([.25,.95,1.9],[.18,.8,1.35],[.12,.86,-1],[.12,.74,-1],38),

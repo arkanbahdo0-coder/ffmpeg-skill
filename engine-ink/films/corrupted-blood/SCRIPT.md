@@ -123,3 +123,9 @@ Entfallen: Schalttafel, wiederbelebter Spieler.
 - `review/vorschau_540.mp4` (66,0 s, −14 LUFS), `review/uebersicht.jpg` (ein Bild je Einstellung), `review/lauftest_drache.mp4` (halbe Geschwindigkeit).
 - Gemini (Fassung vor der Korrekturrunde): 9 von 10. Behoben: Forscher zu starr, Hefte vor der Kurve, Füße in Skeletten, hartes Musikende. Nicht übernommen: „grüner Schriftzug bei 0:20“, den gibt es im Bild nicht.
 - Selbst gefunden und behoben: Dave tritt im Hook auf den Schädel, leeres Bild bei 0:31, Nebelrest bei 0:57, zweimal erhobene Arme hintereinander.
+
+## Hook-Umbau und volle Auflösung (22.12.2026, vom Nutzer beauftragt)
+
+- 0–5 s neu, Stimme gleich: Drache groß und frei vorn rechts, Blitz vom Drachen schon im ersten Bild, alle 0,8 s fällt der Nächste, Dave merkt nichts. Untertitel von Anfang an in voller Größe.
+- In der zweiten Einstellung stehen andere Spieler, damit niemand nach zwei Sekunden wieder lebt.
+- Ab Sekunde 5 ist der Inhalt gleich wie in der Vorschau, nur in 1080x1920.
