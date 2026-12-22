@@ -5,7 +5,7 @@ from faster_whisper import WhisperModel
 S=open('script.txt').read().split()
 m=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=4)
 au=np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',sys.argv[1],'-ac','1','-ar','16000','-f','f32le','-']),np.float32)
-segs,_=m.transcribe(au,language='en',word_timestamps=True,initial_prompt='In Skyrim, a fox. Triangles. Barrels.')
+segs,_=m.transcribe(au,language='en',word_timestamps=True,initial_prompt='In Half-Life 2, one guard's toe. Valve. A fraction of a degree. One millimeter.')
 W=[w for s in segs for w in s.words]
 n=lambda t:re.sub(r'[^a-z0-9]','',t.lower())
 a=[n(x) for x in S];b=[n(w.word) for w in W]

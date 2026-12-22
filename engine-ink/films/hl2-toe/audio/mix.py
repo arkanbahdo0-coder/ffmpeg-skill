@@ -1,4 +1,4 @@
-# Musik (eigene Komposition: nordische Zupfmelodie in d-dorisch mit Rahmentrommel, Synthese), Geräusche (sfx-kit CC0 + eigene Synthese) und Stimme -> mix_raw.wav
+# Musik (eigene Komposition: e-Moll, Synth-Arpeggio, Bass, Zupfmelodie, Schlagzeug; Synthese), Geräusche (sfx-kit CC0 + eigene Synthese) und Stimme -> mix_raw.wav
 # Zeiten der Geräusche kommen aus events.json (make_film.py). Aufruf: python3 mix.py, danach ../encode.sh (-14 LUFS)
 import json,subprocess,numpy as np,wave
 SR=48000;F=json.load(open('../film.json'));DUR=F['duration'];N=int(DUR*SR);T={s['id']:s['t0'] for s in F['shots']};EV=json.load(open('events.json'));R=np.random.default_rng(7)
@@ -32,59 +32,50 @@ def shaker():
     x=np.diff(R.normal(0,1,int(.07*SR)+1));return x*np.sin(np.pi*np.linspace(0,1,len(x)))**2*.4
 def pad(ms,d):
     t=np.arange(int(d*SR))/SR;return lp(sum(2*((hz(m)*(1+k*.002)*t+k*.3)%1)-1 for m in ms for k in(-1,1)),700)/len(ms)*env(len(t),.35,.5)
-B=60/112;M=np.zeros((N,2));BAR=B*3;bars=int(DUR/BAR)+1   # 3/4-Takt
-BS=[38,38,36,43,38,41,36,38];CH=[[50,57,62],[50,57,65],[48,55,64],[55,59,62],[50,57,62],[53,57,60],[48,55,60],[50,57,62]]
-ME=[[74,0,77,76,74,0],[69,0,0,72,74,0],[72,0,76,74,72,0],[71,0,0,67,69,71],[74,0,77,76,77,79],[81,0,79,77,76,0],[76,74,72,0,69,72],[74,0,0,0,0,0]]
-sec=lambda t:'dark' if T['dev']<=t<T['isnt'] else 'thin' if T['strange']<=t<T['bigtri'] else 'full'
+def arp(m,d=.22):   # trockener Synth-Ton
+    t=np.arange(int(d*SR))/SR;f=hz(m);return lp(np.sign(np.sin(2*np.pi*f*t))*.5+np.sin(2*np.pi*f*t),2600)*np.exp(-t*13)*env(len(t),.002,.03)
+def snare():
+    t=np.arange(int(.2*SR))/SR;return (np.diff(R.normal(0,1,len(t)+1))*.5+np.sin(2*np.pi*190*t)*.7)*np.exp(-t*24)
+B=60/118;M=np.zeros((N,2));BAR=B*4;bars=int(DUR/BAR)+1   # 4/4, e-Moll
+BS=[40,40,36,38];CH=[[52,59,64,67],[52,59,64,71],[48,55,64,67],[50,57,62,66]];ME=[[76,0,0,79,78,0,74,0],[76,0,0,0,71,0,74,0],[72,0,0,76,74,0,71,0],[74,0,78,0,81,0,0,0]]
+sec=lambda t:'dark' if T['nobody']<=t<T['phys'] else 'thin' if T['stuck']<=t<T['nobody'] else 'full'
 for b in range(bars):
-    t=b*BAR;q=b%8;k=sec(t+.1)
-    add(M,t,bass(BS[q],BAR*.9),.45);add(M,t,pad(CH[q],BAR+.4),.10 if k=='full' else .16)
-    for i in range(6):
+    t=b*BAR;q=b%4;k=sec(t+.1)
+    add(M,t,pad(CH[q],BAR+.4),.10 if k=='full' else .18)
+    for i in range(8):
         u=t+i*B/2
-        if k!='thin':add(M,u,shaker(),.16 if i%2==0 else .09,.3)
-        if k!='dark':add(M,u,pluck([CH[q][0],CH[q][1],CH[q][2]+0,CH[q][1],CH[q][2],CH[q][1]][i],1.1),.20,-.35)
+        if i in(0,3,6):add(M,u,bass(BS[q],B*.8),.5)
+        add(M,u,arp(CH[q][[0,1,2,3,2,1,3,2][i]]+12),.14 if k=='full' else .09,-.3)
+        if k=='full':add(M,u,shaker(),.2 if i%2 else .1,.3)
         n=ME[q][i]
-        if n and k=='full':add(M,u,pluck(n,1.6,3),.34,.2);add(M,u+.012,pluck(n-12,1.3,5),.12,.1)
-        elif n and k=='dark' and i in(0,3):add(M,u,pluck(n-12,1.8,3),.26,.1)
-    if k!='thin':
-        add(M,t,drum(62),.62);add(M,t+2*B,drum(84),.34)
-        if k=='full':add(M,t+2.5*B,drum(96),.22)
+        if n and k!='thin':add(M,u,pluck(n-(12 if k=='dark' else 0),1.4,3),.3,.25)
+    add(M,t,drum(58),.7);add(M,t+2*B,drum(58),.5)
+    if k=='full':
+        for j in(1,3):add(M,t+j*B,snare(),.22)
+        add(M,t+2.5*B,drum(58),.35)
 # --- Geräusche ---
 S=np.zeros((N,2));cues=[]
 def sfx(t,f,d,why,ln=None,pan=0):
     x=f if isinstance(f,np.ndarray) else load(KIT+f+'.wav')
     if ln:x=x[:int(ln*SR)]*env(min(len(x),int(ln*SR)),.002,.15)
     x=x/max(1e-6,abs(x).max());add(S,t,x,db(d),pan);cues.append({'t':round(t,2),'why':why})
-def nav():   # Boden wird sichtbar: aufsteigendes Glitzern
-    n=int(2.0*SR);y=np.zeros(n)
-    for k in range(26):
-        a=int(k*.07*SR);t=np.arange(int(.25*SR))/SR;q=np.sin(2*np.pi*hz([74,77,81,84,86,89][k%6]+12*(k//13))*t)*np.exp(-t*22);y[a:a+len(q)]+=q[:n-a]*(.4+.6*np.sin(np.pi*k/26))
-    return y
-def yip():
-    t=np.arange(int(.13*SR))/SR;return np.sin(2*np.pi*(900*t+2600*t*t))*np.exp(-t*16)*env(len(t),.005,.04)
-crunch=lambda q:lp(R.normal(0,1,int(q*SR)),2600)*np.exp(-np.arange(int(q*SR))/SR*38)
+def creak():   # Türscharnier
+    t=np.arange(int(.5*SR))/SR;f=210+90*t+25*np.sin(2*np.pi*7*t);return lp(np.sign(np.sin(2*np.pi*np.cumsum(f)/SR)),1500)*np.sin(np.pi*t/.5)**2
+Q={'slam':[('impacts/impact-deep-hard',-3,0),('mechanical/mechanical-latch-heavy',-9,.02)],'hit':[('impacts/impact-medium-firm',-6,0)],'lock':[('mechanical/mechanical-lock-heavy',-5,0)],'unlock':[('mechanical/mechanical-lock-light',-10,0)],
+ 'gate':[('impacts/impact-heavy-hard',-4,0),('mechanical/mechanical-shutter-heavy',-8,-.2)],'knock':[('impacts/impact-light-firm',-6,0)],'rattle':[('mechanical/mechanical-ratchet-heavy',-9,0)],'clock':[('mechanical/mechanical-ratchet-light',-13,0)],
+ 'pop':[('pops/pop-large-in',-11,0)],'stamp':[('impacts/impact-deep-firm',-5,0)],'zip':[('whooshes/whoosh-fast-medium',-11,0)],'ring':[('shimmers/shimmer-medium-bright',-14,0)]}
 for e in EV:
-    t,k=e['t'],e['k']
-    if k.startswith('fox:'):
-        d=min(float(k[4:]),DUR-t)
-        for j in range(int(d/.13)):sfx(t+.05+j*.13,crunch(.07),-21,'Fuchspfote',pan=.25)
-    elif k=='pop':sfx(t,'pops/pop-large-in',-11,'Anzeige')
-    elif k=='stamp':sfx(t,'impacts/impact-deep-hard',-4,'Stempel')
-    elif k=='thud':sfx(t,'impacts/impact-heavy-firm',-7,'Lagerteil landet')
-    elif k=='chest':sfx(t-.03,'impacts/impact-light-hard',-12,'Truhe');sfx(t,'shimmers/shimmer-medium-bright',-8,'Gold')
-    elif k=='nav':sfx(t,nav(),-9,'Dreiecke erscheinen')
-    elif k=='zip':sfx(t,'whooshes/whoosh-fast-medium',-10,'Maßband')
-    elif k=='ding':sfx(t,'notifications/notification-success-chime',-9,'100 erreicht')
+    if e['k']=='swing':sfx(e['t'],creak(),-17,'Tür schwingt auf')
+    else:
+        for f,d,o in Q[e['k']]:sfx(max(0,e['t']+o),f,d,e['k'])
+step=lambda:lp(R.normal(0,1,int(.09*SR)),1500)*np.exp(-np.arange(int(.09*SR))/SR*55)
 for s in F['shots']:
     for a in s['actors']:
         for m in a['moves']:
             if m['move'] in('walk','run'):
-                g=.46 if m['move']=='walk' else .23
-                for j in range(int(min(m['dur'],s['t1']-s['t0'])/g)):sfx(s['t0']+m['at']+(j+.5)*g,crunch(.12),-17,'Schritt im Schnee',pan=-.15)
-    for f in s['state'].get('fox',[]):
-        for q in f.get('keys',[]):
-            if q.get('eyes')=='wide' and q['at']>.05 and s['t0']+q['at']<s['t1']:sfx(s['t0']+q['at'],yip(),-15,'Fuchs erschrickt')
-wd=lp(R.normal(0,1,N),420)*(.6+.4*np.sin(2*np.pi*np.arange(N)/SR/7));add(S,0,wd/abs(wd).max(),db(-24))
+                g=.42 if m['move']=='walk' else .23
+                for j in range(int(min(m.get('dur',9),s['t1']-s['t0']-m['at'])/g)):sfx(s['t0']+m['at']+(j+.5)*g,step(),-16,'Schritt',pan=-.1)
+wd=lp(R.normal(0,1,N),180);add(S,0,wd/abs(wd).max(),db(-25))   # Raumbrummen
 sfx(0,'whooshes/whoosh-slow-medium',-14,'Auftakt')
 # --- Mischung: Musik weicht der Stimme, Geräusche etwas ---
 V=load('../vo/vo.flac')[:N];V=np.pad(V,(0,N-len(V)))

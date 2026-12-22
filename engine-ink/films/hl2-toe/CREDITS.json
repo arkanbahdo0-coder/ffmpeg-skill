@@ -1,0 +1,3 @@
+{"sounds":[{"name":"SFX Kit by Wyzowl","files":["whoosh-slow-medium","whoosh-fast-medium","impact-deep-hard","impact-deep-firm","impact-medium-firm","impact-heavy-hard","impact-light-firm","mechanical-latch-heavy","mechanical-lock-heavy","mechanical-lock-light","mechanical-shutter-heavy","mechanical-ratchet-heavy","mechanical-ratchet-light","shimmer-medium-bright","pop-large-in"],"license":"CC0-1.0","url":"https://github.com/wyzowl/sfx-kit"}],
+"code":[{"name":"threejs-game-skills (Staub, src/dust.js)","license":"MIT"}],
+"note":"Musik, Schritte, Türknarren und Raumton selbst erzeugt (audio/mix.py). Dave nach KI-Vorlagen des Nutzers, siehe characters/dave/README.md. Wachleute und Bahnhof selbst gestaltet, keine Vorlagen aus dem Spiel."}

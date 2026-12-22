@@ -50,10 +50,10 @@ export function buildStation(scene,origin){const G=new THREE.Group();G.position.
   // Fallgitter
   const gt=new THREE.Group();at(gt,3.5,0,.02);G.add(gt);for(let i=0;i<7;i++)gt.add(O(at(cyl(.045,.045,2.85,ye,10),-.81+i*.27,1.43,0),1.25));for(const y of[.35,1.4,2.5])gt.add(O(at(box(1.8,.1,.09,ye),0,y,0),1.03));
   // Stiefel mit Hosenbeinen, Schwerpunkt bei (-.05,-1.44), Zehen zum Flur (+z)
-  const bt=new THREE.Group();at(bt,-.05,0,-1.44);G.add(bt);const navy=paint('#2c3c78',{seed:9030});for(const s of[-1,1]){const g=new THREE.Group();at(g,s*.13,0,0);bt.add(g);g.add(O(at(box(.19,.16,.42,blk,{bevel:.07}),0,.11,.1),1.09),at(box(.2,.05,.44,wd,{bevel:.02}),0,.03,.1),O(at(cyl(.1,.11,.32,blk,16),0,.3,-.03),1.1),O(at(cyl(.14,.13,.95,navy,16),0,.88,-.03),1.07));for(let k=0;k<3;k++)g.add(at(box(.13,.02,.02,cr),0,.2+k*.07,.09-k*.018))}
+  const bt=new THREE.Group();at(bt,-.05,0,-1.44);G.add(bt);const navy=paint('#3c50a0',{seed:9030}),lea=paint('#6b4a5c',{seed:9031});for(const s of[-1,1]){const g=new THREE.Group();at(g,s*.13,0,0);bt.add(g);g.add(O(at(box(.19,.16,.42,lea,{bevel:.07}),0,.11,.1),1.09),at(box(.2,.05,.44,wd,{bevel:.02}),0,.03,.1),O(at(cyl(.1,.11,.32,lea,16),0,.3,-.03),1.1),O(at(cyl(.14,.13,.95,navy,16),0,.88,-.03),1.07));for(let k=0;k<3;k++)g.add(at(box(.13,.02,.02,cr),0,.2+k*.07,.09-k*.018))}
   const gl=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,toneMapped:false,side:THREE.DoubleSide,depthWrite:false});
   const wg=new THREE.Mesh(new THREE.BufferGeometry(),gl('#ff3fa8',.75));wg.userData.noAO=true;G.add(wg);
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(.17,.022,10,40),gl('#ff3fa8',1));at(ring,-.18,.12,-1.08,0,.5);ring.userData.noAO=true;G.add(ring);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.12,.015,10,40),gl('#ff3fa8',1));at(ring,-.18,.11,-1.17);ring.material.depthTest=false;ring.renderOrder=7;ring.userData.noAO=true;G.add(ring);
   const aw=new THREE.Mesh(new THREE.BufferGeometry(),gl('#ffd23f',.5));aw.userData.noAO=true;G.add(aw);const fan=(g,x,z,r0,r1,a0,a1,y)=>{const p=[],n=30;for(let i=0;i<n;i++){const u=a0+(a1-a0)*i/n,v=a0+(a1-a0)*(i+1)/n,P=(r,a)=>[x+Math.cos(a)*r,y,z-Math.sin(a)*r];p.push(...P(r0,u),...P(r1,u),...P(r1,v),...P(r0,u),...P(r1,v),...P(r0,v))}g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeBoundingSphere()};
   const ru=new THREE.Mesh(new THREE.PlaneGeometry(.62,.16),new THREE.MeshBasicMaterial({toneMapped:false,map:tex(1024,264,(x,w,h)=>{x.fillStyle='#ffd23f';x.fillRect(0,0,w,h);x.strokeStyle=x.fillStyle='#231a17';x.lineWidth=16;x.strokeRect(8,8,w-16,h-16);for(let i=1;i<20;i++)x.fillRect(i*w/20-4,0,9,i%5?70:130)})}));at(ru,.32,.02,-1.35,Math.PI/2);ru.rotation.set(-Math.PI/2,0,Math.PI/2);ru.userData.noAO=true;G.add(ru);
   const PN=makePanel(G);
@@ -63,6 +63,6 @@ export function buildStation(scene,origin){const G=new THREE.Group();G.position.
       const u=kf(o.clock,lt,.42)+t*.0006;hm.rotation.z=-u*12*6.283;hh.rotation.z=-u*6.283;
       const b=o.boots,r=b?kf(b.rot,lt)*Math.PI/180:0;bt.visible=!!b;if(b){bt.rotation.y=-r;bt.position.z=-1.44-kf(b.back,lt)}
       wg.visible=!!b&&!!b.wedge&&Math.abs(r)>.004;if(wg.visible)fan(wg.geometry,-.05,-1.44,.42,.82,-Math.PI/2-.0,-Math.PI/2-r,.03);
-      ring.visible=!!b&&b.ring!=null&&lt>=b.ring;if(ring.visible)ring.scale.setScalar(1+.14*Math.sin(t*9)+Math.max(0,1-(lt-b.ring)/.25)*1.5);
+      ring.visible=!!b&&b.ring!=null&&lt>=b.ring;if(ring.visible)ring.quaternion.copy(cam.quaternion),ring.scale.setScalar(1+.14*Math.sin(t*9)+Math.max(0,1-(lt-b.ring)/.25)*1.5);
       const A=o.arc!=null?cl((lt-o.arc)/.5):0;aw.visible=A>0;if(A>0)fan(aw.geometry,-.65,-.06,1.12,1.3,0,ss(A)*2,.025);
       ru.visible=o.ruler!=null&&lt>=o.ruler;PN.set(o.panel,lt)}}}
