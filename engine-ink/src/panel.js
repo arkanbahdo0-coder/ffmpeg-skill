@@ -1,0 +1,11 @@
+// Schwebende Anzeigetafel: const P=makePanel(G); in apply: P.set(o.panel,lt)
+// panel:{text|count:[von,bis,t0,t1,ziel],sub,x,y,z,s,ry,col,at,off,stamp:{text,at}}
+import * as THREE from 'three';
+import {noAO} from './common.js';
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ss=k=>k*k*(3-2*k),pop=k=>ss(k)*(1+.22*Math.sin(k*Math.PI));
+export function makePanel(G){
+  const pcv=document.createElement('canvas');pcv.width=1024;pcv.height=440;const ptx=new THREE.CanvasTexture(pcv);ptx.colorSpace=THREE.SRGBColorSpace;const panel=noAO(new THREE.Mesh(new THREE.PlaneGeometry(2.56,1.1),new THREE.MeshBasicMaterial({map:ptx,transparent:true,toneMapped:false,fog:false,depthTest:false})));panel.renderOrder=8;G.add(panel);let pk0='';
+  const drawP=(P,lt,text,f)=>{const s2=P.stamp&&lt>=P.stamp.at?Math.min(1,(lt-P.stamp.at)/.13):0,key=[text,f,s2,P.col,P.sub].join();if(key===pk0)return;pk0=key;const x=pcv.getContext('2d');x.clearRect(0,0,1024,440);x.beginPath();x.roundRect(12,12,1000,416,54);x.fillStyle='#1b1530';x.fill();x.lineWidth=16;x.strokeStyle=P.col||'#fff4de';x.stroke();x.textAlign='center';x.textBaseline='middle';x.fillStyle=P.col||'#fff4de';const fit=(t,z,y)=>{x.font=`900 ${z}px Poppins`;const w=x.measureText(t).width;if(w>900)x.font=`900 ${Math.floor(z*900/w)}px Poppins`;x.fillText(t,512,y)};
+    if(P.sub){fit(text,190,170);x.fillStyle='#fff4de';fit(P.sub,92,340)}else fit(text,128,f>=0?148:226);if(f>=0){x.fillStyle='#4a4168';x.beginPath();x.roundRect(80,262,864,96,30);x.fill();if(f>2){x.fillStyle=P.col||'#ffc62e';x.beginPath();x.roundRect(80,262,864*f/100,96,30);x.fill()}}
+    if(s2){x.save();x.translate(512,220);x.rotate(-.14);const z=1+1.6*(1-s2);x.scale(z,z);x.font='900 200px Poppins';const sw=x.measureText(P.stamp.text).width+90;x.fillStyle='#ff2f3f';x.fillRect(-sw/2,-125,sw,250);x.lineWidth=14;x.strokeStyle='#fff';x.strokeRect(-sw/2+14,-111,sw-28,222);x.fillStyle='#fff';x.fillText(P.stamp.text,0,10);x.restore()}ptx.needsUpdate=true};
+  return{panel,set(P,lt){const pk=P?cl((lt-(P.at||0))/.2):0;panel.visible=pk>0&&!(P.off&&lt>=P.off);if(!panel.visible)return;let tx=P.text;if(P.count){const[a,b,t0,t1,z]=P.count,v=Math.round(a+(b-a)*cl((lt-t0)/(t1-t0)));tx=z?v+' / '+z:String(v)}drawP(P,lt,tx,-1);panel.position.set(P.x,P.y,P.z);panel.rotation.y=P.ry||0;panel.scale.setScalar((P.s||1)*pop(pk))}}}

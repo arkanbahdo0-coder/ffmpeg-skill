@@ -64,6 +64,8 @@ Der Skelettboden liegt fest bei x -6,4..6,4 und z -17..4,4 um den Set-Ursprung. 
 - Explosion komplett = `boom` + drei Schichten `dust` (Funktion `fire` im Muster) + `camera.shake`. Danach mindestens 0,5 s bis zum Schnitt.
 - Licht im Shot: `"lighting":"exterior-sunny"`. Der Gehweg der Straße liegt vor den Läden im Schatten.
 - Blick von der Fahrbahn auf den Gehweg geht nach +z: `dir` 0 läuft dann im Bild nach links.
+- Bahnhof: `{"id":"n","type":"station","origin":[0,0,0]}`, Flur mit Stahltür (Wand z 0), Hinterzimmer (z bis -4,4), Fallgitter, Wanduhr. In `state`: `door`, `lock`, `gate`, `clock`, `boots` (Stiefel groß), `arc`, `ruler`, `panel`. Felder im Kopf von `src/sets/station.js`, Muster `films/hl2-toe/make_film.py` (Branch `projekt-hl2-toe`).
+- Anzeigetafel für neue Sets: `src/panel.js`, `const P=makePanel(G)`, in `apply` `P.set(o.panel,lt)`.
 - Weitere Sets: `ls src/sets`, Zustände stehen jeweils im Kopf der Datei.
 
 ## Clip neu bauen
