@@ -63,7 +63,7 @@ Danach die storyspezifischen Teile ersetzen (siehe Abschnitt 4).
 | | **Short** | **Longform** |
 |---|---|---|
 | Format | 9:16, 1080×1920, 30 fps | 16:9, 1920×1080, 30 fps |
-| Länge | 35–45 s oder 65–70 s | 6–8 min, gegliedert in 5–7 Kapitel à 45–80 s |
+| Länge | mindestens 61 s, Ziel 62–70 s | 6–8 min, gegliedert in 5–7 Kapitel à 45–80 s |
 | Wörter | 200–245, 3,6–3,8 Wörter/s | ~1.100–1.300, ~3,0–3,2 Wörter/s |
 | Shots | 25–30, neuer Bildausschnitt ~alle 2 s, max. 6 s | ~160–170, Ø ~2,3 s, max. 6 s |
 | Orte / Licht | ≥ 6 Orte, ≥ 2 Lichtstimmungen | ~14 Bausets, mehrfach aus vielen Winkeln genutzt |
