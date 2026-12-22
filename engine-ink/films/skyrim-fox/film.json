@@ -2336,15 +2336,22 @@
     {
      "id": "dave",
      "pos": [
-      -0.5,
+      -1.6,
       0,
       0.6
      ],
      "moves": [
       {
-       "move": "idle",
+       "move": "walk",
        "at": 0,
-       "dur": 3.120000000000001
+       "dur": 1.3,
+       "speed": 0.85,
+       "dir": 0
+      },
+      {
+       "move": "lookAround",
+       "at": 1.3,
+       "dur": 1.820000000000001
       },
       {
        "move": "startle",
@@ -2375,7 +2382,12 @@
      "poses": [
       {
        "at": 0,
-       "pose": "hip",
+       "pose": "auto",
+       "frames": 5
+      },
+      {
+       "at": 1.4,
+       "pose": "thinkChin",
        "frames": 5
       },
       {
@@ -2414,15 +2426,28 @@
         "eyes": "dot"
        },
        {
+        "at": 0.9,
+        "pose": "front",
+        "eyes": "dot",
+        "hop": 1
+       },
+       {
+        "at": 1.9,
+        "pose": "sit",
+        "eyes": "smug"
+       },
+       {
         "at": 3.320000000000001,
         "pose": "stand",
-        "eyes": "wide"
+        "eyes": "wide",
+        "hop": 1
        }
       ]
      }
     ]
    },
-   "dust": []
+   "dust": [],
+   "capY": 1500
   },
   {
    "id": "bigtri",
@@ -2789,7 +2814,8 @@
      "seed": 21,
      "opacity": 1
     }
-   ]
+   ],
+   "capY": 1500
   },
   {
    "id": "tiny",

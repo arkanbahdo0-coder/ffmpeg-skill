@@ -62,7 +62,7 @@ shot('only',cam([.2,.9,4.4],[0,.9,3.7],[0,1.35,0],[0,1.35,0],50),[],{'fox':[fox(
 # --- Dreiecks-Boden ---
 shot('strange',cam([-.3,1.7,3.2],[-.1,1.75,2.2],[0,1.55,0],[0,1.6,0],46),[dave(0,0,[('idle',0,None,{})],[F('side','line','oneup'),F('squint','smile','raised',W('strange',92))],[(0,'thinkChin'),(W('strange',92),'pointUp')])],{})
 nv=W('floor',103)
-shot('floor',cam([.3,1.8,6.2],[.2,7.0,8.4],[0,1.2,0],[0,.2,-5.5],58),[dave(-.5,.6,[('idle',0,nv,{}),('startle',nv,.8,{'dir':270,'amp':.8}),('lookAround',nv+.9,None,{})],[F('dot','smile','raised'),WOW(nv)],[(0,'hip'),(nv,'auto')])],{'nav':{'at':nv,'dur':2.0,'c':[-.5,.6]},'fox':[fox([[1.4,-.9]],s=1.35,dir=-1,keys=K((0,'sit','dot'),(nv+.2,'stand','wide')))]})
+shot('floor',cam([.3,1.8,6.2],[.2,7.0,8.4],[0,1.2,0],[0,.2,-5.5],58),[dave(-1.6,.6,[('walk',0,1.3,{'speed':.85,'dir':0}),('lookAround',1.3,nv-1.3,{}),('startle',nv,.8,{'dir':270,'amp':.8}),('lookAround',nv+.9,None,{})],[F('dot','smile','raised'),WOW(nv)],[(0,'auto'),(1.4,'thinkChin'),(nv,'auto')])],{'nav':{'at':nv,'dur':2.0,'c':[-.5,.6]},'fox':[fox([[1.4,-.9]],s=1.35,dir=-1,keys=[{'at':0,'pose':'sit','eyes':'dot'},{'at':.9,'pose':'front','eyes':'dot','hop':1},{'at':1.9,'pose':'sit','eyes':'smug'},{'at':nv+.2,'pose':'stand','eyes':'wide','hop':1}])]})
 e=E('bigtri')
 shot('bigtri',cam([2.4,1.5,5.2],[-1.6,1.7,5.4],[0,1.2,0],[0,1.2,0],56),[dave(-1.4,0,[('walk',0,e,{'speed':1.4,'dir':0})],[F('side','line','flat'),F('dot','talk-e','raised',.8)],[(0,'shrugPalms'),(1.0,'auto')])],{'camp':False,'nav':NAV})
 shot('huge',cam([0,6.5,6.5],[0,12.5,9.5],[0,0,-1],[0,0,-1.5],56),[dave(-1.9,1.0,[('lookAround',0,None,{})],[WOW()],[(0,'raise')])],{'camp':False,'nav':NAV})
@@ -107,7 +107,7 @@ for q in SH:
     for f in q['state'].get('fox',[]):f['path']=[rot(v) for v in f['path']]
     for d in q['dust']:d['pos']=rot(d['pos'])
 for q in SH:
-    if q['id'] in('swore','dev','strange','only','animal','who','hundred','asked','planned','ruin'):q['capY']=1480
+    if q['id'] in('swore','dev','strange','only','animal','who','hundred','asked','planned','ruin','floor','stuff'):q['capY']=1500 if q['id'] in('floor','stuff') else 1480
 # --- Untertitel ---
 caps=[];emph=[];i=0
 while i<len(V):
